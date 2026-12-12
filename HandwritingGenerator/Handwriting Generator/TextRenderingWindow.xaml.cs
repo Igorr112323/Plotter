@@ -130,11 +130,20 @@ namespace Handwriting_Generator
 
         private void Render(object sender, RoutedEventArgs e)
         {
+            string text = TextToRender.Text;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                MessageBox.Show(this, "Сначала введите текст для создания рукописных страниц.", "Нет текста", MessageBoxButton.OK, MessageBoxImage.Information);
+                TextToRender.Focus();
+                return;
+            }
+
             if (selectedFont == null)
             {
-                SelectFont(sender, e);
-                if (selectedFont == null)
-                    return;
+                MessageBox.Show(this,
+                    "Рукописный шрифт ещё не выбран. Щёлкните правой кнопкой мыши по предпросмотру и выберите «Выбрать файл шрифта…». Если файла .hfs пока нет, откройте «Редактор шрифтов…», загрузите скан заполненного бланка с образцами почерка и сохраните шрифт. Затем нажмите «Создать» ещё раз.",
+                    "Сначала выберите шрифт", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
             }
             List<Sheet> sheets = CreateSheetSequence();
             if (sheets == null)
@@ -143,7 +152,6 @@ namespace Handwriting_Generator
                 return;
             }
 
-            string text = TextToRender.Text;
             TextConverter textConverter = new TextConverter(text);
             renderer = new TextRenderer(textConverter.Convert(), sheets, selectedFont);
             curPreviewPage = 0;

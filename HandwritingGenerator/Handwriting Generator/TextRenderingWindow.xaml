@@ -124,7 +124,7 @@
                                         </Border>
                                         <TextBlock Text="Здесь появится результат" TextAlignment="Center"
                                                    FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource InkBrush}" />
-                                        <TextBlock Text="Введите текст и нажмите «Создать»."
+                                        <TextBlock Text="Для создания нужен шрифт .hfs. Выберите его или создайте через меню предпросмотра."
                                                    Margin="0,7,0,0" TextAlignment="Center" TextWrapping="Wrap"
                                                    FontSize="12" Foreground="{StaticResource MutedBrush}" />
                                     </StackPanel>
