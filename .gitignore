@@ -1,0 +1,34 @@
+# Рабочие данные приложений (не должны попадать в репозиторий)
+Handwrite-plot/data/
+Handwrite-plot/dist/
+Handwrite-plot/dist-server/
+Handwrite-plot/dist-electron/
+Handwrite-plot/build/
+Handwrite-plot/build-server/
+Handwrite-plot/release/
+Handwrite-plot/release-personal/
+Handwrite-plot/portable/
+Handwrite-plot/installer/
+Handwrite-plot/personal/
+Handwrite-plot/.pylibs/
+Handwrite-plot/.tmp/
+Handwrite-plot/electron/node_modules/
+Handwrite-plot/node_modules/
+Handwrite-plot/**/__pycache__/
+Handwrite-plot/*.log
+Handwrite-plot/boot.log
+
+# Сборка Scribbler
+Scribbler/Makefile
+Scribbler/*.o
+Scribbler/moc_*
+Scribbler/ui_*.h
+Scribbler/Scribbler
+Scribbler/Settings.ini
+Scribbler-build/
+
+# Общие
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

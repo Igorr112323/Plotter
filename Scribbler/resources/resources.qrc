@@ -1,0 +1,13 @@
+<RCC>
+    <qresource prefix="/">
+        <file>aboutIcon.png</file>
+        <file>left.png</file>
+        <file>printer.png</file>
+        <file>render.png</file>
+        <file>right.png</file>
+        <file>save.png</file>
+        <file>border.png</file>
+        <file>dark_cyan_dot.png</file>
+        <file>dark_magnetta_dot.png</file>
+    </qresource>
+</RCC>
