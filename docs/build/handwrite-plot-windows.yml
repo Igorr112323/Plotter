@@ -1,0 +1,115 @@
+# Сборка Handwrite-plot 1.0.1 (Windows x64): тесты -> build.ps1 -> артефакты.
+#
+# Куда положить: .github/workflows/handwrite-plot-windows.yml
+# Запуск:       вкладка Actions -> "Build Handwrite-plot (Windows x64)" -> Run workflow
+# Результат:    артефакт "Handwrite-plot-1.0.1-windows-x64"
+#               (Handwrite-plot-1.0.1-setup.exe + -portable.zip)
+#
+# ВАЖНО: используйте ПРИВАТНЫЙ репозиторий, если не хотите,
+# чтобы артефакты были доступны другим.
+#
+# Исходники не копируются в ваш репозиторий: workflow клонирует
+# апстрим Teker325/Handwrite-plot на закреплённый тег v1.0.1.
+
+name: Build Handwrite-plot (Windows x64)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    env:
+      UPSTREAM: https://github.com/Teker325/Handwrite-plot.git
+      REF: v1.0.1
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout upstream source
+        uses: actions/checkout@v4
+        with:
+          repository: Teker325/Handwrite-plot
+          ref: v1.0.1
+          path: src
+
+      - name: Show pinned commit
+        shell: pwsh
+        working-directory: src
+        run: |
+          git log -1 --format="commit=%H%ndate=%ad%nsubject=%s"
+          Get-Content LICENSE -TotalCount 2
+
+      - name: Setup Python 3.12 x64
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+          cache: pip
+          cache-dependency-path: src/requirements*.txt
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: src/electron/package-lock.json
+
+      - name: Install Python dependencies
+        shell: pwsh
+        working-directory: src
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-build.txt
+          pip list
+
+      - name: Run unit tests
+        shell: pwsh
+        working-directory: src
+        run: python -m unittest discover -s tests -v
+
+      - name: Install Inno Setup 6
+        shell: pwsh
+        run: |
+          choco install innosetup --yes --no-progress
+          $iscc = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { throw "ISCC.exe not found after choco install" }
+          Write-Host "ISCC: $iscc"
+
+      - name: Build (sidecar + Electron + portable ZIP + installer)
+        shell: pwsh
+        working-directory: src
+        run: |
+          .\build.ps1
+          Write-Host "`n--- build outputs ---"
+          Get-ChildItem -Path . -Filter "*.zip" | Select-Object Name, Length
+          if (Test-Path installer) {
+            Get-ChildItem installer -Filter "*.exe" | Select-Object Name, Length
+          } else {
+            throw "installer\ folder missing - Inno Setup step did not run"
+          }
+
+      - name: Collect artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item src\installer\*.exe out\ -ErrorAction Stop
+          Copy-Item src\Handwrite-plot-*-portable.zip out\ -ErrorAction Stop
+          Get-ChildItem out | Select-Object Name, Length
+          Get-FileHash out\* -Algorithm SHA256 |
+            Format-Table Hash, Path -AutoSize
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Handwrite-plot-1.0.1-windows-x64
+          path: out/*
+          if-no-files-found: error
+          retention-days: 30
