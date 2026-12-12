@@ -39,7 +39,7 @@ jobs:
         shell: pwsh
         run: |
           Push-Location Scribbler
-          $out = qmake Scribbler.pro 2>&1
+          $out = qmake Scribbler.pro "QMAKE_CXXFLAGS+=-std=gnu++11" 2>&1
           $code = $LASTEXITCODE
           Pop-Location
           $out | Write-Host
@@ -54,7 +54,7 @@ jobs:
         shell: pwsh
         run: |
           Push-Location Scribbler
-          $out = mingw32-make -j4 2>&1
+          $out = mingw32-make -j4 CXXFLAGS="-std=gnu++11" 2>&1
           $code = $LASTEXITCODE
           Pop-Location
           $out | Write-Host
