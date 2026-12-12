@@ -1,4 +1,4 @@
-# Handwriting Generator
+# Inkline
 
 This program uses a form (filled by you) to collect samples of your handwriting. 
 Then these samples are arranged to create an arbitrary text.

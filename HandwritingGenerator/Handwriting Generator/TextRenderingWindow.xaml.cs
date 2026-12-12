@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -207,6 +207,27 @@ namespace Handwriting_Generator
                 page.Save(dialog.SelectedPath + "/" + i + ".png");
                 i++;
             }
+        }
+
+        private void OpenFontEditor(object sender, RoutedEventArgs e)
+        {
+            FontEditor editor = new FontEditor();
+            editor.Owner = this;
+            editor.ShowDialog();
+        }
+
+        private void CloseWindow(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        private void ShowAbout(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(this,
+                "Inkline is a handwriting studio for arranging your own handwriting samples into pages.",
+                "About Inkline",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
     }
 }

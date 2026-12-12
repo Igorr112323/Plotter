@@ -1,0 +1,33 @@
+name: Windows WPF build
+
+on:
+  push:
+    branches:
+      - arena/682c4b2f-plotter
+  pull_request:
+    branches:
+      - arena/682c4b2f-plotter
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build .NET Framework WPF app
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Set up NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore "HandwritingGenerator/Handwriting Generator.sln" -NonInteractive
+
+      - name: Build Release
+        run: msbuild "HandwritingGenerator/Handwriting Generator.sln" /m /p:Configuration=Release /p:Platform="Any CPU" /v:minimal

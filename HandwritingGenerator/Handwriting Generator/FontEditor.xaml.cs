@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -91,7 +91,7 @@ namespace Handwriting_Generator
                 control.Height = height;
 
                 var rectangle = new System.Windows.Shapes.Rectangle();
-                rectangle.Stroke = System.Windows.Media.Brushes.Red;
+                rectangle.Stroke = new SolidColorBrush(System.Windows.Media.Color.FromRgb(91, 112, 214));
                 rectangle.Fill = System.Windows.Media.Brushes.Transparent;
                 rectangle.StrokeThickness = 2.0;
                 rectangle.Width = (loadedFont.rightMargins[selectedItem][i] - loadedFont.leftMargins[selectedItem][i]) / Font.imageCmW * width;
@@ -102,7 +102,7 @@ namespace Handwriting_Generator
                 Canvas.SetLeft(rectangle, loadedFont.leftMargins[selectedItem][i] / Font.imageCmW * width);
 
                 var border = new Border();
-                border.BorderBrush = System.Windows.Media.Brushes.Gray;
+                border.BorderBrush = new SolidColorBrush(System.Windows.Media.Color.FromRgb(227, 232, 240));
                 border.BorderThickness = new Thickness(1.0);
                 border.Child = canvas;
                 border.Margin = new Thickness(5.0);
