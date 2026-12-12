@@ -124,7 +124,7 @@
                                         </Border>
                                         <TextBlock Text="Здесь появится результат" TextAlignment="Center"
                                                    FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource InkBrush}" />
-                                        <TextBlock Text="Для создания нужен шрифт .hfs. Выберите его или создайте через меню предпросмотра."
+                                        <TextBlock Text="Можно сразу вводить текст: по умолчанию используется встроенный образец почерка. Свой шрифт можно выбрать в меню предпросмотра."
                                                    Margin="0,7,0,0" TextAlignment="Center" TextWrapping="Wrap"
                                                    FontSize="12" Foreground="{StaticResource MutedBrush}" />
                                     </StackPanel>
