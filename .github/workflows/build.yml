@@ -46,3 +46,11 @@ jobs:
             }
           }
           exit $buildExitCode
+
+      - name: Upload Windows Release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Inkline-Windows-Release
+          path: HandwritingGenerator/Handwriting Generator/bin/Release/
+          if-no-files-found: error
+          retention-days: 30
