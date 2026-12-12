@@ -132,13 +132,14 @@ namespace Handwriting_Generator
         {
             if (selectedFont == null)
             {
-                MessageBox.Show("Font is not selected");
-                return;
+                SelectFont(sender, e);
+                if (selectedFont == null)
+                    return;
             }
             List<Sheet> sheets = CreateSheetSequence();
             if (sheets == null)
             {
-                MessageBox.Show("Invalid paper settings");
+                MessageBox.Show(this, "Проверьте настройки страницы.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -152,7 +153,8 @@ namespace Handwriting_Generator
         private void SelectFont(object sender, RoutedEventArgs e)
         {
             OpenFileDialog dialog = new OpenFileDialog();
-            dialog.Filter = "Handwritten font samples|*.hfs";
+            dialog.Filter = "Файл шрифта (*.hfs)|*.hfs";
+            dialog.Title = "Выберите файл шрифта";
             if (dialog.ShowDialog() != true)
                 return;
 
@@ -162,10 +164,10 @@ namespace Handwriting_Generator
             {
                 selectedFont = new Font(path);
             }
-            catch (FontLoadingException exc)
+            catch (FontLoadingException)
             {
                 selectedFont = null;
-                MessageBox.Show("Exception while loading font file: " + exc.InnerException != null ? exc.InnerException.Message : "");
+                MessageBox.Show(this, "Не удалось загрузить шрифт. Проверьте, что выбран файл формата .hfs.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -188,7 +190,7 @@ namespace Handwriting_Generator
         {
             if (renderer == null)
             {
-                MessageBox.Show("Nothing to export: there are no rendered pages");
+                MessageBox.Show(this, "Сначала создайте предварительный просмотр.", "Нет страниц для сохранения", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -216,18 +218,40 @@ namespace Handwriting_Generator
             editor.ShowDialog();
         }
 
-        private void CloseWindow(object sender, RoutedEventArgs e)
+        private void PreviousPage(object sender, RoutedEventArgs e)
         {
-            Close();
+            if (renderer != null && PreviousPageButton.IsEnabled)
+                ChangePreview(PreviousPageButton, e);
         }
 
-        private void ShowAbout(object sender, RoutedEventArgs e)
+        private void NextPage(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(this,
-                "Inkline is a handwriting studio for arranging your own handwriting samples into pages.",
-                "About Inkline",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            if (renderer != null && NextPageButton.IsEnabled)
+                ChangePreview(NextPageButton, e);
+        }
+
+        private void ShowPageSettings(object sender, RoutedEventArgs e)
+        {
+            PageSettingsOverlay.Visibility = Visibility.Visible;
+        }
+
+        private void ClosePageSettings(object sender, MouseButtonEventArgs e)
+        {
+            PageSettingsOverlay.Visibility = Visibility.Collapsed;
+        }
+
+        private void KeepPageSettingsOpen(object sender, MouseButtonEventArgs e)
+        {
+            e.Handled = true;
+        }
+
+        private void WindowPreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape && PageSettingsOverlay.Visibility == Visibility.Visible)
+            {
+                PageSettingsOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+            }
         }
     }
 }

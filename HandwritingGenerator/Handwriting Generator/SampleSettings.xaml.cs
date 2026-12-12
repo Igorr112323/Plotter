@@ -98,7 +98,7 @@ namespace Handwriting_Generator
 
         private void Delete(object sender, RoutedEventArgs e)
         {
-            var result = MessageBox.Show("Are you sure?", "", MessageBoxButton.OKCancel);
+            var result = MessageBox.Show("Удалить этот образец?", "Подтверждение", MessageBoxButton.OKCancel, MessageBoxImage.Warning);
             if (result != MessageBoxResult.OK)
                 return;
 

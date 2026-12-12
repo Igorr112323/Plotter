@@ -51,7 +51,8 @@ namespace Handwriting_Generator
         private void LoadHfsFile(object sender, RoutedEventArgs e)
         {
             OpenFileDialog dialog = new OpenFileDialog();
-            dialog.Filter = "Handwritted font samples|*.hfs";
+            dialog.Filter = "Файлы шрифта (*.hfs)|*.hfs";
+            dialog.Title = "Открыть файл шрифта";
             if (dialog.ShowDialog() != true)
                 return;
 
@@ -113,7 +114,8 @@ namespace Handwriting_Generator
         private void LoadFormImage(object sender, RoutedEventArgs e)
         {
             OpenFileDialog dialog = new OpenFileDialog();
-            dialog.Filter = "Image Files |*.jpg;*.jpeg;*.png";
+            dialog.Filter = "Изображения (*.jpg; *.jpeg; *.png)|*.jpg;*.jpeg;*.png";
+            dialog.Title = "Выберите заполненный бланк";
             if (dialog.ShowDialog() != true)
                 return;
 
@@ -124,14 +126,10 @@ namespace Handwriting_Generator
                 fontCreator.Add(dialog.FileName);
                 font = fontCreator.GetFont();
             }
-            catch (FormException exc)
+            catch (FormException)
             {
-                string message = "Exception while processing the form. ";
-                if (exc.InnerException != null)
-                {
-                    message += exc.InnerException.Message;
-                }
-                MessageBox.Show(message);
+                MessageBox.Show("Не удалось обработать бланк. Проверьте изображение и попробуйте ещё раз.",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -153,7 +151,7 @@ namespace Handwriting_Generator
             }
             catch (FormatException)
             {
-                MessageBox.Show("Font must contain small russian letters in order to perform automatic border calculation.");
+                MessageBox.Show("Для автоматического выравнивания нужны образцы строчных русских букв.", "Недостаточно образцов", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             aligner.Align();
@@ -165,12 +163,13 @@ namespace Handwriting_Generator
         {
             if (loadedFont == null)
             {
-                MessageBox.Show("Nothing to export!");
+                MessageBox.Show("Нет данных для сохранения.", "Нечего сохранять", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
             SaveFileDialog dialog = new SaveFileDialog();
-            dialog.Filter = "Handwritted font samples|*.hfs";
+            dialog.Filter = "Файлы шрифта (*.hfs)|*.hfs";
+            dialog.Title = "Сохранить файл шрифта";
             if (dialog.ShowDialog() != true)
                 return;
             loadedFont.Save(dialog.FileName);

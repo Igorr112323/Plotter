@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Handwriting_Generator"
         mc:Ignorable="d"
-        Title="Inkline — Sample boundaries"
+        Title="Рукопись — Границы образца"
         Icon="Resources/Inkline.ico"
         Height="570" Width="560" MinHeight="500" MinWidth="480"
         WindowStartupLocation="CenterOwner" ResizeMode="CanResizeWithGrip">
@@ -18,8 +18,8 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Margin="0,0,0,18">
-            <TextBlock Text="Sample boundaries" FontSize="20" FontWeight="SemiBold" />
-            <TextBlock Text="Adjust the usable width of this handwriting sample."
+            <TextBlock Text="Границы образца" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="Укажите рабочую ширину этого образца почерка."
                        Margin="0,5,0,0" FontSize="12" Foreground="{StaticResource MutedBrush}" />
         </StackPanel>
 
@@ -44,12 +44,12 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <StackPanel Margin="0,0,8,0">
-                <TextBlock Text="Left border X (cm)" Margin="0,0,0,6" FontSize="12"
+                <TextBlock Text="Левая граница X (см)" Margin="0,0,0,6" FontSize="12"
                            Foreground="{StaticResource MutedBrush}" />
                 <TextBox Name="LeftBorder" TextChanged="ParseInput" Height="38" />
             </StackPanel>
             <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                <TextBlock Text="Right border X (cm)" Margin="0,0,0,6" FontSize="12"
+                <TextBlock Text="Правая граница X (см)" Margin="0,0,0,6" FontSize="12"
                            Foreground="{StaticResource MutedBrush}" />
                 <TextBox Name="RightBorder" TextChanged="ParseInput" Height="38" />
             </StackPanel>
@@ -57,9 +57,9 @@
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Margin="0,0,8,0" MinWidth="92" Click="Delete" Foreground="{StaticResource DangerBrush}"
-                    Content="Delete sample" />
-            <Button Margin="0,0,8,0" MinWidth="86" Click="Cancel" Content="Cancel" />
-            <Button MinWidth="86" Style="{StaticResource PrimaryButtonStyle}" Click="Submid" Content="Save" />
+                    Content="Удалить" />
+            <Button Margin="0,0,8,0" MinWidth="86" Click="Cancel" Content="Отмена" />
+            <Button MinWidth="86" Style="{StaticResource PrimaryButtonStyle}" Click="Submid" Content="Сохранить" />
         </StackPanel>
     </Grid>
 </Window>

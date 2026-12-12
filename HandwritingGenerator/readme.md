@@ -1,10 +1,7 @@
-# Inkline
+# Рукопись
 
-This program uses a form (filled by you) to collect samples of your handwriting. 
-Then these samples are arranged to create an arbitrary text.
+Приложение превращает образцы вашего почерка в рукописные страницы.
 
-![Text Rendering](https://i.imgur.com/vTybfS3.png)
+Сначала создайте файл шрифта `.hfs` из заполненных бланков, затем введите текст и нажмите «Создать».
 
-![Font Editing](https://i.imgur.com/kgl1Jzn.png)
-
-Currently, Russian is the only language supported.
+На данный момент поддерживается русский язык.

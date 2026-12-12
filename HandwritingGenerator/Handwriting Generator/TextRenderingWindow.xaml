@@ -3,271 +3,101 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Handwriting_Generator"
         mc:Ignorable="d"
-        Title="Inkline"
+        Title="Рукопись"
         Icon="Resources/Inkline.ico"
-        Height="900" Width="1400" MinHeight="620" MinWidth="960"
+        Height="820" Width="1360" MinHeight="600" MinWidth="920"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource CanvasBrush}"
-        FontFamily="Segoe UI">
-    <Grid Margin="26">
+        FontFamily="Segoe UI"
+        PreviewKeyDown="WindowPreviewKeyDown">
+    <Grid x:Name="RootGrid" Margin="28">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="1" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <DockPanel Grid.Row="0" LastChildFill="False" VerticalAlignment="Center">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Border Width="42" Height="42" CornerRadius="12" Background="{StaticResource AccentBrush}">
-                    <Viewbox Margin="7" Stretch="Uniform">
-                        <Canvas Width="32" Height="32">
-                            <Path Fill="#FFFFFF" Data="M6,3 H19 L26,10 V29 H6 Z" />
-                            <Path Fill="#E9EDFF" Data="M19,3 V10 H26 Z" />
-                            <Path Stroke="#7B8BE0" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M10,15 C12,13 14,17 16,15 S20,17 22,15 M10,20 C12,18 14,22 16,20 S20,22 22,20" />
-                            <Path Fill="#E8B45D" Data="M20,25 L27,18 L30,21 L23,28 Z" />
-                            <Path Fill="#243056" Data="M20,25 L18,30 L23,28 Z" />
-                        </Canvas>
-                    </Viewbox>
-                </Border>
-                <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="Inkline" FontSize="21" FontWeight="SemiBold" />
-                    <TextBlock Text="HANDWRITING STUDIO" Margin="0,2,0,0" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" />
-                </StackPanel>
-            </StackPanel>
-
-            <Menu DockPanel.Dock="Right" VerticalAlignment="Center">
-                <MenuItem Header="_File">
-                    <MenuItem Header="Choose handwriting _font…" Click="SelectFont" />
-                    <MenuItem Header="Open font _library…" Click="OpenFontEditor" />
-                    <Separator />
-                    <MenuItem Header="_Export pages…" Click="Export" />
-                    <Separator />
-                    <MenuItem Header="E_xit" Click="CloseWindow" />
-                </MenuItem>
-                <MenuItem Header="_Help">
-                    <MenuItem Header="About Inkline" Click="ShowAbout" />
-                </MenuItem>
-            </Menu>
-        </DockPanel>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
+            <Border Width="42" Height="42" CornerRadius="12" Background="{StaticResource AccentBrush}">
+                <Viewbox Margin="7" Stretch="Uniform">
+                    <Canvas Width="32" Height="32">
+                        <Path Fill="#FFFFFF" Data="M6,3 H19 L26,10 V29 H6 Z" />
+                        <Path Fill="#E9EDFF" Data="M19,3 V10 H26 Z" />
+                        <Path Stroke="#7B8BE0" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M10,15 C12,13 14,17 16,15 S20,17 22,15 M10,20 C12,18 14,22 16,20 S20,22 22,20" />
+                        <Path Fill="#E8B45D" Data="M20,25 L27,18 L30,21 L23,28 Z" />
+                        <Path Fill="#243056" Data="M20,25 L18,30 L23,28 Z" />
+                    </Canvas>
+                </Viewbox>
+            </Border>
+            <TextBlock Text="Рукопись" Margin="14,0,0,0" VerticalAlignment="Center"
+                       FontSize="22" FontWeight="SemiBold" />
+        </StackPanel>
 
         <Border Grid.Row="1" Margin="0,18,0,18" Background="{StaticResource StrokeBrush}" />
 
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="0.92*" MinWidth="365" />
-                <ColumnDefinition Width="1.08*" MinWidth="430" />
+                <ColumnDefinition Width="*" MinWidth="390" />
+                <ColumnDefinition Width="*" MinWidth="390" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Margin="0,0,16,0" Padding="22"
+            <Border Grid.Column="0" Margin="0,0,12,0" Padding="22" CornerRadius="16"
                     Background="{StaticResource CardBrush}"
-                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
-                    CornerRadius="16">
+                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-
-                    <Grid Grid.Row="0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <TextBlock Text="Compose" FontSize="20" FontWeight="SemiBold" />
-                            <TextBlock Text="Turn your words into a handwritten page." Margin="0,5,0,0"
-                                       FontSize="12" Foreground="{StaticResource MutedBrush}" />
-                        </StackPanel>
-                        <Border Grid.Column="1" Padding="10,5" CornerRadius="12"
-                                Background="{StaticResource AccentSoftBrush}" VerticalAlignment="Top">
-                            <TextBlock Text="DRAFT" FontSize="10" FontWeight="Bold"
-                                       Foreground="{StaticResource AccentBrush}" />
-                        </Border>
+                    <TextBlock Text="Текст" FontSize="16" FontWeight="SemiBold" />
+                    <Grid Grid.Row="1" Margin="0,12,0,0">
+                        <TextBox Name="TextToRender" TextWrapping="Wrap" AcceptsReturn="True" AcceptsTab="True"
+                                 VerticalAlignment="Stretch" VerticalContentAlignment="Top"
+                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                 FontSize="16" Padding="18" Background="#FBFCFE"
+                                 BorderBrush="{StaticResource StrokeBrush}" />
+                        <TextBlock Text="Введите текст…" Margin="19,18,19,18"
+                                   FontSize="15" Foreground="{StaticResource MutedBrush}"
+                                   IsHitTestVisible="False" VerticalAlignment="Top">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=TextToRender, Path=Text}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                     </Grid>
-
-                    <Grid Grid.Row="1" Margin="0,18,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Style="{StaticResource SecondaryButtonStyle}"
-                                Click="SelectFont" MinWidth="132" Content="Choose font…" />
-                        <Label Grid.Column="1" Name="FontFileName" Content="No font selected"
-                               Margin="10,0,0,0" Padding="10,0" VerticalAlignment="Center"
-                               Foreground="{StaticResource MutedBrush}" ToolTip="Selected .hfs font file" />
-                    </Grid>
-
-                    <TabControl Grid.Row="2" SelectedIndex="0">
-                        <TabItem Header="Text">
-                            <Grid Margin="2,14,2,2">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="*" />
-                                </Grid.RowDefinitions>
-                                <TextBlock Text="Source text" FontSize="12" FontWeight="SemiBold"
-                                           Foreground="{StaticResource MutedBrush}" />
-                                <TextBox Grid.Row="1" Name="TextToRender" Margin="0,9,0,0"
-                                         TextWrapping="Wrap" AcceptsReturn="True" AcceptsTab="True"
-                                         VerticalAlignment="Stretch" VerticalContentAlignment="Top"
-                                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                                         FontSize="15" Padding="16" Background="#FBFCFE"
-                                         BorderBrush="{StaticResource StrokeBrush}" />
-                            </Grid>
-                        </TabItem>
-                        <TabItem Header="Page setup">
-                            <ScrollViewer Margin="2,14,2,2" VerticalScrollBarVisibility="Auto"
-                                          HorizontalScrollBarVisibility="Disabled">
-                                <Grid Margin="2,0,8,8">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <TextBlock Grid.Row="0" Text="Paper preset" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="{StaticResource MutedBrush}" />
-                                    <ComboBox Grid.Row="1" Name="PresetsComboBox" Margin="0,7,0,15"
-                                              SelectionChanged="SelectPreset">
-                                        <ComboBoxItem>Lined sheet</ComboBoxItem>
-                                        <ComboBoxItem>Checkered sheet</ComboBoxItem>
-                                        <ComboBoxItem>A4</ComboBoxItem>
-                                    </ComboBox>
-
-                                    <TextBlock Grid.Row="2" Text="Page dimensions" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="{StaticResource MutedBrush}" />
-                                    <Grid Grid.Row="3" Margin="0,8,0,15">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Margin="0,0,8,0">
-                                            <TextBlock Text="Width (cm)" Margin="0,0,0,5" FontSize="12" />
-                                            <TextBox Name="WidthTextBox" PreviewTextInput="FilterNumbers"
-                                                     Height="36" Padding="9,6" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                            <TextBlock Text="Height (cm)" Margin="0,0,0,5" FontSize="12" />
-                                            <TextBox Name="HeightTextBox" PreviewTextInput="FilterNumbers"
-                                                     Height="36" Padding="9,6" />
-                                        </StackPanel>
-                                    </Grid>
-
-                                    <TextBlock Grid.Row="4" Text="Margins" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="{StaticResource MutedBrush}" />
-                                    <Grid Grid.Row="5" Margin="0,8,0,15">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Margin="0,0,8,0">
-                                            <TextBlock Text="Left (cm)" Margin="0,0,0,5" FontSize="12" />
-                                            <TextBox Name="LeftMarginTextBox" PreviewTextInput="FilterNumbers"
-                                                     Height="36" Padding="9,6" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                            <TextBlock Text="Right (cm)" Margin="0,0,0,5" FontSize="12" />
-                                            <TextBox Name="RightMarginTextBox" PreviewTextInput="FilterNumbers"
-                                                     Height="36" Padding="9,6" />
-                                        </StackPanel>
-                                    </Grid>
-
-                                    <TextBlock Grid.Row="6" Text="Line layout" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="{StaticResource MutedBrush}" />
-                                    <Grid Grid.Row="7" Margin="0,8,0,15">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Margin="0,0,8,0">
-                                            <TextBlock Text="First line (cm)" Margin="0,0,0,5" FontSize="12" />
-                                            <TextBox Name="LineHeightTextBox" PreviewTextInput="FilterNumbers"
-                                                     Height="36" Padding="9,6" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                            <TextBlock Text="Line distance (cm)" Margin="0,0,0,5" FontSize="12" />
-                                            <TextBox Name="LineDistanceTextBox" PreviewTextInput="FilterNumbers"
-                                                     Height="36" Padding="9,6" />
-                                        </StackPanel>
-                                    </Grid>
-
-                                    <Grid Grid.Row="8" Margin="0,0,0,8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Margin="0,0,8,0">
-                                            <TextBlock Text="Lines per page" Margin="0,0,0,5" FontSize="12" />
-                                            <TextBox Name="LineCountTextBox" PreviewTextInput="FilterNumbers"
-                                                     Height="36" Padding="9,6" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                            <TextBlock Text="Maximum pages" Margin="0,0,0,5" FontSize="12" />
-                                            <TextBox Name="PageCountTextBox" PreviewTextInput="FilterNumbers"
-                                                     Height="36" Padding="9,6">10</TextBox>
-                                        </StackPanel>
-                                    </Grid>
-                                    <CheckBox Grid.Row="9" Name="InvertCheckBox" Content="Invert first page"
-                                              Margin="0,6,0,0" />
-                                </Grid>
-                            </ScrollViewer>
-                        </TabItem>
-                    </TabControl>
-
-                    <Border Grid.Row="3" Margin="0,15,0,0" Padding="12,10" CornerRadius="12"
-                            Background="#F7F8FC" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
-                        <DockPanel LastChildFill="False" VerticalAlignment="Center">
-                            <TextBlock Text="Preview and export" VerticalAlignment="Center"
-                                       FontSize="12" Foreground="{StaticResource MutedBrush}" />
-                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                <Button Style="{StaticResource SecondaryButtonStyle}" Click="Export"
-                                        MinWidth="92" Margin="0,0,8,0" Content="Export PNG" />
-                                <Button Style="{StaticResource PrimaryButtonStyle}" Click="Render"
-                                        MinWidth="118" Content="Render page" />
-                            </StackPanel>
-                        </DockPanel>
-                    </Border>
                 </Grid>
             </Border>
 
-            <Border Grid.Column="1" Padding="22"
+            <Border x:Name="PreviewArea" Grid.Column="1" Margin="12,0,0,0" Padding="22" CornerRadius="16"
                     Background="{StaticResource CardBrush}"
-                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
-                    CornerRadius="16">
+                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
+                <Border.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Выбрать файл шрифта…" Click="SelectFont" />
+                        <MenuItem Header="Редактор шрифтов…" Click="OpenFontEditor" />
+                        <Separator />
+                        <MenuItem Header="Настройки страницы…" Click="ShowPageSettings" />
+                        <MenuItem Header="Предыдущая страница" Click="PreviousPage" />
+                        <MenuItem Header="Следующая страница" Click="NextPage" />
+                        <Separator />
+                        <MenuItem Header="Сохранить страницы в PNG…" Click="Export" />
+                    </ContextMenu>
+                </Border.ContextMenu>
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-
-                    <Grid Grid.Row="0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <TextBlock Text="Page preview" FontSize="20" FontWeight="SemiBold" />
-                            <TextBlock Text="A live look at your generated handwriting."
-                                       Margin="0,5,0,0" FontSize="12" Foreground="{StaticResource MutedBrush}" />
-                        </StackPanel>
-                        <Border Grid.Column="1" Padding="10,5" CornerRadius="12"
-                                Background="#F5F6F9" VerticalAlignment="Top">
-                            <TextBlock Text="PNG EXPORT" FontSize="10" FontWeight="Bold"
-                                       Foreground="{StaticResource MutedBrush}" />
-                        </Border>
-                    </Grid>
-
-                    <Border Grid.Row="1" Margin="0,20,0,16" Padding="18" CornerRadius="14"
+                    <TextBlock Text="Предпросмотр" FontSize="16" FontWeight="SemiBold" />
+                    <Border Grid.Row="1" Margin="0,12,0,0" Padding="18" CornerRadius="14"
                             Background="#F6F7FA" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
                         <Viewbox Stretch="Uniform" MaxWidth="430" MaxHeight="600">
                             <Border Width="420" Height="594" Background="#FFFFFF"
@@ -292,9 +122,9 @@
                                             <TextBlock Text="✎" FontSize="24" Foreground="{StaticResource AccentBrush}"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
                                         </Border>
-                                        <TextBlock Text="Your page will appear here" TextAlignment="Center"
+                                        <TextBlock Text="Здесь появится результат" TextAlignment="Center"
                                                    FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource InkBrush}" />
-                                        <TextBlock Text="Choose a handwriting font, add text, then render a preview."
+                                        <TextBlock Text="Введите текст и нажмите «Создать»."
                                                    Margin="0,7,0,0" TextAlignment="Center" TextWrapping="Wrap"
                                                    FontSize="12" Foreground="{StaticResource MutedBrush}" />
                                     </StackPanel>
@@ -302,17 +132,133 @@
                             </Border>
                         </Viewbox>
                     </Border>
-
-                    <DockPanel Grid.Row="2" LastChildFill="False" HorizontalAlignment="Center">
-                        <Button Name="PreviousPageButton" Click="ChangePreview" MinWidth="120"
-                                Style="{StaticResource SecondaryButtonStyle}" Content="‹  Previous page" />
-                        <TextBlock Text="Navigate pages" Margin="16,0" VerticalAlignment="Center"
-                                   FontSize="12" Foreground="{StaticResource MutedBrush}" />
-                        <Button Name="NextPageButton" Click="ChangePreview" MinWidth="120"
-                                Style="{StaticResource SecondaryButtonStyle}" Content="Next page  ›" />
-                    </DockPanel>
                 </Grid>
             </Border>
         </Grid>
+
+        <Button Grid.Row="3" Margin="0,18,0,0" Width="220" Height="48"
+                HorizontalAlignment="Center" Style="{StaticResource PrimaryButtonStyle}"
+                Click="Render" Content="Создать" />
+
+        <Grid x:Name="PageSettingsOverlay" Grid.RowSpan="4" Panel.ZIndex="50"
+              Background="#660D1423" Visibility="Collapsed"
+              MouseLeftButtonDown="ClosePageSettings">
+            <Border Width="500" MaxHeight="650" Padding="24" CornerRadius="18"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
+                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                    MouseLeftButtonDown="KeepPageSettingsOpen">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="0,0,0,18">
+                        <TextBlock Text="Настройки страницы" FontSize="19" FontWeight="SemiBold" />
+                        <TextBlock Text="Щёлкните вне окна или нажмите клавишу выхода, чтобы закрыть."
+                                   Margin="0,5,0,0" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" MaxHeight="500" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <Grid Margin="0,0,8,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="Шаблон бумаги" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedBrush}" />
+                            <ComboBox Grid.Row="1" Name="PresetsComboBox" Margin="0,7,0,15"
+                                      SelectionChanged="SelectPreset">
+                                <ComboBoxItem>Линованная</ComboBoxItem>
+                                <ComboBoxItem>В клетку</ComboBoxItem>
+                                <ComboBoxItem>А4</ComboBoxItem>
+                            </ComboBox>
+
+                            <TextBlock Grid.Row="2" Text="Размер страницы" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedBrush}" />
+                            <Grid Grid.Row="3" Margin="0,8,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Ширина (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="WidthTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Высота (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="HeightTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Grid.Row="4" Text="Поля" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedBrush}" />
+                            <Grid Grid.Row="5" Margin="0,8,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Левое (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="LeftMarginTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Правое (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="RightMarginTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Grid.Row="6" Text="Строки" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedBrush}" />
+                            <Grid Grid.Row="7" Margin="0,8,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Первая строка (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="LineHeightTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Расстояние (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="LineDistanceTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Grid.Row="8" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Строк на странице" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="LineCountTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Максимум страниц" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="PageCountTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6">10</TextBox>
+                                </StackPanel>
+                            </Grid>
+                            <CheckBox Grid.Row="9" Name="InvertCheckBox" Content="Перевернуть первую страницу"
+                                      Margin="0,6,0,0" />
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <StackPanel Visibility="Collapsed">
+            <Label Name="FontFileName" />
+            <Button Name="PreviousPageButton" Click="ChangePreview" />
+            <Button Name="NextPageButton" Click="ChangePreview" />
+        </StackPanel>
     </Grid>
 </Window>

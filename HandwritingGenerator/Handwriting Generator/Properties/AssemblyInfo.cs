@@ -7,11 +7,11 @@ using System.Windows;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("Inkline")]
-[assembly: AssemblyDescription("A calm workspace for handwritten pages")]
+[assembly: AssemblyTitle("Рукопись")]
+[assembly: AssemblyDescription("Создание рукописных страниц из образцов почерка")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("Inkline")]
+[assembly: AssemblyProduct("Рукопись")]
 [assembly: AssemblyCopyright("Copyright ©  2018")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
