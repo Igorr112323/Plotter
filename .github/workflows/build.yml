@@ -30,4 +30,16 @@ jobs:
         run: nuget restore "HandwritingGenerator/Handwriting Generator.sln" -NonInteractive
 
       - name: Build Release
-        run: msbuild "HandwritingGenerator/Handwriting Generator.sln" /m /p:Configuration=Release /p:Platform="Any CPU" /v:minimal
+        shell: pwsh
+        run: |
+          $buildOutput = & msbuild "HandwritingGenerator/Handwriting Generator.sln" /m /p:Configuration=Release /p:Platform="Any CPU" /v:minimal 2>&1
+          $buildExitCode = $LASTEXITCODE
+          foreach ($line in $buildOutput) {
+            $text = "$line"
+            Write-Host $text
+            if ($text -match '(?i)\berror\s+(CS|MSB|MC|XDG)\d+') {
+              $annotation = $text.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+              Write-Host "::error::$annotation"
+            }
+          }
+          exit $buildExitCode
