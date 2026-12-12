@@ -16,6 +16,8 @@ jobs:
   build:
     name: Build .NET Framework WPF app
     runs-on: windows-2022
+    permissions:
+      contents: read
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -54,3 +56,44 @@ jobs:
           path: HandwritingGenerator/Handwriting Generator/bin/Release/
           if-no-files-found: error
           retention-days: 30
+
+  publish-release:
+    name: Publish direct Windows downloads
+    if: github.event_name == 'push' && github.ref == 'refs/heads/arena/682c4b2f-plotter' && contains(github.event.head_commit.message, '[publish-release]')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows build files
+        uses: actions/download-artifact@v4
+        with:
+          name: Inkline-Windows-Release
+          path: release-files
+
+      - name: Publish executable and runtime files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="inkline-${GITHUB_SHA:0:12}"
+          files=(
+            "release-files/Handwriting Generator.exe"
+            "release-files/Handwriting Generator.exe.config"
+            "release-files/Microsoft.Xaml.Behaviors.dll"
+          )
+          for file in "${files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "Expected release file not found: $file" >&2
+              exit 1
+            fi
+          done
+          if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber --repo "$GH_REPO"
+          else
+            gh release create "$tag" "${files[@]}" \
+              --repo "$GH_REPO" \
+              --title "Inkline for Windows ${GITHUB_SHA:0:7}" \
+              --notes "Windows Release build from commit ${GITHUB_SHA}. Download the executable together with the companion .config and DLL files. Requires Windows and .NET Framework 4.6.1 or newer." \
+              --target "$GITHUB_SHA"
+          fi
