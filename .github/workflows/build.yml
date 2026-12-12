@@ -15,10 +15,13 @@ permissions:
 jobs:
   build:
     name: Build .NET Framework WPF app
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Install .NET Framework 4.6.1 targeting pack
+        run: choco install netfx-4.6.1-devpack --yes --no-progress
 
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v2
