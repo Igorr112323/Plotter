@@ -21,6 +21,7 @@ public partial class MainWindow : Window
     private readonly ProfileStore _store = new();
     private readonly DispatcherTimer _portRefreshTimer;
     private List<PenStroke> _strokes = new();
+    private readonly HandwritingEngine _engine = new();
     private CancellationTokenSource? _writing;
 
     public MainWindow()
@@ -186,20 +187,6 @@ public partial class MainWindow : Window
         if (profile.WriteFeedMmPerMin <= 0) profile.WriteFeedMmPerMin = 1200;
     }
 
-    private HandwritingLayout BuildLayout(CalibrationProfile profile)
-    {
-        var step = profile.LineStepMm > 0 ? profile.LineStepMm : 8;
-        var pageWidth = profile.WidthMm ?? 210;
-        var pageHeight = profile.HeightMm ?? 297;
-        return new HandwritingLayout
-        {
-            LineStepMm = step,
-            PageWidthMm = pageWidth,
-            LineCount = Math.Max(1,
-                (int)Math.Floor((pageHeight - HandwritingLayout.FontSizeMm) / step))
-        };
-    }
-
     // ---------- предпросмотр и текст ----------
 
     private void UpdatePreview()
@@ -213,24 +200,23 @@ public partial class MainWindow : Window
                 return;
             }
 
-            var layout = BuildLayout(profile);
+            var step = profile.LineStepMm > 0 ? profile.LineStepMm : 8;
             var text = PlainText.Text;
-            _strokes = layout.Layout(text);
+            var result = _engine.Build(profile, text, step);
+            _strokes = result.Strokes;
+
             PreviewTitle.Text = text.Trim().Length == 0
                 ? "Предпросмотр"
-                : $"Предпросмотр · строк: {_strokes.Count}";
-            PreviewImage.Source = PreviewRenderer.Render(profile, layout, text);
+                : $"Предпросмотр · страниц: {result.Pages}";
+            PreviewImage.Source = result.Preview;
 
-
+            if (result.Error is not null) Status(result.Error);
         }
         catch (Exception ex)
         {
             Status("Предпросмотр: " + ex.Message);
         }
     }
-
-    /// <summary>Предпросмотр обновляется при вводе, но не чаще 400 мс.</summary>
-    private DispatcherTimer? _previewTimer;
 
     private void OnTextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
     {
