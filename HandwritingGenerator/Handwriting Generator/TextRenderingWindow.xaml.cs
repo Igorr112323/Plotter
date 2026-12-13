@@ -109,8 +109,8 @@ namespace Handwriting_Generator
             List<Sheet> sheetTemplates = new List<Sheet>();
             if (PresetsComboBox.SelectedIndex == 2)
             {
-                // GOST A4 reports use the same binding margin on every page rather
-                // than alternating left/right margins like a bound notebook.
+                // This A4 layout keeps the same binding margin on every page
+                // rather than alternating left/right margins like a bound notebook.
                 sheetTemplates.Add(defined.Copy());
                 return sheetTemplates;
             }
