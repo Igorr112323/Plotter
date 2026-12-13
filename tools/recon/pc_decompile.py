@@ -34,7 +34,9 @@ def run(cmd, timeout=3600):
 
 
 def roots() -> list[Path]:
-    return [p for p in (OUT / "inno", OUT / "7z") if p.exists() and any(p.rglob("*"))]
+    # приоритет: то, что реально установилось под Wine
+    cands = [OUT / "installed", OUT / "inno", OUT / "7z"]
+    return [p for p in cands if p.exists() and any(p.rglob("*"))]
 
 
 def collect(exts: set[str], limit_bytes: int = 90 * 1024 * 1024) -> list[Path]:

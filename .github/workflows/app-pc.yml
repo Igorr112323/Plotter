@@ -61,6 +61,10 @@ jobs:
         continue-on-error: true
         run: python3 tools/recon/inno_probe.py
 
+      - name: Установить exe под Wine и забрать файлы
+        continue-on-error: true
+        run: bash tools/recon/wine_install.sh
+
       - name: Декомпилировать содержимое
         continue-on-error: true
         run: python3 tools/recon/pc_decompile.py
