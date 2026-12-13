@@ -43,15 +43,26 @@ jobs:
           ls -la work
 
       - name: Подготовить инструменты
+        continue-on-error: true
         run: |
+          mkdir -p Reports
+          exec > >(tee -a Reports/00-tools.log) 2>&1
           set -x
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq p7zip-full p7zip-rar binutils innoextract cabextract unrar-free jq python3-pip openjdk-17-jre-headless
+          . /etc/os-release; echo "$PRETTY_NAME"
+          sudo apt-get update -qq || true
+          # по одному пакету: часть (rar/unrar) может отсутствовать в репозитории
+          for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq \
+                     python3-pip openjdk-17-jre-headless unrar-free unrar; do
+            sudo apt-get install -y -qq "$pkg" || echo "пакет недоступен: $pkg"
+          done
+          which 7z 7za innoextract cabextract unrar java strings || true
+          7z i 2>&1 | head -20 || true
           pip install --quiet --break-system-packages pyinstxtractor-ng || true
-          npx --yes @electron/asar --version || true
           curl -sSL --max-time 300 -o /tmp/cfr.jar \
             https://github.com/leibnitz27/cfr/releases/download/0.152/cfr-0.152.jar || true
           ls -la /tmp/cfr.jar || true
+          echo "=== окружение готово ==="
+          exit 0
 
       - name: Рекурсивная распаковка
         continue-on-error: true
@@ -89,16 +100,18 @@ jobs:
             echo "## Отчёты"
             echo
             for f in Reports/*.md; do
-              echo "- [$f]($f) — $(wc -l < "$f") строк"
+              echo "- [$f]($f) — $(wc -l < "$f" 2>/dev/null || echo 0) строк"
             done
             echo
             echo "## Что нашли в архиве"
             echo
-            sed -n '1,40p' Reports/01-inventory.md 2>/dev/null
+            sed -n '1,40p' Reports/01-inventory.md 2>/dev/null || true
+            echo
+            echo "Логи: Reports/00-tools.log, Reports/00-unpack.log"
             echo
             echo "## Регистрация (кратко)"
             echo
-            sed -n '1,40p' Reports/07-registration.md 2>/dev/null
+            sed -n '1,40p' Reports/07-registration.md 2>/dev/null || true
           } > RECON.md
           du -sh work/* 2>/dev/null | head -20 || true
 
