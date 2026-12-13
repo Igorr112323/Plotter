@@ -34,6 +34,23 @@ rm -rf "$SRC"
 git clone --depth 1 https://github.com/dscharrer/innoextract.git "$SRC" || exit 1
 cat "$SRC/VERSION" | head -1
 
+# Boost >= 1.69 сделал boost_system header-only, но CMake-конфиг требует
+# отдельный пакет boost_system, которого в Ubuntu нет. Убираем компонент.
+python3 - "$SRC/CMakeLists.txt" <<'PATCH'
+import re, sys
+f = sys.argv[1]
+t = open(f).read()
+t2 = re.sub(r"(find_package\(Boost REQUIRED COMPONENTS\s*\n)" +
+            r"((?:\s*[a-z_]+\s*\n)+?)(\s*\))",
+            lambda m: m.group(1) + "\n".join(
+                line for line in m.group(2).splitlines()
+                if line.strip() != "system") + m.group(3),
+            t)
+open(f, "w").write(t2)
+print("boost_system убран:", t != t2)
+PATCH
+grep -A8 "find_package(Boost REQUIRED COMPONENTS" "$SRC/CMakeLists.txt" | head -12
+
 echo "=== cmake configure ==="
 BOOST_ROOT_GUESS=$(ls -d /usr/include/boost 2>/dev/null | xargs -r dirname)
 cmake -S "$SRC" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release \
