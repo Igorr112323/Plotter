@@ -161,8 +161,9 @@ namespace Handwriting_Generator
                 return;
             }
 
-            TextConverter textConverter = new TextConverter(text);
-            renderer = new TextRenderer(textConverter.Convert(), sheets, selectedFont, true);
+            // Pass the original input string through unchanged. TextConverter adds
+            // legacy syllable markers that are not used by Scribbler's SvgView engine.
+            renderer = new TextRenderer(text, sheets, true);
             curPreviewPage = 0;
             UpdatePreview();
         }

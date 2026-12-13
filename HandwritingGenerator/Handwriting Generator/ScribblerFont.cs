@@ -57,6 +57,12 @@ namespace Handwriting_Generator
             return source.AspectRatio * itemScale * Bounds.Width;
         }
 
+        public double GetFullWidth(double fontHeight)
+        {
+            ScribblerSvgGraphic source = graphic.Value;
+            return source.AspectRatio * GetScale(fontHeight);
+        }
+
         public Point GetConnectionPoint(double cursorX, double cursorY, double fontHeight, bool useOutput)
         {
             ScribblerSvgGraphic source = graphic.Value;
@@ -95,7 +101,12 @@ namespace Handwriting_Generator
             if (transform.CanFreeze)
                 transform.Freeze();
 
-            var pen = new Pen(brush, strokeWidth)
+            // Scribbler rewrites each SVG stroke-width to the pen width in scene
+            // units before QSvgRenderer scales the viewBox. Convert that same
+            // scene-space width back to the SVG's local coordinates; passing the
+            // final pixel width directly would make the rendered stroke far too thin.
+            double localStrokeWidth = strokeWidth * source.ViewBox.Height * Bounds.Height / fontHeight;
+            var pen = new Pen(brush, localStrokeWidth)
             {
                 StartLineCap = PenLineCap.Round,
                 EndLineCap = PenLineCap.Round,
@@ -206,6 +217,13 @@ namespace Handwriting_Generator
 
                 if (symbols.Count == 0)
                     throw new InvalidDataException("The embedded Scribbler font contains no usable glyphs.");
+
+                // QMultiMap::insertMulti() puts a newly inserted duplicate before
+                // earlier values, and values(key) iterates in key order. Match that
+                // reverse insertion order so qrand() selects the same SVG variant.
+                foreach (List<ScribblerGlyph> variants in symbols.Values)
+                    variants.Reverse();
+
                 return new ScribblerFont(symbols);
             }
         }
