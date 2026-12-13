@@ -15,9 +15,9 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Job;
 
-/* JADX INFO: compiled from: TableOpenSheet.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: TableOpenSheet.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 final /* synthetic */ class TableOpenSheetKt$TableOpenSheet$6$1$1 extends FunctionReferenceImpl implements Function0<Unit> {
     final /* synthetic */ MutableState<Boolean> $busy$delegate;
     final /* synthetic */ MutableState<String> $checkpoint$delegate;
@@ -58,7 +58,7 @@ final /* synthetic */ class TableOpenSheetKt$TableOpenSheet$6$1$1 extends Functi
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* renamed from: invoke, reason: avoid collision after fix types in other method */
     public final void invoke2() {
         TableOpenSheetKt.TableOpenSheet$choosePdf(this.$demo, this.$scope, this.$busy$delegate, this.$state, this.$picker, this.$checkpoint$delegate, this.$picking$delegate, this.$sheet, this.$selectedUri$delegate, this.$pendingUri$delegate, this.$rememberRecovery$delegate, this.$status$delegate, this.$job$delegate);
     }

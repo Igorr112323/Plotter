@@ -12,9 +12,9 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
 import kotlin.ranges.IntRange;
 
-/* JADX INFO: compiled from: NoteFormatting.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: NoteFormatting.kt */
 @Metadata(m443d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0010\f\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001Bm\u0012\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u0010\b\u0002\u0010\u0005\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u000b\u001a\u00020\n\u0012\b\b\u0002\u0010\f\u001a\u00020\n\u0012\u001a\b\u0002\u0010\r\u001a\u0014\u0012\u0004\u0012\u00020\u000f\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00100\u00030\u000e¢\u0006\u0004\b\u0011\u0010\u0012J\u000e\u0010\u001e\u001a\u00020\u00042\u0006\u0010\u001f\u001a\u00020 J\u001c\u0010!\u001a\u00020\u00002\f\u0010\"\u001a\b\u0012\u0004\u0012\u00020#0\u00032\u0006\u0010$\u001a\u00020\u0004J\u000e\u0010%\u001a\u00020\u00002\u0006\u0010$\u001a\u00020\u0004J\u000f\u0010&\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J\u0011\u0010'\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0003HÆ\u0003J\t\u0010(\u001a\u00020\bHÆ\u0003J\t\u0010)\u001a\u00020\nHÆ\u0003J\t\u0010*\u001a\u00020\nHÆ\u0003J\t\u0010+\u001a\u00020\nHÆ\u0003J\u001b\u0010,\u001a\u0014\u0012\u0004\u0012\u00020\u000f\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00100\u00030\u000eHÆ\u0003Jo\u0010-\u001a\u00020\u00002\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\u0010\b\u0002\u0010\u0005\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u00032\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\n2\b\b\u0002\u0010\f\u001a\u00020\n2\u001a\b\u0002\u0010\r\u001a\u0014\u0012\u0004\u0012\u00020\u000f\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00100\u00030\u000eHÆ\u0001J\u0013\u0010.\u001a\u00020/2\b\u00100\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u00101\u001a\u00020 HÖ\u0001J\t\u00102\u001a\u000203HÖ\u0001R\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0019\u0010\u0005\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0014R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u000b\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0019R\u0011\u0010\f\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0019R#\u0010\r\u001a\u0014\u0012\u0004\u0012\u00020\u000f\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00100\u00030\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001d¨\u00064"}, m444d2 = {"Lcom/example/xie/workbench/writing/NoteFormatting;", "", "spans", "", "Lcom/example/xie/workbench/writing/NoteTextStyle;", "alignments", "Lcom/example/xie/workbench/writing/GridAlignment;", "formulaMode", "Lcom/example/xie/workbench/writing/NoteFormulaMode;", "normalOffset", "", "superscriptOffset", "subscriptOffset", "glyphs", "", "", "Lcom/example/xie/workbench/writing/PenStroke;", "<init>", "(Ljava/util/List;Ljava/util/List;Lcom/example/xie/workbench/writing/NoteFormulaMode;FFFLjava/util/Map;)V", "getSpans", "()Ljava/util/List;", "getAlignments", "getFormulaMode", "()Lcom/example/xie/workbench/writing/NoteFormulaMode;", "getNormalOffset", "()F", "getSuperscriptOffset", "getSubscriptOffset", "getGlyphs", "()Ljava/util/Map;", "at", "index", "", "apply", "ranges", "Lkotlin/ranges/IntRange;", "style", "clearFields", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "copy", "equals", "", "other", "hashCode", "toString", "", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final /* data */ class NoteFormatting {
     public static final int $stable = 8;
     private final List<GridAlignment> alignments;
@@ -29,7 +29,6 @@ public final /* data */ class NoteFormatting {
         this(null, null, null, 0.0f, 0.0f, 0.0f, null, 127, null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static /* synthetic */ NoteFormatting copy$default(NoteFormatting noteFormatting, List list, List list2, NoteFormulaMode noteFormulaMode, float f, float f2, float f3, Map map, int i, Object obj) {
         if ((i & 1) != 0) {
             list = noteFormatting.spans;
@@ -67,22 +66,22 @@ public final /* data */ class NoteFormatting {
         return this.alignments;
     }
 
-    /* JADX INFO: renamed from: component3, reason: from getter */
+    /* renamed from: component3, reason: from getter */
     public final NoteFormulaMode getFormulaMode() {
         return this.formulaMode;
     }
 
-    /* JADX INFO: renamed from: component4, reason: from getter */
+    /* renamed from: component4, reason: from getter */
     public final float getNormalOffset() {
         return this.normalOffset;
     }
 
-    /* JADX INFO: renamed from: component5, reason: from getter */
+    /* renamed from: component5, reason: from getter */
     public final float getSuperscriptOffset() {
         return this.superscriptOffset;
     }
 
-    /* JADX INFO: renamed from: component6, reason: from getter */
+    /* renamed from: component6, reason: from getter */
     public final float getSubscriptOffset() {
         return this.subscriptOffset;
     }
@@ -165,7 +164,7 @@ public final /* data */ class NoteFormatting {
         return this.glyphs;
     }
 
-    /* JADX INFO: renamed from: at */
+    /* renamed from: at */
     public final NoteTextStyle m327at(int index) {
         NoteTextStyle noteTextStyle = new NoteTextStyle(index, index + 1, null, null, null, null, null, null, null, false, null, 2044, null);
         while (true) {
@@ -218,6 +217,7 @@ public final /* data */ class NoteFormatting {
     /* JADX WARN: Type inference failed for: r0v7, types: [T, java.util.List] */
     /* JADX WARN: Type inference failed for: r4v0, types: [T, java.util.List<com.example.xie.workbench.writing.NoteTextStyle>] */
     public final NoteFormatting apply(List<IntRange> ranges, NoteTextStyle style) {
+        boolean hasValues;
         Intrinsics.checkNotNullParameter(ranges, "ranges");
         NoteTextStyle style2 = style;
         Intrinsics.checkNotNullParameter(style2, "style");
@@ -226,25 +226,26 @@ public final /* data */ class NoteFormatting {
         Iterator it = ranges.iterator();
         while (it.hasNext()) {
             IntRange intRange = (IntRange) it.next();
-            List listCreateListBuilder = CollectionsKt.createListBuilder();
+            List createListBuilder = CollectionsKt.createListBuilder();
             for (NoteTextStyle noteTextStyle : (Iterable) objectRef.element) {
                 if (noteTextStyle.getEnd() <= intRange.getFirst() || noteTextStyle.getStart() > intRange.getLast()) {
-                    listCreateListBuilder.add(noteTextStyle);
+                    createListBuilder.add(noteTextStyle);
                 } else {
                     if (noteTextStyle.getStart() < intRange.getFirst()) {
-                        listCreateListBuilder.add(NoteTextStyle.copy$default(noteTextStyle, 0, intRange.getFirst(), null, null, null, null, null, null, null, false, null, 2045, null));
+                        createListBuilder.add(NoteTextStyle.copy$default(noteTextStyle, 0, intRange.getFirst(), null, null, null, null, null, null, null, false, null, 2045, null));
                     }
-                    NoteTextStyle noteTextStyleCopy = noteTextStyle.copy(Math.max(noteTextStyle.getStart(), intRange.getFirst()), Math.min(noteTextStyle.getEnd(), intRange.getLast() + 1), style2.getFonts() != null ? null : noteTextStyle.getFonts(), style2.getSize() != null ? null : noteTextStyle.getSize(), style2.getSpacing() != null ? null : noteTextStyle.getSpacing(), style2.getBaseline() != null ? null : noteTextStyle.getBaseline(), style2.getColor() != null ? null : noteTextStyle.getColor(), style2.getAlignment() != null ? null : noteTextStyle.getAlignment(), style2.getIndent() == null ? noteTextStyle.getIndent() : null, style2.getIndent() == null && noteTextStyle.getLineLayout(), style2.getColor() != null ? null : noteTextStyle.getInkArgb());
-                    if (NoteFormattingKt.hasValues(noteTextStyleCopy)) {
-                        listCreateListBuilder.add(noteTextStyleCopy);
+                    NoteTextStyle copy = noteTextStyle.copy(Math.max(noteTextStyle.getStart(), intRange.getFirst()), Math.min(noteTextStyle.getEnd(), intRange.getLast() + 1), style2.getFonts() != null ? null : noteTextStyle.getFonts(), style2.getSize() != null ? null : noteTextStyle.getSize(), style2.getSpacing() != null ? null : noteTextStyle.getSpacing(), style2.getBaseline() != null ? null : noteTextStyle.getBaseline(), style2.getColor() != null ? null : noteTextStyle.getColor(), style2.getAlignment() != null ? null : noteTextStyle.getAlignment(), style2.getIndent() == null ? noteTextStyle.getIndent() : null, style2.getIndent() == null && noteTextStyle.getLineLayout(), style2.getColor() != null ? null : noteTextStyle.getInkArgb());
+                    hasValues = NoteFormattingKt.hasValues(copy);
+                    if (hasValues) {
+                        createListBuilder.add(copy);
                     }
                     if (noteTextStyle.getEnd() > intRange.getLast() + 1) {
-                        listCreateListBuilder.add(NoteTextStyle.copy$default(noteTextStyle, intRange.getLast() + 1, 0, null, null, null, null, null, null, null, false, null, 2046, null));
+                        createListBuilder.add(NoteTextStyle.copy$default(noteTextStyle, intRange.getLast() + 1, 0, null, null, null, null, null, null, null, false, null, 2046, null));
                     }
                 }
             }
-            listCreateListBuilder.add(NoteTextStyle.copy$default(style2, intRange.getFirst(), intRange.getLast() + 1, null, null, null, null, null, null, null, false, null, 2044, null));
-            objectRef.element = CollectionsKt.build(listCreateListBuilder);
+            createListBuilder.add(NoteTextStyle.copy$default(style2, intRange.getFirst(), intRange.getLast() + 1, null, null, null, null, null, null, null, false, null, 2044, null));
+            objectRef.element = CollectionsKt.build(createListBuilder);
             it = it;
             style2 = style;
         }
@@ -252,6 +253,7 @@ public final /* data */ class NoteFormatting {
     }
 
     public final NoteFormatting clearFields(NoteTextStyle style) {
+        boolean hasValues;
         Intrinsics.checkNotNullParameter(style, "style");
         List<NoteTextStyle> list = this.spans;
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
@@ -260,7 +262,8 @@ public final /* data */ class NoteFormatting {
         }
         ArrayList arrayList2 = new ArrayList();
         for (Object obj : arrayList) {
-            if (NoteFormattingKt.hasValues((NoteTextStyle) obj)) {
+            hasValues = NoteFormattingKt.hasValues((NoteTextStyle) obj);
+            if (hasValues) {
                 arrayList2.add(obj);
             }
         }

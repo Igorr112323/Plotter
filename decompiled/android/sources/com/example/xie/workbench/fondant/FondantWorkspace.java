@@ -14,12 +14,11 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: compiled from: FondantWorkspace.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FondantWorkspace.kt */
 @Metadata(m443d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010 \n\u0002\b)\n\u0002\u0018\u0002\n\u0002\b \b\u0087\b\u0018\u0000 d2\u00020\u0001:\u0001dB\u0089\u0002\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\b\u0012\b\b\u0002\u0010\n\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u000b\u001a\u00020\u0003\u0012\b\b\u0002\u0010\f\u001a\u00020\u0003\u0012\b\b\u0002\u0010\r\u001a\u00020\u000e\u0012\b\b\u0002\u0010\u000f\u001a\u00020\u000e\u0012\b\b\u0002\u0010\u0010\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0011\u001a\u00020\u0012\u0012\b\b\u0002\u0010\u0013\u001a\u00020\b\u0012\b\b\u0002\u0010\u0014\u001a\u00020\b\u0012\b\b\u0002\u0010\u0015\u001a\u00020\u000e\u0012\b\b\u0002\u0010\u0016\u001a\u00020\u000e\u0012\b\b\u0002\u0010\u0017\u001a\u00020\u000e\u0012\b\b\u0002\u0010\u0018\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0019\u001a\u00020\u0006\u0012\u0010\b\u0002\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u001b\u0012\b\b\u0002\u0010\u001c\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u001d\u001a\u00020\u000e\u0012\b\b\u0002\u0010\u001e\u001a\u00020\u000e\u0012\b\b\u0002\u0010\u001f\u001a\u00020\u0006\u0012\b\b\u0002\u0010 \u001a\u00020\u000e¢\u0006\u0004\b!\u0010\"J\u0006\u0010B\u001a\u00020\u0000J\u0006\u0010C\u001a\u00020\u0000J\u0006\u0010D\u001a\u00020EJ\t\u0010F\u001a\u00020\u0003HÆ\u0003J\t\u0010G\u001a\u00020\u0003HÆ\u0003J\t\u0010H\u001a\u00020\u0006HÆ\u0003J\t\u0010I\u001a\u00020\bHÆ\u0003J\t\u0010J\u001a\u00020\bHÆ\u0003J\t\u0010K\u001a\u00020\u0006HÆ\u0003J\t\u0010L\u001a\u00020\u0003HÆ\u0003J\t\u0010M\u001a\u00020\u0003HÆ\u0003J\t\u0010N\u001a\u00020\u000eHÆ\u0003J\t\u0010O\u001a\u00020\u000eHÆ\u0003J\t\u0010P\u001a\u00020\u0006HÆ\u0003J\t\u0010Q\u001a\u00020\u0012HÆ\u0003J\t\u0010R\u001a\u00020\bHÆ\u0003J\t\u0010S\u001a\u00020\bHÆ\u0003J\t\u0010T\u001a\u00020\u000eHÆ\u0003J\t\u0010U\u001a\u00020\u000eHÆ\u0003J\t\u0010V\u001a\u00020\u000eHÆ\u0003J\t\u0010W\u001a\u00020\u0006HÆ\u0003J\t\u0010X\u001a\u00020\u0006HÆ\u0003J\u0011\u0010Y\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u001bHÆ\u0003J\t\u0010Z\u001a\u00020\u0003HÆ\u0003J\t\u0010[\u001a\u00020\u000eHÆ\u0003J\t\u0010\\\u001a\u00020\u000eHÆ\u0003J\t\u0010]\u001a\u00020\u0006HÆ\u0003J\t\u0010^\u001a\u00020\u000eHÆ\u0003J\u008b\u0002\u0010_\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\b2\b\b\u0002\u0010\n\u001a\u00020\u00062\b\b\u0002\u0010\u000b\u001a\u00020\u00032\b\b\u0002\u0010\f\u001a\u00020\u00032\b\b\u0002\u0010\r\u001a\u00020\u000e2\b\b\u0002\u0010\u000f\u001a\u00020\u000e2\b\b\u0002\u0010\u0010\u001a\u00020\u00062\b\b\u0002\u0010\u0011\u001a\u00020\u00122\b\b\u0002\u0010\u0013\u001a\u00020\b2\b\b\u0002\u0010\u0014\u001a\u00020\b2\b\b\u0002\u0010\u0015\u001a\u00020\u000e2\b\b\u0002\u0010\u0016\u001a\u00020\u000e2\b\b\u0002\u0010\u0017\u001a\u00020\u000e2\b\b\u0002\u0010\u0018\u001a\u00020\u00062\b\b\u0002\u0010\u0019\u001a\u00020\u00062\u0010\b\u0002\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u001b2\b\b\u0002\u0010\u001c\u001a\u00020\u00032\b\b\u0002\u0010\u001d\u001a\u00020\u000e2\b\b\u0002\u0010\u001e\u001a\u00020\u000e2\b\b\u0002\u0010\u001f\u001a\u00020\u00062\b\b\u0002\u0010 \u001a\u00020\u000eHÆ\u0001J\u0013\u0010`\u001a\u00020\u00062\b\u0010a\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010b\u001a\u00020\bHÖ\u0001J\t\u0010c\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b#\u0010$R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b%\u0010$R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b&\u0010'R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b(\u0010)R\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b*\u0010)R\u0011\u0010\n\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b+\u0010'R\u0011\u0010\u000b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b,\u0010$R\u0011\u0010\f\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b-\u0010$R\u0011\u0010\r\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b.\u0010/R\u0011\u0010\u000f\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b0\u0010/R\u0011\u0010\u0010\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b1\u0010'R\u0011\u0010\u0011\u001a\u00020\u0012¢\u0006\b\n\u0000\u001a\u0004\b2\u00103R\u0011\u0010\u0013\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b4\u0010)R\u0011\u0010\u0014\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b5\u0010)R\u0011\u0010\u0015\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b6\u0010/R\u0011\u0010\u0016\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b7\u0010/R\u0011\u0010\u0017\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b8\u0010/R\u0011\u0010\u0018\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b9\u0010'R\u0011\u0010\u0019\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b:\u0010'R\u0019\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u001b¢\u0006\b\n\u0000\u001a\u0004\b;\u0010<R\u0011\u0010\u001c\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b=\u0010$R\u0011\u0010\u001d\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b>\u0010/R\u0011\u0010\u001e\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b?\u0010/R\u0011\u0010\u001f\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b@\u0010'R\u0011\u0010 \u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\bA\u0010/¨\u0006e"}, m444d2 = {"Lcom/example/xie/workbench/fondant/FondantWorkspace;", "", "source", "", "sourceName", "pdf", "", "sourcePage", "", "pageCount", "empty", "font", "fontName", "fontSize", "", "lineSpacing", "italic", "method", "Lcom/example/xie/workbench/fondant/ThresholdMethod;", "threshold", "smoothing", "minimum", "tolerance", "join", "invert", "estimate", "selected", "", "selectionHash", "originX", "originY", "bold", "boldAmount", "<init>", "(Ljava/lang/String;Ljava/lang/String;ZIIZLjava/lang/String;Ljava/lang/String;FFZLcom/example/xie/workbench/fondant/ThresholdMethod;IIFFFZZLjava/util/List;Ljava/lang/String;FFZF)V", "getSource", "()Ljava/lang/String;", "getSourceName", "getPdf", "()Z", "getSourcePage", "()I", "getPageCount", "getEmpty", "getFont", "getFontName", "getFontSize", "()F", "getLineSpacing", "getItalic", "getMethod", "()Lcom/example/xie/workbench/fondant/ThresholdMethod;", "getThreshold", "getSmoothing", "getMinimum", "getTolerance", "getJoin", "getInvert", "getEstimate", "getSelected", "()Ljava/util/List;", "getSelectionHash", "getOriginX", "getOriginY", "getBold", "getBoldAmount", "validate", "recognitionInput", "json", "Lorg/json/JSONObject;", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "component12", "component13", "component14", "component15", "component16", "component17", "component18", "component19", "component20", "component21", "component22", "component23", "component24", "component25", "copy", "equals", "other", "hashCode", "toString", "Companion", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final /* data */ class FondantWorkspace {
     private final boolean bold;
     private final float boldAmount;
@@ -47,7 +46,7 @@ public final /* data */ class FondantWorkspace {
     private final int threshold;
     private final float tolerance;
 
-    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    /* renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
     public static final int $stable = 8;
 
@@ -55,7 +54,6 @@ public final /* data */ class FondantWorkspace {
         this(null, null, false, 0, 0, false, null, null, 0.0f, 0.0f, false, null, 0, 0, 0.0f, 0.0f, 0.0f, false, false, null, null, 0.0f, 0.0f, false, 0.0f, 33554431, null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static /* synthetic */ FondantWorkspace copy$default(FondantWorkspace fondantWorkspace, String str, String str2, boolean z, int i, int i2, boolean z2, String str3, String str4, float f, float f2, boolean z3, ThresholdMethod thresholdMethod, int i3, int i4, float f3, float f4, float f5, boolean z4, boolean z5, List list, String str5, float f6, float f7, boolean z6, float f8, int i5, Object obj) {
         float f9;
         boolean z7;
@@ -94,62 +92,62 @@ public final /* data */ class FondantWorkspace {
         return fondantWorkspace.copy(str10, str7, z8, i6, i7, z9, str8, str9, f10, f11, z10, thresholdMethod2, i8, i9, f12, f13, f14, z11, z12, list2, str11, f15, f16, z7, f9);
     }
 
-    /* JADX INFO: renamed from: component1, reason: from getter */
+    /* renamed from: component1, reason: from getter */
     public final String getSource() {
         return this.source;
     }
 
-    /* JADX INFO: renamed from: component10, reason: from getter */
+    /* renamed from: component10, reason: from getter */
     public final float getLineSpacing() {
         return this.lineSpacing;
     }
 
-    /* JADX INFO: renamed from: component11, reason: from getter */
+    /* renamed from: component11, reason: from getter */
     public final boolean getItalic() {
         return this.italic;
     }
 
-    /* JADX INFO: renamed from: component12, reason: from getter */
+    /* renamed from: component12, reason: from getter */
     public final ThresholdMethod getMethod() {
         return this.method;
     }
 
-    /* JADX INFO: renamed from: component13, reason: from getter */
+    /* renamed from: component13, reason: from getter */
     public final int getThreshold() {
         return this.threshold;
     }
 
-    /* JADX INFO: renamed from: component14, reason: from getter */
+    /* renamed from: component14, reason: from getter */
     public final int getSmoothing() {
         return this.smoothing;
     }
 
-    /* JADX INFO: renamed from: component15, reason: from getter */
+    /* renamed from: component15, reason: from getter */
     public final float getMinimum() {
         return this.minimum;
     }
 
-    /* JADX INFO: renamed from: component16, reason: from getter */
+    /* renamed from: component16, reason: from getter */
     public final float getTolerance() {
         return this.tolerance;
     }
 
-    /* JADX INFO: renamed from: component17, reason: from getter */
+    /* renamed from: component17, reason: from getter */
     public final float getJoin() {
         return this.join;
     }
 
-    /* JADX INFO: renamed from: component18, reason: from getter */
+    /* renamed from: component18, reason: from getter */
     public final boolean getInvert() {
         return this.invert;
     }
 
-    /* JADX INFO: renamed from: component19, reason: from getter */
+    /* renamed from: component19, reason: from getter */
     public final boolean getEstimate() {
         return this.estimate;
     }
 
-    /* JADX INFO: renamed from: component2, reason: from getter */
+    /* renamed from: component2, reason: from getter */
     public final String getSourceName() {
         return this.sourceName;
     }
@@ -158,62 +156,62 @@ public final /* data */ class FondantWorkspace {
         return this.selected;
     }
 
-    /* JADX INFO: renamed from: component21, reason: from getter */
+    /* renamed from: component21, reason: from getter */
     public final String getSelectionHash() {
         return this.selectionHash;
     }
 
-    /* JADX INFO: renamed from: component22, reason: from getter */
+    /* renamed from: component22, reason: from getter */
     public final float getOriginX() {
         return this.originX;
     }
 
-    /* JADX INFO: renamed from: component23, reason: from getter */
+    /* renamed from: component23, reason: from getter */
     public final float getOriginY() {
         return this.originY;
     }
 
-    /* JADX INFO: renamed from: component24, reason: from getter */
+    /* renamed from: component24, reason: from getter */
     public final boolean getBold() {
         return this.bold;
     }
 
-    /* JADX INFO: renamed from: component25, reason: from getter */
+    /* renamed from: component25, reason: from getter */
     public final float getBoldAmount() {
         return this.boldAmount;
     }
 
-    /* JADX INFO: renamed from: component3, reason: from getter */
+    /* renamed from: component3, reason: from getter */
     public final boolean getPdf() {
         return this.pdf;
     }
 
-    /* JADX INFO: renamed from: component4, reason: from getter */
+    /* renamed from: component4, reason: from getter */
     public final int getSourcePage() {
         return this.sourcePage;
     }
 
-    /* JADX INFO: renamed from: component5, reason: from getter */
+    /* renamed from: component5, reason: from getter */
     public final int getPageCount() {
         return this.pageCount;
     }
 
-    /* JADX INFO: renamed from: component6, reason: from getter */
+    /* renamed from: component6, reason: from getter */
     public final boolean getEmpty() {
         return this.empty;
     }
 
-    /* JADX INFO: renamed from: component7, reason: from getter */
+    /* renamed from: component7, reason: from getter */
     public final String getFont() {
         return this.font;
     }
 
-    /* JADX INFO: renamed from: component8, reason: from getter */
+    /* renamed from: component8, reason: from getter */
     public final String getFontName() {
         return this.fontName;
     }
 
-    /* JADX INFO: renamed from: component9, reason: from getter */
+    /* renamed from: component9, reason: from getter */
     public final float getFontSize() {
         return this.fontSize;
     }
@@ -240,9 +238,9 @@ public final /* data */ class FondantWorkspace {
     }
 
     public int hashCode() {
-        int iHashCode = ((((((((((((((((((((((((((((((((((((this.source.hashCode() * 31) + this.sourceName.hashCode()) * 31) + Boolean.hashCode(this.pdf)) * 31) + Integer.hashCode(this.sourcePage)) * 31) + Integer.hashCode(this.pageCount)) * 31) + Boolean.hashCode(this.empty)) * 31) + this.font.hashCode()) * 31) + this.fontName.hashCode()) * 31) + Float.hashCode(this.fontSize)) * 31) + Float.hashCode(this.lineSpacing)) * 31) + Boolean.hashCode(this.italic)) * 31) + this.method.hashCode()) * 31) + Integer.hashCode(this.threshold)) * 31) + Integer.hashCode(this.smoothing)) * 31) + Float.hashCode(this.minimum)) * 31) + Float.hashCode(this.tolerance)) * 31) + Float.hashCode(this.join)) * 31) + Boolean.hashCode(this.invert)) * 31) + Boolean.hashCode(this.estimate)) * 31;
+        int hashCode = ((((((((((((((((((((((((((((((((((((this.source.hashCode() * 31) + this.sourceName.hashCode()) * 31) + Boolean.hashCode(this.pdf)) * 31) + Integer.hashCode(this.sourcePage)) * 31) + Integer.hashCode(this.pageCount)) * 31) + Boolean.hashCode(this.empty)) * 31) + this.font.hashCode()) * 31) + this.fontName.hashCode()) * 31) + Float.hashCode(this.fontSize)) * 31) + Float.hashCode(this.lineSpacing)) * 31) + Boolean.hashCode(this.italic)) * 31) + this.method.hashCode()) * 31) + Integer.hashCode(this.threshold)) * 31) + Integer.hashCode(this.smoothing)) * 31) + Float.hashCode(this.minimum)) * 31) + Float.hashCode(this.tolerance)) * 31) + Float.hashCode(this.join)) * 31) + Boolean.hashCode(this.invert)) * 31) + Boolean.hashCode(this.estimate)) * 31;
         List<Integer> list = this.selected;
-        return ((((((((((iHashCode + (list == null ? 0 : list.hashCode())) * 31) + this.selectionHash.hashCode()) * 31) + Float.hashCode(this.originX)) * 31) + Float.hashCode(this.originY)) * 31) + Boolean.hashCode(this.bold)) * 31) + Float.hashCode(this.boldAmount);
+        return ((((((((((hashCode + (list == null ? 0 : list.hashCode())) * 31) + this.selectionHash.hashCode()) * 31) + Float.hashCode(this.originX)) * 31) + Float.hashCode(this.originY)) * 31) + Boolean.hashCode(this.bold)) * 31) + Float.hashCode(this.boldAmount);
     }
 
     public String toString() {
@@ -387,7 +385,7 @@ public final /* data */ class FondantWorkspace {
         return this.boldAmount;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x01da, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:101:0x01da, code lost:
     
         if (kotlin.collections.CollectionsKt.distinct(r7.selected).size() == r7.selected.size()) goto L111;
      */
@@ -397,7 +395,7 @@ public final /* data */ class FondantWorkspace {
     */
     public final com.example.xie.workbench.fondant.FondantWorkspace validate() {
         /*
-            Method dump skipped, instruction units count: 564
+            Method dump skipped, instructions count: 564
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.fondant.FondantWorkspace.validate():com.example.xie.workbench.fondant.FondantWorkspace");
@@ -407,7 +405,7 @@ public final /* data */ class FondantWorkspace {
         return copy$default(this, null, null, false, 0, 0, false, null, null, 0.0f, 0.0f, false, null, 0, 0, 0.0f, 0.0f, 0.0f, false, false, null, "", 0.0f, 0.0f, false, 0.0f, 25690111, null);
     }
 
-    public final JSONObject json() throws JSONException {
+    public final JSONObject json() {
         JSONObject jSONObject = new JSONObject();
         jSONObject.put("source", this.source);
         jSONObject.put("sourceName", this.sourceName);
@@ -438,7 +436,7 @@ public final /* data */ class FondantWorkspace {
         return jSONObject;
     }
 
-    /* JADX INFO: compiled from: FondantWorkspace.kt */
+    /* compiled from: FondantWorkspace.kt */
     @Metadata(m443d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, m444d2 = {"Lcom/example/xie/workbench/fondant/FondantWorkspace$Companion;", "", "<init>", "()V", "read", "Lcom/example/xie/workbench/fondant/FondantWorkspace;", "o", "Lorg/json/JSONObject;", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -448,49 +446,52 @@ public final /* data */ class FondantWorkspace {
         private Companion() {
         }
 
-        public final FondantWorkspace read(JSONObject o) throws JSONException {
+        public final FondantWorkspace read(JSONObject o) {
+            boolean z;
             ArrayList arrayList;
             Intrinsics.checkNotNullParameter(o, "o");
             String string = o.getString("source");
             Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
             String string2 = o.getString("sourceName");
             Intrinsics.checkNotNullExpressionValue(string2, "getString(...)");
-            boolean z = o.getBoolean("pdf");
+            boolean z2 = o.getBoolean("pdf");
             int i = o.getInt("sourcePage");
             int i2 = o.getInt("pageCount");
-            boolean z2 = o.getBoolean("empty");
+            boolean z3 = o.getBoolean("empty");
             String string3 = o.getString("font");
             Intrinsics.checkNotNullExpressionValue(string3, "getString(...)");
             String string4 = o.getString("fontName");
             Intrinsics.checkNotNullExpressionValue(string4, "getString(...)");
             float f = (float) o.getDouble("fontSize");
             float f2 = (float) o.getDouble("lineSpacing");
-            boolean z3 = o.getBoolean("italic");
+            boolean z4 = o.getBoolean("italic");
             String string5 = o.getString("method");
             Intrinsics.checkNotNullExpressionValue(string5, "getString(...)");
-            ThresholdMethod thresholdMethodValueOf = ThresholdMethod.valueOf(string5);
+            ThresholdMethod valueOf = ThresholdMethod.valueOf(string5);
             int i3 = o.getInt("threshold");
             int i4 = o.getInt("smoothing");
             float f3 = (float) o.getDouble("minimum");
             float f4 = (float) o.getDouble("tolerance");
             float f5 = (float) o.getDouble("join");
-            boolean z4 = o.getBoolean("invert");
-            boolean z5 = o.getBoolean("estimate");
-            JSONArray jSONArrayOptJSONArray = o.optJSONArray("selected");
-            if (jSONArrayOptJSONArray != null) {
-                IntRange intRangeUntil = RangesKt.until(0, jSONArrayOptJSONArray.length());
-                ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(intRangeUntil, 10));
-                Iterator<Integer> it = intRangeUntil.iterator();
+            boolean z5 = o.getBoolean("invert");
+            boolean z6 = o.getBoolean("estimate");
+            JSONArray optJSONArray = o.optJSONArray("selected");
+            if (optJSONArray != null) {
+                IntRange until = RangesKt.until(0, optJSONArray.length());
+                z = z2;
+                ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(until, 10));
+                Iterator<Integer> it = until.iterator();
                 while (it.hasNext()) {
-                    arrayList2.add(Integer.valueOf(jSONArrayOptJSONArray.getInt(((IntIterator) it).nextInt())));
+                    arrayList2.add(Integer.valueOf(optJSONArray.getInt(((IntIterator) it).nextInt())));
                 }
                 arrayList = arrayList2;
             } else {
+                z = z2;
                 arrayList = null;
             }
             String string6 = o.getString("selectionHash");
             Intrinsics.checkNotNullExpressionValue(string6, "getString(...)");
-            return new FondantWorkspace(string, string2, z, i, i2, z2, string3, string4, f, f2, z3, thresholdMethodValueOf, i3, i4, f3, f4, f5, z4, z5, arrayList, string6, (float) o.getDouble("originX"), (float) o.getDouble("originY"), o.optBoolean("bold", false), (float) o.optDouble("boldAmount", 0.3d)).validate();
+            return new FondantWorkspace(string, string2, z, i, i2, z3, string3, string4, f, f2, z4, valueOf, i3, i4, f3, f4, f5, z5, z6, arrayList, string6, (float) o.getDouble("originX"), (float) o.getDouble("originY"), o.optBoolean("bold", false), (float) o.optDouble("boldAmount", 0.3d)).validate();
         }
     }
 }

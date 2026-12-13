@@ -14,10 +14,10 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.DelayKt;
 
-/* JADX INFO: compiled from: SessionLogScreen.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: SessionLogScreen.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.SessionLogScreenKt$SessionLogScreen$1$1", m455f = "SessionLogScreen.kt", m456i = {0}, m457l = {45}, m458m = "invokeSuspend", m459n = {"$this$LaunchedEffect"}, m460s = {"L$0"})
+/* loaded from: classes2.dex */
 final class SessionLogScreenKt$SessionLogScreen$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ SessionLogChannel $channel;
     final /* synthetic */ View $hostView;
@@ -55,6 +55,8 @@ final class SessionLogScreenKt$SessionLogScreen$1$1 extends SuspendLambda implem
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
+        boolean SessionLogScreen$lambda$1;
+        SessionLogSnapshot SessionLogScreen$lambda$8;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -64,13 +66,16 @@ final class SessionLogScreenKt$SessionLogScreen$1$1 extends SuspendLambda implem
         ResultKt.throwOnFailure(obj);
         while (CoroutineScopeKt.isActive(coroutineScope)) {
             SessionLogScreenKt.SessionLogScreen$lambda$2(this.$showDetails$delegate, this.$log.activeDiagnosticSession$app() != null);
-            if (!SessionLogScreenKt.SessionLogScreen$lambda$1(this.$showDetails$delegate)) {
+            SessionLogScreen$lambda$1 = SessionLogScreenKt.SessionLogScreen$lambda$1(this.$showDetails$delegate);
+            if (!SessionLogScreen$lambda$1) {
                 this.$selected$delegate.setValue("OPERATIONS");
             }
             if (this.$hostView.getWindowVisibility() == 0) {
-                SessionLogSnapshot sessionLogSnapshotSnapshot = this.$state.getSessionLog().snapshot(this.$channel);
-                if (sessionLogSnapshotSnapshot.getRevision() != SessionLogScreenKt.SessionLogScreen$lambda$8(this.$snapshot$delegate).getRevision()) {
-                    this.$snapshot$delegate.setValue(sessionLogSnapshotSnapshot);
+                SessionLogSnapshot snapshot = this.$state.getSessionLog().snapshot(this.$channel);
+                long revision = snapshot.getRevision();
+                SessionLogScreen$lambda$8 = SessionLogScreenKt.SessionLogScreen$lambda$8(this.$snapshot$delegate);
+                if (revision != SessionLogScreen$lambda$8.getRevision()) {
+                    this.$snapshot$delegate.setValue(snapshot);
                 }
             }
             this.L$0 = coroutineScope;

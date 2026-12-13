@@ -4,9 +4,9 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: WorkbenchState.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: WorkbenchState.kt */
 @Metadata(m443d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b@\b\u0087\b\u0018\u00002\u00020\u0001Bã\u0001\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0006\u0012\b\b\u0002\u0010\b\u001a\u00020\u0006\u0012\b\b\u0002\u0010\t\u001a\u00020\u0003\u0012\b\b\u0002\u0010\n\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u000b\u001a\u00020\u0003\u0012\b\b\u0002\u0010\f\u001a\u00020\u0003\u0012\b\b\u0002\u0010\r\u001a\u00020\u000e\u0012\b\b\u0002\u0010\u000f\u001a\u00020\u000e\u0012\b\b\u0002\u0010\u0010\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0011\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0012\u001a\u00020\u0013\u0012\b\b\u0002\u0010\u0014\u001a\u00020\u0013\u0012\b\b\u0002\u0010\u0015\u001a\u00020\u0013\u0012\b\b\u0002\u0010\u0016\u001a\u00020\u0013\u0012\b\b\u0002\u0010\u0017\u001a\u00020\u0013\u0012\b\b\u0002\u0010\u0018\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0019\u001a\u00020\u0013\u0012\b\b\u0002\u0010\u001a\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u001b\u001a\u00020\u0006¢\u0006\u0004\b\u001c\u0010\u001dJ\t\u00108\u001a\u00020\u0003HÆ\u0003J\t\u00109\u001a\u00020\u0003HÆ\u0003J\t\u0010:\u001a\u00020\u0006HÆ\u0003J\t\u0010;\u001a\u00020\u0006HÆ\u0003J\t\u0010<\u001a\u00020\u0006HÆ\u0003J\t\u0010=\u001a\u00020\u0003HÆ\u0003J\t\u0010>\u001a\u00020\u0003HÆ\u0003J\t\u0010?\u001a\u00020\u0003HÆ\u0003J\t\u0010@\u001a\u00020\u0003HÆ\u0003J\t\u0010A\u001a\u00020\u000eHÆ\u0003J\t\u0010B\u001a\u00020\u000eHÆ\u0003J\t\u0010C\u001a\u00020\u0006HÆ\u0003J\t\u0010D\u001a\u00020\u0006HÆ\u0003J\t\u0010E\u001a\u00020\u0013HÆ\u0003J\t\u0010F\u001a\u00020\u0013HÆ\u0003J\t\u0010G\u001a\u00020\u0013HÆ\u0003J\t\u0010H\u001a\u00020\u0013HÆ\u0003J\t\u0010I\u001a\u00020\u0013HÆ\u0003J\t\u0010J\u001a\u00020\u0003HÆ\u0003J\t\u0010K\u001a\u00020\u0013HÆ\u0003J\t\u0010L\u001a\u00020\u0006HÆ\u0003J\t\u0010M\u001a\u00020\u0006HÆ\u0003Jå\u0001\u0010N\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\t\u001a\u00020\u00032\b\b\u0002\u0010\n\u001a\u00020\u00032\b\b\u0002\u0010\u000b\u001a\u00020\u00032\b\b\u0002\u0010\f\u001a\u00020\u00032\b\b\u0002\u0010\r\u001a\u00020\u000e2\b\b\u0002\u0010\u000f\u001a\u00020\u000e2\b\b\u0002\u0010\u0010\u001a\u00020\u00062\b\b\u0002\u0010\u0011\u001a\u00020\u00062\b\b\u0002\u0010\u0012\u001a\u00020\u00132\b\b\u0002\u0010\u0014\u001a\u00020\u00132\b\b\u0002\u0010\u0015\u001a\u00020\u00132\b\b\u0002\u0010\u0016\u001a\u00020\u00132\b\b\u0002\u0010\u0017\u001a\u00020\u00132\b\b\u0002\u0010\u0018\u001a\u00020\u00032\b\b\u0002\u0010\u0019\u001a\u00020\u00132\b\b\u0002\u0010\u001a\u001a\u00020\u00062\b\b\u0002\u0010\u001b\u001a\u00020\u0006HÆ\u0001J\u0013\u0010O\u001a\u00020\u00132\b\u0010P\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010Q\u001a\u00020\u0006HÖ\u0001J\t\u0010R\u001a\u00020\u000eHÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001fR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u001fR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\"R\u0011\u0010\u0007\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b#\u0010\"R\u0011\u0010\b\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b$\u0010\"R\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b%\u0010\u001fR\u0011\u0010\n\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b&\u0010\u001fR\u0011\u0010\u000b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b'\u0010\u001fR\u0011\u0010\f\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u001fR\u0011\u0010\r\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b)\u0010*R\u0011\u0010\u000f\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b+\u0010*R\u0011\u0010\u0010\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b,\u0010\"R\u0011\u0010\u0011\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b-\u0010\"R\u0011\u0010\u0012\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b.\u0010/R\u0011\u0010\u0014\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b0\u0010/R\u0011\u0010\u0015\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b1\u0010/R\u0011\u0010\u0016\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b2\u0010/R\u0011\u0010\u0017\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b3\u0010/R\u0011\u0010\u0018\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b4\u0010\u001fR\u0011\u0010\u0019\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b5\u0010/R\u0011\u0010\u001a\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b6\u0010\"R\u0011\u0010\u001b\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b7\u0010\"¨\u0006S"}, m444d2 = {"Lcom/example/xie/workbench/PageParameters;", "", "width", "", "height", "rows", "", "columns", "fontScale", "letterSpacing", "rowSpacing", "columnSpacing", "doubleLine", "direction", "", "firstLine", "indent", "rotation", "lockRatio", "", "keepDigitRunsInOneCell", "outputBorders", "paragraphIndentEnabled", "doublePage", "pageGap", "mixedPageRows", "leftPageRows", "rightPageRows", "<init>", "(FFIIIFFFFLjava/lang/String;Ljava/lang/String;IIZZZZZFZII)V", "getWidth", "()F", "getHeight", "getRows", "()I", "getColumns", "getFontScale", "getLetterSpacing", "getRowSpacing", "getColumnSpacing", "getDoubleLine", "getDirection", "()Ljava/lang/String;", "getFirstLine", "getIndent", "getRotation", "getLockRatio", "()Z", "getKeepDigitRunsInOneCell", "getOutputBorders", "getParagraphIndentEnabled", "getDoublePage", "getPageGap", "getMixedPageRows", "getLeftPageRows", "getRightPageRows", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "component12", "component13", "component14", "component15", "component16", "component17", "component18", "component19", "component20", "component21", "component22", "copy", "equals", "other", "hashCode", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final /* data */ class PageParameters {
     public static final int $stable = 0;
     private final float columnSpacing;
@@ -71,112 +71,112 @@ public final /* data */ class PageParameters {
         return pageParameters.copy(f14, f9, i11, i12, i13, f10, f11, f12, f13, str3, str4, i14, i15, z7, z8, z9, z10, z11, f15, z12, i10, i9);
     }
 
-    /* JADX INFO: renamed from: component1, reason: from getter */
+    /* renamed from: component1, reason: from getter */
     public final float getWidth() {
         return this.width;
     }
 
-    /* JADX INFO: renamed from: component10, reason: from getter */
+    /* renamed from: component10, reason: from getter */
     public final String getDirection() {
         return this.direction;
     }
 
-    /* JADX INFO: renamed from: component11, reason: from getter */
+    /* renamed from: component11, reason: from getter */
     public final String getFirstLine() {
         return this.firstLine;
     }
 
-    /* JADX INFO: renamed from: component12, reason: from getter */
+    /* renamed from: component12, reason: from getter */
     public final int getIndent() {
         return this.indent;
     }
 
-    /* JADX INFO: renamed from: component13, reason: from getter */
+    /* renamed from: component13, reason: from getter */
     public final int getRotation() {
         return this.rotation;
     }
 
-    /* JADX INFO: renamed from: component14, reason: from getter */
+    /* renamed from: component14, reason: from getter */
     public final boolean getLockRatio() {
         return this.lockRatio;
     }
 
-    /* JADX INFO: renamed from: component15, reason: from getter */
+    /* renamed from: component15, reason: from getter */
     public final boolean getKeepDigitRunsInOneCell() {
         return this.keepDigitRunsInOneCell;
     }
 
-    /* JADX INFO: renamed from: component16, reason: from getter */
+    /* renamed from: component16, reason: from getter */
     public final boolean getOutputBorders() {
         return this.outputBorders;
     }
 
-    /* JADX INFO: renamed from: component17, reason: from getter */
+    /* renamed from: component17, reason: from getter */
     public final boolean getParagraphIndentEnabled() {
         return this.paragraphIndentEnabled;
     }
 
-    /* JADX INFO: renamed from: component18, reason: from getter */
+    /* renamed from: component18, reason: from getter */
     public final boolean getDoublePage() {
         return this.doublePage;
     }
 
-    /* JADX INFO: renamed from: component19, reason: from getter */
+    /* renamed from: component19, reason: from getter */
     public final float getPageGap() {
         return this.pageGap;
     }
 
-    /* JADX INFO: renamed from: component2, reason: from getter */
+    /* renamed from: component2, reason: from getter */
     public final float getHeight() {
         return this.height;
     }
 
-    /* JADX INFO: renamed from: component20, reason: from getter */
+    /* renamed from: component20, reason: from getter */
     public final boolean getMixedPageRows() {
         return this.mixedPageRows;
     }
 
-    /* JADX INFO: renamed from: component21, reason: from getter */
+    /* renamed from: component21, reason: from getter */
     public final int getLeftPageRows() {
         return this.leftPageRows;
     }
 
-    /* JADX INFO: renamed from: component22, reason: from getter */
+    /* renamed from: component22, reason: from getter */
     public final int getRightPageRows() {
         return this.rightPageRows;
     }
 
-    /* JADX INFO: renamed from: component3, reason: from getter */
+    /* renamed from: component3, reason: from getter */
     public final int getRows() {
         return this.rows;
     }
 
-    /* JADX INFO: renamed from: component4, reason: from getter */
+    /* renamed from: component4, reason: from getter */
     public final int getColumns() {
         return this.columns;
     }
 
-    /* JADX INFO: renamed from: component5, reason: from getter */
+    /* renamed from: component5, reason: from getter */
     public final int getFontScale() {
         return this.fontScale;
     }
 
-    /* JADX INFO: renamed from: component6, reason: from getter */
+    /* renamed from: component6, reason: from getter */
     public final float getLetterSpacing() {
         return this.letterSpacing;
     }
 
-    /* JADX INFO: renamed from: component7, reason: from getter */
+    /* renamed from: component7, reason: from getter */
     public final float getRowSpacing() {
         return this.rowSpacing;
     }
 
-    /* JADX INFO: renamed from: component8, reason: from getter */
+    /* renamed from: component8, reason: from getter */
     public final float getColumnSpacing() {
         return this.columnSpacing;
     }
 
-    /* JADX INFO: renamed from: component9, reason: from getter */
+    /* renamed from: component9, reason: from getter */
     public final float getDoubleLine() {
         return this.doubleLine;
     }

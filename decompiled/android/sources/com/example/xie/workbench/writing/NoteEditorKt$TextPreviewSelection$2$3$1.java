@@ -28,9 +28,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: compiled from: NoteEditor.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: NoteEditor.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 final class NoteEditorKt$TextPreviewSelection$2$3$1 implements PointerInputEventHandler {
     final /* synthetic */ MutableState<Offset> $cursor$delegate;
     final /* synthetic */ Density $density;
@@ -54,26 +54,30 @@ final class NoteEditorKt$TextPreviewSelection$2$3$1 implements PointerInputEvent
 
     private static final long invoke$paper(PointerInputScope pointerInputScope, PathDocument pathDocument, Density density, long j) {
         PreviewPaperLayout previewPaperLayout = PreviewRulersKt.previewPaperLayout((int) (pointerInputScope.getBoundsSize() >> 32), (int) (pointerInputScope.getBoundsSize() & BodyPartID.bodyIdMax), pathDocument.getPaperWidthMm(), pathDocument.getPaperHeightMm(), density.getDensity(), density.getFontScale(), true, true);
-        return Offset.m5113constructorimpl((((long) Float.floatToRawIntBits(((Float.intBitsToFloat((int) (j >> 32)) - previewPaperLayout.getLeft()) / previewPaperLayout.getScale()) + pathDocument.getViewportLeftMm())) << 32) | (((long) Float.floatToRawIntBits(((Float.intBitsToFloat((int) (j & BodyPartID.bodyIdMax)) - previewPaperLayout.getTop()) / previewPaperLayout.getScale()) + pathDocument.getViewportTopMm())) & BodyPartID.bodyIdMax));
+        float intBitsToFloat = ((Float.intBitsToFloat((int) (j >> 32)) - previewPaperLayout.getLeft()) / previewPaperLayout.getScale()) + pathDocument.getViewportLeftMm();
+        float intBitsToFloat2 = ((Float.intBitsToFloat((int) (j & BodyPartID.bodyIdMax)) - previewPaperLayout.getTop()) / previewPaperLayout.getScale()) + pathDocument.getViewportTopMm();
+        return Offset.m5113constructorimpl((Float.floatToRawIntBits(intBitsToFloat) << 32) | (Float.floatToRawIntBits(intBitsToFloat2) & BodyPartID.bodyIdMax));
     }
 
     private static final void invoke$select(WorkbenchState workbenchState, CreationMode creationMode, List<Pair<GlyphPlacement, Rect>> list, EditorDraft editorDraft, MutableState<Offset> mutableState, MutableState<Offset> mutableState2) {
-        Offset offsetTextPreviewSelection$lambda$46 = NoteEditorKt.TextPreviewSelection$lambda$46(mutableState);
-        if (offsetTextPreviewSelection$lambda$46 != null) {
-            long jM5131unboximpl = offsetTextPreviewSelection$lambda$46.m5131unboximpl();
-            Offset offsetTextPreviewSelection$lambda$49 = NoteEditorKt.TextPreviewSelection$lambda$49(mutableState2);
-            if (offsetTextPreviewSelection$lambda$49 != null) {
-                long jM5131unboximpl2 = offsetTextPreviewSelection$lambda$49.m5131unboximpl();
-                int i = (int) (jM5131unboximpl >> 32);
-                int i2 = (int) (jM5131unboximpl2 >> 32);
-                float fMin = Math.min(Float.intBitsToFloat(i), Float.intBitsToFloat(i2));
-                int i3 = (int) (jM5131unboximpl & BodyPartID.bodyIdMax);
-                float fIntBitsToFloat = Float.intBitsToFloat(i3);
-                int i4 = (int) (jM5131unboximpl2 & BodyPartID.bodyIdMax);
-                Rect rectInflate = new Rect(fMin, Math.min(fIntBitsToFloat, Float.intBitsToFloat(i4)), Math.max(Float.intBitsToFloat(i), Float.intBitsToFloat(i2)), Math.max(Float.intBitsToFloat(i3), Float.intBitsToFloat(i4))).inflate(0.8f);
+        Offset TextPreviewSelection$lambda$46;
+        Offset TextPreviewSelection$lambda$49;
+        TextPreviewSelection$lambda$46 = NoteEditorKt.TextPreviewSelection$lambda$46(mutableState);
+        if (TextPreviewSelection$lambda$46 != null) {
+            long m5131unboximpl = TextPreviewSelection$lambda$46.m5131unboximpl();
+            TextPreviewSelection$lambda$49 = NoteEditorKt.TextPreviewSelection$lambda$49(mutableState2);
+            if (TextPreviewSelection$lambda$49 != null) {
+                long m5131unboximpl2 = TextPreviewSelection$lambda$49.m5131unboximpl();
+                int i = (int) (m5131unboximpl >> 32);
+                int i2 = (int) (m5131unboximpl2 >> 32);
+                float min = Math.min(Float.intBitsToFloat(i), Float.intBitsToFloat(i2));
+                int i3 = (int) (m5131unboximpl & BodyPartID.bodyIdMax);
+                float intBitsToFloat = Float.intBitsToFloat(i3);
+                int i4 = (int) (m5131unboximpl2 & BodyPartID.bodyIdMax);
+                Rect inflate = new Rect(min, Math.min(intBitsToFloat, Float.intBitsToFloat(i4)), Math.max(Float.intBitsToFloat(i), Float.intBitsToFloat(i2)), Math.max(Float.intBitsToFloat(i3), Float.intBitsToFloat(i4))).inflate(0.8f);
                 ArrayList arrayList = new ArrayList();
                 for (Object obj : list) {
-                    if (((Rect) ((Pair) obj).getSecond()).overlaps(rectInflate)) {
+                    if (((Rect) ((Pair) obj).getSecond()).overlaps(inflate)) {
                         arrayList.add(obj);
                     }
                 }
@@ -89,8 +93,10 @@ final class NoteEditorKt$TextPreviewSelection$2$3$1 implements PointerInputEvent
     }
 
     static final Unit invoke$lambda$2(PointerInputScope pointerInputScope, PathDocument pathDocument, Density density, MutableState mutableState, MutableState mutableState2, WorkbenchState workbenchState, CreationMode creationMode, List list, EditorDraft editorDraft, Offset offset) {
+        Offset TextPreviewSelection$lambda$46;
         mutableState.setValue(Offset.m5110boximpl(invoke$paper(pointerInputScope, pathDocument, density, offset.m5131unboximpl())));
-        mutableState2.setValue(NoteEditorKt.TextPreviewSelection$lambda$46(mutableState));
+        TextPreviewSelection$lambda$46 = NoteEditorKt.TextPreviewSelection$lambda$46(mutableState);
+        mutableState2.setValue(TextPreviewSelection$lambda$46);
         invoke$select(workbenchState, creationMode, list, editorDraft, mutableState, mutableState2);
         return Unit.INSTANCE;
     }
@@ -108,7 +114,7 @@ final class NoteEditorKt$TextPreviewSelection$2$3$1 implements PointerInputEvent
         Function1 function1 = new Function1() { // from class: com.example.xie.workbench.writing.NoteEditorKt$TextPreviewSelection$2$3$1$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return NoteEditorKt$TextPreviewSelection$2$3$1.invoke$lambda$2(pointerInputScope, pathDocument, density, mutableState, mutableState2, workbenchState, creationMode, list, editorDraft, (Offset) obj);
+                return NoteEditorKt$TextPreviewSelection$2$3$1.invoke$lambda$2(PointerInputScope.this, pathDocument, density, mutableState, mutableState2, workbenchState, creationMode, list, editorDraft, (Offset) obj);
             }
         };
         final MutableState<Offset> mutableState3 = this.$origin$delegate;
@@ -116,15 +122,15 @@ final class NoteEditorKt$TextPreviewSelection$2$3$1 implements PointerInputEvent
         Function0 function0 = new Function0() { // from class: com.example.xie.workbench.writing.NoteEditorKt$TextPreviewSelection$2$3$1$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return NoteEditorKt$TextPreviewSelection$2$3$1.invoke$lambda$3(mutableState3, mutableState4);
+                return NoteEditorKt$TextPreviewSelection$2$3$1.invoke$lambda$3(MutableState.this, mutableState4);
             }
         };
         final MutableState<Offset> mutableState5 = this.$origin$delegate;
         final MutableState<Offset> mutableState6 = this.$cursor$delegate;
-        Function0 function2 = new Function0() { // from class: com.example.xie.workbench.writing.NoteEditorKt$TextPreviewSelection$2$3$1$$ExternalSyntheticLambda2
+        Function0 function02 = new Function0() { // from class: com.example.xie.workbench.writing.NoteEditorKt$TextPreviewSelection$2$3$1$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return NoteEditorKt$TextPreviewSelection$2$3$1.invoke$lambda$4(mutableState5, mutableState6);
+                return NoteEditorKt$TextPreviewSelection$2$3$1.invoke$lambda$4(MutableState.this, mutableState6);
             }
         };
         final PathDocument pathDocument2 = this.$document;
@@ -135,13 +141,13 @@ final class NoteEditorKt$TextPreviewSelection$2$3$1 implements PointerInputEvent
         final List<Pair<GlyphPlacement, Rect>> list2 = this.$glyphBounds;
         final EditorDraft editorDraft2 = this.$draft;
         final MutableState<Offset> mutableState8 = this.$origin$delegate;
-        Object objDetectDragGesturesAfterLongPress = DragGestureDetectorKt.detectDragGesturesAfterLongPress(pointerInputScope, function1, function0, function2, new Function2() { // from class: com.example.xie.workbench.writing.NoteEditorKt$TextPreviewSelection$2$3$1$$ExternalSyntheticLambda3
+        Object detectDragGesturesAfterLongPress = DragGestureDetectorKt.detectDragGesturesAfterLongPress(pointerInputScope, function1, function0, function02, new Function2() { // from class: com.example.xie.workbench.writing.NoteEditorKt$TextPreviewSelection$2$3$1$$ExternalSyntheticLambda3
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return NoteEditorKt$TextPreviewSelection$2$3$1.invoke$lambda$5(pointerInputScope, pathDocument2, density2, mutableState7, workbenchState2, creationMode2, list2, editorDraft2, mutableState8, (PointerInputChange) obj, (Offset) obj2);
+                return NoteEditorKt$TextPreviewSelection$2$3$1.invoke$lambda$5(PointerInputScope.this, pathDocument2, density2, mutableState7, workbenchState2, creationMode2, list2, editorDraft2, mutableState8, (PointerInputChange) obj, (Offset) obj2);
             }
         }, continuation);
-        return objDetectDragGesturesAfterLongPress == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objDetectDragGesturesAfterLongPress : Unit.INSTANCE;
+        return detectDragGesturesAfterLongPress == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? detectDragGesturesAfterLongPress : Unit.INSTANCE;
     }
 
     static final Unit invoke$lambda$3(MutableState mutableState, MutableState mutableState2) {

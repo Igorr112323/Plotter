@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import androidx.compose.runtime.MutableIntState;
+import com.example.xie.workbench.table.TablePdfSource;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -19,10 +20,10 @@ import kotlin.ranges.RangesKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 
-/* JADX INFO: compiled from: TableOpenSheet.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: TableOpenSheet.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\b\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.table.TableOpenSheetKt$TableOpenSheet$openPdf$1$index$1", m455f = "TableOpenSheet.kt", m456i = {0}, m457l = {111}, m458m = "invokeSuspend", m459n = {"$this$withContext"}, m460s = {"L$0"})
+/* loaded from: classes2.dex */
 final class TableOpenSheetKt$TableOpenSheet$openPdf$1$index$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Integer>, Object> {
     final /* synthetic */ Context $context;
     final /* synthetic */ boolean $fresh;
@@ -59,7 +60,8 @@ final class TableOpenSheetKt$TableOpenSheet$openPdf$1$index$1 extends SuspendLam
     /* JADX WARN: Type inference failed for: r7v4, types: [T, com.example.xie.workbench.table.TablePdfSource] */
     /* JADX WARN: Type inference failed for: r7v5, types: [T, android.graphics.Bitmap] */
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-    public final Object invokeSuspend(Object obj) throws Exception {
+    public final Object invokeSuspend(Object obj) {
+        int TableOpenSheet$lambda$18;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -67,11 +69,11 @@ final class TableOpenSheetKt$TableOpenSheet$openPdf$1$index$1 extends SuspendLam
             ResultKt.throwOnFailure(obj);
             TablePdfSource.Companion companion = TablePdfSource.INSTANCE;
             Context context = this.$context;
-            Uri uri = Uri.parse(this.$value);
-            Intrinsics.checkNotNullExpressionValue(uri, "parse(...)");
+            Uri parse = Uri.parse(this.$value);
+            Intrinsics.checkNotNullExpressionValue(parse, "parse(...)");
             this.L$0 = coroutineScope;
             this.label = 1;
-            obj = companion.open(context, uri, this);
+            obj = companion.open(context, parse, this);
             if (obj == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -83,9 +85,13 @@ final class TableOpenSheetKt$TableOpenSheet$openPdf$1$index$1 extends SuspendLam
         }
         ?? r7 = (TablePdfSource) obj;
         this.$opened.element = r7;
-        int iCoerceIn = this.$fresh ? 0 : RangesKt.coerceIn(TableOpenSheetKt.TableOpenSheet$lambda$18(this.$page$delegate), 0, r7.getPageCount() - 1);
+        int i2 = 0;
+        if (!this.$fresh) {
+            TableOpenSheet$lambda$18 = TableOpenSheetKt.TableOpenSheet$lambda$18(this.$page$delegate);
+            i2 = RangesKt.coerceIn(TableOpenSheet$lambda$18, 0, r7.getPageCount() - 1);
+        }
         CoroutineScopeKt.ensureActive(coroutineScope);
-        this.$preview.element = r7.render(iCoerceIn);
-        return Boxing.boxInt(iCoerceIn);
+        this.$preview.element = r7.render(i2);
+        return Boxing.boxInt(i2);
     }
 }

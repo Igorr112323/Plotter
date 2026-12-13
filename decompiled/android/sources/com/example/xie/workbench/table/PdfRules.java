@@ -18,9 +18,9 @@ import kotlin.TuplesKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: TablePdfImport.kt */
-/* JADX INFO: loaded from: classes3.dex */
+/* compiled from: TablePdfImport.kt */
 @Metadata(m443d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0010\u001a\u00020\r2\u0006\u0010\u0011\u001a\u00020\rH\u0002J\u0018\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0015H\u0016J\u0018\u0010\u0017\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0015H\u0016J\b\u0010\u0018\u001a\u00020\rH\u0016J\b\u0010\u0019\u001a\u00020\u0013H\u0016J(\u0010\u001a\u001a\u00020\u00132\u0006\u0010\u001b\u001a\u00020\r2\u0006\u0010\u001c\u001a\u00020\r2\u0006\u0010\u001d\u001a\u00020\r2\u0006\u0010\u001e\u001a\u00020\rH\u0016J8\u0010\u001f\u001a\u00020\u00132\u0006\u0010\u001b\u001a\u00020\u00152\u0006\u0010\u001c\u001a\u00020\u00152\u0006\u0010\u001d\u001a\u00020\u00152\u0006\u0010\u001e\u001a\u00020\u00152\u0006\u0010 \u001a\u00020\u00152\u0006\u0010!\u001a\u00020\u0015H\u0016J\u0010\u0010\"\u001a\u00020\u00132\u0006\u0010#\u001a\u00020$H\u0016J\b\u0010%\u001a\u00020\u0013H\u0016J\u0010\u0010&\u001a\u00020\u00132\u0006\u0010'\u001a\u00020(H\u0002J\b\u0010)\u001a\u00020\u0013H\u0016J\u0010\u0010*\u001a\u00020\u00132\u0006\u0010#\u001a\u00020$H\u0016J\u0010\u0010+\u001a\u00020\u00132\u0006\u0010#\u001a\u00020$H\u0016J\u0010\u0010,\u001a\u00020\u00132\u0006\u0010-\u001a\u00020.H\u0016J\u0010\u0010/\u001a\u00020\u00132\u0006\u00100\u001a\u000201H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR \u0010\u000b\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\r0\f0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000¨\u00062"}, m444d2 = {"Lcom/example/xie/workbench/table/PdfRules;", "Lcom/tom_roush/pdfbox/contentstream/PDFGraphicsStreamEngine;", "page", "Lcom/tom_roush/pdfbox/pdmodel/PDPage;", "<init>", "(Lcom/tom_roush/pdfbox/pdmodel/PDPage;)V", "rules", "", "Lcom/example/xie/workbench/table/PdfRule;", "getRules", "()Ljava/util/List;", "path", "Lkotlin/Pair;", "Landroid/graphics/PointF;", "point", "first", "map", "p", "moveTo", "", "x", "", OperatorName.CURVE_TO_REPLICATE_FINAL_POINT, "lineTo", "getCurrentPoint", "closePath", "appendRectangle", PDPageLabelRange.STYLE_LETTERS_LOWER, OperatorName.CLOSE_FILL_NON_ZERO_AND_STROKE, OperatorName.CURVE_TO, OperatorName.SET_LINE_DASHPATTERN, "curveTo", "e", OperatorName.FILL_NON_ZERO, "clip", "windingRule", "Landroid/graphics/Path$FillType;", "endPath", "record", "fill", "", "strokePath", "fillPath", "fillAndStrokePath", "drawImage", "image", "Lcom/tom_roush/pdfbox/pdmodel/graphics/image/PDImage;", "shadingFill", "name", "Lcom/tom_roush/pdfbox/cos/COSName;", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes3.dex */
 final class PdfRules extends PDFGraphicsStreamEngine {
     private PointF first;
     private final PDPage page;
@@ -89,7 +89,7 @@ final class PdfRules extends PDFGraphicsStreamEngine {
     }
 
     @Override // com.tom_roush.pdfbox.contentstream.PDFGraphicsStreamEngine
-    /* JADX INFO: renamed from: getCurrentPoint, reason: from getter */
+    /* renamed from: getCurrentPoint, reason: from getter */
     public PointF getPoint() {
         return this.point;
     }
@@ -149,40 +149,40 @@ final class PdfRules extends PDFGraphicsStreamEngine {
             if (!it3.hasNext()) {
                 throw new NoSuchElementException();
             }
-            float fMin = ((PointF) it3.next()).x;
+            float f = ((PointF) it3.next()).x;
             while (it3.hasNext()) {
-                fMin = Math.min(fMin, ((PointF) it3.next()).x);
+                f = Math.min(f, ((PointF) it3.next()).x);
             }
             Iterator it4 = arrayList2.iterator();
             if (!it4.hasNext()) {
                 throw new NoSuchElementException();
             }
-            float fMin2 = ((PointF) it4.next()).y;
+            float f2 = ((PointF) it4.next()).y;
             while (it4.hasNext()) {
-                fMin2 = Math.min(fMin2, ((PointF) it4.next()).y);
+                f2 = Math.min(f2, ((PointF) it4.next()).y);
             }
             Iterator it5 = arrayList2.iterator();
             if (!it5.hasNext()) {
                 throw new NoSuchElementException();
             }
-            float fMax = ((PointF) it5.next()).x;
+            float f3 = ((PointF) it5.next()).x;
             while (it5.hasNext()) {
-                fMax = Math.max(fMax, ((PointF) it5.next()).x);
+                f3 = Math.max(f3, ((PointF) it5.next()).x);
             }
-            float f = fMax - fMin;
+            float f4 = f3 - f;
             Iterator it6 = arrayList2.iterator();
             if (!it6.hasNext()) {
                 throw new NoSuchElementException();
             }
-            float fMax2 = ((PointF) it6.next()).y;
+            float f5 = ((PointF) it6.next()).y;
             while (it6.hasNext()) {
-                fMax2 = Math.max(fMax2, ((PointF) it6.next()).y);
+                f5 = Math.max(f5, ((PointF) it6.next()).y);
             }
-            float f2 = fMax2 - fMin2;
-            if (f2 <= 1.0f && f >= 3.0f) {
-                this.rules.add(new PdfRule(true, fMin2 + (f2 / 2.0f), fMin, f + fMin));
-            } else if (f <= 1.0f && f2 >= 3.0f) {
-                this.rules.add(new PdfRule(false, fMin + (f / 2.0f), fMin2, f2 + fMin2));
+            float f6 = f5 - f2;
+            if (f6 <= 1.0f && f4 >= 3.0f) {
+                this.rules.add(new PdfRule(true, f2 + (f6 / 2.0f), f, f4 + f));
+            } else if (f4 <= 1.0f && f6 >= 3.0f) {
+                this.rules.add(new PdfRule(false, f + (f4 / 2.0f), f2, f6 + f2));
             }
         }
         if (this.rules.size() > 100000) {

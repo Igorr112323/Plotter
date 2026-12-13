@@ -10,9 +10,9 @@ import kotlin.Result;
 import kotlin.ResultKt;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: WeChatPayLauncher.kt */
-/* JADX INFO: loaded from: classes3.dex */
+/* compiled from: WeChatPayLauncher.kt */
 @Metadata(m443d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t¨\u0006\n"}, m444d2 = {"Lcom/example/xie/workbench/auth/WeChatPayLauncher;", "", "<init>", "()V", "launch", "", "context", "Landroid/content/Context;", "order", "Lcom/example/xie/workbench/auth/MemberOrder;", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes3.dex */
 public final class WeChatPayLauncher {
     public static final int $stable = 0;
     public static final WeChatPayLauncher INSTANCE = new WeChatPayLauncher();
@@ -21,7 +21,7 @@ public final class WeChatPayLauncher {
     }
 
     public final void launch(Context context, MemberOrder order) {
-        Object objM8696constructorimpl;
+        Object m8696constructorimpl;
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(order, "order");
         if (order.getExpires().compareTo(Instant.now()) <= 0) {
@@ -34,23 +34,23 @@ public final class WeChatPayLauncher {
         try {
             Result.Companion companion = Result.INSTANCE;
             WeChatPayLauncher weChatPayLauncher = this;
-            objM8696constructorimpl = Result.m8696constructorimpl(context.getPackageManager().getPackageInfo("com.tencent.mm", 0));
+            m8696constructorimpl = Result.m8696constructorimpl(context.getPackageManager().getPackageInfo("com.tencent.mm", 0));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+            m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
         }
-        if (!Result.m8703isSuccessimpl(objM8696constructorimpl)) {
+        if (!Result.m8703isSuccessimpl(m8696constructorimpl)) {
             throw new IllegalStateException("请先安装微信".toString());
         }
-        IWXAPI iwxapiCreateWXAPI = WXAPIFactory.createWXAPI(context.getApplicationContext(), weChatApp.getAppId(), true);
+        IWXAPI createWXAPI = WXAPIFactory.createWXAPI(context.getApplicationContext(), weChatApp.getAppId(), true);
         try {
-            if (!iwxapiCreateWXAPI.isWXAppInstalled()) {
+            if (!createWXAPI.isWXAppInstalled()) {
                 throw new IllegalStateException("请先安装微信".toString());
             }
-            if (iwxapiCreateWXAPI.getWXAppSupportAPI() < 570425345) {
+            if (createWXAPI.getWXAppSupportAPI() < 570425345) {
                 throw new IllegalStateException("请更新微信后重试".toString());
             }
-            if (!iwxapiCreateWXAPI.registerApp(weChatApp.getAppId())) {
+            if (!createWXAPI.registerApp(weChatApp.getAppId())) {
                 throw new IllegalStateException("微信支付初始化失败，请重试".toString());
             }
             PayReq payReq = new PayReq();
@@ -61,13 +61,11 @@ public final class WeChatPayLauncher {
             payReq.nonceStr = weChatApp.getNonceStr();
             payReq.timeStamp = weChatApp.getTimeStamp();
             payReq.sign = weChatApp.getSign();
-            if (!iwxapiCreateWXAPI.sendReq(payReq)) {
+            if (!createWXAPI.sendReq(payReq)) {
                 throw new IllegalStateException("无法打开微信支付，请重试".toString());
             }
-            iwxapiCreateWXAPI.detach();
-        } catch (Throwable th2) {
-            iwxapiCreateWXAPI.detach();
-            throw th2;
+        } finally {
+            createWXAPI.detach();
         }
     }
 }

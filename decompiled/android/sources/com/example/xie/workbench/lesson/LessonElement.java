@@ -12,9 +12,9 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: LessonDocument.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: LessonDocument.kt */
 @Metadata(m443d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b5\b\u0087\b\u0018\u00002\u00020\u0001BÍ\u0001\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0005\u0012\b\b\u0002\u0010\b\u001a\u00020\u0005\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u000b\u001a\u00020\n\u0012\b\b\u0002\u0010\f\u001a\u00020\n\u0012\b\b\u0002\u0010\r\u001a\u00020\n\u0012\b\b\u0002\u0010\u000e\u001a\u00020\n\u0012\b\b\u0002\u0010\u000f\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0010\u001a\u00020\u0011\u0012\b\b\u0002\u0010\u0012\u001a\u00020\u0013\u0012\u000e\b\u0002\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015\u0012\u000e\b\u0002\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00050\u0015\u0012\u000e\b\u0002\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00050\u0015\u0012\b\b\u0002\u0010\u0019\u001a\u00020\u001a\u0012\b\b\u0002\u0010\u001b\u001a\u00020\n¢\u0006\u0004\b\u001c\u0010\u001dJ\t\u00108\u001a\u00020\u0003HÆ\u0003J\t\u00109\u001a\u00020\u0005HÆ\u0003J\t\u0010:\u001a\u00020\u0005HÆ\u0003J\t\u0010;\u001a\u00020\u0005HÆ\u0003J\t\u0010<\u001a\u00020\u0005HÆ\u0003J\t\u0010=\u001a\u00020\nHÆ\u0003J\t\u0010>\u001a\u00020\nHÆ\u0003J\t\u0010?\u001a\u00020\nHÆ\u0003J\t\u0010@\u001a\u00020\nHÆ\u0003J\t\u0010A\u001a\u00020\nHÆ\u0003J\t\u0010B\u001a\u00020\u0005HÆ\u0003J\t\u0010C\u001a\u00020\u0011HÆ\u0003J\t\u0010D\u001a\u00020\u0013HÆ\u0003J\u000f\u0010E\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015HÆ\u0003J\u000f\u0010F\u001a\b\u0012\u0004\u0012\u00020\u00050\u0015HÆ\u0003J\u000f\u0010G\u001a\b\u0012\u0004\u0012\u00020\u00050\u0015HÆ\u0003J\t\u0010H\u001a\u00020\u001aHÆ\u0003J\t\u0010I\u001a\u00020\nHÆ\u0003JÏ\u0001\u0010J\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u00052\b\b\u0002\u0010\b\u001a\u00020\u00052\b\b\u0002\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\n2\b\b\u0002\u0010\f\u001a\u00020\n2\b\b\u0002\u0010\r\u001a\u00020\n2\b\b\u0002\u0010\u000e\u001a\u00020\n2\b\b\u0002\u0010\u000f\u001a\u00020\u00052\b\b\u0002\u0010\u0010\u001a\u00020\u00112\b\b\u0002\u0010\u0012\u001a\u00020\u00132\u000e\b\u0002\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u00152\u000e\b\u0002\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00050\u00152\u000e\b\u0002\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00050\u00152\b\b\u0002\u0010\u0019\u001a\u00020\u001a2\b\b\u0002\u0010\u001b\u001a\u00020\nHÆ\u0001J\u0013\u0010K\u001a\u00020\u00112\b\u0010L\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010M\u001a\u00020\nHÖ\u0001J\t\u0010N\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b \u0010!R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010!R\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b#\u0010!R\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b$\u0010!R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b%\u0010&R\u0011\u0010\u000b\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b'\u0010&R\u0011\u0010\f\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b(\u0010&R\u0011\u0010\r\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b)\u0010&R\u0011\u0010\u000e\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b*\u0010&R\u0011\u0010\u000f\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b+\u0010!R\u0011\u0010\u0010\u001a\u00020\u0011¢\u0006\b\n\u0000\u001a\u0004\b,\u0010-R\u0011\u0010\u0012\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b.\u0010/R\u0017\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015¢\u0006\b\n\u0000\u001a\u0004\b0\u00101R\u0017\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00050\u0015¢\u0006\b\n\u0000\u001a\u0004\b2\u00101R\u0017\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00050\u0015¢\u0006\b\n\u0000\u001a\u0004\b3\u00101R\u0011\u0010\u0019\u001a\u00020\u001a¢\u0006\b\n\u0000\u001a\u0004\b4\u00105R\u0011\u0010\u001b\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b6\u0010&R\u0011\u00107\u001a\u00020\u00118F¢\u0006\u0006\u001a\u0004\b7\u0010-¨\u0006O"}, m444d2 = {"Lcom/example/xie/workbench/lesson/LessonElement;", "", "id", "", "x", "", OperatorName.CURVE_TO_REPLICATE_FINAL_POINT, "width", "height", "row", "", "column", "rowSpan", "columnSpan", "lines", "padding", "autoFit", "", "draft", "Lcom/example/xie/workbench/EditorDraft;", "vector", "", "Lcom/example/xie/workbench/writing/PenStroke;", "columnCuts", "rowCuts", "alignment", "Lcom/example/xie/workbench/writing/GridAlignment;", "rotation", "<init>", "(Ljava/lang/String;FFFFIIIIIFZLcom/example/xie/workbench/EditorDraft;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/example/xie/workbench/writing/GridAlignment;I)V", "getId", "()Ljava/lang/String;", "getX", "()F", "getY", "getWidth", "getHeight", "getRow", "()I", "getColumn", "getRowSpan", "getColumnSpan", "getLines", "getPadding", "getAutoFit", "()Z", "getDraft", "()Lcom/example/xie/workbench/EditorDraft;", "getVector", "()Ljava/util/List;", "getColumnCuts", "getRowCuts", "getAlignment", "()Lcom/example/xie/workbench/writing/GridAlignment;", "getRotation", "isCell", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "component12", "component13", "component14", "component15", "component16", "component17", "component18", "copy", "equals", "other", "hashCode", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final /* data */ class LessonElement {
     public static final int $stable = 8;
     private final GridAlignment alignment;
@@ -40,7 +40,6 @@ public final /* data */ class LessonElement {
         this(null, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0.0f, false, null, null, null, null, null, 0, 262143, null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static /* synthetic */ LessonElement copy$default(LessonElement lessonElement, String str, float f, float f2, float f3, float f4, int i, int i2, int i3, int i4, int i5, float f5, boolean z, EditorDraft editorDraft, List list, List list2, List list3, GridAlignment gridAlignment, int i6, int i7, Object obj) {
         int i8;
         GridAlignment gridAlignment2;
@@ -72,27 +71,27 @@ public final /* data */ class LessonElement {
         return lessonElement.copy(str3, f6, f7, f8, f9, i9, i10, i11, i12, i13, f10, z2, editorDraft2, list4, list5, list6, gridAlignment2, i8);
     }
 
-    /* JADX INFO: renamed from: component1, reason: from getter */
+    /* renamed from: component1, reason: from getter */
     public final String getId() {
         return this.id;
     }
 
-    /* JADX INFO: renamed from: component10, reason: from getter */
+    /* renamed from: component10, reason: from getter */
     public final int getLines() {
         return this.lines;
     }
 
-    /* JADX INFO: renamed from: component11, reason: from getter */
+    /* renamed from: component11, reason: from getter */
     public final float getPadding() {
         return this.padding;
     }
 
-    /* JADX INFO: renamed from: component12, reason: from getter */
+    /* renamed from: component12, reason: from getter */
     public final boolean getAutoFit() {
         return this.autoFit;
     }
 
-    /* JADX INFO: renamed from: component13, reason: from getter */
+    /* renamed from: component13, reason: from getter */
     public final EditorDraft getDraft() {
         return this.draft;
     }
@@ -109,52 +108,52 @@ public final /* data */ class LessonElement {
         return this.rowCuts;
     }
 
-    /* JADX INFO: renamed from: component17, reason: from getter */
+    /* renamed from: component17, reason: from getter */
     public final GridAlignment getAlignment() {
         return this.alignment;
     }
 
-    /* JADX INFO: renamed from: component18, reason: from getter */
+    /* renamed from: component18, reason: from getter */
     public final int getRotation() {
         return this.rotation;
     }
 
-    /* JADX INFO: renamed from: component2, reason: from getter */
+    /* renamed from: component2, reason: from getter */
     public final float getX() {
         return this.x;
     }
 
-    /* JADX INFO: renamed from: component3, reason: from getter */
+    /* renamed from: component3, reason: from getter */
     public final float getY() {
         return this.y;
     }
 
-    /* JADX INFO: renamed from: component4, reason: from getter */
+    /* renamed from: component4, reason: from getter */
     public final float getWidth() {
         return this.width;
     }
 
-    /* JADX INFO: renamed from: component5, reason: from getter */
+    /* renamed from: component5, reason: from getter */
     public final float getHeight() {
         return this.height;
     }
 
-    /* JADX INFO: renamed from: component6, reason: from getter */
+    /* renamed from: component6, reason: from getter */
     public final int getRow() {
         return this.row;
     }
 
-    /* JADX INFO: renamed from: component7, reason: from getter */
+    /* renamed from: component7, reason: from getter */
     public final int getColumn() {
         return this.column;
     }
 
-    /* JADX INFO: renamed from: component8, reason: from getter */
+    /* renamed from: component8, reason: from getter */
     public final int getRowSpan() {
         return this.rowSpan;
     }
 
-    /* JADX INFO: renamed from: component9, reason: from getter */
+    /* renamed from: component9, reason: from getter */
     public final int getColumnSpan() {
         return this.columnSpan;
     }

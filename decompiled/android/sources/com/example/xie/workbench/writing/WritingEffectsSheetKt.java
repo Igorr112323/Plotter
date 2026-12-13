@@ -52,110 +52,109 @@ import kotlin.ranges.ClosedFloatingPointRange;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
 import org.bouncycastle.pqc.crypto.crystals.kyber.KyberEngine;
-import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: compiled from: WritingEffectsSheet.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: WritingEffectsSheet.kt */
 @Metadata(m443d1 = {"\u0000 \n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0000\u001a\u001d\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0007¢\u0006\u0002\u0010\u0006¨\u0006\u0007²\u0006\u0016\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\tX\u008a\u008e\u0002²\u0006\f\u0010\u000b\u001a\u0004\u0018\u00010\nX\u008a\u008e\u0002"}, m444d2 = {"WritingEffectsSheet", "", "state", "Lcom/example/xie/workbench/WorkbenchState;", "mode", "Lcom/example/xie/workbench/CreationMode;", "(Lcom/example/xie/workbench/WorkbenchState;Lcom/example/xie/workbench/CreationMode;Landroidx/compose/runtime/Composer;I)V", "app", "values", "", "", "error"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class WritingEffectsSheetKt {
-    /* JADX INFO: renamed from: WritingEffectsSheet$lambda$23$lambda$22$lambda$21$lambda$19$lambda$18 */
+    /* renamed from: WritingEffectsSheet$lambda$23$lambda$22$lambda$21$lambda$19$lambda$18 */
     static final WritingEffects m335xf56645e5(WritingEffects writingEffects, WritingEffects it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return writingEffects;
     }
 
-    static final Unit WritingEffectsSheet$lambda$31(WorkbenchState workbenchState, CreationMode creationMode, int i, Composer composer, int i2) throws JSONException {
+    static final Unit WritingEffectsSheet$lambda$31(WorkbenchState workbenchState, CreationMode creationMode, int i, Composer composer, int i2) {
         WritingEffectsSheet(workbenchState, creationMode, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
-    public static final void WritingEffectsSheet(final WorkbenchState state, final CreationMode mode, Composer composer, final int i) throws JSONException {
+    public static final void WritingEffectsSheet(final WorkbenchState state, final CreationMode mode, Composer composer, final int i) {
         int i2;
         Intrinsics.checkNotNullParameter(state, "state");
         Intrinsics.checkNotNullParameter(mode, "mode");
-        Composer composerStartRestartGroup = composer.startRestartGroup(149573984);
-        ComposerKt.sourceInformation(composerStartRestartGroup, "C(WritingEffectsSheet)N(state,mode)17@598L141,24@1372L110,24@1355L127,25@1500L40,26@1565L18,26@1591L1013,36@2606L545,26@1545L1606:WritingEffectsSheet.kt#ccbhr6");
+        Composer startRestartGroup = composer.startRestartGroup(149573984);
+        ComposerKt.sourceInformation(startRestartGroup, "C(WritingEffectsSheet)N(state,mode)17@598L141,24@1372L110,24@1355L127,25@1500L40,26@1565L18,26@1591L1013,36@2606L545,26@1545L1606:WritingEffectsSheet.kt#ccbhr6");
         if ((i & 6) == 0) {
-            i2 = (composerStartRestartGroup.changedInstance(state) ? 4 : 2) | i;
+            i2 = (startRestartGroup.changedInstance(state) ? 4 : 2) | i;
         } else {
             i2 = i;
         }
         if ((i & 48) == 0) {
-            i2 |= composerStartRestartGroup.changed(mode.ordinal()) ? 32 : 16;
+            i2 |= startRestartGroup.changed(mode.ordinal()) ? 32 : 16;
         }
-        if (composerStartRestartGroup.shouldExecute((i2 & 19) != 18, i2 & 1)) {
+        if (startRestartGroup.shouldExecute((i2 & 19) != 18, i2 & 1)) {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(149573984, i2, -1, "com.example.xie.workbench.writing.WritingEffectsSheet (WritingEffectsSheet.kt:16)");
             }
-            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 2006681005, "CC(remember):WritingEffectsSheet.kt#9igjgp");
-            Object objRememberedValue = composerStartRestartGroup.rememberedValue();
-            if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
-                objRememberedValue = WritingEffectsJson.INSTANCE.encode(state.getRoute() == Route.CHARACTER ? state.characterEffects() : ((EditorDraft) MapsKt.getValue(state.getDrafts(), mode)).getWritingEffects());
-                composerStartRestartGroup.updateRememberedValue(objRememberedValue);
+            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 2006681005, "CC(remember):WritingEffectsSheet.kt#9igjgp");
+            Object rememberedValue = startRestartGroup.rememberedValue();
+            if (rememberedValue == Composer.INSTANCE.getEmpty()) {
+                rememberedValue = WritingEffectsJson.INSTANCE.encode(state.getRoute() == Route.CHARACTER ? state.characterEffects() : ((EditorDraft) MapsKt.getValue(state.getDrafts(), mode)).getWritingEffects());
+                startRestartGroup.updateRememberedValue(rememberedValue);
             }
-            final JSONObject jSONObject = (JSONObject) objRememberedValue;
-            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-            final List listListOf = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.m451to("seed", "书写效果随机种子"), TuplesKt.m451to("fontSeed", "字体混排随机种子"), TuplesKt.m451to("jitter", "上下浮动（0–100）"), TuplesKt.m451to("lineStart", "行首随机留白上限（mm）"), TuplesKt.m451to("lineEnd", "行末随机留白上限（mm）"), TuplesKt.m451to("sizeMin", "随机大小最小值（%）"), TuplesKt.m451to("sizeMax", "随机大小最大值（%）"), TuplesKt.m451to("spacingMin", "随机间距最小值（%）"), TuplesKt.m451to("spacingMax", "随机间距最大值（%）"), TuplesKt.m451to("horizontalMin", "随机水平拉伸最小值（%）"), TuplesKt.m451to("horizontalMax", "随机水平拉伸最大值（%）"), TuplesKt.m451to("verticalMin", "随机垂直拉伸最小值（%）"), TuplesKt.m451to("verticalMax", "随机垂直拉伸最大值（%）"), TuplesKt.m451to("rotationMin", "随机倾斜最小角度（°）"), TuplesKt.m451to("rotationMax", "随机倾斜最大角度（°）"), TuplesKt.m451to("naturalness", "笔画自然度（0–100）"), TuplesKt.m451to("leftIncrease", "字符左侧增加（mm）"), TuplesKt.m451to("rightIncrease", "字符右侧增加（mm）")});
+            final JSONObject jSONObject = (JSONObject) rememberedValue;
+            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
+            final List listOf = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.m451to("seed", "书写效果随机种子"), TuplesKt.m451to("fontSeed", "字体混排随机种子"), TuplesKt.m451to("jitter", "上下浮动（0–100）"), TuplesKt.m451to("lineStart", "行首随机留白上限（mm）"), TuplesKt.m451to("lineEnd", "行末随机留白上限（mm）"), TuplesKt.m451to("sizeMin", "随机大小最小值（%）"), TuplesKt.m451to("sizeMax", "随机大小最大值（%）"), TuplesKt.m451to("spacingMin", "随机间距最小值（%）"), TuplesKt.m451to("spacingMax", "随机间距最大值（%）"), TuplesKt.m451to("horizontalMin", "随机水平拉伸最小值（%）"), TuplesKt.m451to("horizontalMax", "随机水平拉伸最大值（%）"), TuplesKt.m451to("verticalMin", "随机垂直拉伸最小值（%）"), TuplesKt.m451to("verticalMax", "随机垂直拉伸最大值（%）"), TuplesKt.m451to("rotationMin", "随机倾斜最小角度（°）"), TuplesKt.m451to("rotationMax", "随机倾斜最大角度（°）"), TuplesKt.m451to("naturalness", "笔画自然度（0–100）"), TuplesKt.m451to("leftIncrease", "字符左侧增加（mm）"), TuplesKt.m451to("rightIncrease", "字符右侧增加（mm）")});
             Object[] objArr = new Object[0];
-            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 2006705742, "CC(remember):WritingEffectsSheet.kt#9igjgp");
-            boolean zChangedInstance = composerStartRestartGroup.changedInstance(jSONObject);
-            Object objRememberedValue2 = composerStartRestartGroup.rememberedValue();
-            if (zChangedInstance || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
-                objRememberedValue2 = new Function0() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda4
+            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 2006705742, "CC(remember):WritingEffectsSheet.kt#9igjgp");
+            boolean changedInstance = startRestartGroup.changedInstance(jSONObject);
+            Object rememberedValue2 = startRestartGroup.rememberedValue();
+            if (changedInstance || rememberedValue2 == Composer.INSTANCE.getEmpty()) {
+                rememberedValue2 = new Function0() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda4
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return WritingEffectsSheetKt.WritingEffectsSheet$lambda$3$lambda$2(listListOf, jSONObject);
+                        return WritingEffectsSheetKt.WritingEffectsSheet$lambda$3$lambda$2(listOf, jSONObject);
                     }
                 };
-                composerStartRestartGroup.updateRememberedValue(objRememberedValue2);
+                startRestartGroup.updateRememberedValue(rememberedValue2);
             }
-            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-            final MutableState mutableState = (MutableState) RememberSaveableKt.rememberSaveable(objArr, (Function0) objRememberedValue2, composerStartRestartGroup, 0);
-            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 2006709768, "CC(remember):WritingEffectsSheet.kt#9igjgp");
-            Object objRememberedValue3 = composerStartRestartGroup.rememberedValue();
-            if (objRememberedValue3 == Composer.INSTANCE.getEmpty()) {
-                objRememberedValue3 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
-                composerStartRestartGroup.updateRememberedValue(objRememberedValue3);
+            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
+            final MutableState mutableState = (MutableState) RememberSaveableKt.rememberSaveable(objArr, (Function0) rememberedValue2, startRestartGroup, 0);
+            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 2006709768, "CC(remember):WritingEffectsSheet.kt#9igjgp");
+            Object rememberedValue3 = startRestartGroup.rememberedValue();
+            if (rememberedValue3 == Composer.INSTANCE.getEmpty()) {
+                rememberedValue3 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
+                startRestartGroup.updateRememberedValue(rememberedValue3);
             }
-            final MutableState mutableState2 = (MutableState) objRememberedValue3;
-            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 2006711826, "CC(remember):WritingEffectsSheet.kt#9igjgp");
-            boolean zChangedInstance2 = composerStartRestartGroup.changedInstance(state);
-            Object objRememberedValue4 = composerStartRestartGroup.rememberedValue();
-            if (zChangedInstance2 || objRememberedValue4 == Composer.INSTANCE.getEmpty()) {
-                objRememberedValue4 = new Function0() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda5
+            final MutableState mutableState2 = (MutableState) rememberedValue3;
+            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
+            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 2006711826, "CC(remember):WritingEffectsSheet.kt#9igjgp");
+            boolean changedInstance2 = startRestartGroup.changedInstance(state);
+            Object rememberedValue4 = startRestartGroup.rememberedValue();
+            if (changedInstance2 || rememberedValue4 == Composer.INSTANCE.getEmpty()) {
+                rememberedValue4 = new Function0() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda5
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return WritingEffectsSheetKt.WritingEffectsSheet$lambda$10$lambda$9(state);
+                        return WritingEffectsSheetKt.WritingEffectsSheet$lambda$10$lambda$9(WorkbenchState.this);
                     }
                 };
-                composerStartRestartGroup.updateRememberedValue(objRememberedValue4);
+                startRestartGroup.updateRememberedValue(rememberedValue4);
             }
-            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-            EditorSheetsKt.SheetFrame("真实书写效果", (Function0) objRememberedValue4, ComposableLambdaKt.rememberComposableLambda(-929412253, true, new Function2() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda6
+            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
+            EditorSheetsKt.SheetFrame("真实书写效果", (Function0) rememberedValue4, ComposableLambdaKt.rememberComposableLambda(-929412253, true, new Function2() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda6
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return WritingEffectsSheetKt.WritingEffectsSheet$lambda$23(jSONObject, mutableState, state, listListOf, mutableState2, (Composer) obj, ((Integer) obj2).intValue());
+                    return WritingEffectsSheetKt.WritingEffectsSheet$lambda$23(jSONObject, mutableState, state, listOf, mutableState2, (Composer) obj, ((Integer) obj2).intValue());
                 }
-            }, composerStartRestartGroup, 54), false, ComposableLambdaKt.rememberComposableLambda(1495530641, true, new Function3() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda7
+            }, startRestartGroup, 54), false, ComposableLambdaKt.rememberComposableLambda(1495530641, true, new Function3() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda7
                 @Override // kotlin.jvm.functions.Function3
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
-                    return WritingEffectsSheetKt.WritingEffectsSheet$lambda$30(state, listListOf, mutableState2, mutableState, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
+                    return WritingEffectsSheetKt.WritingEffectsSheet$lambda$30(WorkbenchState.this, listOf, mutableState2, mutableState, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
-            }, composerStartRestartGroup, 54), composerStartRestartGroup, 24966, 8);
+            }, startRestartGroup, 54), startRestartGroup, 24966, 8);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
         } else {
-            composerStartRestartGroup.skipToGroupEnd();
+            startRestartGroup.skipToGroupEnd();
         }
-        ScopeUpdateScope scopeUpdateScopeEndRestartGroup = composerStartRestartGroup.endRestartGroup();
-        if (scopeUpdateScopeEndRestartGroup != null) {
-            scopeUpdateScopeEndRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda8
+        ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
+        if (endRestartGroup != null) {
+            endRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda8
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return WritingEffectsSheetKt.WritingEffectsSheet$lambda$31(state, mode, i, (Composer) obj, ((Integer) obj2).intValue());
+                    return WritingEffectsSheetKt.WritingEffectsSheet$lambda$31(WorkbenchState.this, mode, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
             });
         }
@@ -165,8 +164,8 @@ public final class WritingEffectsSheetKt {
         List<Pair> list2 = list;
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(list2, 10)), 16));
         for (Pair pair : list2) {
-            Pair pairM451to = TuplesKt.m451to(pair.getFirst(), jSONObject.get((String) pair.getFirst()).toString());
-            linkedHashMap.put(pairM451to.getFirst(), pairM451to.getSecond());
+            Pair m451to = TuplesKt.m451to(pair.getFirst(), jSONObject.get((String) pair.getFirst()).toString());
+            linkedHashMap.put(m451to.getFirst(), m451to.getSecond());
         }
         return SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(new HashMap(linkedHashMap), null, 2, null);
     }
@@ -190,11 +189,11 @@ public final class WritingEffectsSheetKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-929412253, i, -1, "com.example.xie.workbench.writing.WritingEffectsSheet.<anonymous> (WritingEffectsSheet.kt:26)");
             }
-            Modifier modifierTestTag = TestTagKt.testTag(Modifier.INSTANCE, "save_writing_effects");
+            Modifier testTag = TestTagKt.testTag(Modifier.INSTANCE, "save_writing_effects");
             ComposerKt.sourceInformationMarkerStart(composer, 188025462, "CC(remember):WritingEffectsSheet.kt#9igjgp");
-            boolean zChangedInstance = composer.changedInstance(jSONObject) | composer.changed(mutableState) | composer.changedInstance(workbenchState);
-            Object objRememberedValue = composer.rememberedValue();
-            if (zChangedInstance || objRememberedValue == Composer.INSTANCE.getEmpty()) {
+            boolean changedInstance = composer.changedInstance(jSONObject) | composer.changed(mutableState) | composer.changedInstance(workbenchState);
+            Object rememberedValue = composer.rememberedValue();
+            if (changedInstance || rememberedValue == Composer.INSTANCE.getEmpty()) {
                 Function0 function0 = new Function0() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda0
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
@@ -202,10 +201,10 @@ public final class WritingEffectsSheetKt {
                     }
                 };
                 composer.updateRememberedValue(function0);
-                objRememberedValue = function0;
+                rememberedValue = function0;
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ComponentsKt.PrimaryButton("保存书写效果", modifierTestTag, false, null, (Function0) objRememberedValue, composer, 54, 12);
+            ComponentsKt.PrimaryButton("保存书写效果", testTag, false, null, (Function0) rememberedValue, composer, 54, 12);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -215,13 +214,10 @@ public final class WritingEffectsSheetKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Code duplicated, block: B:43:0x00b2 A[Catch: all -> 0x01f9, TryCatch #0 {all -> 0x01f9, blocks: (B:3:0x0001, B:4:0x0018, B:6:0x001e, B:9:0x0038, B:11:0x0049, B:13:0x0053, B:14:0x0057, B:56:0x00de, B:59:0x00eb, B:60:0x00f1, B:62:0x00f7, B:65:0x0109, B:66:0x0153, B:67:0x0154, B:68:0x0159, B:69:0x015a, B:16:0x005c, B:43:0x00b2, B:19:0x0066, B:22:0x0070, B:25:0x007b, B:28:0x0085, B:31:0x008e, B:34:0x0097, B:53:0x00d4, B:37:0x00a0, B:40:0x00a9, B:44:0x00b9, B:47:0x00c2, B:50:0x00cb, B:70:0x015f, B:71:0x0165, B:73:0x016b, B:76:0x017d, B:77:0x019f, B:78:0x01a0, B:79:0x01a5, B:80:0x01a6, B:81:0x01ac, B:83:0x01b2, B:86:0x01c4, B:87:0x01e7, B:88:0x01e8, B:89:0x01ed, B:90:0x01ee), top: B:109:0x0001 }] */
-    /* JADX WARN: Code duplicated, block: B:53:0x00d4 A[Catch: all -> 0x01f9, TryCatch #0 {all -> 0x01f9, blocks: (B:3:0x0001, B:4:0x0018, B:6:0x001e, B:9:0x0038, B:11:0x0049, B:13:0x0053, B:14:0x0057, B:56:0x00de, B:59:0x00eb, B:60:0x00f1, B:62:0x00f7, B:65:0x0109, B:66:0x0153, B:67:0x0154, B:68:0x0159, B:69:0x015a, B:16:0x005c, B:43:0x00b2, B:19:0x0066, B:22:0x0070, B:25:0x007b, B:28:0x0085, B:31:0x008e, B:34:0x0097, B:53:0x00d4, B:37:0x00a0, B:40:0x00a9, B:44:0x00b9, B:47:0x00c2, B:50:0x00cb, B:70:0x015f, B:71:0x0165, B:73:0x016b, B:76:0x017d, B:77:0x019f, B:78:0x01a0, B:79:0x01a5, B:80:0x01a6, B:81:0x01ac, B:83:0x01b2, B:86:0x01c4, B:87:0x01e7, B:88:0x01e8, B:89:0x01ed, B:90:0x01ee), top: B:109:0x0001 }] */
     /* JADX WARN: Failed to find 'out' block for switch in B:14:0x0057. Please report as an issue. */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     static final Unit WritingEffectsSheet$lambda$23$lambda$22$lambda$21(JSONObject jSONObject, MutableState mutableState, List list, WorkbenchState workbenchState, MutableState mutableState2) {
-        Object objM8696constructorimpl;
-        ClosedFloatingPointRange<Double> closedFloatingPointRangeRangeTo;
+        Object m8696constructorimpl;
+        ClosedFloatingPointRange<Double> rangeTo;
         try {
             Result.Companion companion = Result.INSTANCE;
             JSONObject jSONObject2 = new JSONObject(jSONObject.toString());
@@ -236,8 +232,8 @@ public final class WritingEffectsSheetKt {
                     }
                     throw new NoSuchElementException("Collection contains no element matching the predicate.");
                 }
-                double dDoubleValue = doubleOrNull.doubleValue();
-                if (Math.abs(dDoubleValue) > Double.MAX_VALUE || dDoubleValue % 1.0d != 0.0d) {
+                double doubleValue = doubleOrNull.doubleValue();
+                if (Math.abs(doubleValue) > Double.MAX_VALUE || doubleValue % 1.0d != 0.0d) {
                     for (Object obj2 : list) {
                         if (Intrinsics.areEqual(((Pair) obj2).getFirst(), key)) {
                             throw new IllegalArgumentException((((Pair) obj2).getSecond() + " 需要整数").toString());
@@ -247,117 +243,117 @@ public final class WritingEffectsSheetKt {
                 }
                 switch (key.hashCode()) {
                     case -1963291799:
-                        if (key.equals("leftIncrease")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 100.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("leftIncrease")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 100.0d);
                         break;
                     case -1807156018:
-                        if (key.equals("lineStart")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 100.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("lineStart")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 100.0d);
                         break;
                     case -1130706818:
-                        if (key.equals("rightIncrease")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 100.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("rightIncrease")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 100.0d);
                         break;
                     case -186614112:
-                        if (key.equals("horizontalMax")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 200.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("horizontalMax")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 200.0d);
                         break;
                     case -186613874:
                         if (key.equals("horizontalMin")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 200.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                            rangeTo = RangesKt.rangeTo(0.0d, 200.0d);
+                            break;
                         }
+                        rangeTo = null;
                         break;
                     case 176876615:
-                        if (key.equals("lineEnd")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 100.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("lineEnd")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 100.0d);
                         break;
                     case 632569377:
-                        if (key.equals("spacingMax")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 200.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("spacingMax")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 200.0d);
                         break;
                     case 632569615:
-                        if (key.equals("spacingMin")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 200.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("spacingMin")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 200.0d);
                         break;
                     case 2077035022:
-                        if (key.equals("verticalMax")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 200.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("verticalMax")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 200.0d);
                         break;
                     case 2077035260:
-                        if (key.equals("verticalMin")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 200.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("verticalMin")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 200.0d);
                         break;
                     case 2105524643:
-                        if (key.equals("sizeMax")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 200.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("sizeMax")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 200.0d);
                         break;
                     case 2105524881:
-                        if (key.equals("sizeMin")) {
-                            closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0d, 200.0d);
-                        } else {
-                            closedFloatingPointRangeRangeTo = null;
+                        if (!key.equals("sizeMin")) {
+                            rangeTo = null;
+                            break;
                         }
+                        rangeTo = RangesKt.rangeTo(0.0d, 200.0d);
                         break;
                     default:
-                        closedFloatingPointRangeRangeTo = null;
+                        rangeTo = null;
                         break;
                 }
-                if (closedFloatingPointRangeRangeTo != null && !closedFloatingPointRangeRangeTo.contains(Double.valueOf(dDoubleValue))) {
+                if (rangeTo != null && !rangeTo.contains(Double.valueOf(doubleValue))) {
                     for (Object obj3 : list) {
                         if (Intrinsics.areEqual(((Pair) obj3).getFirst(), key)) {
                             Object second = ((Pair) obj3).getSecond();
-                            Intrinsics.checkNotNull(closedFloatingPointRangeRangeTo);
-                            throw new IllegalArgumentException((second + " 范围 " + ((int) closedFloatingPointRangeRangeTo.getStart().doubleValue()) + "–" + ((int) closedFloatingPointRangeRangeTo.getEndInclusive().doubleValue())).toString());
+                            Intrinsics.checkNotNull(rangeTo);
+                            throw new IllegalArgumentException((second + " 范围 " + ((int) rangeTo.getStart().doubleValue()) + "–" + ((int) rangeTo.getEndInclusive().doubleValue())).toString());
                         }
                     }
                     throw new NoSuchElementException("Collection contains no element matching the predicate.");
                 }
-                jSONObject2.put(key, dDoubleValue);
+                jSONObject2.put(key, doubleValue);
             }
-            objM8696constructorimpl = Result.m8696constructorimpl(WritingEffectsJson.INSTANCE.decode(jSONObject2));
+            m8696constructorimpl = Result.m8696constructorimpl(WritingEffectsJson.INSTANCE.decode(jSONObject2));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+            m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m8703isSuccessimpl(objM8696constructorimpl)) {
-            final WritingEffects writingEffects = (WritingEffects) objM8696constructorimpl;
+        if (Result.m8703isSuccessimpl(m8696constructorimpl)) {
+            final WritingEffects writingEffects = (WritingEffects) m8696constructorimpl;
             if (workbenchState.getRoute() == Route.CHARACTER) {
                 workbenchState.updateCharacterEffects(new Function1() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda3
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj4) {
-                        return WritingEffectsSheetKt.m335xf56645e5(writingEffects, (WritingEffects) obj4);
+                        return WritingEffectsSheetKt.m335xf56645e5(WritingEffects.this, (WritingEffects) obj4);
                     }
                 });
             } else {
@@ -365,9 +361,9 @@ public final class WritingEffectsSheetKt {
             }
             workbenchState.setSheet(null);
         }
-        Throwable thM8699exceptionOrNullimpl = Result.m8699exceptionOrNullimpl(objM8696constructorimpl);
-        if (thM8699exceptionOrNullimpl != null) {
-            String message = thM8699exceptionOrNullimpl.getMessage();
+        Throwable m8699exceptionOrNullimpl = Result.m8699exceptionOrNullimpl(m8696constructorimpl);
+        if (m8699exceptionOrNullimpl != null) {
+            String message = m8699exceptionOrNullimpl.getMessage();
             if (message == null) {
                 message = "请检查数值范围";
             }
@@ -376,16 +372,6 @@ public final class WritingEffectsSheetKt {
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Type inference fix 'apply assigned field type' failed
-    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
-    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
-    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
-    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
-     */
     static final Unit WritingEffectsSheet$lambda$30(WorkbenchState workbenchState, List list, MutableState mutableState, final MutableState mutableState2, ColumnScope SheetFrame, Composer composer, int i) {
         Composer composer2 = composer;
         Intrinsics.checkNotNullParameter(SheetFrame, "$this$SheetFrame");
@@ -395,13 +381,13 @@ public final class WritingEffectsSheetKt {
                 ComposerKt.traceEventStart(1495530641, i, -1, "com.example.xie.workbench.writing.WritingEffectsSheet.<anonymous> (WritingEffectsSheet.kt:37)");
             }
             ComponentsKt.Notice(workbenchState.getRoute() == Route.CHARACTER ? "确认后返回字符设置，点击页面底部保存统一应用。关闭字符设置会放弃未保存修改。" : "参数与 Windows 相同，保存后统一应用到笔记和格子。", null, false, composer2, 0, 6);
-            String strWritingEffectsSheet$lambda$7 = WritingEffectsSheet$lambda$7(mutableState);
-            if (strWritingEffectsSheet$lambda$7 == null) {
+            String WritingEffectsSheet$lambda$7 = WritingEffectsSheet$lambda$7(mutableState);
+            if (WritingEffectsSheet$lambda$7 == null) {
                 composer2.startReplaceGroup(1657706294);
             } else {
                 composer2.startReplaceGroup(1657706295);
                 ComposerKt.sourceInformation(composer2, "*38@2753L20");
-                LocalizedUiKt.m8673UiTextIbK3jfQ(strWritingEffectsSheet$lambda$7, null, CloudColors.INSTANCE.m8565getRed0d7_KjU(), 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, false, composer, KyberEngine.KyberPolyBytes, 0, 262138);
+                LocalizedUiKt.m8673UiTextIbK3jfQ(WritingEffectsSheet$lambda$7, null, CloudColors.INSTANCE.m8565getRed0d7_KjU(), 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, null, false, composer, KyberEngine.KyberPolyBytes, 0, 262138);
                 composer2 = composer;
             }
             composer2.endReplaceGroup();
@@ -414,19 +400,19 @@ public final class WritingEffectsSheetKt {
                 final String str2 = (String) pair.component2();
                 String str3 = (String) MapsKt.getValue(WritingEffectsSheet$lambda$4(mutableState2), str);
                 ComposerKt.sourceInformationMarkerStart(composer2, 806578670, "CC(remember):WritingEffectsSheet.kt#9igjgp");
-                boolean zChanged = composer2.changed(mutableState2) | composer2.changed(str);
-                Object objRememberedValue = composer2.rememberedValue();
-                if (zChanged || objRememberedValue == Composer.INSTANCE.getEmpty()) {
-                    objRememberedValue = new Function1() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda1
+                boolean changed = composer2.changed(mutableState2) | composer2.changed(str);
+                Object rememberedValue = composer2.rememberedValue();
+                if (changed || rememberedValue == Composer.INSTANCE.getEmpty()) {
+                    rememberedValue = new Function1() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda1
                         @Override // kotlin.jvm.functions.Function1
                         public final Object invoke(Object obj) {
-                            return WritingEffectsSheetKt.WritingEffectsSheet$lambda$30$lambda$29$lambda$27$lambda$26(mutableState2, str, (String) obj);
+                            return WritingEffectsSheetKt.WritingEffectsSheet$lambda$30$lambda$29$lambda$27$lambda$26(MutableState.this, str, (String) obj);
                         }
                     };
-                    composer2.updateRememberedValue(objRememberedValue);
+                    composer2.updateRememberedValue(rememberedValue);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer2);
-                OutlinedTextFieldKt.OutlinedTextField(str3, (Function1<? super String, Unit>) objRememberedValue, TestTagKt.testTag(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), "effect_" + str), false, false, (TextStyle) null, (Function2<? super Composer, ? super Integer, Unit>) ComposableLambdaKt.rememberComposableLambda(-1416075342, true, new Function2() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda2
+                OutlinedTextFieldKt.OutlinedTextField(str3, (Function1<? super String, Unit>) rememberedValue, TestTagKt.testTag(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), "effect_" + str), false, false, (TextStyle) null, (Function2<? super Composer, ? super Integer, Unit>) ComposableLambdaKt.rememberComposableLambda(-1416075342, true, new Function2() { // from class: com.example.xie.workbench.writing.WritingEffectsSheetKt$$ExternalSyntheticLambda2
                     @Override // kotlin.jvm.functions.Function2
                     public final Object invoke(Object obj, Object obj2) {
                         return WritingEffectsSheetKt.WritingEffectsSheet$lambda$30$lambda$29$lambda$28(str2, (Composer) obj, ((Integer) obj2).intValue());
@@ -447,9 +433,9 @@ public final class WritingEffectsSheetKt {
 
     static final Unit WritingEffectsSheet$lambda$30$lambda$29$lambda$27$lambda$26(MutableState mutableState, String str, String value) {
         Intrinsics.checkNotNullParameter(value, "value");
-        HashMap map = new HashMap(WritingEffectsSheet$lambda$4(mutableState));
-        map.put(str, value);
-        mutableState.setValue(map);
+        HashMap hashMap = new HashMap(WritingEffectsSheet$lambda$4(mutableState));
+        hashMap.put(str, value);
+        mutableState.setValue(hashMap);
         return Unit.INSTANCE;
     }
 

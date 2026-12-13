@@ -23,9 +23,9 @@ import kotlin.Result;
 import kotlin.ResultKt;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: TablePdfImport.kt */
-/* JADX INFO: loaded from: classes3.dex */
+/* compiled from: TablePdfImport.kt */
 @Metadata(m443d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0014R\u0017\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u000f"}, m444d2 = {"Lcom/example/xie/workbench/table/PdfCharacters;", "Lcom/tom_roush/pdfbox/text/PDFTextStripper;", "page", "", "<init>", "(I)V", "characters", "", "Lcom/example/xie/workbench/table/PdfCharacter;", "getCharacters", "()Ljava/util/List;", "processTextPosition", "", "p", "Lcom/tom_roush/pdfbox/text/TextPosition;", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes3.dex */
 final class PdfCharacters extends PDFTextStripper {
     private final List<PdfCharacter> characters = new ArrayList();
 
@@ -53,29 +53,29 @@ final class PdfCharacters extends PDFTextStripper {
 
     @Override // com.tom_roush.pdfbox.text.PDFTextStripper, com.tom_roush.pdfbox.text.LegacyPDFStreamEngine
     protected void processTextPosition(TextPosition p) {
-        Object objM8696constructorimpl;
+        Object m8696constructorimpl;
         Intrinsics.checkNotNullParameter(p, "p");
         RenderingMode renderingMode = getGraphicsState().getTextState().getRenderingMode();
         PDColor nonStrokingColor = (!renderingMode.isStroke() || renderingMode.isFill()) ? getGraphicsState().getNonStrokingColor() : getGraphicsState().getStrokingColor();
         try {
             Result.Companion companion = Result.INSTANCE;
             PdfCharacters pdfCharacters = this;
-            objM8696constructorimpl = Result.m8696constructorimpl(Integer.valueOf(nonStrokingColor.toRGB()));
+            m8696constructorimpl = Result.m8696constructorimpl(Integer.valueOf(nonStrokingColor.toRGB()));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+            m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m8702isFailureimpl(objM8696constructorimpl)) {
-            objM8696constructorimpl = 0;
+        if (Result.m8702isFailureimpl(m8696constructorimpl)) {
+            m8696constructorimpl = 0;
         }
-        int iIntValue = ((Number) objM8696constructorimpl).intValue();
+        int intValue = ((Number) m8696constructorimpl).intValue();
         String unicode = p.getUnicode();
         Intrinsics.checkNotNullExpressionValue(unicode, "getUnicode(...)");
         if (unicode.length() > 0) {
             List<PdfCharacter> list = this.characters;
             String unicode2 = p.getUnicode();
             Intrinsics.checkNotNullExpressionValue(unicode2, "getUnicode(...)");
-            list.add(new PdfCharacter(unicode2, p.getX() * 0.35277778f, p.getY() * 0.35277778f, p.getWidth() * 0.35277778f, p.getHeight() * 0.35277778f, iIntValue, p.getXDirAdj() * 0.35277778f, p.getYDirAdj() * 0.35277778f, p.getWidthDirAdj() * 0.35277778f));
+            list.add(new PdfCharacter(unicode2, p.getX() * 0.35277778f, p.getY() * 0.35277778f, p.getWidth() * 0.35277778f, p.getHeight() * 0.35277778f, intValue, p.getXDirAdj() * 0.35277778f, p.getYDirAdj() * 0.35277778f, p.getWidthDirAdj() * 0.35277778f));
         }
         super.processTextPosition(p);
     }

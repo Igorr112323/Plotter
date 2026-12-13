@@ -2,6 +2,7 @@ package com.example.xie.workbench;
 
 import androidx.compose.p000ui.platform.AccessibilityManager;
 import androidx.compose.runtime.MutableState;
+import com.example.xie.workbench.SaveFeedbackState;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -13,10 +14,10 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.DelayKt;
 
-/* JADX INFO: compiled from: SaveFeedback.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: SaveFeedback.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.SaveFeedbackKt$SaveActionArea$1$1", m455f = "SaveFeedback.kt", m456i = {0}, m457l = {51}, m458m = "invokeSuspend", m459n = {"duration"}, m460s = {"J$0"})
+/* loaded from: classes2.dex */
 final class SaveFeedbackKt$SaveActionArea$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ AccessibilityManager $accessibility;
     final /* synthetic */ SaveFeedbackState.Notice $notice;
@@ -56,10 +57,10 @@ final class SaveFeedbackKt$SaveActionArea$1$1 extends SuspendLambda implements F
                 this.$shown$delegate.setValue(notice);
                 long j = this.$notice.getSaved() ? 1800L : 2600L;
                 AccessibilityManager accessibilityManager = this.$accessibility;
-                long jCalculateRecommendedTimeoutMillis$default = accessibilityManager != null ? AccessibilityManager.calculateRecommendedTimeoutMillis$default(accessibilityManager, j, false, true, false, 10, null) : j;
+                long calculateRecommendedTimeoutMillis$default = accessibilityManager != null ? AccessibilityManager.calculateRecommendedTimeoutMillis$default(accessibilityManager, j, false, true, false, 10, null) : j;
                 this.J$0 = j;
                 this.label = 1;
-                if (DelayKt.delay(jCalculateRecommendedTimeoutMillis$default, this) == coroutine_suspended) {
+                if (DelayKt.delay(calculateRecommendedTimeoutMillis$default, this) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             }

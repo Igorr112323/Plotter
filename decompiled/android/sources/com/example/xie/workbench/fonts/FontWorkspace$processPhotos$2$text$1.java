@@ -13,10 +13,10 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: compiled from: FontWorkspace.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontWorkspace.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.FontWorkspace$processPhotos$2$text$1", m455f = "FontWorkspace.kt", m456i = {}, m457l = {210}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class FontWorkspace$processPhotos$2$text$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super String>, Object> {
     final /* synthetic */ List<PhotoSource> $sources;
     int label;
@@ -46,6 +46,7 @@ final class FontWorkspace$processPhotos$2$text$1 extends SuspendLambda implement
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
+        Context context;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i != 0) {
@@ -56,16 +57,16 @@ final class FontWorkspace$processPhotos$2$text$1 extends SuspendLambda implement
             return obj;
         }
         ResultKt.throwOnFailure(obj);
-        Context context = this.this$0.context;
+        context = this.this$0.context;
         final List<PhotoSource> list = this.$sources;
         final FontWorkspace fontWorkspace = this.this$0;
         this.label = 1;
-        Object objRecognizePhotos = PhotoImagesKt.recognizePhotos(context, list, new Function1() { // from class: com.example.xie.workbench.fonts.FontWorkspace$processPhotos$2$text$1$$ExternalSyntheticLambda0
+        Object recognizePhotos = PhotoImagesKt.recognizePhotos(context, list, new Function1() { // from class: com.example.xie.workbench.fonts.FontWorkspace$processPhotos$2$text$1$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj2) {
-                return FontWorkspace$processPhotos$2$text$1.invokeSuspend$lambda$0(fontWorkspace, list, ((Integer) obj2).intValue());
+                return FontWorkspace$processPhotos$2$text$1.invokeSuspend$lambda$0(FontWorkspace.this, list, ((Integer) obj2).intValue());
             }
         }, this);
-        return objRecognizePhotos == coroutine_suspended ? coroutine_suspended : objRecognizePhotos;
+        return recognizePhotos == coroutine_suspended ? coroutine_suspended : recognizePhotos;
     }
 }

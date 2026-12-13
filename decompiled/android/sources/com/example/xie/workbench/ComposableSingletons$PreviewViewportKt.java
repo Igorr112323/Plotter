@@ -9,9 +9,9 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: PreviewViewport.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: PreviewViewport.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$PreviewViewportKt {
     public static final ComposableSingletons$PreviewViewportKt INSTANCE = new ComposableSingletons$PreviewViewportKt();
     private static Function3<BoxScope, Composer, Integer, Unit> lambda$1935904682 = ComposableLambdaKt.composableLambdaInstance(1935904682, false, new Function3() { // from class: com.example.xie.workbench.ComposableSingletons$PreviewViewportKt$$ExternalSyntheticLambda0

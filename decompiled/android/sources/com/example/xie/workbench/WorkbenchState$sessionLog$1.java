@@ -5,9 +5,9 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 
-/* JADX INFO: compiled from: WorkbenchState.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: WorkbenchState.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 final /* synthetic */ class WorkbenchState$sessionLog$1 extends FunctionReferenceImpl implements Function0<Long> {
     public static final WorkbenchState$sessionLog$1 INSTANCE = new WorkbenchState$sessionLog$1();
 

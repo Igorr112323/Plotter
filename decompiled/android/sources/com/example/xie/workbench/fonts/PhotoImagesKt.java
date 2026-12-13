@@ -25,9 +25,9 @@ import kotlin.ranges.RangesKt;
 import kotlinx.coroutines.JobKt;
 import org.opencv.videoio.Videoio;
 
-/* JADX INFO: compiled from: PhotoImages.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: PhotoImages.kt */
 @Metadata(m443d1 = {"\u00002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\u001a\"\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0000\u001a8\u0010\b\u001a\u00020\t2\u0006\u0010\u0002\u001a\u00020\u00032\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00050\u000b2\u0012\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u000e0\rH\u0080@¢\u0006\u0002\u0010\u000f¨\u0006\u0010"}, m444d2 = {"loadPhoto", "Landroid/graphics/Bitmap;", "context", "Landroid/content/Context;", "source", "Lcom/example/xie/workbench/fonts/PhotoSource;", "maxSize", "", "recognizePhotos", "", "sources", "", NotificationCompat.CATEGORY_PROGRESS, "Lkotlin/Function1;", "", "(Landroid/content/Context;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "app"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class PhotoImagesKt {
     public static /* synthetic */ Bitmap loadPhoto$default(Context context, PhotoSource photoSource, int i, int i2, Object obj) {
         if ((i2 & 4) != 0) {
@@ -36,23 +36,23 @@ public final class PhotoImagesKt {
         return loadPhoto(context, photoSource, i);
     }
 
-    public static final Bitmap loadPhoto(Context context, PhotoSource source, final int i) throws Exception {
+    public static final Bitmap loadPhoto(Context context, PhotoSource source, final int i) {
         Bitmap bitmap;
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(source, "source");
-        Bitmap bitmapDecodeBitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.getContentResolver(), source.getUri()), new ImageDecoder.OnHeaderDecodedListener() { // from class: com.example.xie.workbench.fonts.PhotoImagesKt$$ExternalSyntheticLambda0
+        Bitmap decodeBitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.getContentResolver(), source.getUri()), new ImageDecoder.OnHeaderDecodedListener() { // from class: com.example.xie.workbench.fonts.PhotoImagesKt$$ExternalSyntheticLambda0
             @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
             public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source2) {
                 PhotoImagesKt.loadPhoto$lambda$0(i, imageDecoder, imageInfo, source2);
             }
         });
-        Intrinsics.checkNotNullExpressionValue(bitmapDecodeBitmap, "decodeBitmap(...)");
-        if (bitmapDecodeBitmap.getConfig() == Bitmap.Config.ARGB_8888) {
-            bitmap = bitmapDecodeBitmap;
+        Intrinsics.checkNotNullExpressionValue(decodeBitmap, "decodeBitmap(...)");
+        if (decodeBitmap.getConfig() == Bitmap.Config.ARGB_8888) {
+            bitmap = decodeBitmap;
         } else {
-            Bitmap bitmapCopy = bitmapDecodeBitmap.copy(Bitmap.Config.ARGB_8888, false);
-            bitmapDecodeBitmap.recycle();
-            bitmap = bitmapCopy;
+            Bitmap copy = decodeBitmap.copy(Bitmap.Config.ARGB_8888, false);
+            decodeBitmap.recycle();
+            bitmap = copy;
         }
         if (source.getRotation() % 360 == 0) {
             Intrinsics.checkNotNull(bitmap);
@@ -64,12 +64,12 @@ public final class PhotoImagesKt {
             Matrix matrix = new Matrix();
             matrix.postRotate(source.getRotation());
             Unit unit = Unit.INSTANCE;
-            Bitmap bitmapCreateBitmap = Bitmap.createBitmap(bitmap, 0, 0, width, height, matrix, true);
-            if (bitmapCreateBitmap != bitmap) {
+            Bitmap createBitmap = Bitmap.createBitmap(bitmap, 0, 0, width, height, matrix, true);
+            if (createBitmap != bitmap) {
                 bitmap.recycle();
             }
-            Intrinsics.checkNotNull(bitmapCreateBitmap);
-            return bitmapCreateBitmap;
+            Intrinsics.checkNotNull(createBitmap);
+            return createBitmap;
         } catch (Exception e) {
             bitmap.recycle();
             throw e;
@@ -81,8 +81,8 @@ public final class PhotoImagesKt {
         Intrinsics.checkNotNullParameter(info, "info");
         Intrinsics.checkNotNullParameter(source, "<unused var>");
         decoder.setAllocator(1);
-        float fCoerceAtMost = RangesKt.coerceAtMost(i / Math.max(info.getSize().getWidth(), info.getSize().getHeight()), 1.0f);
-        decoder.setTargetSize(Math.max(1, MathKt.roundToInt(info.getSize().getWidth() * fCoerceAtMost)), Math.max(1, MathKt.roundToInt(info.getSize().getHeight() * fCoerceAtMost)));
+        float coerceAtMost = RangesKt.coerceAtMost(i / Math.max(info.getSize().getWidth(), info.getSize().getHeight()), 1.0f);
+        decoder.setTargetSize(Math.max(1, MathKt.roundToInt(info.getSize().getWidth() * coerceAtMost)), Math.max(1, MathKt.roundToInt(info.getSize().getHeight() * coerceAtMost)));
     }
 
     public static final Object recognizePhotos(Context context, List<PhotoSource> list, Function1<? super Integer, Unit> function1, Continuation<? super String> continuation) {
@@ -99,24 +99,22 @@ public final class PhotoImagesKt {
                 }
                 JobKt.ensureActive(continuation.get$context());
                 function1.invoke(Boxing.boxInt(i2));
-                Bitmap bitmapLoadPhoto$default = loadPhoto$default(context, (PhotoSource) obj, 0, 4, null);
+                Bitmap loadPhoto$default = loadPhoto$default(context, (PhotoSource) obj, 0, 4, null);
                 try {
-                    String text = ((Text) Tasks.await(client.process(InputImage.fromBitmap(bitmapLoadPhoto$default, 0)))).getText();
-                    bitmapLoadPhoto$default.recycle();
+                    String text = ((Text) Tasks.await(client.process(InputImage.fromBitmap(loadPhoto$default, 0)))).getText();
+                    loadPhoto$default.recycle();
                     arrayList.add(text);
                     i = i2;
                 } catch (Throwable th) {
-                    bitmapLoadPhoto$default.recycle();
+                    loadPhoto$default.recycle();
                     throw th;
                 }
             }
-            String strJoinToString$default = CollectionsKt.joinToString$default(arrayList, "\n", null, null, 0, null, null, 62, null);
+            String joinToString$default = CollectionsKt.joinToString$default(arrayList, "\n", null, null, 0, null, null, 62, null);
             JobKt.ensureActive(continuation.get$context());
+            return joinToString$default;
+        } finally {
             client.close();
-            return strJoinToString$default;
-        } catch (Throwable th2) {
-            client.close();
-            throw th2;
         }
     }
 }

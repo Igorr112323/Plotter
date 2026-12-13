@@ -12,9 +12,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: AiGenerationResults.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: AiGenerationResults.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$AiGenerationResultsKt {
     public static final ComposableSingletons$AiGenerationResultsKt INSTANCE = new ComposableSingletons$AiGenerationResultsKt();
     private static Function3<RowScope, Composer, Integer, Unit> lambda$1494478253 = ComposableLambdaKt.composableLambdaInstance(1494478253, false, new Function3() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$AiGenerationResultsKt$$ExternalSyntheticLambda0
@@ -24,7 +24,7 @@ public final class ComposableSingletons$AiGenerationResultsKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-512080347, reason: not valid java name */
+    /* renamed from: lambda$-512080347, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2084lambda$512080347 = ComposableLambdaKt.composableLambdaInstance(-512080347, false, new Function3() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$AiGenerationResultsKt$$ExternalSyntheticLambda1
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -56,7 +56,7 @@ public final class ComposableSingletons$AiGenerationResultsKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1431194471, reason: not valid java name */
+    /* renamed from: lambda$-1431194471, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2083lambda$1431194471 = ComposableLambdaKt.composableLambdaInstance(-1431194471, false, new Function2() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$AiGenerationResultsKt$$ExternalSyntheticLambda6
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -64,12 +64,12 @@ public final class ComposableSingletons$AiGenerationResultsKt {
         }
     });
 
-    /* JADX INFO: renamed from: getLambda$-1431194471$app, reason: not valid java name */
+    /* renamed from: getLambda$-1431194471$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8635getLambda$1431194471$app() {
         return f2083lambda$1431194471;
     }
 
-    /* JADX INFO: renamed from: getLambda$-512080347$app, reason: not valid java name */
+    /* renamed from: getLambda$-512080347$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8636getLambda$512080347$app() {
         return f2084lambda$512080347;
     }

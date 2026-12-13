@@ -5,9 +5,9 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 
-/* JADX INFO: compiled from: FontPurchaseDialog.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontPurchaseDialog.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 final /* synthetic */ class FontPurchaseDialogKt$FontPurchaseDialog$2$1 extends FunctionReferenceImpl implements Function0<Unit> {
     FontPurchaseDialogKt$FontPurchaseDialog$2$1(Object obj) {
         super(0, obj, FontWorkspace.class, "closeFontPurchase", "closeFontPurchase()V", 0);
@@ -19,7 +19,7 @@ final /* synthetic */ class FontPurchaseDialogKt$FontPurchaseDialog$2$1 extends 
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* renamed from: invoke, reason: avoid collision after fix types in other method */
     public final void invoke2() {
         ((FontWorkspace) this.receiver).closeFontPurchase();
     }

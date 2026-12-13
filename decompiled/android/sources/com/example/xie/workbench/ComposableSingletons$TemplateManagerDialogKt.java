@@ -13,9 +13,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: TemplateManagerDialog.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: TemplateManagerDialog.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$TemplateManagerDialogKt {
     public static final ComposableSingletons$TemplateManagerDialogKt INSTANCE = new ComposableSingletons$TemplateManagerDialogKt();
     private static Function2<Composer, Integer, Unit> lambda$1152188799 = ComposableLambdaKt.composableLambdaInstance(1152188799, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$TemplateManagerDialogKt$$ExternalSyntheticLambda0
@@ -25,7 +25,7 @@ public final class ComposableSingletons$TemplateManagerDialogKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1472333501, reason: not valid java name */
+    /* renamed from: lambda$-1472333501, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2067lambda$1472333501 = ComposableLambdaKt.composableLambdaInstance(-1472333501, false, new Function3() { // from class: com.example.xie.workbench.ComposableSingletons$TemplateManagerDialogKt$$ExternalSyntheticLambda1
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -33,7 +33,7 @@ public final class ComposableSingletons$TemplateManagerDialogKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-248160956, reason: not valid java name */
+    /* renamed from: lambda$-248160956, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2068lambda$248160956 = ComposableLambdaKt.composableLambdaInstance(-248160956, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$TemplateManagerDialogKt$$ExternalSyntheticLambda2
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -41,7 +41,7 @@ public final class ComposableSingletons$TemplateManagerDialogKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1288452795, reason: not valid java name */
+    /* renamed from: lambda$-1288452795, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2066lambda$1288452795 = ComposableLambdaKt.composableLambdaInstance(-1288452795, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$TemplateManagerDialogKt$$ExternalSyntheticLambda3
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -49,17 +49,17 @@ public final class ComposableSingletons$TemplateManagerDialogKt {
         }
     });
 
-    /* JADX INFO: renamed from: getLambda$-1288452795$app, reason: not valid java name */
+    /* renamed from: getLambda$-1288452795$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8601getLambda$1288452795$app() {
         return f2066lambda$1288452795;
     }
 
-    /* JADX INFO: renamed from: getLambda$-1472333501$app, reason: not valid java name */
+    /* renamed from: getLambda$-1472333501$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8602getLambda$1472333501$app() {
         return f2067lambda$1472333501;
     }
 
-    /* JADX INFO: renamed from: getLambda$-248160956$app, reason: not valid java name */
+    /* renamed from: getLambda$-248160956$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8603getLambda$248160956$app() {
         return f2068lambda$248160956;
     }

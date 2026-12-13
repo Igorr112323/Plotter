@@ -6,7 +6,6 @@ import com.example.xie.workbench.CreationMode;
 import com.example.xie.workbench.EditorDraft;
 import com.example.xie.workbench.WorkbenchState;
 import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
@@ -27,10 +26,10 @@ import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
 import org.opencv.imgproc.Imgproc;
 
-/* JADX INFO: compiled from: LessonSheets.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: LessonSheets.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.lesson.LessonSheetsKt$LessonAddSheet$addPages$1", m455f = "LessonSheets.kt", m456i = {0}, m457l = {Imgproc.COLOR_YUV2RGBA_NV12}, m458m = "invokeSuspend", m459n = {"$this$launch"}, m460s = {"L$0"})
+/* loaded from: classes2.dex */
 final class LessonSheetsKt$LessonAddSheet$addPages$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ boolean $append;
     final /* synthetic */ MutableState<String> $captureName$delegate;
@@ -93,8 +92,7 @@ final class LessonSheetsKt$LessonAddSheet$addPages$1 extends SuspendLambda imple
     public final Object invokeSuspend(Object obj) {
         MutableState<Job> mutableState;
         Job job;
-        String str;
-        Object objWithContext;
+        Object withContext;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -102,17 +100,11 @@ final class LessonSheetsKt$LessonAddSheet$addPages$1 extends SuspendLambda imple
             try {
                 if (i == 0) {
                     ResultKt.throwOnFailure(obj);
-                    MutableState<String> mutableState2 = this.$status$delegate;
-                    if (this.$crop != null) {
-                        str = "导入扫描…";
-                    } else {
-                        str = this.$recognize ? "识别表格并裁剪…" : "导入中…";
-                    }
-                    mutableState2.setValue(str);
+                    this.$status$delegate.setValue(this.$crop != null ? "导入扫描…" : this.$recognize ? "识别表格并裁剪…" : "导入中…");
                     this.L$0 = coroutineScope;
                     this.label = 1;
-                    objWithContext = BuildersKt.withContext(Dispatchers.getIO(), new LessonSheetsKt$LessonAddSheet$addPages$1$pages$1(this.$crop, this.$context, this.$source, this.$requestWidth, this.$requestHeight, this.$requestRotation, this.$recognize, this.$requestFirst, this.$requestLast, this.$scope, this.$status$delegate, null), this);
-                    if (objWithContext == coroutine_suspended) {
+                    withContext = BuildersKt.withContext(Dispatchers.getIO(), new LessonSheetsKt$LessonAddSheet$addPages$1$pages$1(this.$crop, this.$context, this.$source, this.$requestWidth, this.$requestHeight, this.$requestRotation, this.$recognize, this.$requestFirst, this.$requestLast, this.$scope, this.$status$delegate, null), this);
+                    if (withContext == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                 } else {
@@ -120,9 +112,9 @@ final class LessonSheetsKt$LessonAddSheet$addPages$1 extends SuspendLambda imple
                         throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                     }
                     ResultKt.throwOnFailure(obj);
-                    objWithContext = obj;
+                    withContext = obj;
                 }
-                final List list = (List) objWithContext;
+                final List list = (List) withContext;
                 CoroutineScopeKt.ensureActive(coroutineScope);
                 WorkbenchState workbenchState = this.$state;
                 CreationMode creationMode = CreationMode.LESSON;
@@ -142,12 +134,12 @@ final class LessonSheetsKt$LessonAddSheet$addPages$1 extends SuspendLambda imple
                 this.$status$delegate.setValue("已取消");
                 throw e;
             } catch (Exception e2) {
-                MutableState<String> mutableState3 = this.$status$delegate;
+                MutableState<String> mutableState2 = this.$status$delegate;
                 String message = e2.getMessage();
                 if (message == null) {
                     message = "导入失败，请重新选择";
                 }
-                mutableState3.setValue(message);
+                mutableState2.setValue(message);
                 mutableState = this.$job$delegate;
                 job = null;
             }
@@ -170,12 +162,11 @@ final class LessonSheetsKt$LessonAddSheet$addPages$1 extends SuspendLambda imple
             lessonDocument = new LessonDocument(list2, null, null, null, null, 30, null);
         }
         if (lessonDocument.getPages().size() <= 100) {
-            Iterator<T> it = lessonDocument.getPages().iterator();
-            long length = 0;
-            while (it.hasNext()) {
-                length += (long) ((LessonPage) it.next()).getBackground().length();
+            long j = 0;
+            while (lessonDocument.getPages().iterator().hasNext()) {
+                j += ((LessonPage) r9.next()).getBackground().length();
             }
-            if (length <= 20971520) {
+            if (j <= 20971520) {
                 return LessonDocumentKt.lessonTarget(editorDraft, lessonDocument, lessonDocument.getPages().size() - list2.size(), null);
             }
         }

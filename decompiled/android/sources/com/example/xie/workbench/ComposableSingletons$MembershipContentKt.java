@@ -8,13 +8,13 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 
-/* JADX INFO: compiled from: MembershipContent.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: MembershipContent.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$MembershipContentKt {
     public static final ComposableSingletons$MembershipContentKt INSTANCE = new ComposableSingletons$MembershipContentKt();
 
-    /* JADX INFO: renamed from: lambda$-2056516242, reason: not valid java name */
+    /* renamed from: lambda$-2056516242, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2062lambda$2056516242 = ComposableLambdaKt.composableLambdaInstance(-2056516242, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$MembershipContentKt$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -22,7 +22,7 @@ public final class ComposableSingletons$MembershipContentKt {
         }
     });
 
-    /* JADX INFO: renamed from: getLambda$-2056516242$app, reason: not valid java name */
+    /* renamed from: getLambda$-2056516242$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8597getLambda$2056516242$app() {
         return f2062lambda$2056516242;
     }

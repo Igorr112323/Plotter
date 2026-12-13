@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
-import java.io.IOException;
 import java.io.InputStream;
 import kotlin.Metadata;
 import kotlin.ResultKt;
@@ -17,10 +16,10 @@ import kotlin.jvm.functions.Function2;
 import kotlin.p010io.CloseableKt;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: compiled from: FontManagerScreen.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontManagerScreen.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "Landroid/graphics/Bitmap;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1$1$1", m455f = "FontManagerScreen.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Bitmap>, Object> {
     final /* synthetic */ Context $context;
     final /* synthetic */ Uri $uri;
@@ -44,7 +43,7 @@ final class FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1$1$1 extends
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-    public final Object invokeSuspend(Object obj) throws IOException {
+    public final Object invokeSuspend(Object obj) {
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -53,41 +52,33 @@ final class FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1$1$1 extends
         BitmapFactory.Options options = new BitmapFactory.Options();
         int i = 1;
         options.inJustDecodeBounds = true;
-        InputStream inputStreamOpenInputStream = this.$context.getContentResolver().openInputStream(this.$uri);
+        InputStream openInputStream = this.$context.getContentResolver().openInputStream(this.$uri);
         try {
-            BitmapFactory.decodeStream(inputStreamOpenInputStream, null, options);
-            CloseableKt.closeFinally(inputStreamOpenInputStream, null);
+            BitmapFactory.decodeStream(openInputStream, null, options);
+            CloseableKt.closeFinally(openInputStream, null);
             if (options.outWidth <= 0 || options.outHeight <= 0) {
                 throw new IllegalArgumentException("无法读取背景图片".toString());
             }
             while (Math.max(options.outWidth, options.outHeight) / i > 1600) {
                 i *= 2;
             }
-            InputStream inputStreamOpenInputStream2 = this.$context.getContentResolver().openInputStream(this.$uri);
+            openInputStream = this.$context.getContentResolver().openInputStream(this.$uri);
             try {
                 BitmapFactory.Options options2 = new BitmapFactory.Options();
                 options2.inSampleSize = i;
                 Unit unit = Unit.INSTANCE;
-                Bitmap bitmapDecodeStream = BitmapFactory.decodeStream(inputStreamOpenInputStream2, null, options2);
-                CloseableKt.closeFinally(inputStreamOpenInputStream2, null);
-                if (bitmapDecodeStream != null) {
-                    return bitmapDecodeStream;
+                Bitmap decodeStream = BitmapFactory.decodeStream(openInputStream, null, options2);
+                CloseableKt.closeFinally(openInputStream, null);
+                if (decodeStream != null) {
+                    return decodeStream;
                 }
                 throw new IllegalStateException("背景图片打开失败".toString());
-            } catch (Throwable th) {
-                try {
-                    throw th;
-                } catch (Throwable th2) {
-                    CloseableKt.closeFinally(inputStreamOpenInputStream2, th);
-                    throw th2;
-                }
+            } finally {
             }
-        } catch (Throwable th3) {
+        } finally {
             try {
-                throw th3;
-            } catch (Throwable th4) {
-                CloseableKt.closeFinally(inputStreamOpenInputStream, th3);
-                throw th4;
+                throw th;
+            } finally {
             }
         }
     }

@@ -7,7 +7,7 @@ import androidx.compose.p000ui.Modifier;
 import androidx.compose.p000ui.geometry.Offset;
 import androidx.compose.p000ui.graphics.Color;
 import androidx.compose.p000ui.graphics.drawscope.DrawScope;
-import androidx.compose.p000ui.unit.C1364Dp;
+import androidx.compose.p000ui.unit.C0747Dp;
 import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
@@ -19,9 +19,9 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
 import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: compiled from: StrokeDeformationSheet.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: StrokeDeformationSheet.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$StrokeDeformationSheetKt {
     public static final ComposableSingletons$StrokeDeformationSheetKt INSTANCE = new ComposableSingletons$StrokeDeformationSheetKt();
     private static Function3<SliderState, Composer, Integer, Unit> lambda$788173824 = ComposableLambdaKt.composableLambdaInstance(788173824, false, new Function3() { // from class: com.example.xie.workbench.writing.ComposableSingletons$StrokeDeformationSheetKt$$ExternalSyntheticLambda0
@@ -53,30 +53,30 @@ public final class ComposableSingletons$StrokeDeformationSheetKt {
             int i3 = i2;
             SliderDefaults sliderDefaults = SliderDefaults.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, 1520803630, "CC(remember):StrokeDeformationSheet.kt#9igjgp");
-            C2199x76658ff3 c2199x76658ff3RememberedValue = composer.rememberedValue();
-            if (c2199x76658ff3RememberedValue == Composer.INSTANCE.getEmpty()) {
-                c2199x76658ff3RememberedValue = new Function3<DrawScope, Offset, Color, Unit>() { // from class: com.example.xie.workbench.writing.ComposableSingletons$StrokeDeformationSheetKt$lambda$788173824$1$1$1
+            C1430x76658ff3 rememberedValue = composer.rememberedValue();
+            if (rememberedValue == Composer.INSTANCE.getEmpty()) {
+                rememberedValue = new Function3<DrawScope, Offset, Color, Unit>() { // from class: com.example.xie.workbench.writing.ComposableSingletons$StrokeDeformationSheetKt$lambda$788173824$1$1$1
                     @Override // kotlin.jvm.functions.Function3
                     public /* bridge */ /* synthetic */ Unit invoke(DrawScope drawScope, Offset offset, Color color) {
                         m8680invokewPWG1Vc(drawScope, offset.m5131unboximpl(), color.m5376unboximpl());
                         return Unit.INSTANCE;
                     }
 
-                    /* JADX INFO: renamed from: invoke-wPWG1Vc, reason: not valid java name */
+                    /* renamed from: invoke-wPWG1Vc, reason: not valid java name */
                     public final void m8680invokewPWG1Vc(DrawScope Track, long j, long j2) {
                         Intrinsics.checkNotNullParameter(Track, "$this$Track");
-                        float fIntBitsToFloat = Float.intBitsToFloat((int) (Track.mo5940getSizeNHjbRc() & BodyPartID.bodyIdMax)) / 2.0f;
-                        float fIntBitsToFloat2 = Float.intBitsToFloat((int) (Track.mo5940getSizeNHjbRc() >> 32)) - (2.0f * fIntBitsToFloat);
-                        if (fIntBitsToFloat2 <= 0.0f || MathKt.roundToInt(((Float.intBitsToFloat((int) (j >> 32)) - fIntBitsToFloat) / fIntBitsToFloat2) * 100.0f) % 10 != 0) {
+                        float intBitsToFloat = Float.intBitsToFloat((int) (Track.mo5940getSizeNHjbRc() & BodyPartID.bodyIdMax)) / 2.0f;
+                        float intBitsToFloat2 = Float.intBitsToFloat((int) (Track.mo5940getSizeNHjbRc() >> 32)) - (2.0f * intBitsToFloat);
+                        if (intBitsToFloat2 <= 0.0f || MathKt.roundToInt(((Float.intBitsToFloat((int) (j >> 32)) - intBitsToFloat) / intBitsToFloat2) * 100.0f) % 10 != 0) {
                             return;
                         }
-                        DrawScope.m5921drawCircleVaOC9Bg$default(Track, j2, Track.mo1034toPx0680j_4(C1364Dp.m8149constructorimpl(1.0f)), j, 0.0f, null, null, 0, 120, null);
+                        DrawScope.m5921drawCircleVaOC9Bg$default(Track, j2, Track.mo1034toPx0680j_4(C0747Dp.m8149constructorimpl(1.0f)), j, 0.0f, null, null, 0, 120, null);
                     }
                 };
-                composer.updateRememberedValue(c2199x76658ff3RememberedValue);
+                composer.updateRememberedValue(rememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            sliderDefaults.m3149Track4EFweAY(sliderState, (Modifier) null, false, (SliderColors) null, (Function2<? super DrawScope, ? super Offset, Unit>) null, (Function3<? super DrawScope, ? super Offset, ? super Color, Unit>) c2199x76658ff3RememberedValue, 0.0f, 0.0f, composer, 100859904 | SliderState.$stable | (i3 & 14), 222);
+            sliderDefaults.m3149Track4EFweAY(sliderState, (Modifier) null, false, (SliderColors) null, (Function2<? super DrawScope, ? super Offset, Unit>) null, (Function3<? super DrawScope, ? super Offset, ? super Color, Unit>) rememberedValue, 0.0f, 0.0f, composer, 100859904 | SliderState.$stable | (i3 & 14), 222);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }

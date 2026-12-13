@@ -30,7 +30,7 @@ import androidx.compose.p000ui.layout.MeasurePolicy;
 import androidx.compose.p000ui.layout.OnGloballyPositionedModifierKt;
 import androidx.compose.p000ui.node.ComposeUiNode;
 import androidx.compose.p000ui.platform.TestTagKt;
-import androidx.compose.p000ui.unit.C1364Dp;
+import androidx.compose.p000ui.unit.C0747Dp;
 import androidx.compose.runtime.Applier;
 import androidx.compose.runtime.ComposablesKt;
 import androidx.compose.runtime.Composer;
@@ -55,9 +55,9 @@ import kotlin.jvm.internal.Intrinsics;
 import org.bouncycastle.asn1.BERTags;
 import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: compiled from: NoteDemoSpotlight.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: NoteDemoSpotlight.kt */
 @Metadata(m443d1 = {"\u0000.\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a3\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u001c\u0010\t\u001a\u0018\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u00060\n¢\u0006\u0002\b\f¢\u0006\u0002\b\rH\u0001¢\u0006\u0002\u0010\u000e\"\u001c\u0010\u0000\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u0001X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0003\u0010\u0004¨\u0006\u000f"}, m444d2 = {"LocalNoteDemoFocus", "Landroidx/compose/runtime/ProvidableCompositionLocal;", "Lcom/example/xie/workbench/NoteDemoFocus;", "getLocalNoteDemoFocus", "()Landroidx/compose/runtime/ProvidableCompositionLocal;", "NoteDemoSpotlight", "", "enabled", "", "content", "Lkotlin/Function1;", "Landroidx/compose/foundation/layout/BoxScope;", "Landroidx/compose/runtime/Composable;", "Lkotlin/ExtensionFunctionType;", "(ZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)V", "app"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class NoteDemoSpotlightKt {
     private static final ProvidableCompositionLocal<NoteDemoFocus> LocalNoteDemoFocus = CompositionLocalKt.staticCompositionLocalOf(new Function0() { // from class: com.example.xie.workbench.NoteDemoSpotlightKt$$ExternalSyntheticLambda6
         @Override // kotlin.jvm.functions.Function0
@@ -82,56 +82,56 @@ public final class NoteDemoSpotlightKt {
     public static final void NoteDemoSpotlight(final boolean z, final Function3<? super BoxScope, ? super Composer, ? super Integer, Unit> content, Composer composer, final int i) {
         int i2;
         Intrinsics.checkNotNullParameter(content, "content");
-        Composer composerStartRestartGroup = composer.startRestartGroup(-1387520230);
-        ComposerKt.sourceInformation(composerStartRestartGroup, "C(NoteDemoSpotlight)N(enabled,content)39@1588L28,40@1636L23,41@1676L23,42@1720L81,43@1866L1190,43@1806L1250:NoteDemoSpotlight.kt#o00eoc");
+        Composer startRestartGroup = composer.startRestartGroup(-1387520230);
+        ComposerKt.sourceInformation(startRestartGroup, "C(NoteDemoSpotlight)N(enabled,content)39@1588L28,40@1636L23,41@1676L23,42@1720L81,43@1866L1190,43@1806L1250:NoteDemoSpotlight.kt#o00eoc");
         if ((i & 6) == 0) {
-            i2 = (composerStartRestartGroup.changed(z) ? 4 : 2) | i;
+            i2 = (startRestartGroup.changed(z) ? 4 : 2) | i;
         } else {
             i2 = i;
         }
         if ((i & 48) == 0) {
-            i2 |= composerStartRestartGroup.changedInstance(content) ? 32 : 16;
+            i2 |= startRestartGroup.changedInstance(content) ? 32 : 16;
         }
-        if (!composerStartRestartGroup.shouldExecute((i2 & 19) != 18, i2 & 1)) {
-            composerStartRestartGroup.skipToGroupEnd();
+        if (!startRestartGroup.shouldExecute((i2 & 19) != 18, i2 & 1)) {
+            startRestartGroup.skipToGroupEnd();
         } else {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-1387520230, i2, -1, "com.example.xie.workbench.NoteDemoSpotlight (NoteDemoSpotlight.kt:38)");
             }
-            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -1967075370, "CC(remember):NoteDemoSpotlight.kt#9igjgp");
-            Object objRememberedValue = composerStartRestartGroup.rememberedValue();
-            if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
-                objRememberedValue = new NoteDemoFocus();
-                composerStartRestartGroup.updateRememberedValue(objRememberedValue);
+            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1967075370, "CC(remember):NoteDemoSpotlight.kt#9igjgp");
+            Object rememberedValue = startRestartGroup.rememberedValue();
+            if (rememberedValue == Composer.INSTANCE.getEmpty()) {
+                rememberedValue = new NoteDemoFocus();
+                startRestartGroup.updateRememberedValue(rememberedValue);
             }
-            final NoteDemoFocus noteDemoFocus = (NoteDemoFocus) objRememberedValue;
-            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-            final GraphicsLayer graphicsLayerRememberGraphicsLayer = GraphicsLayerScopeKt.rememberGraphicsLayer(composerStartRestartGroup, 0);
-            final GraphicsLayer graphicsLayerRememberGraphicsLayer2 = GraphicsLayerScopeKt.rememberGraphicsLayer(composerStartRestartGroup, 0);
-            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -1967071093, "CC(remember):NoteDemoSpotlight.kt#9igjgp");
-            Object objRememberedValue2 = composerStartRestartGroup.rememberedValue();
-            if (objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
+            final NoteDemoFocus noteDemoFocus = (NoteDemoFocus) rememberedValue;
+            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
+            final GraphicsLayer rememberGraphicsLayer = GraphicsLayerScopeKt.rememberGraphicsLayer(startRestartGroup, 0);
+            final GraphicsLayer rememberGraphicsLayer2 = GraphicsLayerScopeKt.rememberGraphicsLayer(startRestartGroup, 0);
+            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1967071093, "CC(remember):NoteDemoSpotlight.kt#9igjgp");
+            Object rememberedValue2 = startRestartGroup.rememberedValue();
+            if (rememberedValue2 == Composer.INSTANCE.getEmpty()) {
                 ColorFilter.Companion companion = ColorFilter.INSTANCE;
-                float[] fArrM5423constructorimpl$default = ColorMatrix.m5423constructorimpl$default(null, 1, null);
-                ColorMatrix.m5437setToSaturationimpl(fArrM5423constructorimpl$default, 0.0f);
-                objRememberedValue2 = companion.m5408colorMatrixjHGOpc(fArrM5423constructorimpl$default);
-                composerStartRestartGroup.updateRememberedValue(objRememberedValue2);
+                float[] m5423constructorimpl$default = ColorMatrix.m5423constructorimpl$default(null, 1, null);
+                ColorMatrix.m5437setToSaturationimpl(m5423constructorimpl$default, 0.0f);
+                rememberedValue2 = companion.m5408colorMatrixjHGOpc(m5423constructorimpl$default);
+                startRestartGroup.updateRememberedValue(rememberedValue2);
             }
-            final ColorFilter colorFilter = (ColorFilter) objRememberedValue2;
-            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            final ColorFilter colorFilter = (ColorFilter) rememberedValue2;
+            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             CompositionLocalKt.CompositionLocalProvider(LocalNoteDemoFocus.provides(noteDemoFocus), ComposableLambdaKt.rememberComposableLambda(-1926978982, true, new Function2() { // from class: com.example.xie.workbench.NoteDemoSpotlightKt$$ExternalSyntheticLambda4
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return NoteDemoSpotlightKt.NoteDemoSpotlight$lambda$14(z, graphicsLayerRememberGraphicsLayer, graphicsLayerRememberGraphicsLayer2, content, noteDemoFocus, colorFilter, (Composer) obj, ((Integer) obj2).intValue());
+                    return NoteDemoSpotlightKt.NoteDemoSpotlight$lambda$14(z, rememberGraphicsLayer, rememberGraphicsLayer2, content, noteDemoFocus, colorFilter, (Composer) obj, ((Integer) obj2).intValue());
                 }
-            }, composerStartRestartGroup, 54), composerStartRestartGroup, ProvidedValue.$stable | 48);
+            }, startRestartGroup, 54), startRestartGroup, ProvidedValue.$stable | 48);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
         }
-        ScopeUpdateScope scopeUpdateScopeEndRestartGroup = composerStartRestartGroup.endRestartGroup();
-        if (scopeUpdateScopeEndRestartGroup != null) {
-            scopeUpdateScopeEndRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.NoteDemoSpotlightKt$$ExternalSyntheticLambda5
+        ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
+        if (endRestartGroup != null) {
+            endRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.NoteDemoSpotlightKt$$ExternalSyntheticLambda5
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
                     return NoteDemoSpotlightKt.NoteDemoSpotlight$lambda$15(z, content, i, (Composer) obj, ((Integer) obj2).intValue());
@@ -149,27 +149,27 @@ public final class NoteDemoSpotlightKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-1926978982, i, -1, "com.example.xie.workbench.NoteDemoSpotlight.<anonymous> (NoteDemoSpotlight.kt:44)");
             }
-            Modifier modifierTestTag = TestTagKt.testTag(SizeKt.fillMaxSize$default(Modifier.INSTANCE, 0.0f, 1, null), "note_demo_spotlight");
+            Modifier testTag = TestTagKt.testTag(SizeKt.fillMaxSize$default(Modifier.INSTANCE, 0.0f, 1, null), "note_demo_spotlight");
             ComposerKt.sourceInformationMarkerStart(composer, -695893824, "CC(remember):NoteDemoSpotlight.kt#9igjgp");
-            Object objRememberedValue = composer.rememberedValue();
-            if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
+            Object rememberedValue = composer.rememberedValue();
+            if (rememberedValue == Composer.INSTANCE.getEmpty()) {
                 noteDemoFocus2 = noteDemoFocus;
-                objRememberedValue = new Function1() { // from class: com.example.xie.workbench.NoteDemoSpotlightKt$$ExternalSyntheticLambda0
+                rememberedValue = new Function1() { // from class: com.example.xie.workbench.NoteDemoSpotlightKt$$ExternalSyntheticLambda0
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
-                        return NoteDemoSpotlightKt.NoteDemoSpotlight$lambda$14$lambda$5$lambda$4(noteDemoFocus2, (LayoutCoordinates) obj);
+                        return NoteDemoSpotlightKt.NoteDemoSpotlight$lambda$14$lambda$5$lambda$4(NoteDemoFocus.this, (LayoutCoordinates) obj);
                     }
                 };
-                composer.updateRememberedValue(objRememberedValue);
+                composer.updateRememberedValue(rememberedValue);
             } else {
                 noteDemoFocus2 = noteDemoFocus;
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            Modifier modifierOnGloballyPositioned = OnGloballyPositionedModifierKt.onGloballyPositioned(modifierTestTag, (Function1) objRememberedValue);
+            Modifier onGloballyPositioned = OnGloballyPositionedModifierKt.onGloballyPositioned(testTag, (Function1) rememberedValue);
             ComposerKt.sourceInformationMarkerStart(composer, -695890692, "CC(remember):NoteDemoSpotlight.kt#9igjgp");
-            boolean zChanged = composer.changed(z) | composer.changedInstance(graphicsLayer) | composer.changedInstance(graphicsLayer2);
-            Object objRememberedValue2 = composer.rememberedValue();
-            if (zChanged || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
+            boolean changed = composer.changed(z) | composer.changedInstance(graphicsLayer) | composer.changedInstance(graphicsLayer2);
+            Object rememberedValue2 = composer.rememberedValue();
+            if (changed || rememberedValue2 == Composer.INSTANCE.getEmpty()) {
                 Function1 function1 = new Function1() { // from class: com.example.xie.workbench.NoteDemoSpotlightKt$$ExternalSyntheticLambda1
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
@@ -177,16 +177,16 @@ public final class NoteDemoSpotlightKt {
                     }
                 };
                 composer.updateRememberedValue(function1);
-                objRememberedValue2 = function1;
+                rememberedValue2 = function1;
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            Modifier modifierDrawWithContent = DrawModifierKt.drawWithContent(modifierOnGloballyPositioned, (Function1) objRememberedValue2);
+            Modifier drawWithContent = DrawModifierKt.drawWithContent(onGloballyPositioned, (Function1) rememberedValue2);
             ComposerKt.sourceInformationMarkerStart(composer, 1042775818, "CC(Box)N(modifier,contentAlignment,propagateMinConstraints,content)71@3424L131:Box.kt#2w3rfo");
-            MeasurePolicy measurePolicyMaybeCachedBoxMeasurePolicy = BoxKt.maybeCachedBoxMeasurePolicy(Alignment.INSTANCE.getTopStart(), false);
+            MeasurePolicy maybeCachedBoxMeasurePolicy = BoxKt.maybeCachedBoxMeasurePolicy(Alignment.INSTANCE.getTopStart(), false);
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+            int hashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap = composer.getCurrentCompositionLocalMap();
-            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composer, modifierDrawWithContent);
+            Modifier materializeModifier = ComposedModifierKt.materializeModifier(composer, drawWithContent);
             Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -198,12 +198,12 @@ public final class NoteDemoSpotlightKt {
             } else {
                 composer.useNode();
             }
-            Composer composerM4636constructorimpl = Updater.m4636constructorimpl(composer);
-            Updater.m4644setimpl(composerM4636constructorimpl, measurePolicyMaybeCachedBoxMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(composerM4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(composerM4636constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(composerM4636constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer m4636constructorimpl = Updater.m4636constructorimpl(composer);
+            Updater.m4644setimpl(m4636constructorimpl, maybeCachedBoxMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(m4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(m4636constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(m4636constructorimpl, materializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 1833054614, "C72@3469L9:Box.kt#2w3rfo");
             function3.invoke(BoxScopeInstance.INSTANCE, composer, 6);
             ComposerKt.sourceInformationMarkerEnd(composer);
@@ -224,7 +224,7 @@ public final class NoteDemoSpotlightKt {
         return Unit.INSTANCE;
     }
 
-    static final Unit NoteDemoSpotlight$lambda$14$lambda$13$lambda$12(boolean z, final GraphicsLayer graphicsLayer, GraphicsLayer graphicsLayer2, ColorFilter colorFilter, NoteDemoFocus noteDemoFocus, final ContentDrawScope drawWithContent) throws Throwable {
+    static final Unit NoteDemoSpotlight$lambda$14$lambda$13$lambda$12(boolean z, final GraphicsLayer graphicsLayer, GraphicsLayer graphicsLayer2, ColorFilter colorFilter, NoteDemoFocus noteDemoFocus, final ContentDrawScope drawWithContent) {
         long j;
         Intrinsics.checkNotNullParameter(drawWithContent, "$this$drawWithContent");
         if (!z) {
@@ -235,31 +235,31 @@ public final class NoteDemoSpotlightKt {
         DrawScope.m5938recordJVtK1S4$default(contentDrawScope, graphicsLayer, 0L, new Function1() { // from class: com.example.xie.workbench.NoteDemoSpotlightKt$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return NoteDemoSpotlightKt.NoteDemoSpotlight$lambda$14$lambda$13$lambda$12$lambda$6(drawWithContent, (DrawScope) obj);
+                return NoteDemoSpotlightKt.NoteDemoSpotlight$lambda$14$lambda$13$lambda$12$lambda$6(ContentDrawScope.this, (DrawScope) obj);
             }
         }, 1, null);
         graphicsLayer2.setColorFilter(colorFilter);
         DrawScope.m5938recordJVtK1S4$default(contentDrawScope, graphicsLayer2, 0L, new Function1() { // from class: com.example.xie.workbench.NoteDemoSpotlightKt$$ExternalSyntheticLambda3
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return NoteDemoSpotlightKt.NoteDemoSpotlight$lambda$14$lambda$13$lambda$12$lambda$7(graphicsLayer, (DrawScope) obj);
+                return NoteDemoSpotlightKt.NoteDemoSpotlight$lambda$14$lambda$13$lambda$12$lambda$7(GraphicsLayer.this, (DrawScope) obj);
             }
         }, 1, null);
-        List<Rect> listRegions = noteDemoFocus.regions(drawWithContent.mo1034toPx0680j_4(C1364Dp.m8149constructorimpl(2.0f)));
+        List<Rect> regions = noteDemoFocus.regions(drawWithContent.mo1034toPx0680j_4(C0747Dp.m8149constructorimpl(2.0f)));
         Path Path = AndroidPath_androidKt.Path();
-        List<Rect> list = listRegions;
+        List<Rect> list = regions;
         for (Rect rect : list) {
-            float f = drawWithContent.mo1034toPx0680j_4(C1364Dp.m8149constructorimpl(8.0f));
-            Path.addRoundRect$default(Path, RoundRectKt.m5176RoundRectsniSvfs(rect, CornerRadius.m5075constructorimpl((((long) Float.floatToRawIntBits(f)) << 32) | (((long) Float.floatToRawIntBits(f)) & BodyPartID.bodyIdMax))), null, 2, null);
+            float f = drawWithContent.mo1034toPx0680j_4(C0747Dp.m8149constructorimpl(8.0f));
+            Path.addRoundRect$default(Path, RoundRectKt.m5176RoundRectsniSvfs(rect, CornerRadius.m5075constructorimpl((Float.floatToRawIntBits(f) << 32) | (Float.floatToRawIntBits(f) & BodyPartID.bodyIdMax))), null, 2, null);
         }
         GraphicsLayerKt.drawLayer(contentDrawScope, graphicsLayer);
-        int iM5354getDifferencertfAjoo = ClipOp.INSTANCE.m5354getDifferencertfAjoo();
+        int m5354getDifferencertfAjoo = ClipOp.INSTANCE.m5354getDifferencertfAjoo();
         DrawContext drawContext = contentDrawScope.getDrawContext();
-        long jMo5861getSizeNHjbRc = drawContext.mo5861getSizeNHjbRc();
+        long mo5861getSizeNHjbRc = drawContext.mo5861getSizeNHjbRc();
         drawContext.getCanvas().save();
         try {
-            drawContext.getTransform().mo5863clipPathmtrdDE(Path, iM5354getDifferencertfAjoo);
-            j = jMo5861getSizeNHjbRc;
+            drawContext.getTransform().mo5863clipPathmtrdDE(Path, m5354getDifferencertfAjoo);
+            j = mo5861getSizeNHjbRc;
             try {
                 DrawScope.m5934drawRectnJ9OG0$default(contentDrawScope, Color.INSTANCE.m5398getLightGray0d7_KjU(), 0L, 0L, 0.0f, null, null, 0, 126, null);
                 GraphicsLayerKt.drawLayer(contentDrawScope, graphicsLayer2);
@@ -267,11 +267,11 @@ public final class NoteDemoSpotlightKt {
                 drawContext.getCanvas().restore();
                 drawContext.mo5862setSizeuvyYCjk(j);
                 for (Rect rect2 : list) {
-                    long jM8565getRed0d7_KjU = CloudColors.INSTANCE.m8565getRed0d7_KjU();
-                    long jM5156getTopLeftF1C5BW0 = rect2.m5156getTopLeftF1C5BW0();
-                    long jM5154getSizeNHjbRc = rect2.m5154getSizeNHjbRc();
-                    float f2 = drawWithContent.mo1034toPx0680j_4(C1364Dp.m8149constructorimpl(8.0f));
-                    DrawScope.m5936drawRoundRectuAw5IA$default(contentDrawScope, jM8565getRed0d7_KjU, jM5156getTopLeftF1C5BW0, jM5154getSizeNHjbRc, CornerRadius.m5075constructorimpl((((long) Float.floatToRawIntBits(f2)) << 32) | (((long) Float.floatToRawIntBits(f2)) & BodyPartID.bodyIdMax)), new Stroke(drawWithContent.mo1034toPx0680j_4(C1364Dp.m8149constructorimpl(2.0f)), 0.0f, 0, 0, null, 30, null), 0.0f, null, 0, BERTags.FLAGS, null);
+                    long m8565getRed0d7_KjU = CloudColors.INSTANCE.m8565getRed0d7_KjU();
+                    long m5156getTopLeftF1C5BW0 = rect2.m5156getTopLeftF1C5BW0();
+                    long m5154getSizeNHjbRc = rect2.m5154getSizeNHjbRc();
+                    float f2 = drawWithContent.mo1034toPx0680j_4(C0747Dp.m8149constructorimpl(8.0f));
+                    DrawScope.m5936drawRoundRectuAw5IA$default(contentDrawScope, m8565getRed0d7_KjU, m5156getTopLeftF1C5BW0, m5154getSizeNHjbRc, CornerRadius.m5075constructorimpl((Float.floatToRawIntBits(f2) << 32) | (Float.floatToRawIntBits(f2) & BodyPartID.bodyIdMax)), new Stroke(drawWithContent.mo1034toPx0680j_4(C0747Dp.m8149constructorimpl(2.0f)), 0.0f, 0, 0, null, 30, null), 0.0f, null, 0, BERTags.FLAGS, null);
                 }
                 return Unit.INSTANCE;
             } catch (Throwable th) {
@@ -282,7 +282,7 @@ public final class NoteDemoSpotlightKt {
             }
         } catch (Throwable th2) {
             th = th2;
-            j = jMo5861getSizeNHjbRc;
+            j = mo5861getSizeNHjbRc;
         }
     }
 

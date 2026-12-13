@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import androidx.compose.runtime.RecomposeScopeImplKt;
 import androidx.compose.runtime.ScopeUpdateScope;
-import com.example.xie.C1825R;
+import com.example.xie.C1129R;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -18,9 +18,9 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: MachineOperationDemo.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: MachineOperationDemo.kt */
 @Metadata(m443d1 = {"\u0000$\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u001b\u0010\n\u001a\u00020\u000b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000b0\rH\u0001¢\u0006\u0002\u0010\u000e\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0002\u001a\u00020\u0001X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0003\u001a\u00020\u0001X\u0080T¢\u0006\u0002\n\u0000\"\u000e\u0010\u0004\u001a\u00020\u0001X\u0080T¢\u0006\u0002\n\u0000\"\u001a\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\u000f"}, m444d2 = {"DemoMachineName", "", "MachineDemoOverview", "MachineDemoSearch", "MachineDemoUsbConnect", "machineDemoSteps", "", "Lcom/example/xie/workbench/NoteDemoStep;", "getMachineDemoSteps", "()Ljava/util/List;", "MachineOperationDemo", "", "onFinish", "Lkotlin/Function0;", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "app"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class MachineOperationDemoKt {
     public static final String DemoMachineName = "BtWriter";
     public static final String MachineDemoOverview = "machine_overview";
@@ -28,7 +28,7 @@ public final class MachineOperationDemoKt {
     public static final String MachineDemoUsbConnect = "machine_usb_connect";
     private static final List<NoteDemoStep> machineDemoSteps;
 
-    /* JADX INFO: compiled from: MachineOperationDemo.kt */
+    /* compiled from: MachineOperationDemo.kt */
     @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
@@ -63,26 +63,26 @@ public final class MachineOperationDemoKt {
     /* JADX WARN: Multi-variable type inference failed */
     static {
         NoteDemoStep[] noteDemoStepArr = new NoteDemoStep[13];
-        noteDemoStepArr[0] = new NoteDemoStep(Route.MACHINE_DEMO.getTitle(), "连接写字机，手动移动或抬落笔。", MachineDemoOverview, NoteDemoScene.MACHINE_PAGE, C1825R.raw.machine_demo_voice_overview, CollectionsKt.listOf(MachineDemoOverview), null, 64, null);
-        noteDemoStepArr[1] = new NoteDemoStep("打开机器页面", "点底部的「机器」。", "machine_open", NoteDemoScene.MACHINE_PAGE, C1825R.raw.machine_demo_voice_open, CollectionsKt.listOf("机器"), null, 64, null);
-        noteDemoStepArr[2] = new NoteDemoStep("打开设备连接", "点页面顶部的「连接写字机」。", "machine_open_connection", NoteDemoScene.MACHINE_PAGE, C1825R.raw.machine_demo_voice_open_connection, CollectionsKt.listOf("连接写字机"), null, 64, null);
-        noteDemoStepArr[3] = new NoteDemoStep("搜索设备", "接通写字机电源。\n点「搜索设备」，查找 USB 或蓝牙设备。", MachineDemoSearch, NoteDemoScene.CONNECTION, C1825R.raw.machine_demo_voice_search, CollectionsKt.listOf("搜索设备"), null, 64, null);
-        noteDemoStepArr[4] = new NoteDemoStep("蓝牙连接写字机", "找到自己的设备后，点旁边的「连接」。", "machine_connect", NoteDemoScene.CONNECTION, C1825R.raw.machine_demo_voice_connect, CollectionsKt.listOf((Object[]) new String[]{"连接", "蓝牙设备名称"}), null, 64, null);
-        noteDemoStepArr[5] = new NoteDemoStep("USB连接写字机", "用 USB 数据线接写字机。\n点「搜索设备」。\n在 USB 列表点「连接」。\n如有提示，允许 USB 访问。", MachineDemoUsbConnect, NoteDemoScene.CONNECTION, C1825R.raw.machine_demo_voice_usb_connect, CollectionsKt.listOf((Object[]) new String[]{"搜索设备", "USB列表", "连接"}), null, 64, null);
-        noteDemoStepArr[6] = new NoteDemoStep("确认连接状态", "看到「已连接」后，返回「机器」页面。", "machine_connected", NoteDemoScene.CONNECTED, C1825R.raw.machine_demo_voice_connected, CollectionsKt.listOf((Object[]) new String[]{"已连接", "返回"}), null, 64, null);
-        noteDemoStepArr[7] = new NoteDemoStep("自动连接", "开启后，软件发现可自动连接的设备时，会尝试连接。", "machine_auto_connect", NoteDemoScene.MACHINE_PAGE, C1825R.raw.machine_demo_voice_auto_connect, CollectionsKt.listOf("自动连接"), null, 64, null);
-        noteDemoStepArr[8] = new NoteDemoStep("设置点动距离", "点下拉框，选择每次移动的距离。\n这里以 10 毫米为例。", "machine_distance", NoteDemoScene.MACHINE_PAGE, C1825R.raw.machine_demo_voice_distance, CollectionsKt.listOf("点动距离"), null, 64, null);
+        noteDemoStepArr[0] = new NoteDemoStep(Route.MACHINE_DEMO.getTitle(), "连接写字机，手动移动或抬落笔。", MachineDemoOverview, NoteDemoScene.MACHINE_PAGE, C1129R.raw.machine_demo_voice_overview, CollectionsKt.listOf(MachineDemoOverview), null, 64, null);
+        noteDemoStepArr[1] = new NoteDemoStep("打开机器页面", "点底部的「机器」。", "machine_open", NoteDemoScene.MACHINE_PAGE, C1129R.raw.machine_demo_voice_open, CollectionsKt.listOf("机器"), null, 64, null);
+        noteDemoStepArr[2] = new NoteDemoStep("打开设备连接", "点页面顶部的「连接写字机」。", "machine_open_connection", NoteDemoScene.MACHINE_PAGE, C1129R.raw.machine_demo_voice_open_connection, CollectionsKt.listOf("连接写字机"), null, 64, null);
+        noteDemoStepArr[3] = new NoteDemoStep("搜索设备", "接通写字机电源。\n点「搜索设备」，查找 USB 或蓝牙设备。", MachineDemoSearch, NoteDemoScene.CONNECTION, C1129R.raw.machine_demo_voice_search, CollectionsKt.listOf("搜索设备"), null, 64, null);
+        noteDemoStepArr[4] = new NoteDemoStep("蓝牙连接写字机", "找到自己的设备后，点旁边的「连接」。", "machine_connect", NoteDemoScene.CONNECTION, C1129R.raw.machine_demo_voice_connect, CollectionsKt.listOf((Object[]) new String[]{"连接", "蓝牙设备名称"}), null, 64, null);
+        noteDemoStepArr[5] = new NoteDemoStep("USB连接写字机", "用 USB 数据线接写字机。\n点「搜索设备」。\n在 USB 列表点「连接」。\n如有提示，允许 USB 访问。", MachineDemoUsbConnect, NoteDemoScene.CONNECTION, C1129R.raw.machine_demo_voice_usb_connect, CollectionsKt.listOf((Object[]) new String[]{"搜索设备", "USB列表", "连接"}), null, 64, null);
+        noteDemoStepArr[6] = new NoteDemoStep("确认连接状态", "看到「已连接」后，返回「机器」页面。", "machine_connected", NoteDemoScene.CONNECTED, C1129R.raw.machine_demo_voice_connected, CollectionsKt.listOf((Object[]) new String[]{"已连接", "返回"}), null, 64, null);
+        noteDemoStepArr[7] = new NoteDemoStep("自动连接", "开启后，软件发现可自动连接的设备时，会尝试连接。", "machine_auto_connect", NoteDemoScene.MACHINE_PAGE, C1129R.raw.machine_demo_voice_auto_connect, CollectionsKt.listOf("自动连接"), null, 64, null);
+        noteDemoStepArr[8] = new NoteDemoStep("设置点动距离", "点下拉框，选择每次移动的距离。\n这里以 10 毫米为例。", "machine_distance", NoteDemoScene.MACHINE_PAGE, C1129R.raw.machine_demo_voice_distance, CollectionsKt.listOf("点动距离"), null, 64, null);
         NoteDemoScene noteDemoScene = NoteDemoScene.MACHINE_PAGE;
-        int i = C1825R.raw.machine_demo_voice_jog;
+        int i = C1129R.raw.machine_demo_voice_jog;
         EnumEntries<JogDirection> entries = JogDirection.getEntries();
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(entries, 10));
-        Iterator<JogDirection> it = entries.iterator();
+        Iterator<E> it = entries.iterator();
         while (it.hasNext()) {
-            arrayList.add("jog_" + it.next().name());
+            arrayList.add("jog_" + ((JogDirection) it.next()).name());
         }
         noteDemoStepArr[9] = new NoteDemoStep("按方向移动", "点一个方向箭头，笔尖移动10mm。\n注意：移动前留出足够空间。", "machine_jog", noteDemoScene, i, arrayList, null, 64, null);
-        noteDemoStepArr[10] = new NoteDemoStep("抬笔和落笔", "点「抬笔」抬起笔尖。\n点「落笔」放下笔尖。\n注意：每次点落笔前，需要先点下抬笔。", "machine_pen", NoteDemoScene.MACHINE_PAGE, C1825R.raw.machine_demo_voice_pen, CollectionsKt.listOf((Object[]) new String[]{"抬笔", "落笔"}), null, 64, null);
-        noteDemoStepArr[11] = new NoteDemoStep("断开设备", "点机器页面顶部的设备卡片。\n进入后，点「断开连接」。", "machine_disconnect", NoteDemoScene.CONNECTED, C1825R.raw.machine_demo_voice_disconnect, CollectionsKt.listOf("断开连接"), null, 64, null);
+        noteDemoStepArr[10] = new NoteDemoStep("抬笔和落笔", "点「抬笔」抬起笔尖。\n点「落笔」放下笔尖。\n注意：每次点落笔前，需要先点下抬笔。", "machine_pen", NoteDemoScene.MACHINE_PAGE, C1129R.raw.machine_demo_voice_pen, CollectionsKt.listOf((Object[]) new String[]{"抬笔", "落笔"}), null, 64, null);
+        noteDemoStepArr[11] = new NoteDemoStep("断开设备", "点机器页面顶部的设备卡片。\n进入后，点「断开连接」。", "machine_disconnect", NoteDemoScene.CONNECTED, C1129R.raw.machine_demo_voice_disconnect, CollectionsKt.listOf("断开连接"), null, 64, null);
         noteDemoStepArr[12] = CollectionsKt.last((List) NoteDemoStepsKt.getNoteDemoSteps());
         machineDemoSteps = CollectionsKt.listOf((Object[]) noteDemoStepArr);
     }
@@ -91,59 +91,59 @@ public final class MachineOperationDemoKt {
         int i2;
         final Function0<Unit> function0;
         Intrinsics.checkNotNullParameter(onFinish, "onFinish");
-        Composer composerStartRestartGroup = composer.startRestartGroup(638656994);
-        ComposerKt.sourceInformation(composerStartRestartGroup, "C(MachineOperationDemo)N(onFinish)78@2951L8,78@2961L596,78@2854L703:MachineOperationDemo.kt#o00eoc");
+        Composer startRestartGroup = composer.startRestartGroup(638656994);
+        ComposerKt.sourceInformation(startRestartGroup, "C(MachineOperationDemo)N(onFinish)78@2951L8,78@2961L596,78@2854L703:MachineOperationDemo.kt#o00eoc");
         if ((i & 6) == 0) {
-            i2 = (composerStartRestartGroup.changedInstance(onFinish) ? 4 : 2) | i;
+            i2 = (startRestartGroup.changedInstance(onFinish) ? 4 : 2) | i;
         } else {
             i2 = i;
         }
-        if (composerStartRestartGroup.shouldExecute((i2 & 3) != 2, i2 & 1)) {
+        if (startRestartGroup.shouldExecute((i2 & 3) != 2, i2 & 1)) {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(638656994, i2, -1, "com.example.xie.workbench.MachineOperationDemo (MachineOperationDemo.kt:76)");
             }
             final CreationMode creationMode = CreationMode.NOTE;
             List<NoteDemoStep> list = machineDemoSteps;
-            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -430945558, "CC(remember):MachineOperationDemo.kt#9igjgp");
-            Object objRememberedValue = composerStartRestartGroup.rememberedValue();
-            if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
-                objRememberedValue = new Function1() { // from class: com.example.xie.workbench.MachineOperationDemoKt$$ExternalSyntheticLambda0
+            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -430945558, "CC(remember):MachineOperationDemo.kt#9igjgp");
+            Object rememberedValue = startRestartGroup.rememberedValue();
+            if (rememberedValue == Composer.INSTANCE.getEmpty()) {
+                rememberedValue = new Function1() { // from class: com.example.xie.workbench.MachineOperationDemoKt$$ExternalSyntheticLambda0
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
                         return MachineOperationDemoKt.MachineOperationDemo$lambda$2$lambda$1((NoteDemoStep) obj);
                     }
                 };
-                composerStartRestartGroup.updateRememberedValue(objRememberedValue);
+                startRestartGroup.updateRememberedValue(rememberedValue);
             }
-            Function1 function1 = (Function1) objRememberedValue;
-            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
-            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -430944650, "CC(remember):MachineOperationDemo.kt#9igjgp");
-            Object objRememberedValue2 = composerStartRestartGroup.rememberedValue();
-            if (objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
-                objRememberedValue2 = new Function2() { // from class: com.example.xie.workbench.MachineOperationDemoKt$$ExternalSyntheticLambda1
+            Function1 function1 = (Function1) rememberedValue;
+            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
+            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -430944650, "CC(remember):MachineOperationDemo.kt#9igjgp");
+            Object rememberedValue2 = startRestartGroup.rememberedValue();
+            if (rememberedValue2 == Composer.INSTANCE.getEmpty()) {
+                rememberedValue2 = new Function2() { // from class: com.example.xie.workbench.MachineOperationDemoKt$$ExternalSyntheticLambda1
                     @Override // kotlin.jvm.functions.Function2
                     public final Object invoke(Object obj, Object obj2) {
-                        return MachineOperationDemoKt.MachineOperationDemo$lambda$4$lambda$3(creationMode, (WorkbenchState) obj, (NoteDemoStep) obj2);
+                        return MachineOperationDemoKt.MachineOperationDemo$lambda$4$lambda$3(CreationMode.this, (WorkbenchState) obj, (NoteDemoStep) obj2);
                     }
                 };
-                composerStartRestartGroup.updateRememberedValue(objRememberedValue2);
+                startRestartGroup.updateRememberedValue(rememberedValue2);
             }
-            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
             function0 = onFinish;
-            NoteOperationDemoKt.OperationDemo(list, creationMode, "machine_operation_demo", function0, function1, null, (Function2) objRememberedValue2, composerStartRestartGroup, ((i2 << 9) & 7168) | 1597872, 32);
+            NoteOperationDemoKt.OperationDemo(list, creationMode, "machine_operation_demo", function0, function1, null, (Function2) rememberedValue2, startRestartGroup, ((i2 << 9) & 7168) | 1597872, 32);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
         } else {
             function0 = onFinish;
-            composerStartRestartGroup.skipToGroupEnd();
+            startRestartGroup.skipToGroupEnd();
         }
-        ScopeUpdateScope scopeUpdateScopeEndRestartGroup = composerStartRestartGroup.endRestartGroup();
-        if (scopeUpdateScopeEndRestartGroup != null) {
-            scopeUpdateScopeEndRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.MachineOperationDemoKt$$ExternalSyntheticLambda2
+        ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
+        if (endRestartGroup != null) {
+            endRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.MachineOperationDemoKt$$ExternalSyntheticLambda2
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return MachineOperationDemoKt.MachineOperationDemo$lambda$5(function0, i, (Composer) obj, ((Integer) obj2).intValue());
+                    return MachineOperationDemoKt.MachineOperationDemo$lambda$5(Function0.this, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
             });
         }

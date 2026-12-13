@@ -1,5 +1,8 @@
 package com.example.xie.workbench;
 
+import com.example.xie.workbench.DefaultFontPack;
+import com.example.xie.workbench.FontManager;
+import com.example.xie.workbench.OpenFonts;
 import com.example.xie.workbench.fondant.FondantWorkspaceKt;
 import com.example.xie.workbench.lesson.LessonDocument;
 import com.example.xie.workbench.lesson.LessonElement;
@@ -21,9 +24,9 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 
-/* JADX INFO: compiled from: FontSelection.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontSelection.kt */
 @Metadata(m443d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\"\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0014\u001a\u00020\fJ\u000e\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\fJ\u000e\u0010\u0018\u001a\u00020\f2\u0006\u0010\u0017\u001a\u00020\fJ\u001a\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001a0\u00052\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0005J\u000e\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001dR\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\tR\u0017\u0010\n\u001a\b\u0012\u0004\u0012\u00020\f0\u000b8F¢\u0006\u0006\u001a\u0004\b\r\u0010\u000eR\u0017\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\f0\u000b8F¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u000eR\u0017\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00060\u00058F¢\u0006\u0006\u001a\u0004\b\u0012\u0010\t¨\u0006\u001f"}, m444d2 = {"Lcom/example/xie/workbench/BundledFontCatalog;", "", "<init>", "()V", "builtin", "", "Lcom/example/xie/workbench/BundledFont;", "bundledFonts", "getBundledFonts$app", "()Ljava/util/List;", "compatibleNames", "", "", "getCompatibleNames", "()Ljava/util/Set;", "builtinNames", "getBuiltinNames", "fonts", "getFonts", "search", SearchIntents.EXTRA_QUERY, "contains", "", "name", "migrateName", "migrateChoices", "Lcom/example/xie/workbench/FontChoice;", "choices", "migrateDraft", "Lcom/example/xie/workbench/EditorDraft;", "draft", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class BundledFontCatalog {
     public static final int $stable;
     public static final BundledFontCatalog INSTANCE = new BundledFontCatalog();
@@ -68,9 +71,9 @@ public final class BundledFontCatalog {
 
     public final List<BundledFont> getFonts() {
         List<BundledFont> list = builtin;
-        List<FontManager.ImportedFont> listEntries = FontManager.INSTANCE.entries();
-        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(listEntries, 10));
-        for (FontManager.ImportedFont importedFont : listEntries) {
+        List<FontManager.ImportedFont> entries = FontManager.INSTANCE.entries();
+        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(entries, 10));
+        for (FontManager.ImportedFont importedFont : entries) {
             arrayList.add(new BundledFont(importedFont.getName(), importedFont.getId(), "个人", "永", true, importedFont.getFormat(), importedFont.getGlyphCount()));
         }
         return CollectionsKt.plus((Collection) list, (Iterable) arrayList);
@@ -107,7 +110,13 @@ public final class BundledFontCatalog {
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
+     */
     public final String migrateName(String name) {
         Intrinsics.checkNotNullParameter(name, "name");
         if (FontManager.INSTANCE.entry(name) == null && !getBuiltinNames().contains(name) && !getCompatibleNames().contains(name)) {
@@ -241,41 +250,33 @@ public final class BundledFontCatalog {
                 arrayList2.add(obj);
             }
         }
-        ArrayList arrayListListOf = arrayList2;
-        if (arrayListListOf.isEmpty()) {
-            arrayListListOf = CollectionsKt.listOf(new FontChoice("blood8-2（blood8）", 0, 0, 6, null));
+        ArrayList arrayList3 = arrayList2;
+        if (arrayList3.isEmpty()) {
+            arrayList3 = CollectionsKt.listOf(new FontChoice("blood8-2（blood8）", 0, 0, 6, null));
         }
-        return arrayListListOf;
+        return arrayList3;
     }
 
-    /* JADX WARN: Code duplicated, block: B:15:0x00a0 A[EDGE_INSN: B:15:0x00a0->B:16:0x00a4 BREAK  A[LOOP:0: B:10:0x0032->B:44:?]] */
     public final EditorDraft migrateDraft(EditorDraft draft) {
         WritingEffects writingEffects;
         LessonDocument lesson;
-        List listDistinct;
+        EditorDraft copy;
+        List list;
         Intrinsics.checkNotNullParameter(draft, "draft");
-        List<FontChoice> listMigrateChoices = migrateChoices(draft.getFontChoices());
-        if (draft.getWritingEffects().getPathMode() != TextGlyphPathMode.NativeSingleLine) {
-            writingEffects = draft.getWritingEffects();
-            break;
-        }
-        List<FontChoice> list = listMigrateChoices;
-        if (!(list instanceof Collection) || !list.isEmpty()) {
-            Iterator<T> it = list.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    writingEffects = draft.getWritingEffects();
-                    break;
-                }
-                if (INSTANCE.getCompatibleNames().contains(((FontChoice) it.next()).getName())) {
-                    writingEffects = WritingEffects.copy$default(draft.getWritingEffects(), 0, 0, 0, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null, 0.0f, 0.0f, 0, false, 0, false, 0, null, false, 0, false, 0, false, 0, false, 0, false, 0, TextGlyphPathMode.Auto, null, -1, 23, null);
-                    break;
+        List<FontChoice> migrateChoices = migrateChoices(draft.getFontChoices());
+        if (draft.getWritingEffects().getPathMode() == TextGlyphPathMode.NativeSingleLine) {
+            List<FontChoice> list2 = migrateChoices;
+            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                Iterator<T> it = list2.iterator();
+                while (it.hasNext()) {
+                    if (INSTANCE.getCompatibleNames().contains(((FontChoice) it.next()).getName())) {
+                        writingEffects = WritingEffects.copy$default(draft.getWritingEffects(), 0, 0, 0, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null, 0.0f, 0.0f, 0, false, 0, false, 0, null, false, 0, false, 0, false, 0, false, 0, false, 0, TextGlyphPathMode.Auto, null, -1, 23, null);
+                        break;
+                    }
                 }
             }
-        } else {
-            writingEffects = draft.getWritingEffects();
-            break;
         }
+        writingEffects = draft.getWritingEffects();
         WritingEffects writingEffects2 = writingEffects;
         if (draft.getMode().isPageEditor()) {
             LessonDocument lesson2 = draft.getLesson();
@@ -300,19 +301,20 @@ public final class BundledFontCatalog {
         for (NoteTextStyle noteTextStyle : spans) {
             List<String> fonts = noteTextStyle.getFonts();
             if (fonts != null) {
-                List<String> list2 = fonts;
+                List<String> list3 = fonts;
                 BundledFontCatalog bundledFontCatalog = INSTANCE;
-                ArrayList arrayList4 = new ArrayList(CollectionsKt.collectionSizeOrDefault(list2, 10));
-                Iterator<T> it2 = list2.iterator();
+                ArrayList arrayList4 = new ArrayList(CollectionsKt.collectionSizeOrDefault(list3, 10));
+                Iterator<T> it2 = list3.iterator();
                 while (it2.hasNext()) {
                     arrayList4.add(bundledFontCatalog.migrateName((String) it2.next()));
                 }
-                listDistinct = CollectionsKt.distinct(arrayList4);
+                list = CollectionsKt.distinct(arrayList4);
             } else {
-                listDistinct = null;
+                list = null;
             }
-            arrayList3.add(NoteTextStyle.copy$default(noteTextStyle, 0, 0, listDistinct, null, null, null, null, null, null, false, null, 2043, null));
+            arrayList3.add(NoteTextStyle.copy$default(noteTextStyle, 0, 0, list, null, null, null, null, null, null, false, null, 2043, null));
         }
-        return draft.copy((12287 & 1) != 0 ? draft.mode : null, (12287 & 2) != 0 ? draft.text : null, (12287 & 4) != 0 ? draft.parameters : null, (12287 & 8) != 0 ? draft.page : 0, (12287 & 16) != 0 ? draft.asset : null, (12287 & 32) != 0 ? draft.fontChoices : listMigrateChoices, (12287 & 64) != 0 ? draft.saved : false, (12287 & 128) != 0 ? draft.desktopExtensions : null, (12287 & 256) != 0 ? draft.writingEffects : writingEffects2, (12287 & 512) != 0 ? draft.baselineOverrides : null, (12287 & 1024) != 0 ? draft.fondant : FondantWorkspaceKt.migrateOpenFont(draft.getFondant()), (12287 & 2048) != 0 ? draft.grid : null, (12287 & 4096) != 0 ? draft.note : NoteFormatting.copy$default(note, arrayList3, null, null, 0.0f, 0.0f, 0.0f, null, 126, null), (12287 & 8192) != 0 ? draft.lesson : lessonDocument);
+        copy = draft.copy((r29 & 1) != 0 ? draft.mode : null, (r29 & 2) != 0 ? draft.text : null, (r29 & 4) != 0 ? draft.parameters : null, (r29 & 8) != 0 ? draft.page : 0, (r29 & 16) != 0 ? draft.asset : null, (r29 & 32) != 0 ? draft.fontChoices : migrateChoices, (r29 & 64) != 0 ? draft.saved : false, (r29 & 128) != 0 ? draft.desktopExtensions : null, (r29 & 256) != 0 ? draft.writingEffects : writingEffects2, (r29 & 512) != 0 ? draft.baselineOverrides : null, (r29 & 1024) != 0 ? draft.fondant : FondantWorkspaceKt.migrateOpenFont(draft.getFondant()), (r29 & 2048) != 0 ? draft.grid : null, (r29 & 4096) != 0 ? draft.note : NoteFormatting.copy$default(note, arrayList3, null, null, 0.0f, 0.0f, 0.0f, null, 126, null), (r29 & 8192) != 0 ? draft.lesson : lessonDocument);
+        return copy;
     }
 }

@@ -8,9 +8,9 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 
-/* JADX INFO: compiled from: NoteEditor.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: NoteEditor.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$NoteEditorKt {
     public static final ComposableSingletons$NoteEditorKt INSTANCE = new ComposableSingletons$NoteEditorKt();
     private static Function2<Composer, Integer, Unit> lambda$1100791244 = ComposableLambdaKt.composableLambdaInstance(1100791244, false, new Function2() { // from class: com.example.xie.workbench.writing.ComposableSingletons$NoteEditorKt$$ExternalSyntheticLambda0

@@ -10,13 +10,13 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: LocalCapturePage.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: LocalCapturePage.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$LocalCapturePageKt {
     public static final ComposableSingletons$LocalCapturePageKt INSTANCE = new ComposableSingletons$LocalCapturePageKt();
 
-    /* JADX INFO: renamed from: lambda$-2085381748, reason: not valid java name */
+    /* renamed from: lambda$-2085381748, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2105lambda$2085381748 = ComposableLambdaKt.composableLambdaInstance(-2085381748, false, new Function3() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$LocalCapturePageKt$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -24,7 +24,7 @@ public final class ComposableSingletons$LocalCapturePageKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-175564043, reason: not valid java name */
+    /* renamed from: lambda$-175564043, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2104lambda$175564043 = ComposableLambdaKt.composableLambdaInstance(-175564043, false, new Function3() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$LocalCapturePageKt$$ExternalSyntheticLambda1
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -32,12 +32,12 @@ public final class ComposableSingletons$LocalCapturePageKt {
         }
     });
 
-    /* JADX INFO: renamed from: getLambda$-175564043$app, reason: not valid java name */
+    /* renamed from: getLambda$-175564043$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8656getLambda$175564043$app() {
         return f2104lambda$175564043;
     }
 
-    /* JADX INFO: renamed from: getLambda$-2085381748$app, reason: not valid java name */
+    /* renamed from: getLambda$-2085381748$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8657getLambda$2085381748$app() {
         return f2105lambda$2085381748;
     }

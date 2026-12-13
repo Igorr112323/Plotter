@@ -19,17 +19,17 @@ import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 
-/* JADX INFO: compiled from: FontManagerScreen.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontManagerScreen.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1", m455f = "FontManagerScreen.kt", m456i = {0, 0, 0}, m457l = {128}, m458m = "invokeSuspend", m459n = {"$this$launch", "$this$invokeSuspend_u24lambda_u240", "$i$a$-runCatching-FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1$1"}, m460s = {"L$0", "L$1", "I$0"})
+/* loaded from: classes2.dex */
 final class FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<Bitmap> $background$delegate;
     final /* synthetic */ Context $context;
     final /* synthetic */ Uri $uri;
 
-    /* JADX INFO: renamed from: $w */
-    final /* synthetic */ FontWorkspace f264$w;
+    /* renamed from: $w */
+    final /* synthetic */ FontWorkspace f262$w;
     int I$0;
     private /* synthetic */ Object L$0;
     Object L$1;
@@ -41,12 +41,12 @@ final class FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1 extends Sus
         this.$context = context;
         this.$uri = uri;
         this.$background$delegate = mutableState;
-        this.f264$w = fontWorkspace;
+        this.f262$w = fontWorkspace;
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-        FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1 fontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1 = new FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1(this.$context, this.$uri, this.$background$delegate, this.f264$w, continuation);
+        FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1 fontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1 = new FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1(this.$context, this.$uri, this.$background$delegate, this.f262$w, continuation);
         fontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1.L$0 = obj;
         return fontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1;
     }
@@ -58,7 +58,7 @@ final class FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1 extends Sus
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object objM8696constructorimpl;
+        Object m8696constructorimpl;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -84,19 +84,19 @@ final class FontManagerScreenKt$GlyphRecordingPage$imagePicker$1$1$1 extends Sus
                 }
                 ResultKt.throwOnFailure(obj);
             }
-            objM8696constructorimpl = Result.m8696constructorimpl((Bitmap) obj);
+            m8696constructorimpl = Result.m8696constructorimpl((Bitmap) obj);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+            m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
         }
         MutableState<Bitmap> mutableState = this.$background$delegate;
-        if (Result.m8703isSuccessimpl(objM8696constructorimpl)) {
-            mutableState.setValue((Bitmap) objM8696constructorimpl);
+        if (Result.m8703isSuccessimpl(m8696constructorimpl)) {
+            mutableState.setValue((Bitmap) m8696constructorimpl);
         }
-        FontWorkspace fontWorkspace = this.f264$w;
-        Throwable thM8699exceptionOrNullimpl = Result.m8699exceptionOrNullimpl(objM8696constructorimpl);
-        if (thM8699exceptionOrNullimpl != null) {
-            String message = thM8699exceptionOrNullimpl.getMessage();
+        FontWorkspace fontWorkspace = this.f262$w;
+        Throwable m8699exceptionOrNullimpl = Result.m8699exceptionOrNullimpl(m8696constructorimpl);
+        if (m8699exceptionOrNullimpl != null) {
+            String message = m8699exceptionOrNullimpl.getMessage();
             if (message == null) {
                 message = "背景图片打开失败";
             }

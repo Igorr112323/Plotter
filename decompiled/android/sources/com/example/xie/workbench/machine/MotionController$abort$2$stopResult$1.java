@@ -14,14 +14,14 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: compiled from: MotionController.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: MotionController.kt */
 @Metadata(m443d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\n"}, m444d2 = {"<anonymous>", "Lkotlin/Result;", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.machine.MotionController$abort$2$stopResult$1", m455f = "MotionController.kt", m456i = {0, 0, 0}, m457l = {PDF417Common.NUMBER_OF_CODEWORDS}, m458m = "invokeSuspend", m459n = {"$this$withContext", "$this$invokeSuspend_u24lambda_u240", "$i$a$-runCatching-MotionController$abort$2$stopResult$1$1"}, m460s = {"L$0", "L$1", "I$0"})
+/* loaded from: classes2.dex */
 final class MotionController$abort$2$stopResult$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Result<? extends Boolean>>, Object> {
 
-    /* JADX INFO: renamed from: $r */
-    final /* synthetic */ GrblReadGateway f324$r;
+    /* renamed from: $r */
+    final /* synthetic */ GrblReadGateway f322$r;
     final /* synthetic */ boolean $stoppedByUser;
     final /* synthetic */ boolean $wasSending;
     int I$0;
@@ -34,12 +34,12 @@ final class MotionController$abort$2$stopResult$1 extends SuspendLambda implemen
         super(2, continuation);
         this.$stoppedByUser = z;
         this.$wasSending = z2;
-        this.f324$r = grblReadGateway;
+        this.f322$r = grblReadGateway;
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-        MotionController$abort$2$stopResult$1 motionController$abort$2$stopResult$1 = new MotionController$abort$2$stopResult$1(this.$stoppedByUser, this.$wasSending, this.f324$r, continuation);
+        MotionController$abort$2$stopResult$1 motionController$abort$2$stopResult$1 = new MotionController$abort$2$stopResult$1(this.$stoppedByUser, this.$wasSending, this.f322$r, continuation);
         motionController$abort$2$stopResult$1.L$0 = obj;
         return motionController$abort$2$stopResult$1;
     }
@@ -49,55 +49,55 @@ final class MotionController$abort$2$stopResult$1 extends SuspendLambda implemen
         return invoke2(coroutineScope, (Continuation<? super Result<Boolean>>) continuation);
     }
 
-    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Result<Boolean>> continuation) {
         return ((MotionController$abort$2$stopResult$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object objM8696constructorimpl;
+        Object m8696constructorimpl;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
-        boolean zAbort = true;
+        boolean z = true;
         try {
-            if (i == 0) {
-                ResultKt.throwOnFailure(obj);
-                boolean z = this.$stoppedByUser;
-                boolean z2 = this.$wasSending;
-                GrblReadGateway grblReadGateway = this.f324$r;
-                Result.Companion companion = Result.INSTANCE;
-                if (!z || z2) {
-                    if (z) {
-                        if (grblReadGateway != null) {
-                            long j = grblReadGateway.getRequiresCommandBoundaryStop() ? 12000L : 4000L;
-                            this.L$0 = SpillingKt.nullOutSpilledVariable(coroutineScope);
-                            this.L$1 = SpillingKt.nullOutSpilledVariable(coroutineScope);
-                            this.I$0 = 0;
-                            this.label = 1;
-                            obj = grblReadGateway.stopAfterHold(j, this);
-                            if (obj == coroutine_suspended) {
-                                return coroutine_suspended;
-                            }
-                        }
-                    } else if (grblReadGateway != null) {
-                        zAbort = grblReadGateway.abort();
-                    }
-                }
-                objM8696constructorimpl = Result.m8696constructorimpl(Boxing.boxBoolean(zAbort));
-                return Result.m8695boximpl(objM8696constructorimpl);
-            }
-            if (i != 1) {
-                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
-            }
-            ResultKt.throwOnFailure(obj);
-            zAbort = ((Boolean) obj).booleanValue();
-            objM8696constructorimpl = Result.m8696constructorimpl(Boxing.boxBoolean(zAbort));
         } catch (Throwable th) {
-            Result.Companion companion2 = Result.INSTANCE;
-            objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+            Result.Companion companion = Result.INSTANCE;
+            m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m8695boximpl(objM8696constructorimpl);
+        if (i == 0) {
+            ResultKt.throwOnFailure(obj);
+            boolean z2 = this.$stoppedByUser;
+            boolean z3 = this.$wasSending;
+            GrblReadGateway grblReadGateway = this.f322$r;
+            Result.Companion companion2 = Result.INSTANCE;
+            if (!z2 || z3) {
+                if (z2) {
+                    if (grblReadGateway != null) {
+                        long j = grblReadGateway.getRequiresCommandBoundaryStop() ? 12000L : 4000L;
+                        this.L$0 = SpillingKt.nullOutSpilledVariable(coroutineScope);
+                        this.L$1 = SpillingKt.nullOutSpilledVariable(coroutineScope);
+                        this.I$0 = 0;
+                        this.label = 1;
+                        obj = grblReadGateway.stopAfterHold(j, this);
+                        if (obj == coroutine_suspended) {
+                            return coroutine_suspended;
+                        }
+                    }
+                } else if (grblReadGateway != null) {
+                    z = grblReadGateway.abort();
+                }
+            }
+            m8696constructorimpl = Result.m8696constructorimpl(Boxing.boxBoolean(z));
+            return Result.m8695boximpl(m8696constructorimpl);
+        }
+        if (i != 1) {
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+        }
+        ResultKt.throwOnFailure(obj);
+        z = ((Boolean) obj).booleanValue();
+        m8696constructorimpl = Result.m8696constructorimpl(Boxing.boxBoolean(z));
+        return Result.m8695boximpl(m8696constructorimpl);
     }
 }

@@ -10,9 +10,9 @@ import kotlin.collections.SetsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: FontProjects.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontProjects.kt */
 @Metadata(m443d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010$\n\u0002\u0010\f\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b,\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001Bç\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0003\u0012\b\b\u0002\u0010\b\u001a\u00020\u0003\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0003\u0012\b\b\u0002\u0010\n\u001a\u00020\u0003\u0012\u001a\b\u0002\u0010\u000b\u001a\u0014\u0012\u0004\u0012\u00020\r\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000f0\u000e0\f\u0012\u0014\b\u0002\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\f\u0012\u000e\b\u0002\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\r0\u0012\u0012\u001a\b\u0002\u0010\u0013\u001a\u0014\u0012\u0004\u0012\u00020\r\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000f0\u000e0\f\u0012\u000e\b\u0002\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\r0\u0012\u0012\b\b\u0002\u0010\u0015\u001a\u00020\u0003\u0012\u000e\b\u0002\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\r0\u0012\u0012\b\b\u0002\u0010\u0017\u001a\u00020\u0018\u0012\b\b\u0002\u0010\u0019\u001a\u00020\u0006¢\u0006\u0004\b\u001a\u0010\u001bJ\t\u00101\u001a\u00020\u0003HÆ\u0003J\t\u00102\u001a\u00020\u0003HÆ\u0003J\t\u00103\u001a\u00020\u0006HÆ\u0003J\t\u00104\u001a\u00020\u0003HÆ\u0003J\t\u00105\u001a\u00020\u0003HÆ\u0003J\u000b\u00106\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\t\u00107\u001a\u00020\u0003HÆ\u0003J\u001b\u00108\u001a\u0014\u0012\u0004\u0012\u00020\r\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000f0\u000e0\fHÆ\u0003J\u0015\u00109\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\fHÆ\u0003J\u000f\u0010:\u001a\b\u0012\u0004\u0012\u00020\r0\u0012HÆ\u0003J\u001b\u0010;\u001a\u0014\u0012\u0004\u0012\u00020\r\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000f0\u000e0\fHÆ\u0003J\u000f\u0010<\u001a\b\u0012\u0004\u0012\u00020\r0\u0012HÆ\u0003J\t\u0010=\u001a\u00020\u0003HÆ\u0003J\u000f\u0010>\u001a\b\u0012\u0004\u0012\u00020\r0\u0012HÆ\u0003J\t\u0010?\u001a\u00020\u0018HÆ\u0003J\t\u0010@\u001a\u00020\u0006HÆ\u0003Jí\u0001\u0010A\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\u00032\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\n\u001a\u00020\u00032\u001a\b\u0002\u0010\u000b\u001a\u0014\u0012\u0004\u0012\u00020\r\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000f0\u000e0\f2\u0014\b\u0002\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\f2\u000e\b\u0002\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\r0\u00122\u001a\b\u0002\u0010\u0013\u001a\u0014\u0012\u0004\u0012\u00020\r\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000f0\u000e0\f2\u000e\b\u0002\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\r0\u00122\b\b\u0002\u0010\u0015\u001a\u00020\u00032\u000e\b\u0002\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\r0\u00122\b\b\u0002\u0010\u0017\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u0006HÆ\u0001J\u0013\u0010B\u001a\u00020\u00062\b\u0010C\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010D\u001a\u00020EHÖ\u0001J\t\u0010F\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001dR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001dR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010 R\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u001dR\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u001dR\u0013\u0010\t\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b#\u0010\u001dR\u0011\u0010\n\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b$\u0010\u001dR#\u0010\u000b\u001a\u0014\u0012\u0004\u0012\u00020\r\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000f0\u000e0\f¢\u0006\b\n\u0000\u001a\u0004\b%\u0010&R\u001d\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\f¢\u0006\b\n\u0000\u001a\u0004\b'\u0010&R\u0017\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\r0\u0012¢\u0006\b\n\u0000\u001a\u0004\b(\u0010)R#\u0010\u0013\u001a\u0014\u0012\u0004\u0012\u00020\r\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u000f0\u000e0\f¢\u0006\b\n\u0000\u001a\u0004\b*\u0010&R\u0017\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\r0\u0012¢\u0006\b\n\u0000\u001a\u0004\b+\u0010)R\u0011\u0010\u0015\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b,\u0010\u001dR\u0017\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\r0\u0012¢\u0006\b\n\u0000\u001a\u0004\b-\u0010)R\u0011\u0010\u0017\u001a\u00020\u0018¢\u0006\b\n\u0000\u001a\u0004\b.\u0010/R\u0011\u0010\u0019\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b0\u0010 ¨\u0006G"}, m444d2 = {"Lcom/example/xie/workbench/fonts/GlyphProject;", "", "id", "", "name", "formula", "", "author", "entryType", "libraryName", "formulaFont", "glyphs", "", "", "", "Lcom/example/xie/workbench/writing/PenStroke;", "roots", "generated", "", "matchingOnly", "unsavedGlyphs", "downloadPassword", "photoReview", "aiInputs", "Lcom/example/xie/workbench/fonts/AiInputSamples;", "ai", "<init>", "(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;Ljava/util/Set;Ljava/lang/String;Ljava/util/Set;Lcom/example/xie/workbench/fonts/AiInputSamples;Z)V", "getId", "()Ljava/lang/String;", "getName", "getFormula", "()Z", "getAuthor", "getEntryType", "getLibraryName", "getFormulaFont", "getGlyphs", "()Ljava/util/Map;", "getRoots", "getGenerated", "()Ljava/util/Set;", "getMatchingOnly", "getUnsavedGlyphs", "getDownloadPassword", "getPhotoReview", "getAiInputs", "()Lcom/example/xie/workbench/fonts/AiInputSamples;", "getAi", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "component12", "component13", "component14", "component15", "component16", "copy", "equals", "other", "hashCode", "", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final /* data */ class GlyphProject {
     public static final int $stable = 8;
     private final boolean ai;
@@ -32,13 +32,12 @@ public final /* data */ class GlyphProject {
     private final Map<String, String> roots;
     private final Set<Character> unsavedGlyphs;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static /* synthetic */ GlyphProject copy$default(GlyphProject glyphProject, String str, String str2, boolean z, String str3, String str4, String str5, String str6, Map map, Map map2, Set set, Map map3, Set set2, String str7, Set set3, AiInputSamples aiInputSamples, boolean z2, int i, Object obj) {
         String str8 = (i & 1) != 0 ? glyphProject.id : str;
         return glyphProject.copy(str8, (i & 2) != 0 ? glyphProject.name : str2, (i & 4) != 0 ? glyphProject.formula : z, (i & 8) != 0 ? glyphProject.author : str3, (i & 16) != 0 ? glyphProject.entryType : str4, (i & 32) != 0 ? glyphProject.libraryName : str5, (i & 64) != 0 ? glyphProject.formulaFont : str6, (i & 128) != 0 ? glyphProject.glyphs : map, (i & 256) != 0 ? glyphProject.roots : map2, (i & 512) != 0 ? glyphProject.generated : set, (i & 1024) != 0 ? glyphProject.matchingOnly : map3, (i & 2048) != 0 ? glyphProject.unsavedGlyphs : set2, (i & 4096) != 0 ? glyphProject.downloadPassword : str7, (i & 8192) != 0 ? glyphProject.photoReview : set3, (i & 16384) != 0 ? glyphProject.aiInputs : aiInputSamples, (i & 32768) != 0 ? glyphProject.ai : z2);
     }
 
-    /* JADX INFO: renamed from: component1, reason: from getter */
+    /* renamed from: component1, reason: from getter */
     public final String getId() {
         return this.id;
     }
@@ -55,7 +54,7 @@ public final /* data */ class GlyphProject {
         return this.unsavedGlyphs;
     }
 
-    /* JADX INFO: renamed from: component13, reason: from getter */
+    /* renamed from: component13, reason: from getter */
     public final String getDownloadPassword() {
         return this.downloadPassword;
     }
@@ -64,42 +63,42 @@ public final /* data */ class GlyphProject {
         return this.photoReview;
     }
 
-    /* JADX INFO: renamed from: component15, reason: from getter */
+    /* renamed from: component15, reason: from getter */
     public final AiInputSamples getAiInputs() {
         return this.aiInputs;
     }
 
-    /* JADX INFO: renamed from: component16, reason: from getter */
+    /* renamed from: component16, reason: from getter */
     public final boolean getAi() {
         return this.ai;
     }
 
-    /* JADX INFO: renamed from: component2, reason: from getter */
+    /* renamed from: component2, reason: from getter */
     public final String getName() {
         return this.name;
     }
 
-    /* JADX INFO: renamed from: component3, reason: from getter */
+    /* renamed from: component3, reason: from getter */
     public final boolean getFormula() {
         return this.formula;
     }
 
-    /* JADX INFO: renamed from: component4, reason: from getter */
+    /* renamed from: component4, reason: from getter */
     public final String getAuthor() {
         return this.author;
     }
 
-    /* JADX INFO: renamed from: component5, reason: from getter */
+    /* renamed from: component5, reason: from getter */
     public final String getEntryType() {
         return this.entryType;
     }
 
-    /* JADX INFO: renamed from: component6, reason: from getter */
+    /* renamed from: component6, reason: from getter */
     public final String getLibraryName() {
         return this.libraryName;
     }
 
-    /* JADX INFO: renamed from: component7, reason: from getter */
+    /* renamed from: component7, reason: from getter */
     public final String getFormulaFont() {
         return this.formulaFont;
     }
@@ -141,9 +140,9 @@ public final /* data */ class GlyphProject {
     }
 
     public int hashCode() {
-        int iHashCode = ((((((((this.id.hashCode() * 31) + this.name.hashCode()) * 31) + Boolean.hashCode(this.formula)) * 31) + this.author.hashCode()) * 31) + this.entryType.hashCode()) * 31;
+        int hashCode = ((((((((this.id.hashCode() * 31) + this.name.hashCode()) * 31) + Boolean.hashCode(this.formula)) * 31) + this.author.hashCode()) * 31) + this.entryType.hashCode()) * 31;
         String str = this.libraryName;
-        return ((((((((((((((((((((iHashCode + (str == null ? 0 : str.hashCode())) * 31) + this.formulaFont.hashCode()) * 31) + this.glyphs.hashCode()) * 31) + this.roots.hashCode()) * 31) + this.generated.hashCode()) * 31) + this.matchingOnly.hashCode()) * 31) + this.unsavedGlyphs.hashCode()) * 31) + this.downloadPassword.hashCode()) * 31) + this.photoReview.hashCode()) * 31) + this.aiInputs.hashCode()) * 31) + Boolean.hashCode(this.ai);
+        return ((((((((((((((((((((hashCode + (str == null ? 0 : str.hashCode())) * 31) + this.formulaFont.hashCode()) * 31) + this.glyphs.hashCode()) * 31) + this.roots.hashCode()) * 31) + this.generated.hashCode()) * 31) + this.matchingOnly.hashCode()) * 31) + this.unsavedGlyphs.hashCode()) * 31) + this.downloadPassword.hashCode()) * 31) + this.photoReview.hashCode()) * 31) + this.aiInputs.hashCode()) * 31) + Boolean.hashCode(this.ai);
     }
 
     public String toString() {

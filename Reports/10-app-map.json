@@ -2,8 +2,8 @@
  "android": {
   "apk": "work/inner/写字机教程/app/金干书写-1.0.34-安卓基础包.apk.1",
   "size": 167458604,
-  "app_files": 685,
-  "app_bytes": 18769601,
+  "app_files": 821,
+  "app_bytes": 11896561,
   "dex": [],
   "native_libs": [
    "libandroidx.graphics.path.so",

@@ -7,9 +7,9 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: PhotoPanels.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: PhotoPanels.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 final /* synthetic */ class PhotoPanelsKt$ComponentPanel$itemLabel$1 extends FunctionReferenceImpl implements Function1<String, String> {
     final /* synthetic */ UiCatalog $catalog;
     final /* synthetic */ UiLanguage $language;
@@ -23,7 +23,9 @@ final /* synthetic */ class PhotoPanelsKt$ComponentPanel$itemLabel$1 extends Fun
 
     @Override // kotlin.jvm.functions.Function1
     public final String invoke(String p0) {
+        String ComponentPanel$tr;
         Intrinsics.checkNotNullParameter(p0, "p0");
-        return PhotoPanelsKt.ComponentPanel$tr(this.$catalog, this.$language, p0);
+        ComponentPanel$tr = PhotoPanelsKt.ComponentPanel$tr(this.$catalog, this.$language, p0);
+        return ComponentPanel$tr;
     }
 }

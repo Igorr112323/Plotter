@@ -7,9 +7,9 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.CharsKt;
 import kotlin.text.StringsKt;
 
-/* JADX INFO: compiled from: GridBreakRules.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: GridBreakRules.kt */
 @Metadata(m443d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\f\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\f\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0006\u001a\u00020\u0007H\u0002J\u0010\u0010\r\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\fH\u0002J\u0016\u0010\u000e\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\fJ\u0016\u0010\u0011\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\fJ\u0010\u0010\u0012\u001a\u00020\f2\u0006\u0010\u0006\u001a\u00020\fH\u0002J\u0016\u0010\u0013\u001a\u00020\f2\u0006\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0014\u001a\u00020\fJ\u0018\u0010\u0015\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\fH\u0002J\u0018\u0010\u0016\u001a\u00020\f2\u0006\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0014\u001a\u00020\fH\u0002J\u0016\u0010\u0017\u001a\u00020\f2\u0006\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0014\u001a\u00020\fR\u000e\u0010\b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0018"}, m444d2 = {"Lcom/example/xie/workbench/writing/GridBreakRules;", "", "<init>", "()V", "zeroWidth", "", OperatorName.CURVE_TO, "", "noStart", "", "noEnd", "category", "", "mark", "opening", OperatorName.CLOSE_AND_STROKE, OperatorName.SET_FLATNESS, "closing", "hangul", "element", "start", "word", "core", "unit", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class GridBreakRules {
     public static final int $stable = 0;
     public static final GridBreakRules INSTANCE = new GridBreakRules();
@@ -34,13 +34,13 @@ public final class GridBreakRules {
     public final boolean opening(String s, int i) {
         int i2;
         Intrinsics.checkNotNullParameter(s, "s");
-        char cCharAt = s.charAt(i);
-        if (!StringsKt.contains$default((CharSequence) "\"'", cCharAt, false, 2, (Object) null)) {
-            return StringsKt.contains$default((CharSequence) noEnd, cCharAt, false, 2, (Object) null) || CollectionsKt.listOf((Object[]) new Integer[]{21, 29}).contains(Integer.valueOf(category(cCharAt)));
+        char charAt = s.charAt(i);
+        if (!StringsKt.contains$default((CharSequence) "\"'", charAt, false, 2, (Object) null)) {
+            return StringsKt.contains$default((CharSequence) noEnd, charAt, false, 2, (Object) null) || CollectionsKt.listOf((Object[]) new Integer[]{21, 29}).contains(Integer.valueOf(category(charAt)));
         }
         int i3 = 0;
         for (int i4 = i - 1; i4 >= 0 && s.charAt(i4) != '\n' && s.charAt(i4) != '\r'; i4--) {
-            if (s.charAt(i4) == cCharAt && (cCharAt != '\'' || i4 <= 0 || (i2 = i4 + 1) >= s.length() || !word(s, i4 - 1) || !word(s, i2))) {
+            if (s.charAt(i4) == charAt && (charAt != '\'' || i4 <= 0 || (i2 = i4 + 1) >= s.length() || !word(s, i4 - 1) || !word(s, i2))) {
                 i3++;
             }
         }
@@ -79,110 +79,112 @@ public final class GridBreakRules {
 
     public final int element(String s, int start) {
         int i;
-        int iCodePointAt;
+        int codePointAt;
         Intrinsics.checkNotNullParameter(s, "s");
-        int iCharCount = Character.charCount(s.codePointAt(start)) + start;
-        int iCodePointAt2 = s.codePointAt(start);
-        if (127462 <= iCodePointAt2 && iCodePointAt2 < 127488 && iCharCount < s.length() && 127462 <= (iCodePointAt = s.codePointAt(iCharCount)) && iCodePointAt < 127488) {
-            iCharCount += Character.charCount(s.codePointAt(iCharCount));
+        int charCount = Character.charCount(s.codePointAt(start)) + start;
+        int codePointAt2 = s.codePointAt(start);
+        if (127462 <= codePointAt2 && codePointAt2 < 127488 && charCount < s.length() && 127462 <= (codePointAt = s.codePointAt(charCount)) && codePointAt < 127488) {
+            charCount += Character.charCount(s.codePointAt(charCount));
         }
-        int iHangul = hangul(iCodePointAt2);
-        while (iCharCount < s.length()) {
-            int iCodePointAt3 = s.codePointAt(iCharCount);
-            int iHangul2 = hangul(iCodePointAt3);
-            if ((iHangul == 1 && CollectionsKt.listOf((Object[]) new Integer[]{1, 2, 4, 5}).contains(Integer.valueOf(iHangul2))) || ((CollectionsKt.listOf((Object[]) new Integer[]{2, 4}).contains(Integer.valueOf(iHangul)) && CollectionsKt.listOf((Object[]) new Integer[]{2, 3}).contains(Integer.valueOf(iHangul2))) || (CollectionsKt.listOf((Object[]) new Integer[]{3, 5}).contains(Integer.valueOf(iHangul)) && iHangul2 == 3))) {
-                iCharCount += Character.charCount(iCodePointAt3);
-                iHangul = iHangul2;
-            } else if (mark(Character.getType(iCodePointAt3)) || ((127995 <= iCodePointAt3 && iCodePointAt3 < 128000) || ((917536 <= iCodePointAt3 && iCodePointAt3 < 917632) || CollectionsKt.listOf((Object[]) new Integer[]{65438, 65439}).contains(Integer.valueOf(iCodePointAt3))))) {
-                iCharCount += Character.charCount(iCodePointAt3);
-                iHangul = 0;
-            } else {
-                if (iCodePointAt3 != 8205 || (i = iCharCount + 1) >= s.length() || CharsKt.isWhitespace(s.charAt(i))) {
-                    break;
+        int hangul = hangul(codePointAt2);
+        while (charCount < s.length()) {
+            int codePointAt3 = s.codePointAt(charCount);
+            int hangul2 = hangul(codePointAt3);
+            if ((hangul != 1 || !CollectionsKt.listOf((Object[]) new Integer[]{1, 2, 4, 5}).contains(Integer.valueOf(hangul2))) && ((!CollectionsKt.listOf((Object[]) new Integer[]{2, 4}).contains(Integer.valueOf(hangul)) || !CollectionsKt.listOf((Object[]) new Integer[]{2, 3}).contains(Integer.valueOf(hangul2))) && (!CollectionsKt.listOf((Object[]) new Integer[]{3, 5}).contains(Integer.valueOf(hangul)) || hangul2 != 3))) {
+                if (mark(Character.getType(codePointAt3)) || ((127995 <= codePointAt3 && codePointAt3 < 128000) || ((917536 <= codePointAt3 && codePointAt3 < 917632) || CollectionsKt.listOf((Object[]) new Integer[]{65438, 65439}).contains(Integer.valueOf(codePointAt3))))) {
+                    charCount += Character.charCount(codePointAt3);
+                    hangul = 0;
+                } else {
+                    if (codePointAt3 != 8205 || (i = charCount + 1) >= s.length() || CharsKt.isWhitespace(s.charAt(i))) {
+                        break;
+                    }
+                    charCount += Character.charCount(s.codePointAt(i)) + 1;
                 }
-                iCharCount += Character.charCount(s.codePointAt(i)) + 1;
+            } else {
+                charCount += Character.charCount(codePointAt3);
+                hangul = hangul2;
             }
         }
-        return iCharCount - start;
+        return charCount - start;
     }
 
     private final boolean word(String s, int i) {
-        int iCodePointAt = s.codePointAt(i);
-        if ((11904 > iCodePointAt || iCodePointAt >= 12544) && ((12784 > iCodePointAt || iCodePointAt >= 12800) && ((13312 > iCodePointAt || iCodePointAt >= 40960) && ((63744 > iCodePointAt || iCodePointAt >= 64256) && ((65382 > iCodePointAt || iCodePointAt >= 65440) && ((131072 > iCodePointAt || iCodePointAt >= 205744) && (3840 > iCodePointAt || iCodePointAt >= 4096))))))) {
-            return CollectionsKt.listOf((Object[]) new Integer[]{1, 2, 3, 4, 5, 9, 10}).contains(Integer.valueOf(Character.getType(iCodePointAt)));
+        int codePointAt = s.codePointAt(i);
+        if ((11904 > codePointAt || codePointAt >= 12544) && ((12784 > codePointAt || codePointAt >= 12800) && ((13312 > codePointAt || codePointAt >= 40960) && ((63744 > codePointAt || codePointAt >= 64256) && ((65382 > codePointAt || codePointAt >= 65440) && ((131072 > codePointAt || codePointAt >= 205744) && (3840 > codePointAt || codePointAt >= 4096))))))) {
+            return CollectionsKt.listOf((Object[]) new Integer[]{1, 2, 3, 4, 5, 9, 10}).contains(Integer.valueOf(Character.getType(codePointAt)));
         }
         return false;
     }
 
     private final int core(String s, int start) {
-        boolean zWord;
+        boolean word;
         int i;
-        int iElement;
-        int iElement2;
+        int element;
         int i2;
-        int iElement3 = start;
-        while (iElement3 < s.length() && StringsKt.contains$default((CharSequence) " \t", s.charAt(iElement3), false, 2, (Object) null)) {
-            iElement3++;
+        int i3;
+        int i4 = start;
+        while (i4 < s.length() && StringsKt.contains$default((CharSequence) " \t", s.charAt(i4), false, 2, (Object) null)) {
+            i4++;
         }
-        while (iElement3 < s.length() && opening(s, iElement3)) {
-            iElement3 += element(s, iElement3);
-            while (iElement3 < s.length() && StringsKt.contains$default((CharSequence) " \t", s.charAt(iElement3), false, 2, (Object) null)) {
-                iElement3++;
+        while (i4 < s.length() && opening(s, i4)) {
+            i4 += element(s, i4);
+            while (i4 < s.length() && StringsKt.contains$default((CharSequence) " \t", s.charAt(i4), false, 2, (Object) null)) {
+                i4++;
             }
         }
-        if (iElement3 >= s.length() || StringsKt.contains$default((CharSequence) "\r\n", s.charAt(iElement3), false, 2, (Object) null)) {
-            return Math.max(start + 1, iElement3);
+        if (i4 >= s.length() || StringsKt.contains$default((CharSequence) "\r\n", s.charAt(i4), false, 2, (Object) null)) {
+            return Math.max(start + 1, i4);
         }
-        int iElement4 = element(s, iElement3) + iElement3;
-        char cCharAt = s.charAt(iElement3);
-        boolean z = 3840 <= cCharAt && cCharAt < 4096 && Character.isLetter(s.charAt(iElement3));
-        if (!z && !word(s, iElement3)) {
-            return iElement4;
+        int element2 = element(s, i4) + i4;
+        char charAt = s.charAt(i4);
+        boolean z = 3840 <= charAt && charAt < 4096 && Character.isLetter(s.charAt(i4));
+        if (!z && !word(s, i4)) {
+            return element2;
         }
-        while (iElement4 < s.length()) {
+        while (element2 < s.length()) {
             if (z) {
-                char cCharAt2 = s.charAt(iElement4);
-                zWord = 3840 <= cCharAt2 && cCharAt2 < 4096 && Character.isLetter(s.charAt(iElement4));
+                char charAt2 = s.charAt(element2);
+                word = 3840 <= charAt2 && charAt2 < 4096 && Character.isLetter(s.charAt(element2));
             } else {
-                zWord = word(s, iElement4);
+                word = word(s, element2);
             }
-            if (zWord) {
-                iElement2 = element(s, iElement4);
+            if (word) {
+                i2 = element(s, element2);
             } else {
-                if (!z && (i2 = iElement4 + 1) < s.length() && word(s, i2) && StringsKt.contains$default((CharSequence) "'’-‐‑_\u200c", s.charAt(iElement4), false, 2, (Object) null)) {
-                    iElement = element(s, i2);
+                if (!z && (i3 = element2 + 1) < s.length() && word(s, i3) && StringsKt.contains$default((CharSequence) "'’-‐‑_\u200c", s.charAt(element2), false, 2, (Object) null)) {
+                    element = element(s, i3);
                 } else {
-                    if (z || !StringsKt.contains$default((CharSequence) ".,٫٬", s.charAt(iElement4), false, 2, (Object) null) || !Character.isDigit(s.charAt(iElement4 - 1)) || (i = iElement4 + 1) >= s.length() || !Character.isDigit(s.charAt(i))) {
+                    if (z || !StringsKt.contains$default((CharSequence) ".,٫٬", s.charAt(element2), false, 2, (Object) null) || !Character.isDigit(s.charAt(element2 - 1)) || (i = element2 + 1) >= s.length() || !Character.isDigit(s.charAt(i))) {
                         break;
                     }
-                    iElement = element(s, i);
+                    element = element(s, i);
                 }
-                iElement2 = iElement + 1;
+                i2 = element + 1;
             }
-            iElement4 += iElement2;
+            element2 += i2;
         }
-        return iElement4;
+        return element2;
     }
 
     public final int unit(String s, int start) {
         Intrinsics.checkNotNullParameter(s, "s");
-        int iCore = core(s, start);
-        while (iCore < s.length() && !StringsKt.contains$default((CharSequence) "\r\n", s.charAt(iCore), false, 2, (Object) null)) {
-            if (StringsKt.contains$default((CharSequence) "  \u2060\ufeff༌‑", s.charAt(iCore), false, 2, (Object) null)) {
-                iCore++;
-                if (iCore < s.length() && !StringsKt.contains$default((CharSequence) "\r\n", s.charAt(iCore), false, 2, (Object) null)) {
-                    iCore = core(s, iCore);
+        int core = core(s, start);
+        while (core < s.length() && !StringsKt.contains$default((CharSequence) "\r\n", s.charAt(core), false, 2, (Object) null)) {
+            if (!StringsKt.contains$default((CharSequence) "  \u2060\ufeff༌‑", s.charAt(core), false, 2, (Object) null)) {
+                while (core < s.length() && StringsKt.contains$default((CharSequence) " \t", s.charAt(core), false, 2, (Object) null)) {
+                    core++;
                 }
-            } else {
-                while (iCore < s.length() && StringsKt.contains$default((CharSequence) " \t", s.charAt(iCore), false, 2, (Object) null)) {
-                    iCore++;
-                }
-                if (iCore >= s.length() || !closing(s, iCore)) {
+                if (core >= s.length() || !closing(s, core)) {
                     break;
                 }
-                iCore += element(s, iCore);
+                core += element(s, core);
+            } else {
+                core++;
+                if (core < s.length() && !StringsKt.contains$default((CharSequence) "\r\n", s.charAt(core), false, 2, (Object) null)) {
+                    core = core(s, core);
+                }
             }
         }
-        return iCore - start;
+        return core - start;
     }
 }

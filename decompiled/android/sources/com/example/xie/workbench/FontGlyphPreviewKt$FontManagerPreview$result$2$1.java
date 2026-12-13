@@ -21,10 +21,10 @@ import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 
-/* JADX INFO: compiled from: FontGlyphPreview.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontGlyphPreview.kt */
 @Metadata(m443d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u00030\u0002H\n"}, m444d2 = {"<anonymous>", "", "Landroidx/compose/runtime/ProduceStateScope;", "Lkotlin/Result;", "Lcom/example/xie/workbench/writing/GfontData;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.FontGlyphPreviewKt$FontManagerPreview$result$2$1", m455f = "FontGlyphPreview.kt", m456i = {0}, m457l = {55}, m458m = "invokeSuspend", m459n = {"$this$produceState"}, m460s = {"L$0"})
+/* loaded from: classes2.dex */
 final class FontGlyphPreviewKt$FontManagerPreview$result$2$1 extends SuspendLambda implements Function2<ProduceStateScope<Result<? extends GfontData>>, Continuation<? super Unit>, Object> {
     final /* synthetic */ AssetManager $assets;
     final /* synthetic */ boolean $demo;
@@ -48,7 +48,7 @@ final class FontGlyphPreviewKt$FontManagerPreview$result$2$1 extends SuspendLamb
         return fontGlyphPreviewKt$FontManagerPreview$result$2$1;
     }
 
-    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(ProduceStateScope<Result<GfontData>> produceStateScope, Continuation<? super Unit> continuation) {
         return ((FontGlyphPreviewKt$FontManagerPreview$result$2$1) create(produceStateScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
@@ -58,11 +58,11 @@ final class FontGlyphPreviewKt$FontManagerPreview$result$2$1 extends SuspendLamb
         return invoke2((ProduceStateScope<Result<GfontData>>) produceStateScope, continuation);
     }
 
-    /* JADX INFO: renamed from: com.example.xie.workbench.FontGlyphPreviewKt$FontManagerPreview$result$2$1$1 */
-    /* JADX INFO: compiled from: FontGlyphPreview.kt */
+    /* compiled from: FontGlyphPreview.kt */
     @Metadata(m443d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\n"}, m444d2 = {"<anonymous>", "Lkotlin/Result;", "Lcom/example/xie/workbench/writing/GfontData;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     @DebugMetadata(m454c = "com.example.xie.workbench.FontGlyphPreviewKt$FontManagerPreview$result$2$1$1", m455f = "FontGlyphPreview.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-    static final class C18761 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Result<? extends GfontData>>, Object> {
+    /* renamed from: com.example.xie.workbench.FontGlyphPreviewKt$FontManagerPreview$result$2$1$1 */
+    static final class C11771 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Result<? extends GfontData>>, Object> {
         final /* synthetic */ AssetManager $assets;
         final /* synthetic */ boolean $demo;
         final /* synthetic */ BundledFont $font;
@@ -70,7 +70,7 @@ final class FontGlyphPreviewKt$FontManagerPreview$result$2$1 extends SuspendLamb
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C18761(AssetManager assetManager, boolean z, BundledFont bundledFont, Continuation<? super C18761> continuation) {
+        C11771(AssetManager assetManager, boolean z, BundledFont bundledFont, Continuation<? super C11771> continuation) {
             super(2, continuation);
             this.$assets = assetManager;
             this.$demo = z;
@@ -79,9 +79,9 @@ final class FontGlyphPreviewKt$FontManagerPreview$result$2$1 extends SuspendLamb
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            C18761 c18761 = new C18761(this.$assets, this.$demo, this.$font, continuation);
-            c18761.L$0 = obj;
-            return c18761;
+            C11771 c11771 = new C11771(this.$assets, this.$demo, this.$font, continuation);
+            c11771.L$0 = obj;
+            return c11771;
         }
 
         @Override // kotlin.jvm.functions.Function2
@@ -89,15 +89,15 @@ final class FontGlyphPreviewKt$FontManagerPreview$result$2$1 extends SuspendLamb
             return invoke2(coroutineScope, (Continuation<? super Result<GfontData>>) continuation);
         }
 
-        /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+        /* renamed from: invoke, reason: avoid collision after fix types in other method */
         public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Result<GfontData>> continuation) {
-            return ((C18761) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C11771) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
-            Object objM8696constructorimpl;
-            GfontData gfontDataInvoke;
+            Object m8696constructorimpl;
+            GfontData invoke;
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -110,17 +110,17 @@ final class FontGlyphPreviewKt$FontManagerPreview$result$2$1 extends SuspendLamb
                 Result.Companion companion = Result.INSTANCE;
                 Intrinsics.checkNotNull(assetManager);
                 BundledFonts bundledFonts = new BundledFonts(assetManager);
-                GfontData gfontDataPackagedFont$app = z ? bundledFonts.packagedFont$app(bundledFont.getName()) : bundledFonts.font(bundledFont.getName());
-                Function0<GfontData> function0 = gfontDataPackagedFont$app.getModeVariants().get(TextGlyphPathMode.Outline);
-                if (function0 != null && (gfontDataInvoke = function0.invoke()) != null) {
-                    gfontDataPackagedFont$app = gfontDataInvoke;
+                GfontData packagedFont$app = z ? bundledFonts.packagedFont$app(bundledFont.getName()) : bundledFonts.font(bundledFont.getName());
+                Function0<GfontData> function0 = packagedFont$app.getModeVariants().get(TextGlyphPathMode.Outline);
+                if (function0 != null && (invoke = function0.invoke()) != null) {
+                    packagedFont$app = invoke;
                 }
-                objM8696constructorimpl = Result.m8696constructorimpl(gfontDataPackagedFont$app);
+                m8696constructorimpl = Result.m8696constructorimpl(packagedFont$app);
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.INSTANCE;
-                objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+                m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
             }
-            return Result.m8695boximpl(objM8696constructorimpl);
+            return Result.m8695boximpl(m8696constructorimpl);
         }
     }
 
@@ -134,7 +134,7 @@ final class FontGlyphPreviewKt$FontManagerPreview$result$2$1 extends SuspendLamb
             this.L$0 = SpillingKt.nullOutSpilledVariable(produceStateScope);
             this.L$1 = produceStateScope;
             this.label = 1;
-            obj = BuildersKt.withContext(Dispatchers.getIO(), new C18761(this.$assets, this.$demo, this.$font, null), this);
+            obj = BuildersKt.withContext(Dispatchers.getIO(), new C11771(this.$assets, this.$demo, this.$font, null), this);
             if (obj == coroutine_suspended) {
                 return coroutine_suspended;
             }

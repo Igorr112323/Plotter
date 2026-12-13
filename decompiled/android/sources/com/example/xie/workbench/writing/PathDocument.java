@@ -6,9 +6,9 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: PathDocument.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: PathDocument.kt */
 @Metadata(m443d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0087\b\u0018\u00002\u00020\u0001B{\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0006\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u000e\b\u0002\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00060\u0003\u0012\b\b\u0002\u0010\u000b\u001a\u00020\f\u0012\b\b\u0002\u0010\r\u001a\u00020\f\u0012\b\b\u0002\u0010\u000e\u001a\u00020\f\u0012\b\b\u0002\u0010\u000f\u001a\u00020\f\u0012\b\b\u0002\u0010\u0010\u001a\u00020\u0006\u0012\n\b\u0002\u0010\u0011\u001a\u0004\u0018\u00010\u0012¢\u0006\u0004\b\u0013\u0010\u0014J\u0014\u0010%\u001a\b\u0012\u0004\u0012\u00020&0\u00032\u0006\u0010'\u001a\u00020\tJ\u000f\u0010(\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J\t\u0010)\u001a\u00020\u0006HÆ\u0003J\t\u0010*\u001a\u00020\u0006HÆ\u0003J\t\u0010+\u001a\u00020\tHÆ\u0003J\u000f\u0010,\u001a\b\u0012\u0004\u0012\u00020\u00060\u0003HÆ\u0003J\t\u0010-\u001a\u00020\fHÆ\u0003J\t\u0010.\u001a\u00020\fHÆ\u0003J\t\u0010/\u001a\u00020\fHÆ\u0003J\t\u00100\u001a\u00020\fHÆ\u0003J\t\u00101\u001a\u00020\u0006HÆ\u0003J\u000b\u00102\u001a\u0004\u0018\u00010\u0012HÆ\u0003J\u0085\u0001\u00103\u001a\u00020\u00002\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\t2\u000e\b\u0002\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00060\u00032\b\b\u0002\u0010\u000b\u001a\u00020\f2\b\b\u0002\u0010\r\u001a\u00020\f2\b\b\u0002\u0010\u000e\u001a\u00020\f2\b\b\u0002\u0010\u000f\u001a\u00020\f2\b\b\u0002\u0010\u0010\u001a\u00020\u00062\n\b\u0002\u0010\u0011\u001a\u0004\u0018\u00010\u0012HÆ\u0001J\u0013\u00104\u001a\u0002052\b\u00106\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u00107\u001a\u00020\tHÖ\u0001J\t\u00108\u001a\u00020\u0006HÖ\u0001R\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0011\u0010\u0007\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0018R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0017\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00060\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u0016R\u0011\u0010\u000b\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001eR\u0011\u0010\r\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u001eR\u0011\u0010\u000e\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b \u0010\u001eR\u0011\u0010\u000f\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\u001eR\u0011\u0010\u0010\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010\u0018R\u0013\u0010\u0011\u001a\u0004\u0018\u00010\u0012¢\u0006\b\n\u0000\u001a\u0004\b#\u0010$¨\u00069"}, m444d2 = {"Lcom/example/xie/workbench/writing/PathDocument;", "", "pages", "", "Lcom/example/xie/workbench/writing/WritingPage;", "missingCharacters", "", "fontHash", "seed", "", "warnings", "paperWidthMm", "", "paperHeightMm", "viewportLeftMm", "viewportTopMm", "sourceTextSha256", "normalizedOutputOffset", "Lcom/example/xie/workbench/writing/PenPoint;", "<init>", "(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;FFFFLjava/lang/String;Lcom/example/xie/workbench/writing/PenPoint;)V", "getPages", "()Ljava/util/List;", "getMissingCharacters", "()Ljava/lang/String;", "getFontHash", "getSeed", "()I", "getWarnings", "getPaperWidthMm", "()F", "getPaperHeightMm", "getViewportLeftMm", "getViewportTopMm", "getSourceTextSha256", "getNormalizedOutputOffset", "()Lcom/example/xie/workbench/writing/PenPoint;", "outputPage", "Lcom/example/xie/workbench/writing/PenStroke;", "index", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "copy", "equals", "", "other", "hashCode", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final /* data */ class PathDocument {
     public static final int $stable = 8;
     private final String fontHash;
@@ -23,7 +23,6 @@ public final /* data */ class PathDocument {
     private final float viewportTopMm;
     private final List<String> warnings;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static /* synthetic */ PathDocument copy$default(PathDocument pathDocument, List list, String str, String str2, int i, List list2, float f, float f2, float f3, float f4, String str3, PenPoint penPoint, int i2, Object obj) {
         if ((i2 & 1) != 0) {
             list = pathDocument.pages;
@@ -73,27 +72,27 @@ public final /* data */ class PathDocument {
         return this.pages;
     }
 
-    /* JADX INFO: renamed from: component10, reason: from getter */
+    /* renamed from: component10, reason: from getter */
     public final String getSourceTextSha256() {
         return this.sourceTextSha256;
     }
 
-    /* JADX INFO: renamed from: component11, reason: from getter */
+    /* renamed from: component11, reason: from getter */
     public final PenPoint getNormalizedOutputOffset() {
         return this.normalizedOutputOffset;
     }
 
-    /* JADX INFO: renamed from: component2, reason: from getter */
+    /* renamed from: component2, reason: from getter */
     public final String getMissingCharacters() {
         return this.missingCharacters;
     }
 
-    /* JADX INFO: renamed from: component3, reason: from getter */
+    /* renamed from: component3, reason: from getter */
     public final String getFontHash() {
         return this.fontHash;
     }
 
-    /* JADX INFO: renamed from: component4, reason: from getter */
+    /* renamed from: component4, reason: from getter */
     public final int getSeed() {
         return this.seed;
     }
@@ -102,22 +101,22 @@ public final /* data */ class PathDocument {
         return this.warnings;
     }
 
-    /* JADX INFO: renamed from: component6, reason: from getter */
+    /* renamed from: component6, reason: from getter */
     public final float getPaperWidthMm() {
         return this.paperWidthMm;
     }
 
-    /* JADX INFO: renamed from: component7, reason: from getter */
+    /* renamed from: component7, reason: from getter */
     public final float getPaperHeightMm() {
         return this.paperHeightMm;
     }
 
-    /* JADX INFO: renamed from: component8, reason: from getter */
+    /* renamed from: component8, reason: from getter */
     public final float getViewportLeftMm() {
         return this.viewportLeftMm;
     }
 
-    /* JADX INFO: renamed from: component9, reason: from getter */
+    /* renamed from: component9, reason: from getter */
     public final float getViewportTopMm() {
         return this.viewportTopMm;
     }
@@ -143,9 +142,9 @@ public final /* data */ class PathDocument {
     }
 
     public int hashCode() {
-        int iHashCode = ((((((((((((((((((this.pages.hashCode() * 31) + this.missingCharacters.hashCode()) * 31) + this.fontHash.hashCode()) * 31) + Integer.hashCode(this.seed)) * 31) + this.warnings.hashCode()) * 31) + Float.hashCode(this.paperWidthMm)) * 31) + Float.hashCode(this.paperHeightMm)) * 31) + Float.hashCode(this.viewportLeftMm)) * 31) + Float.hashCode(this.viewportTopMm)) * 31) + this.sourceTextSha256.hashCode()) * 31;
+        int hashCode = ((((((((((((((((((this.pages.hashCode() * 31) + this.missingCharacters.hashCode()) * 31) + this.fontHash.hashCode()) * 31) + Integer.hashCode(this.seed)) * 31) + this.warnings.hashCode()) * 31) + Float.hashCode(this.paperWidthMm)) * 31) + Float.hashCode(this.paperHeightMm)) * 31) + Float.hashCode(this.viewportLeftMm)) * 31) + Float.hashCode(this.viewportTopMm)) * 31) + this.sourceTextSha256.hashCode()) * 31;
         PenPoint penPoint = this.normalizedOutputOffset;
-        return iHashCode + (penPoint == null ? 0 : penPoint.hashCode());
+        return hashCode + (penPoint == null ? 0 : penPoint.hashCode());
     }
 
     public String toString() {

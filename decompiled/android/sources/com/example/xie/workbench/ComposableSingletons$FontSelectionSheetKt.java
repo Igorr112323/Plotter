@@ -14,9 +14,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: FontSelectionSheet.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontSelectionSheet.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$FontSelectionSheetKt {
     public static final ComposableSingletons$FontSelectionSheetKt INSTANCE = new ComposableSingletons$FontSelectionSheetKt();
     private static Function2<Composer, Integer, Unit> lambda$961568972 = ComposableLambdaKt.composableLambdaInstance(961568972, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$FontSelectionSheetKt$$ExternalSyntheticLambda0
@@ -26,7 +26,7 @@ public final class ComposableSingletons$FontSelectionSheetKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1481947499, reason: not valid java name */
+    /* renamed from: lambda$-1481947499, reason: not valid java name */
     private static Function3<LazyItemScope, Composer, Integer, Unit> f2057lambda$1481947499 = ComposableLambdaKt.composableLambdaInstance(-1481947499, false, new Function3() { // from class: com.example.xie.workbench.ComposableSingletons$FontSelectionSheetKt$$ExternalSyntheticLambda7
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -70,7 +70,7 @@ public final class ComposableSingletons$FontSelectionSheetKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1097620708, reason: not valid java name */
+    /* renamed from: lambda$-1097620708, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2056lambda$1097620708 = ComposableLambdaKt.composableLambdaInstance(-1097620708, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$FontSelectionSheetKt$$ExternalSyntheticLambda2
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -102,12 +102,12 @@ public final class ComposableSingletons$FontSelectionSheetKt {
         }
     });
 
-    /* JADX INFO: renamed from: getLambda$-1097620708$app, reason: not valid java name */
+    /* renamed from: getLambda$-1097620708$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8591getLambda$1097620708$app() {
         return f2056lambda$1097620708;
     }
 
-    /* JADX INFO: renamed from: getLambda$-1481947499$app, reason: not valid java name */
+    /* renamed from: getLambda$-1481947499$app, reason: not valid java name */
     public final Function3<LazyItemScope, Composer, Integer, Unit> m8592getLambda$1481947499$app() {
         return f2057lambda$1481947499;
     }

@@ -5,7 +5,6 @@ import androidx.compose.runtime.snapshots.SnapshotStateList;
 import com.example.xie.workbench.machine.MachineFrame;
 import com.example.xie.workbench.machine.MotionController;
 import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
@@ -21,10 +20,10 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: compiled from: MachineScreen.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: MachineScreen.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.MachineScreenKt$WritingAreaMeasurementSheet$3$4$1$1", m455f = "MachineScreen.kt", m456i = {}, m457l = {188}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class MachineScreenKt$WritingAreaMeasurementSheet$3$4$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<String> $message$delegate;
     final /* synthetic */ MotionController $motion;
@@ -53,6 +52,8 @@ final class MachineScreenKt$WritingAreaMeasurementSheet$3$4$1$1 extends SuspendL
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
+        Pair<String, MachineFrame> pair;
+        Pair pair2;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         try {
@@ -72,30 +73,8 @@ final class MachineScreenKt$WritingAreaMeasurementSheet$3$4$1$1 extends SuspendL
                         }
                         ResultKt.throwOnFailure(obj);
                     }
-                    Pair<String, MachineFrame> pair = (Pair) obj;
-                    Pair pair2 = (Pair) CollectionsKt.firstOrNull((List) this.$recorded);
-                    if (pair2 != null) {
-                        if (Intrinsics.areEqual(pair2.getFirst(), pair.getFirst())) {
-                            List listZip = CollectionsKt.zip(((MachineFrame) pair2.getSecond()).getOffset(), pair.getSecond().getOffset());
-                            if (!(listZip instanceof Collection) || !listZip.isEmpty()) {
-                                Iterator it = listZip.iterator();
-                                while (true) {
-                                    if (it.hasNext()) {
-                                        Pair pair3 = (Pair) it.next();
-                                        if (Math.abs(((Number) pair3.component1()).doubleValue() - ((Number) pair3.component2()).doubleValue()) > 0.01d) {
-                                        }
-                                    }
-                                }
-                            }
-                            this.$recorded.add(pair);
-                            this.$message$delegate.setValue("");
-                        }
-                        this.$recorded.clear();
-                        this.$message$delegate.setValue("设备连接或坐标发生变化，请重新测量。");
-                    } else {
-                        this.$recorded.add(pair);
-                        this.$message$delegate.setValue("");
-                    }
+                    pair = (Pair) obj;
+                    pair2 = (Pair) CollectionsKt.firstOrNull((List) this.$recorded);
                 } catch (Exception e) {
                     MutableState<String> mutableState = this.$message$delegate;
                     String message = e.getMessage();
@@ -104,6 +83,23 @@ final class MachineScreenKt$WritingAreaMeasurementSheet$3$4$1$1 extends SuspendL
                     }
                     mutableState.setValue(message);
                 }
+                if (pair2 != null) {
+                    if (Intrinsics.areEqual(pair2.getFirst(), pair.getFirst())) {
+                        List<Pair> zip = CollectionsKt.zip(((MachineFrame) pair2.getSecond()).getOffset(), pair.getSecond().getOffset());
+                        if (!(zip instanceof Collection) || !zip.isEmpty()) {
+                            for (Pair pair3 : zip) {
+                                if (Math.abs(((Number) pair3.component1()).doubleValue() - ((Number) pair3.component2()).doubleValue()) > 0.01d) {
+                                }
+                            }
+                        }
+                    }
+                    this.$recorded.clear();
+                    this.$message$delegate.setValue("设备连接或坐标发生变化，请重新测量。");
+                    MachineScreenKt.WritingAreaMeasurementSheet$lambda$56(this.$recording$delegate, false);
+                    return Unit.INSTANCE;
+                }
+                this.$recorded.add(pair);
+                this.$message$delegate.setValue("");
                 MachineScreenKt.WritingAreaMeasurementSheet$lambda$56(this.$recording$delegate, false);
                 return Unit.INSTANCE;
             } catch (CancellationException e2) {

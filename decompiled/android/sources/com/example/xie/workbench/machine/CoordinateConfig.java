@@ -17,13 +17,13 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: CoordinateConfig.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: CoordinateConfig.kt */
 @Metadata(m443d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\u0010\u0006\n\u0002\b\u0007\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\f\b\u0087\b\u0018\u0000 12\u00020\u0001:\u00011B/\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0005¢\u0006\u0004\b\b\u0010\tJ\"\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0014\u001a\u00020\u0012J2\u0010\u0015\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u0010\u0016\u001a\u00020\u00122\u0006\u0010\u0017\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0014\u001a\u00020\u0012J$\u0010\u0018\u001a\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u0010\u0016\u001a\u00020\u00122\u0006\u0010\u0017\u001a\u00020\u0012H\u0002J\u0012\u0010\u0019\u001a\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u001a0\u0011J\u0012\u0010\u001b\u001a\u000e\u0012\u0004\u0012\u00020\u001a\u0012\u0004\u0012\u00020\u001a0\u0011J\u000e\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u001fJK\u0010!\u001a \u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u0012\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0012\u0012\u0004\u0012\u00020\u00120\u00110\"2\u0006\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020&2\u0006\u0010\u0013\u001a\u00020\u00122\u0006\u0010\u0014\u001a\u00020\u0012H\u0000¢\u0006\u0002\b'J\t\u0010(\u001a\u00020\u0003HÆ\u0003J\t\u0010)\u001a\u00020\u0005HÆ\u0003J\t\u0010*\u001a\u00020\u0005HÆ\u0003J\t\u0010+\u001a\u00020\u0005HÆ\u0003J1\u0010,\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u0005HÆ\u0001J\u0013\u0010-\u001a\u00020\u00052\b\u0010.\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010/\u001a\u00020&HÖ\u0001J\t\u00100\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\rR\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\rR\u0011\u0010\u001c\u001a\u00020\u00038F¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u000b¨\u00062"}, m444d2 = {"Lcom/example/xie/workbench/machine/CoordinateConfig;", "", "origin", "", "invertX", "", "invertY", "swapXY", "<init>", "(Ljava/lang/String;ZZZ)V", "getOrigin", "()Ljava/lang/String;", "getInvertX", "()Z", "getInvertY", "getSwapXY", "paperOrigin", "Lkotlin/Pair;", "", "width", "height", "transform", "x", OperatorName.CURVE_TO_REPLICATE_FINAL_POINT, "transformDelta", "xDirection", "", "yDirection", "description", "getDescription", "applyTo", "Lcom/example/xie/workbench/machine/MachineSafety;", "safety", "outputTransform", "Lkotlin/Function2;", "doc", "Lcom/example/xie/workbench/writing/PathDocument;", "page", "", "outputTransform$app", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "toString", "Companion", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final /* data */ class CoordinateConfig {
     public static final int $stable = 0;
 
-    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    /* renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
     private static final List<String> origins = CollectionsKt.listOf((Object[]) new String[]{"左上", "左下", "右上", "右下"});
     private final boolean invertX;
@@ -51,22 +51,22 @@ public final /* data */ class CoordinateConfig {
         return coordinateConfig.copy(str, z, z2, z3);
     }
 
-    /* JADX INFO: renamed from: component1, reason: from getter */
+    /* renamed from: component1, reason: from getter */
     public final String getOrigin() {
         return this.origin;
     }
 
-    /* JADX INFO: renamed from: component2, reason: from getter */
+    /* renamed from: component2, reason: from getter */
     public final boolean getInvertX() {
         return this.invertX;
     }
 
-    /* JADX INFO: renamed from: component3, reason: from getter */
+    /* renamed from: component3, reason: from getter */
     public final boolean getInvertY() {
         return this.invertY;
     }
 
-    /* JADX INFO: renamed from: component4, reason: from getter */
+    /* renamed from: component4, reason: from getter */
     public final boolean getSwapXY() {
         return this.swapXY;
     }
@@ -133,19 +133,19 @@ public final /* data */ class CoordinateConfig {
         if (!Intrinsics.areEqual(this.origin, "右上") && !Intrinsics.areEqual(this.origin, "右下")) {
             width = 0.0d;
         }
-        Double dValueOf = Double.valueOf(width);
+        Double valueOf = Double.valueOf(width);
         if (!Intrinsics.areEqual(this.origin, "左下") && !Intrinsics.areEqual(this.origin, "右下")) {
             height = 0.0d;
         }
-        return TuplesKt.m451to(dValueOf, Double.valueOf(height));
+        return TuplesKt.m451to(valueOf, Double.valueOf(height));
     }
 
     public final Pair<Double, Double> transform(double x, double y, double width, double height) {
         if (Math.abs(x) > Double.MAX_VALUE || Math.abs(y) > Double.MAX_VALUE) {
             throw new IllegalArgumentException("路径包含无效坐标".toString());
         }
-        Pair<Double, Double> pairPaperOrigin = paperOrigin(width, height);
-        return transformDelta(x - pairPaperOrigin.component1().doubleValue(), y - pairPaperOrigin.component2().doubleValue());
+        Pair<Double, Double> paperOrigin = paperOrigin(width, height);
+        return transformDelta(x - paperOrigin.component1().doubleValue(), y - paperOrigin.component2().doubleValue());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -158,39 +158,33 @@ public final /* data */ class CoordinateConfig {
         if (this.invertX) {
             d = -d;
         }
-        Double dValueOf = Double.valueOf(d);
+        Double valueOf = Double.valueOf(d);
         if (this.invertY) {
             x = -x;
         }
-        return TuplesKt.m451to(dValueOf, Double.valueOf(x));
+        return TuplesKt.m451to(valueOf, Double.valueOf(x));
     }
 
     public final Pair<Float, Float> xDirection() {
         boolean z = this.swapXY;
-        Float fValueOf = Float.valueOf(0.0f);
+        Float valueOf = Float.valueOf(0.0f);
         if (z) {
-            return TuplesKt.m451to(fValueOf, Float.valueOf(this.invertX ? -1.0f : 1.0f));
+            return TuplesKt.m451to(valueOf, Float.valueOf(this.invertX ? -1.0f : 1.0f));
         }
-        return TuplesKt.m451to(Float.valueOf(this.invertX ? -1.0f : 1.0f), fValueOf);
+        return TuplesKt.m451to(Float.valueOf(this.invertX ? -1.0f : 1.0f), valueOf);
     }
 
     public final Pair<Float, Float> yDirection() {
         boolean z = this.swapXY;
-        Float fValueOf = Float.valueOf(0.0f);
+        Float valueOf = Float.valueOf(0.0f);
         if (z) {
-            return TuplesKt.m451to(Float.valueOf(this.invertY ? -1.0f : 1.0f), fValueOf);
+            return TuplesKt.m451to(Float.valueOf(this.invertY ? -1.0f : 1.0f), valueOf);
         }
-        return TuplesKt.m451to(fValueOf, Float.valueOf(this.invertY ? -1.0f : 1.0f));
+        return TuplesKt.m451to(valueOf, Float.valueOf(this.invertY ? -1.0f : 1.0f));
     }
 
     private static final String _get_description_$name(Pair<Float, Float> pair) {
-        if (pair.getFirst().floatValue() > 0.0f) {
-            return "右";
-        }
-        if (pair.getFirst().floatValue() < 0.0f) {
-            return "左";
-        }
-        return pair.getSecond().floatValue() > 0.0f ? "下" : "上";
+        return pair.getFirst().floatValue() > 0.0f ? "右" : pair.getFirst().floatValue() < 0.0f ? "左" : pair.getSecond().floatValue() > 0.0f ? "下" : "上";
     }
 
     public final String getDescription() {
@@ -212,9 +206,11 @@ public final /* data */ class CoordinateConfig {
             return new Function2() { // from class: com.example.xie.workbench.machine.CoordinateConfig$$ExternalSyntheticLambda0
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    CoordinateConfig coordinateConfig = this.f$0;
+                    Pair transformDelta;
+                    CoordinateConfig coordinateConfig = CoordinateConfig.this;
                     PenPoint penPoint2 = penPoint;
-                    return coordinateConfig.transformDelta(((Double) obj).doubleValue() - ((double) penPoint2.getX()), ((Double) obj2).doubleValue() - ((double) penPoint2.getY()));
+                    transformDelta = coordinateConfig.transformDelta(((Double) obj).doubleValue() - penPoint2.getX(), ((Double) obj2).doubleValue() - penPoint2.getY());
+                    return transformDelta;
                 }
             };
         }
@@ -223,16 +219,18 @@ public final /* data */ class CoordinateConfig {
             return new Function2() { // from class: com.example.xie.workbench.machine.CoordinateConfig$$ExternalSyntheticLambda1
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return this.f$0.transform(((Double) obj).doubleValue(), ((Double) obj2).doubleValue(), width, height);
+                    Pair transform;
+                    transform = CoordinateConfig.this.transform(((Double) obj).doubleValue(), ((Double) obj2).doubleValue(), width, height);
+                    return transform;
                 }
             };
         }
         if (Math.abs(normalizedOutputOffset.getX()) > Float.MAX_VALUE || Math.abs(normalizedOutputOffset.getY()) > Float.MAX_VALUE) {
             throw new IllegalArgumentException("加工原点无效".toString());
         }
-        List<PenStroke> listOutputPage = doc.outputPage(page);
+        List<PenStroke> outputPage = doc.outputPage(page);
         ArrayList arrayList = new ArrayList();
-        Iterator<T> it = listOutputPage.iterator();
+        Iterator<T> it = outputPage.iterator();
         while (it.hasNext()) {
             CollectionsKt.addAll(arrayList, ((PenStroke) it.next()).getPoints());
         }
@@ -250,33 +248,33 @@ public final /* data */ class CoordinateConfig {
         if (!it2.hasNext()) {
             throw new NoSuchElementException();
         }
-        final double dDoubleValue = ((Number) ((Pair) it2.next()).getFirst()).doubleValue();
+        final double doubleValue = ((Number) ((Pair) it2.next()).getFirst()).doubleValue();
         while (it2.hasNext()) {
-            dDoubleValue = Math.min(dDoubleValue, ((Number) ((Pair) it2.next()).getFirst()).doubleValue());
+            doubleValue = Math.min(doubleValue, ((Number) ((Pair) it2.next()).getFirst()).doubleValue());
         }
         Iterator it3 = arrayList5.iterator();
         if (!it3.hasNext()) {
             throw new NoSuchElementException();
         }
-        double dDoubleValue2 = ((Number) ((Pair) it3.next()).getSecond()).doubleValue();
+        double doubleValue2 = ((Number) ((Pair) it3.next()).getSecond()).doubleValue();
         while (it3.hasNext()) {
-            dDoubleValue2 = Math.min(dDoubleValue2, ((Number) ((Pair) it3.next()).getSecond()).doubleValue());
+            doubleValue2 = Math.min(doubleValue2, ((Number) ((Pair) it3.next()).getSecond()).doubleValue());
         }
-        final double d = dDoubleValue2;
+        final double d = doubleValue2;
         return new Function2() { // from class: com.example.xie.workbench.machine.CoordinateConfig$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return CoordinateConfig.outputTransform$lambda$11(this.f$0, width, height, dDoubleValue, normalizedOutputOffset, d, ((Double) obj).doubleValue(), ((Double) obj2).doubleValue());
+                return CoordinateConfig.outputTransform$lambda$11(CoordinateConfig.this, width, height, doubleValue, normalizedOutputOffset, d, ((Double) obj).doubleValue(), ((Double) obj2).doubleValue());
             }
         };
     }
 
     static final Pair outputTransform$lambda$11(CoordinateConfig coordinateConfig, double d, double d2, double d3, PenPoint penPoint, double d4, double d5, double d6) {
-        Pair<Double, Double> pairTransform = coordinateConfig.transform(d5, d6, d, d2);
-        return TuplesKt.m451to(Double.valueOf((pairTransform.getFirst().doubleValue() - d3) + ((double) penPoint.getX())), Double.valueOf((pairTransform.getSecond().doubleValue() - d4) + ((double) penPoint.getY())));
+        Pair<Double, Double> transform = coordinateConfig.transform(d5, d6, d, d2);
+        return TuplesKt.m451to(Double.valueOf((transform.getFirst().doubleValue() - d3) + penPoint.getX()), Double.valueOf((transform.getSecond().doubleValue() - d4) + penPoint.getY()));
     }
 
-    /* JADX INFO: compiled from: CoordinateConfig.kt */
+    /* compiled from: CoordinateConfig.kt */
     @Metadata(m443d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0000\n\u0002\u0010\u000b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J.\u0010\t\u001a\u00020\n2\u0012\u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060\f2\u0012\u0010\r\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u000e0\fR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\u000f"}, m444d2 = {"Lcom/example/xie/workbench/machine/CoordinateConfig$Companion;", "", "<init>", "()V", "origins", "", "", "getOrigins", "()Ljava/util/List;", "from", "Lcom/example/xie/workbench/machine/CoordinateConfig;", "values", "", "toggles", "", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {

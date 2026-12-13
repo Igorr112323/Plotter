@@ -21,16 +21,16 @@ import kotlin.properties.ReadWriteProperty;
 import kotlin.reflect.KProperty;
 import org.bouncycastle.i18n.TextBundle;
 
-/* JADX INFO: compiled from: SessionLog.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: SessionLog.kt */
 @Metadata(m443d1 = {"\u00008\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\b\u0005\u001aC\u0010\u0000\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u0002\u0012\u0004\u0012\u0002H\u00030\u0001\"\u0004\b\u0000\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u00032\u0018\u0010\u0005\u001a\u0014\u0012\u0004\u0012\u0002H\u0003\u0012\u0004\u0012\u0002H\u0003\u0012\u0004\u0012\u00020\u00070\u0006H\u0000¢\u0006\u0002\u0010\b\u001a\f\u0010\t\u001a\u00020\n*\u00020\u000bH\u0000\u001a\f\u0010\t\u001a\u00020\n*\u00020\fH\u0000\u001a\f\u0010\r\u001a\u00020\n*\u00020\fH\u0000\u001a\u0014\u0010\u000e\u001a\u00020\n*\u00020\u000b2\u0006\u0010\u000f\u001a\u00020\u000bH\u0000\u001a\u0014\u0010\u000e\u001a\u00020\n*\u00020\u00102\u0006\u0010\u000f\u001a\u00020\u0010H\u0000\" \u0010\u0011\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\u0012X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014\" \u0010\u0015\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\u0012X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0014¨\u0006\u0017"}, m444d2 = {"loggedStateOf", "Lkotlin/properties/ReadWriteProperty;", "", "T", "initial", "changed", "Lkotlin/Function2;", "", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Lkotlin/properties/ReadWriteProperty;", "logDescription", "", "Lcom/example/xie/workbench/PageParameters;", "Lcom/example/xie/workbench/EditorDraft;", "logSummary", "logChanges", "previous", "Lcom/example/xie/workbench/writing/WritingEffects;", "settingLabels", "", "getSettingLabels", "()Ljava/util/Map;", "sheetLabels", "getSheetLabels", "app"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class SessionLogKt {
     private static final Map<String, String> settingLabels = MapsKt.mapOf(TuplesKt.m451to("completionPrompt", "写完弹出提示"), TuplesKt.m451to("completionSound", "写完提示音"), TuplesKt.m451to("returnHome", "写完回起点"), TuplesKt.m451to("autoConnect", "自动连接"), TuplesKt.m451to("pauseOnDisconnect", "断线暂停"), TuplesKt.m451to("saveBreakpoint", "保存断点"), TuplesKt.m451to("reverseX", "反转X轴"), TuplesKt.m451to("reverseY", "反转Y轴"), TuplesKt.m451to("swapXY", "对调XY轴"), TuplesKt.m451to("joinChinese", "中文连笔"), TuplesKt.m451to("joinEnglish", "英文连笔"), TuplesKt.m451to("joinJapanese", "日文连笔"), TuplesKt.m451to("liftHeight", "回起点抬笔高度(mm)"), TuplesKt.m451to("laserPower", "雕刻功率"), TuplesKt.m451to("boundaryPower", "边界功率"), TuplesKt.m451to("origin", "笔的起点"), TuplesKt.m451to("leftWidth", "字符左侧增加(mm)"), TuplesKt.m451to("rightWidth", "字符右侧增加(mm)"), TuplesKt.m451to("lineStart", "行首随机间隔(mm)"), TuplesKt.m451to("lineEnd", "行末随机间隔(mm)"), TuplesKt.m451to("pathMode", "路径模式"), TuplesKt.m451to("travelSpeed", "抬笔移动速度(mm/min)"), TuplesKt.m451to("writeSpeed", "书写速度(mm/min)"), TuplesKt.m451to("dropSpeed", "抬/落笔速度(mm/min)"), TuplesKt.m451to("dropHeight", "落笔高度(mm)"), TuplesKt.m451to("penDownVariation", "单笔力度渐变"), TuplesKt.m451to("penDownStart", "起笔力度(mm)"), TuplesKt.m451to("penDownEnd", "收笔力度(mm)"), TuplesKt.m451to("strokeDynamics", "三阶段笔触"), TuplesKt.m451to("strokeStartDepth", "起笔深度(mm)"), TuplesKt.m451to("strokeBodyDepth", "行笔深度(mm)"), TuplesKt.m451to("strokeEndDepth", "收笔深度(mm)"), TuplesKt.m451to("strokeStartSpeed", "起笔速度(%)"), TuplesKt.m451to("strokeBodySpeed", "行笔速度(%)"), TuplesKt.m451to("strokeEndSpeed", "收笔速度(%)"), TuplesKt.m451to("strokeStartLength", "起笔长度(%)"), TuplesKt.m451to("strokeEndLength", "收笔长度(%)"));
     private static final Map<String, String> sheetLabels = MapsKt.mapOf(TuplesKt.m451to(TextBundle.TEXT_ENTRY, "输入内容"), TuplesKt.m451to("parameters", "页面参数"), TuplesKt.m451to("fontSelection", "选择字体"), TuplesKt.m451to("asset", "打开素材"), TuplesKt.m451to("characters", "选择字符"), TuplesKt.m451to("joining", "字与字连笔"), TuplesKt.m451to("fontDeformation", "字体变形"), TuplesKt.m451to("strokeDeformation", "笔画变形"), TuplesKt.m451to("strokeConnections", "笔画连笔"), TuplesKt.m451to("writingEffects", "书写效果"), TuplesKt.m451to("confirm", "演示确认"), TuplesKt.m451to("trialConfirm", "试写确认"), TuplesKt.m451to("writingSetup", "书写准备"));
 
-    public static final <T> ReadWriteProperty<Object, T> loggedStateOf(T t, Function2<? super T, ? super T, Unit> changed) {
+    public static final <T> ReadWriteProperty<Object, T> loggedStateOf(final T t, final Function2<? super T, ? super T, Unit> changed) {
         Intrinsics.checkNotNullParameter(changed, "changed");
-        return new ReadWriteProperty<Object, T>(t, changed) { // from class: com.example.xie.workbench.SessionLogKt.loggedStateOf.1
+        return new ReadWriteProperty<Object, T>(t, changed) { // from class: com.example.xie.workbench.SessionLogKt$loggedStateOf$1
             final /* synthetic */ Function2<T, T, Unit> $changed;
             private final MutableState<T> state;
 
@@ -101,18 +101,18 @@ public final class SessionLogKt {
     public static final String logChanges(PageParameters pageParameters, PageParameters previous) {
         Intrinsics.checkNotNullParameter(pageParameters, "<this>");
         Intrinsics.checkNotNullParameter(previous, "previous");
-        LinkedHashMap<String, ? extends Object> linkedHashMapLogChanges$fields = logChanges$fields(previous);
-        LinkedHashMap<String, ? extends Object> linkedHashMapLogChanges$fields2 = logChanges$fields(pageParameters);
+        LinkedHashMap<String, ? extends Object> logChanges$fields = logChanges$fields(previous);
+        LinkedHashMap<String, ? extends Object> logChanges$fields2 = logChanges$fields(pageParameters);
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (Map.Entry<String, ? extends Object> entry : linkedHashMapLogChanges$fields2.entrySet()) {
-            if (!Intrinsics.areEqual(linkedHashMapLogChanges$fields.get(entry.getKey()), entry.getValue())) {
+        for (Map.Entry<String, ? extends Object> entry : logChanges$fields2.entrySet()) {
+            if (!Intrinsics.areEqual(logChanges$fields.get(entry.getKey()), entry.getValue())) {
                 linkedHashMap.put(entry.getKey(), entry.getValue());
             }
         }
         ArrayList arrayList = new ArrayList(linkedHashMap.size());
         for (Map.Entry entry2 : linkedHashMap.entrySet()) {
             String str = (String) entry2.getKey();
-            arrayList.add(str + "=" + linkedHashMapLogChanges$fields.get(str) + " → " + entry2.getValue());
+            arrayList.add(str + "=" + logChanges$fields.get(str) + " → " + entry2.getValue());
         }
         return CollectionsKt.joinToString$default(arrayList, "，", null, null, 0, null, null, 62, null);
     }
@@ -126,7 +126,7 @@ public final class SessionLogKt {
         }, 31, null)), TuplesKt.m451to("连笔", CollectionsKt.joinToString$default(CursiveLanguage.getEntries(), null, null, null, 0, null, new Function1() { // from class: com.example.xie.workbench.SessionLogKt$$ExternalSyntheticLambda3
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return SessionLogKt.logChanges$fields$6$lambda$5(writingEffects, (CursiveLanguage) obj);
+                return SessionLogKt.logChanges$fields$6$lambda$5(WritingEffects.this, (CursiveLanguage) obj);
             }
         }, 31, null)));
     }
@@ -145,18 +145,18 @@ public final class SessionLogKt {
     public static final String logChanges(WritingEffects writingEffects, WritingEffects previous) {
         Intrinsics.checkNotNullParameter(writingEffects, "<this>");
         Intrinsics.checkNotNullParameter(previous, "previous");
-        LinkedHashMap<String, ? extends Object> linkedHashMapLogChanges$fields$6 = logChanges$fields$6(previous);
-        LinkedHashMap<String, ? extends Object> linkedHashMapLogChanges$fields$7 = logChanges$fields$6(writingEffects);
+        LinkedHashMap<String, ? extends Object> logChanges$fields$6 = logChanges$fields$6(previous);
+        LinkedHashMap<String, ? extends Object> logChanges$fields$62 = logChanges$fields$6(writingEffects);
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (Map.Entry<String, ? extends Object> entry : linkedHashMapLogChanges$fields$7.entrySet()) {
-            if (!Intrinsics.areEqual(linkedHashMapLogChanges$fields$6.get(entry.getKey()), entry.getValue())) {
+        for (Map.Entry<String, ? extends Object> entry : logChanges$fields$62.entrySet()) {
+            if (!Intrinsics.areEqual(logChanges$fields$6.get(entry.getKey()), entry.getValue())) {
                 linkedHashMap.put(entry.getKey(), entry.getValue());
             }
         }
         ArrayList arrayList = new ArrayList(linkedHashMap.size());
         for (Map.Entry entry2 : linkedHashMap.entrySet()) {
             String str = (String) entry2.getKey();
-            arrayList.add(str + "=" + linkedHashMapLogChanges$fields$6.get(str) + " → " + entry2.getValue());
+            arrayList.add(str + "=" + logChanges$fields$6.get(str) + " → " + entry2.getValue());
         }
         return CollectionsKt.joinToString$default(arrayList, "，", null, null, 0, null, null, 62, null);
     }

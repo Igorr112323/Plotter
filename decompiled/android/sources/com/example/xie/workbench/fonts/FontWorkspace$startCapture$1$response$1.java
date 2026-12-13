@@ -14,10 +14,10 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import org.json.JSONObject;
 
-/* JADX INFO: compiled from: FontWorkspace.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontWorkspace.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "Lorg/json/JSONObject;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.FontWorkspace$startCapture$1$response$1", m455f = "FontWorkspace.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class FontWorkspace$startCapture$1$response$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super JSONObject>, Object> {
     final /* synthetic */ boolean $ai;
     final /* synthetic */ FontCloudClient $api;
@@ -25,8 +25,8 @@ final class FontWorkspace$startCapture$1$response$1 extends SuspendLambda implem
     final /* synthetic */ String $characters;
     final /* synthetic */ boolean $formula;
 
-    /* JADX INFO: renamed from: $p */
-    final /* synthetic */ GlyphProject f283$p;
+    /* renamed from: $p */
+    final /* synthetic */ GlyphProject f281$p;
     final /* synthetic */ Set<Character> $recorded;
     int label;
 
@@ -36,7 +36,7 @@ final class FontWorkspace$startCapture$1$response$1 extends SuspendLambda implem
         this.$formula = z;
         this.$api = fontCloudClient;
         this.$character = c;
-        this.f283$p = glyphProject;
+        this.f281$p = glyphProject;
         this.$characters = str;
         this.$ai = z2;
         this.$recorded = set;
@@ -44,7 +44,7 @@ final class FontWorkspace$startCapture$1$response$1 extends SuspendLambda implem
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-        return new FontWorkspace$startCapture$1$response$1(this.$formula, this.$api, this.$character, this.f283$p, this.$characters, this.$ai, this.$recorded, continuation);
+        return new FontWorkspace$startCapture$1$response$1(this.$formula, this.$api, this.$character, this.f281$p, this.$characters, this.$ai, this.$recorded, continuation);
     }
 
     @Override // kotlin.jvm.functions.Function2
@@ -61,6 +61,6 @@ final class FontWorkspace$startCapture$1$response$1 extends SuspendLambda implem
         ResultKt.throwOnFailure(obj);
         boolean z = this.$formula;
         FontCloudClient fontCloudClient = this.$api;
-        return z ? fontCloudClient.glyphSession(this.$character, this.f283$p.getName(), this.$characters) : fontCloudClient.batch(this.$characters, this.f283$p.getName(), this.f283$p.getAuthor(), this.f283$p.getEntryType(), !this.$ai, CollectionsKt.joinToString$default(this.$recorded, "", null, null, 0, null, null, 62, null));
+        return z ? fontCloudClient.glyphSession(this.$character, this.f281$p.getName(), this.$characters) : fontCloudClient.batch(this.$characters, this.f281$p.getName(), this.f281$p.getAuthor(), this.f281$p.getEntryType(), !this.$ai, CollectionsKt.joinToString$default(this.$recorded, "", null, null, 0, null, null, 62, null));
     }
 }

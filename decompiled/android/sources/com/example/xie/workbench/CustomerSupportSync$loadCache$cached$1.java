@@ -1,5 +1,7 @@
 package com.example.xie.workbench;
 
+import android.util.AtomicFile;
+import com.example.xie.workbench.CustomerSupportSync;
 import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
 import java.util.List;
@@ -18,10 +20,10 @@ import kotlin.text.Charsets;
 import kotlinx.coroutines.CoroutineScope;
 import org.json.JSONObject;
 
-/* JADX INFO: compiled from: CustomerSupportSync.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: CustomerSupportSync.kt */
 @Metadata(m443d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\n\u0012\u0004\u0012\u00020\u0002\u0018\u00010\u0001*\u00020\u0003H\n"}, m444d2 = {"<anonymous>", "", "Lcom/example/xie/workbench/CustomerSupportArticle;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.CustomerSupportSync$loadCache$cached$1", m455f = "CustomerSupportSync.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class CustomerSupportSync$loadCache$cached$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super List<? extends CustomerSupportArticle>>, Object> {
     int label;
     final /* synthetic */ CustomerSupportSync this$0;
@@ -42,45 +44,41 @@ final class CustomerSupportSync$loadCache$cached$1 extends SuspendLambda impleme
         return invoke2(coroutineScope, (Continuation<? super List<CustomerSupportArticle>>) continuation);
     }
 
-    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super List<CustomerSupportArticle>> continuation) {
         return ((CustomerSupportSync$loadCache$cached$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-    public final Object invokeSuspend(Object obj) throws Exception {
+    public final Object invokeSuspend(Object obj) {
+        AtomicFile atomicFile;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label == 0) {
             ResultKt.throwOnFailure(obj);
             try {
-                FileInputStream fileInputStreamOpenRead = this.this$0.file.openRead();
+                atomicFile = this.this$0.file;
+                FileInputStream openRead = atomicFile.openRead();
                 try {
-                    FileInputStream fileInputStream = fileInputStreamOpenRead;
+                    FileInputStream fileInputStream = openRead;
                     byte[] bArr = new byte[8192];
                     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                     while (true) {
-                        int i = fileInputStream.read(bArr);
-                        if (i >= 0) {
-                            if (byteArrayOutputStream.size() + i > 8388608) {
+                        int read = fileInputStream.read(bArr);
+                        if (read >= 0) {
+                            if (byteArrayOutputStream.size() + read > 8388608) {
                                 throw new IllegalArgumentException("Failed requirement.".toString());
                             }
-                            byteArrayOutputStream.write(bArr, 0, i);
+                            byteArrayOutputStream.write(bArr, 0, read);
                         } else {
                             byte[] byteArray = byteArrayOutputStream.toByteArray();
                             CustomerSupportSync.Companion companion = CustomerSupportSync.INSTANCE;
                             Intrinsics.checkNotNull(byteArray);
-                            List<CustomerSupportArticle> listDecode = companion.decode(new JSONObject(new String(byteArray, Charsets.UTF_8)));
-                            CloseableKt.closeFinally(fileInputStreamOpenRead, null);
-                            return listDecode;
+                            List<CustomerSupportArticle> decode = companion.decode(new JSONObject(new String(byteArray, Charsets.UTF_8)));
+                            CloseableKt.closeFinally(openRead, null);
+                            return decode;
                         }
                     }
-                } catch (Throwable th) {
-                    try {
-                        throw th;
-                    } catch (Throwable th2) {
-                        CloseableKt.closeFinally(fileInputStreamOpenRead, th);
-                        throw th2;
-                    }
+                } finally {
                 }
             } catch (Exception e) {
                 if (e instanceof CancellationException) {

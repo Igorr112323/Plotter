@@ -12,9 +12,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: WorkbenchApp.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: WorkbenchApp.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$WorkbenchAppKt {
     public static final ComposableSingletons$WorkbenchAppKt INSTANCE = new ComposableSingletons$WorkbenchAppKt();
     private static Function3<RowScope, Composer, Integer, Unit> lambda$1866356294 = ComposableLambdaKt.composableLambdaInstance(1866356294, false, new Function3() { // from class: com.example.xie.workbench.ComposableSingletons$WorkbenchAppKt$$ExternalSyntheticLambda0
@@ -30,7 +30,7 @@ public final class ComposableSingletons$WorkbenchAppKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1868438324, reason: not valid java name */
+    /* renamed from: lambda$-1868438324, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2071lambda$1868438324 = ComposableLambdaKt.composableLambdaInstance(-1868438324, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$WorkbenchAppKt$$ExternalSyntheticLambda6
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -62,7 +62,7 @@ public final class ComposableSingletons$WorkbenchAppKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-107167381, reason: not valid java name */
+    /* renamed from: lambda$-107167381, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2069lambda$107167381 = ComposableLambdaKt.composableLambdaInstance(-107167381, false, new Function3() { // from class: com.example.xie.workbench.ComposableSingletons$WorkbenchAppKt$$ExternalSyntheticLambda11
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -70,7 +70,7 @@ public final class ComposableSingletons$WorkbenchAppKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-2041373780, reason: not valid java name */
+    /* renamed from: lambda$-2041373780, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2072lambda$2041373780 = ComposableLambdaKt.composableLambdaInstance(-2041373780, false, new Function3() { // from class: com.example.xie.workbench.ComposableSingletons$WorkbenchAppKt$$ExternalSyntheticLambda1
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -84,7 +84,7 @@ public final class ComposableSingletons$WorkbenchAppKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1614819282, reason: not valid java name */
+    /* renamed from: lambda$-1614819282, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2070lambda$1614819282 = ComposableLambdaKt.composableLambdaInstance(-1614819282, false, new Function3() { // from class: com.example.xie.workbench.ComposableSingletons$WorkbenchAppKt$$ExternalSyntheticLambda3
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -92,7 +92,7 @@ public final class ComposableSingletons$WorkbenchAppKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-2062594898, reason: not valid java name */
+    /* renamed from: lambda$-2062594898, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2073lambda$2062594898 = ComposableLambdaKt.composableLambdaInstance(-2062594898, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$WorkbenchAppKt$$ExternalSyntheticLambda4
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -100,27 +100,27 @@ public final class ComposableSingletons$WorkbenchAppKt {
         }
     });
 
-    /* JADX INFO: renamed from: getLambda$-107167381$app, reason: not valid java name */
+    /* renamed from: getLambda$-107167381$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8604getLambda$107167381$app() {
         return f2069lambda$107167381;
     }
 
-    /* JADX INFO: renamed from: getLambda$-1614819282$app, reason: not valid java name */
+    /* renamed from: getLambda$-1614819282$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8605getLambda$1614819282$app() {
         return f2070lambda$1614819282;
     }
 
-    /* JADX INFO: renamed from: getLambda$-1868438324$app, reason: not valid java name */
+    /* renamed from: getLambda$-1868438324$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8606getLambda$1868438324$app() {
         return f2071lambda$1868438324;
     }
 
-    /* JADX INFO: renamed from: getLambda$-2041373780$app, reason: not valid java name */
+    /* renamed from: getLambda$-2041373780$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8607getLambda$2041373780$app() {
         return f2072lambda$2041373780;
     }
 
-    /* JADX INFO: renamed from: getLambda$-2062594898$app, reason: not valid java name */
+    /* renamed from: getLambda$-2062594898$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8608getLambda$2062594898$app() {
         return f2073lambda$2062594898;
     }

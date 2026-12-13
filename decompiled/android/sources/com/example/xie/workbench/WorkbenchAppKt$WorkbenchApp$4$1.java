@@ -11,10 +11,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: compiled from: WorkbenchApp.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: WorkbenchApp.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.WorkbenchAppKt$WorkbenchApp$4$1", m455f = "WorkbenchApp.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class WorkbenchAppKt$WorkbenchApp$4$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<Boolean> $importRestored$delegate;
     final /* synthetic */ String $importSheet;
@@ -41,15 +41,19 @@ final class WorkbenchAppKt$WorkbenchApp$4$1 extends SuspendLambda implements Fun
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
+        boolean WorkbenchApp$lambda$32;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
         }
         ResultKt.throwOnFailure(obj);
-        if (this.$importSheet != null && !WorkbenchAppKt.WorkbenchApp$lambda$32(this.$importRestored$delegate) && (!this.$state.getHasLocalStore() || this.$state.getStorageReady())) {
-            this.$state.openEditor(CreationMode.LESSON);
-            this.$state.setSheet(this.$importSheet);
-            WorkbenchAppKt.WorkbenchApp$lambda$33(this.$importRestored$delegate, true);
+        if (this.$importSheet != null) {
+            WorkbenchApp$lambda$32 = WorkbenchAppKt.WorkbenchApp$lambda$32(this.$importRestored$delegate);
+            if (!WorkbenchApp$lambda$32 && (!this.$state.getHasLocalStore() || this.$state.getStorageReady())) {
+                this.$state.openEditor(CreationMode.LESSON);
+                this.$state.setSheet(this.$importSheet);
+                WorkbenchAppKt.WorkbenchApp$lambda$33(this.$importRestored$delegate, true);
+            }
         }
         return Unit.INSTANCE;
     }

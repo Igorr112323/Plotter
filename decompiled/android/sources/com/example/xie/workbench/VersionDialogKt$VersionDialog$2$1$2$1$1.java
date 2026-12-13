@@ -18,10 +18,10 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 import org.opencv.imgproc.Imgproc;
 
-/* JADX INFO: compiled from: VersionDialog.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: VersionDialog.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.VersionDialogKt$VersionDialog$2$1$2$1$1", m455f = "VersionDialog.kt", m456i = {}, m457l = {Imgproc.COLOR_YUV2BGR}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class VersionDialogKt$VersionDialog$2$1$2$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<Boolean> $busy$delegate;
     final /* synthetic */ Function1<Continuation<? super AppUpdate>, Object> $check;
@@ -56,6 +56,7 @@ final class VersionDialogKt$VersionDialog$2$1$2$1$1 extends SuspendLambda implem
     public final Object invokeSuspend(Object obj) {
         String str;
         MutableState<AppUpdate> mutableState;
+        AppUpdate VersionDialog$lambda$6;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         try {
@@ -66,12 +67,12 @@ final class VersionDialogKt$VersionDialog$2$1$2$1$1 extends SuspendLambda implem
                     Function1<Continuation<? super AppUpdate>, Object> function1 = this.$check;
                     this.L$0 = mutableState2;
                     this.label = 1;
-                    Object objInvoke = function1.invoke(this);
-                    if (objInvoke == coroutine_suspended) {
+                    Object invoke = function1.invoke(this);
+                    if (invoke == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                     mutableState = mutableState2;
-                    obj = objInvoke;
+                    obj = invoke;
                 } else {
                     if (i != 1) {
                         throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -80,7 +81,8 @@ final class VersionDialogKt$VersionDialog$2$1$2$1$1 extends SuspendLambda implem
                     ResultKt.throwOnFailure(obj);
                 }
                 mutableState.setValue((AppUpdate) obj);
-                if (VersionDialogKt.VersionDialog$lambda$6(this.$update$delegate) == null) {
+                VersionDialog$lambda$6 = VersionDialogKt.VersionDialog$lambda$6(this.$update$delegate);
+                if (VersionDialog$lambda$6 == null) {
                     this.$message$delegate.setValue("已经是最新版");
                 }
             } catch (Exception e) {
@@ -99,11 +101,9 @@ final class VersionDialogKt$VersionDialog$2$1$2$1$1 extends SuspendLambda implem
                     throw e;
                 }
             }
-            VersionDialogKt.VersionDialog$lambda$4(this.$busy$delegate, false);
             return Unit.INSTANCE;
-        } catch (Throwable th) {
+        } finally {
             VersionDialogKt.VersionDialog$lambda$4(this.$busy$delegate, false);
-            throw th;
         }
     }
 }

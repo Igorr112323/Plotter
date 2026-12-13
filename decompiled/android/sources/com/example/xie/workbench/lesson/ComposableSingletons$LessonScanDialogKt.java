@@ -14,9 +14,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: LessonScanDialog.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: LessonScanDialog.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$LessonScanDialogKt {
     public static final ComposableSingletons$LessonScanDialogKt INSTANCE = new ComposableSingletons$LessonScanDialogKt();
     private static Function2<Composer, Integer, Unit> lambda$2051810075 = ComposableLambdaKt.composableLambdaInstance(2051810075, false, new Function2() { // from class: com.example.xie.workbench.lesson.ComposableSingletons$LessonScanDialogKt$$ExternalSyntheticLambda0
@@ -32,7 +32,7 @@ public final class ComposableSingletons$LessonScanDialogKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1094146038, reason: not valid java name */
+    /* renamed from: lambda$-1094146038, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2111lambda$1094146038 = ComposableLambdaKt.composableLambdaInstance(-1094146038, false, new Function3() { // from class: com.example.xie.workbench.lesson.ComposableSingletons$LessonScanDialogKt$$ExternalSyntheticLambda2
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -40,7 +40,7 @@ public final class ComposableSingletons$LessonScanDialogKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-236640671, reason: not valid java name */
+    /* renamed from: lambda$-236640671, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2112lambda$236640671 = ComposableLambdaKt.composableLambdaInstance(-236640671, false, new Function3() { // from class: com.example.xie.workbench.lesson.ComposableSingletons$LessonScanDialogKt$$ExternalSyntheticLambda3
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -48,12 +48,12 @@ public final class ComposableSingletons$LessonScanDialogKt {
         }
     });
 
-    /* JADX INFO: renamed from: getLambda$-1094146038$app, reason: not valid java name */
+    /* renamed from: getLambda$-1094146038$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8664getLambda$1094146038$app() {
         return f2111lambda$1094146038;
     }
 
-    /* JADX INFO: renamed from: getLambda$-236640671$app, reason: not valid java name */
+    /* renamed from: getLambda$-236640671$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8665getLambda$236640671$app() {
         return f2112lambda$236640671;
     }

@@ -1,9 +1,7 @@
 package com.example.xie.workbench;
 
-import androidx.core.view.PointerIconCompat;
 import com.example.xie.workbench.fondant.FondantWorkspace;
 import com.example.xie.workbench.lesson.LessonDocument;
-import com.example.xie.workbench.lesson.LessonPage;
 import com.example.xie.workbench.writing.BaselineOverride;
 import com.example.xie.workbench.writing.GridFormatting;
 import com.example.xie.workbench.writing.NoteFormatting;
@@ -12,15 +10,13 @@ import java.util.List;
 import java.util.Map;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
-import kotlin.collections.MapsKt;
 import kotlin.jvm.functions.Function1;
-import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.bouncycastle.i18n.TextBundle;
 
-/* JADX INFO: compiled from: WorkbenchState.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: WorkbenchState.kt */
 @Metadata(m443d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010$\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b4\b\u0087\b\u0018\u00002\u00020\u0001B¥\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u0005\u0012\u000e\b\u0002\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\f\u0012\b\b\u0002\u0010\u000e\u001a\u00020\u000f\u0012\u0014\b\u0002\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u0011\u0012\b\b\u0002\u0010\u0012\u001a\u00020\u0013\u0012\u000e\b\u0002\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00150\f\u0012\b\b\u0002\u0010\u0016\u001a\u00020\u0017\u0012\b\b\u0002\u0010\u0018\u001a\u00020\u0019\u0012\b\b\u0002\u0010\u001a\u001a\u00020\u001b\u0012\b\b\u0002\u0010\u001c\u001a\u00020\u001d¢\u0006\u0004\b\u001e\u0010\u001fJ\t\u0010>\u001a\u00020\u0003HÆ\u0003J\t\u0010?\u001a\u00020\u0005HÆ\u0003J\t\u0010@\u001a\u00020\u0007HÆ\u0003J\t\u0010A\u001a\u00020\tHÆ\u0003J\t\u0010B\u001a\u00020\u0005HÆ\u0003J\u000f\u0010C\u001a\b\u0012\u0004\u0012\u00020\r0\fHÆ\u0003J\t\u0010D\u001a\u00020\u000fHÆ\u0003J\u0015\u0010E\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u0011HÆ\u0003J\t\u0010F\u001a\u00020\u0013HÆ\u0003J\u000f\u0010G\u001a\b\u0012\u0004\u0012\u00020\u00150\fHÆ\u0003J\t\u0010H\u001a\u00020\u0017HÆ\u0003J\t\u0010I\u001a\u00020\u0019HÆ\u0003J\t\u0010J\u001a\u00020\u001bHÆ\u0003J\t\u0010K\u001a\u00020\u001dHÆ\u0003J\u00ad\u0001\u0010L\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u00052\u000e\b\u0002\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\f2\b\b\u0002\u0010\u000e\u001a\u00020\u000f2\u0014\b\u0002\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u00112\b\b\u0002\u0010\u0012\u001a\u00020\u00132\u000e\b\u0002\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00150\f2\b\b\u0002\u0010\u0016\u001a\u00020\u00172\b\b\u0002\u0010\u0018\u001a\u00020\u00192\b\b\u0002\u0010\u001a\u001a\u00020\u001b2\b\b\u0002\u0010\u001c\u001a\u00020\u001dHÆ\u0001J\u0013\u0010M\u001a\u00020\u000f2\b\u0010N\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010O\u001a\u00020\tHÖ\u0001J\t\u0010P\u001a\u00020\u0005HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b \u0010!R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010#R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b$\u0010%R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b&\u0010'R\u0011\u0010\n\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b(\u0010#R\u0017\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\f¢\u0006\b\n\u0000\u001a\u0004\b)\u0010*R\u0011\u0010\u000e\u001a\u00020\u000f¢\u0006\b\n\u0000\u001a\u0004\b+\u0010,R\u001d\u0010\u0010\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\u0011¢\u0006\b\n\u0000\u001a\u0004\b-\u0010.R\u0011\u0010\u0012\u001a\u00020\u0013¢\u0006\b\n\u0000\u001a\u0004\b/\u00100R\u0017\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00150\f¢\u0006\b\n\u0000\u001a\u0004\b1\u0010*R\u0011\u0010\u0016\u001a\u00020\u0017¢\u0006\b\n\u0000\u001a\u0004\b2\u00103R\u0011\u0010\u0018\u001a\u00020\u0019¢\u0006\b\n\u0000\u001a\u0004\b4\u00105R\u0011\u0010\u001a\u001a\u00020\u001b¢\u0006\b\n\u0000\u001a\u0004\b6\u00107R\u0011\u0010\u001c\u001a\u00020\u001d¢\u0006\b\n\u0000\u001a\u0004\b8\u00109R\u001d\u0010:\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050\f0\f8F¢\u0006\u0006\u001a\u0004\b;\u0010*R\u0011\u0010<\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b=\u0010#¨\u0006Q"}, m444d2 = {"Lcom/example/xie/workbench/EditorDraft;", "", "mode", "Lcom/example/xie/workbench/CreationMode;", TextBundle.TEXT_ENTRY, "", "parameters", "Lcom/example/xie/workbench/PageParameters;", "page", "", "asset", "fontChoices", "", "Lcom/example/xie/workbench/FontChoice;", "saved", "", "desktopExtensions", "", "writingEffects", "Lcom/example/xie/workbench/writing/WritingEffects;", "baselineOverrides", "Lcom/example/xie/workbench/writing/BaselineOverride;", "fondant", "Lcom/example/xie/workbench/fondant/FondantWorkspace;", "grid", "Lcom/example/xie/workbench/writing/GridFormatting;", "note", "Lcom/example/xie/workbench/writing/NoteFormatting;", "lesson", "Lcom/example/xie/workbench/lesson/LessonDocument;", "<init>", "(Lcom/example/xie/workbench/CreationMode;Ljava/lang/String;Lcom/example/xie/workbench/PageParameters;ILjava/lang/String;Ljava/util/List;ZLjava/util/Map;Lcom/example/xie/workbench/writing/WritingEffects;Ljava/util/List;Lcom/example/xie/workbench/fondant/FondantWorkspace;Lcom/example/xie/workbench/writing/GridFormatting;Lcom/example/xie/workbench/writing/NoteFormatting;Lcom/example/xie/workbench/lesson/LessonDocument;)V", "getMode", "()Lcom/example/xie/workbench/CreationMode;", "getText", "()Ljava/lang/String;", "getParameters", "()Lcom/example/xie/workbench/PageParameters;", "getPage", "()I", "getAsset", "getFontChoices", "()Ljava/util/List;", "getSaved", "()Z", "getDesktopExtensions", "()Ljava/util/Map;", "getWritingEffects", "()Lcom/example/xie/workbench/writing/WritingEffects;", "getBaselineOverrides", "getFondant", "()Lcom/example/xie/workbench/fondant/FondantWorkspace;", "getGrid", "()Lcom/example/xie/workbench/writing/GridFormatting;", "getNote", "()Lcom/example/xie/workbench/writing/NoteFormatting;", "getLesson", "()Lcom/example/xie/workbench/lesson/LessonDocument;", "pages", "getPages", "font", "getFont", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "component11", "component12", "component13", "component14", "copy", "equals", "other", "hashCode", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final /* data */ class EditorDraft {
     public static final int $stable = 8;
     private final String asset;
@@ -38,7 +34,7 @@ public final /* data */ class EditorDraft {
     private final String text;
     private final WritingEffects writingEffects;
 
-    /* JADX INFO: renamed from: component1, reason: from getter */
+    /* renamed from: component1, reason: from getter */
     public final CreationMode getMode() {
         return this.mode;
     }
@@ -47,42 +43,42 @@ public final /* data */ class EditorDraft {
         return this.baselineOverrides;
     }
 
-    /* JADX INFO: renamed from: component11, reason: from getter */
+    /* renamed from: component11, reason: from getter */
     public final FondantWorkspace getFondant() {
         return this.fondant;
     }
 
-    /* JADX INFO: renamed from: component12, reason: from getter */
+    /* renamed from: component12, reason: from getter */
     public final GridFormatting getGrid() {
         return this.grid;
     }
 
-    /* JADX INFO: renamed from: component13, reason: from getter */
+    /* renamed from: component13, reason: from getter */
     public final NoteFormatting getNote() {
         return this.note;
     }
 
-    /* JADX INFO: renamed from: component14, reason: from getter */
+    /* renamed from: component14, reason: from getter */
     public final LessonDocument getLesson() {
         return this.lesson;
     }
 
-    /* JADX INFO: renamed from: component2, reason: from getter */
+    /* renamed from: component2, reason: from getter */
     public final String getText() {
         return this.text;
     }
 
-    /* JADX INFO: renamed from: component3, reason: from getter */
+    /* renamed from: component3, reason: from getter */
     public final PageParameters getParameters() {
         return this.parameters;
     }
 
-    /* JADX INFO: renamed from: component4, reason: from getter */
+    /* renamed from: component4, reason: from getter */
     public final int getPage() {
         return this.page;
     }
 
-    /* JADX INFO: renamed from: component5, reason: from getter */
+    /* renamed from: component5, reason: from getter */
     public final String getAsset() {
         return this.asset;
     }
@@ -91,7 +87,7 @@ public final /* data */ class EditorDraft {
         return this.fontChoices;
     }
 
-    /* JADX INFO: renamed from: component7, reason: from getter */
+    /* renamed from: component7, reason: from getter */
     public final boolean getSaved() {
         return this.saved;
     }
@@ -100,7 +96,7 @@ public final /* data */ class EditorDraft {
         return this.desktopExtensions;
     }
 
-    /* JADX INFO: renamed from: component9, reason: from getter */
+    /* renamed from: component9, reason: from getter */
     public final WritingEffects getWritingEffects() {
         return this.writingEffects;
     }
@@ -185,34 +181,17 @@ public final /* data */ class EditorDraft {
         return this.page;
     }
 
-    public /* synthetic */ EditorDraft(CreationMode creationMode, String str, PageParameters pageParameters, int i, String str2, List list, boolean z, Map map, WritingEffects writingEffects, List list2, FondantWorkspace fondantWorkspace, GridFormatting gridFormatting, NoteFormatting noteFormatting, LessonDocument lessonDocument, int i2, DefaultConstructorMarker defaultConstructorMarker) {
-        CreationMode creationMode2;
-        LessonDocument lessonDocument2;
-        LessonDocument lessonDocument3;
-        int i3 = (i2 & 8) != 0 ? 0 : i;
-        String str3 = (i2 & 16) != 0 ? "文字轮廓" : str2;
-        List listListOf = (i2 & 32) != 0 ? CollectionsKt.listOf(new FontChoice("blood8-2（blood8）", 0, 0, 6, null)) : list;
-        boolean z2 = (i2 & 64) != 0 ? false : z;
-        Map mapEmptyMap = (i2 & 128) != 0 ? MapsKt.emptyMap() : map;
-        WritingEffects writingEffects2 = (i2 & 256) != 0 ? new WritingEffects(0, 0, 0, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null, 0.0f, 0.0f, 0, false, 0, false, 0, null, false, 0, false, 0, false, 0, false, 0, false, 0, null, null, -1, 31, null) : writingEffects;
-        List listEmptyList = (i2 & 512) != 0 ? CollectionsKt.emptyList() : list2;
-        FondantWorkspace fondantWorkspace2 = (i2 & 1024) != 0 ? new FondantWorkspace(null, null, false, 0, 0, false, null, null, 0.0f, 0.0f, false, null, 0, 0, 0.0f, 0.0f, 0.0f, false, false, null, null, 0.0f, 0.0f, false, 0.0f, 33554431, null) : fondantWorkspace;
-        GridFormatting gridFormatting2 = (i2 & 2048) != 0 ? new GridFormatting(null, null, null, 7, null) : gridFormatting;
-        NoteFormatting noteFormatting2 = (i2 & 4096) != 0 ? new NoteFormatting(null, null, null, 0.0f, 0.0f, 0.0f, null, 127, null) : noteFormatting;
-        if ((i2 & 8192) != 0) {
-            creationMode2 = creationMode;
-            if (creationMode2 == CreationMode.TABLE) {
-                DefaultConstructorMarker defaultConstructorMarker2 = null;
-                lessonDocument3 = new LessonDocument(CollectionsKt.listOf(new LessonPage("initial", "表格页", 0.0f, 0.0f, null, 0.0f, null, false, null, 0, PointerIconCompat.TYPE_GRAB, defaultConstructorMarker2)), null, null, null, null, 30, defaultConstructorMarker2);
-            } else {
-                lessonDocument3 = new LessonDocument(null, null, null, null, null, 31, null);
-            }
-            lessonDocument2 = lessonDocument3;
-        } else {
-            creationMode2 = creationMode;
-            lessonDocument2 = lessonDocument;
-        }
-        this(creationMode2, str, pageParameters, i3, str3, listListOf, z2, mapEmptyMap, writingEffects2, listEmptyList, fondantWorkspace2, gridFormatting2, noteFormatting2, lessonDocument2);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    public /* synthetic */ EditorDraft(com.example.xie.workbench.CreationMode r54, java.lang.String r55, com.example.xie.workbench.PageParameters r56, int r57, java.lang.String r58, java.util.List r59, boolean r60, java.util.Map r61, com.example.xie.workbench.writing.WritingEffects r62, java.util.List r63, com.example.xie.workbench.fondant.FondantWorkspace r64, com.example.xie.workbench.writing.GridFormatting r65, com.example.xie.workbench.writing.NoteFormatting r66, com.example.xie.workbench.lesson.LessonDocument r67, int r68, kotlin.jvm.internal.DefaultConstructorMarker r69) {
+        /*
+            Method dump skipped, instructions count: 457
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.EditorDraft.<init>(com.example.xie.workbench.CreationMode, java.lang.String, com.example.xie.workbench.PageParameters, int, java.lang.String, java.util.List, boolean, java.util.Map, com.example.xie.workbench.writing.WritingEffects, java.util.List, com.example.xie.workbench.fondant.FondantWorkspace, com.example.xie.workbench.writing.GridFormatting, com.example.xie.workbench.writing.NoteFormatting, com.example.xie.workbench.lesson.LessonDocument, int, kotlin.jvm.internal.DefaultConstructorMarker):void");
     }
 
     public final String getAsset() {

@@ -5,12 +5,12 @@ import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.internal.Intrinsics;
 import org.bouncycastle.jcajce.util.AnnotatedPrivateKey;
 
-/* JADX INFO: compiled from: CursiveSettings.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: CursiveSettings.kt */
 @Metadata(m443d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\"\u0015\u0010\u0000\u001a\u00020\u0001*\u00020\u00028F¢\u0006\u0006\u001a\u0004\b\u0003\u0010\u0004\"\u0015\u0010\u0000\u001a\u00020\u0001*\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u0003\u0010\u0006¨\u0006\u0007"}, m444d2 = {AnnotatedPrivateKey.LABEL, "", "Lcom/example/xie/workbench/writing/TextGlyphPathMode;", "getLabel", "(Lcom/example/xie/workbench/writing/TextGlyphPathMode;)Ljava/lang/String;", "Lcom/example/xie/workbench/writing/ChineseCursiveConnectionStyle;", "(Lcom/example/xie/workbench/writing/ChineseCursiveConnectionStyle;)Ljava/lang/String;", "app"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class CursiveSettingsKt {
 
-    /* JADX INFO: compiled from: CursiveSettings.kt */
+    /* compiled from: CursiveSettings.kt */
     @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;

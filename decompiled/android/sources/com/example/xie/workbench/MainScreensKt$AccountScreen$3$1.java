@@ -12,10 +12,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import org.opencv.imgproc.Imgproc;
 
-/* JADX INFO: compiled from: MainScreens.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: MainScreens.kt */
 @Metadata(m443d1 = {"\u0000\u0006\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001H\n"}, m444d2 = {"<anonymous>", "Lcom/example/xie/workbench/auth/AccountStatus;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.MainScreensKt$AccountScreen$3$1", m455f = "MainScreens.kt", m456i = {}, m457l = {Imgproc.COLOR_RGBA2YUV_YVYU}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class MainScreensKt$AccountScreen$3$1 extends SuspendLambda implements Function1<Continuation<? super AccountStatus>, Object> {
     final /* synthetic */ AuthenticationState $auth;
     int label;
@@ -49,7 +49,7 @@ final class MainScreensKt$AccountScreen$3$1 extends SuspendLambda implements Fun
         }
         ResultKt.throwOnFailure(obj);
         this.label = 1;
-        Object objAccountStatus$app = this.$auth.accountStatus$app(this);
-        return objAccountStatus$app == coroutine_suspended ? coroutine_suspended : objAccountStatus$app;
+        Object accountStatus$app = this.$auth.accountStatus$app(this);
+        return accountStatus$app == coroutine_suspended ? coroutine_suspended : accountStatus$app;
     }
 }

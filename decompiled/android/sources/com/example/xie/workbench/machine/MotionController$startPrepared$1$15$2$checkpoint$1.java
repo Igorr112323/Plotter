@@ -12,10 +12,10 @@ import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.CoroutineScope;
 import org.opencv.videoio.Videoio;
 
-/* JADX INFO: compiled from: MotionController.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: MotionController.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.machine.MotionController$startPrepared$1$15$2$checkpoint$1", m455f = "MotionController.kt", m456i = {0, 1, 1}, m457l = {Videoio.CAP_PROP_XI_DECIMATION_HORIZONTAL, Videoio.CAP_PROP_XI_SHUTTER_TYPE}, m458m = "invokeSuspend", m459n = {"$this$launch", "$this$launch", "count"}, m460s = {"L$0", "L$0", "I$0"})
+/* loaded from: classes2.dex */
 final class MotionController$startPrepared$1$15$2$checkpoint$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ Ref.IntRef $persistedAck;
     final /* synthetic */ MotionPlan $plan;
@@ -44,19 +44,27 @@ final class MotionController$startPrepared$1$15$2$checkpoint$1 extends SuspendLa
         return ((MotionController$startPrepared$1$15$2$checkpoint$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code duplicated, block: B:11:0x0027  */
-    /* JADX WARN: Code duplicated, block: B:13:0x002d  */
-    /* JADX WARN: Code duplicated, block: B:16:0x003d  */
-    /* JADX WARN: Code duplicated, block: B:18:0x0049  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:17:0x0047 -> B:11:0x0027). Please report as a decompilation issue!!! */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:19:0x0068 -> B:21:0x006b). Please report as a decompilation issue!!! */
-    /*  JADX ERROR: JadxOverflowException in pass: RegionMakerVisitor
-        jadx.core.utils.exceptions.JadxOverflowException: Regions stack size limit reached
-        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:59)
-        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
-        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
-        */
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x003a, code lost:
+    
+        if (kotlinx.coroutines.DelayKt.delay(2000, r9) == r1) goto L20;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0068, code lost:
+    
+        if (kotlinx.coroutines.BuildersKt.withContext(kotlinx.coroutines.Dispatchers.getIO(), new com.example.xie.workbench.machine.MotionController$startPrepared$1$15$2$checkpoint$1.C13971(r9.this$0, r9.$plan, r2, null), r9) == r1) goto L20;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x006a, code lost:
+    
+        return r1;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x002d  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:12:0x0047 -> B:7:0x0027). Please report as a decompilation issue!!! */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:14:0x0068 -> B:6:0x006b). Please report as a decompilation issue!!! */
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
     public final java.lang.Object invokeSuspend(java.lang.Object r10) {
         /*
             r9 = this;
@@ -127,18 +135,18 @@ final class MotionController$startPrepared$1$15$2$checkpoint$1 extends SuspendLa
         throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.machine.MotionController$startPrepared$1$15$2$checkpoint$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 
-    /* JADX INFO: renamed from: com.example.xie.workbench.machine.MotionController$startPrepared$1$15$2$checkpoint$1$1 */
-    /* JADX INFO: compiled from: MotionController.kt */
+    /* compiled from: MotionController.kt */
     @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     @DebugMetadata(m454c = "com.example.xie.workbench.machine.MotionController$startPrepared$1$15$2$checkpoint$1$1", m455f = "MotionController.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-    static final class C21771 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    /* renamed from: com.example.xie.workbench.machine.MotionController$startPrepared$1$15$2$checkpoint$1$1 */
+    static final class C13971 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         final /* synthetic */ int $count;
         final /* synthetic */ MotionPlan $plan;
         int label;
         final /* synthetic */ MotionController this$0;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C21771(MotionController motionController, MotionPlan motionPlan, int i, Continuation<? super C21771> continuation) {
+        C13971(MotionController motionController, MotionPlan motionPlan, int i, Continuation<? super C13971> continuation) {
             super(2, continuation);
             this.this$0 = motionController;
             this.$plan = motionPlan;
@@ -147,20 +155,21 @@ final class MotionController$startPrepared$1$15$2$checkpoint$1 extends SuspendLa
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            return new C21771(this.this$0, this.$plan, this.$count, continuation);
+            return new C13971(this.this$0, this.$plan, this.$count, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
-            return ((C21771) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C13971) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
+            MotionJobStore motionJobStore;
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label == 0) {
                 ResultKt.throwOnFailure(obj);
-                MotionJobStore motionJobStore = this.this$0.store;
+                motionJobStore = this.this$0.store;
                 MotionPlan motionPlan = this.$plan;
                 int i = this.$count;
                 motionJobStore.record(motionPlan, "SENDING", i, "控制器已接收" + i + "行，不等于运动完成；后续指令可能已发送，异常退出不得重发或续写");

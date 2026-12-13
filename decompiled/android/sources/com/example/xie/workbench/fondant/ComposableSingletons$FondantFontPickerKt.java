@@ -8,9 +8,9 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 
-/* JADX INFO: compiled from: FondantFontPicker.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FondantFontPicker.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$FondantFontPickerKt {
     public static final ComposableSingletons$FondantFontPickerKt INSTANCE = new ComposableSingletons$FondantFontPickerKt();
     private static Function2<Composer, Integer, Unit> lambda$1113683468 = ComposableLambdaKt.composableLambdaInstance(1113683468, false, new Function2() { // from class: com.example.xie.workbench.fondant.ComposableSingletons$FondantFontPickerKt$$ExternalSyntheticLambda0

@@ -11,16 +11,16 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: MotionPlan.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: MotionPlan.kt */
 @Metadata(m443d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010 \n\u0002\u0010\u0006\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0012\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0081\b\u0018\u0000 \u001e2\u00020\u0001:\u0001\u001eB;\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\u0018\u0010\u0011\u001a\u00020\b2\u0006\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0013\u001a\u00020\u0004J\u000f\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J\u000f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J\u000f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\bHÆ\u0003JC\u0010\u0018\u001a\u00020\u00002\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\u000e\b\u0002\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0013\u0010\u0019\u001a\u00020\b2\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001a\u001a\u00020\u001bHÖ\u0001J\t\u0010\u001c\u001a\u00020\u001dHÖ\u0001R\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0017\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0017\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\fR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u001f"}, m444d2 = {"Lcom/example/xie/workbench/machine/MachineFrame;", "", "machine", "", "", "work", "offset", "coordinateReportInches", "", "<init>", "(Ljava/util/List;Ljava/util/List;Ljava/util/List;Z)V", "getMachine", "()Ljava/util/List;", "getWork", "getOffset", "getCoordinateReportInches", "()Z", "unchanged", "other", "tolerance", "component1", "component2", "component3", "component4", "copy", "equals", "hashCode", "", "toString", "", "Companion", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final /* data */ class MachineFrame {
     private final boolean coordinateReportInches;
     private final List<Double> machine;
     private final List<Double> offset;
     private final List<Double> work;
 
-    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
+    /* renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
     public static final int $stable = 8;
 
@@ -53,7 +53,7 @@ public final /* data */ class MachineFrame {
         return this.offset;
     }
 
-    /* JADX INFO: renamed from: component4, reason: from getter */
+    /* renamed from: component4, reason: from getter */
     public final boolean getCoordinateReportInches() {
         return this.coordinateReportInches;
     }
@@ -114,7 +114,7 @@ public final /* data */ class MachineFrame {
         return this.coordinateReportInches;
     }
 
-    /* JADX INFO: compiled from: MotionPlan.kt */
+    /* compiled from: MotionPlan.kt */
     @Metadata(m443d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001a\u0010\u0004\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\tJ\u001f\u0010\n\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0000¢\u0006\u0002\b\u000bJ\u000e\u0010\f\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\r"}, m444d2 = {"Lcom/example/xie/workbench/machine/MachineFrame$Companion;", "", "<init>", "()V", "fromCompleteOrNull", "Lcom/example/xie/workbench/machine/MachineFrame;", NotificationCompat.CATEGORY_STATUS, "Lcom/example/xie/workbench/machine/GrblStatus;", "coordinateReportInches", "", "fromReportedPosition", "fromReportedPosition$app", "from", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -199,9 +199,9 @@ public final /* data */ class MachineFrame {
             }
             ArrayList arrayList5 = arrayList4;
             ArrayList arrayList6 = arrayList5;
-            List listPlus = CollectionsKt.plus((Collection) CollectionsKt.plus((Collection) arrayList, (Iterable) list6), (Iterable) arrayList6);
-            if (!(listPlus instanceof Collection) || !listPlus.isEmpty()) {
-                Iterator it7 = listPlus.iterator();
+            List plus = CollectionsKt.plus((Collection) CollectionsKt.plus((Collection) arrayList, (Iterable) list6), (Iterable) arrayList6);
+            if (!(plus instanceof Collection) || !plus.isEmpty()) {
+                Iterator it7 = plus.iterator();
                 while (it7.hasNext()) {
                     if (Math.abs(((Number) it7.next()).doubleValue()) > Double.MAX_VALUE) {
                         throw new IllegalArgumentException("控制器坐标不是有限数字".toString());
@@ -210,9 +210,9 @@ public final /* data */ class MachineFrame {
             }
             if (workOffset != null) {
                 if (workOffset.size() == 3) {
-                    List<Pair> listZip = CollectionsKt.zip(arrayList6, workOffset);
-                    if (!(listZip instanceof Collection) || !listZip.isEmpty()) {
-                        for (Pair pair : listZip) {
+                    List<Pair> zip = CollectionsKt.zip(arrayList6, workOffset);
+                    if (!(zip instanceof Collection) || !zip.isEmpty()) {
+                        for (Pair pair : zip) {
                             if (Math.abs(((Number) pair.getFirst()).doubleValue() - ((Number) pair.getSecond()).doubleValue()) <= 0.01d) {
                             }
                         }
@@ -225,9 +225,9 @@ public final /* data */ class MachineFrame {
 
         public final MachineFrame from(GrblStatus status) {
             Intrinsics.checkNotNullParameter(status, "status");
-            MachineFrame machineFrameFromCompleteOrNull$default = fromCompleteOrNull$default(this, status, false, 2, null);
-            if (machineFrameFromCompleteOrNull$default != null) {
-                return machineFrameFromCompleteOrNull$default;
+            MachineFrame fromCompleteOrNull$default = fromCompleteOrNull$default(this, status, false, 2, null);
+            if (fromCompleteOrNull$default != null) {
+                return fromCompleteOrNull$default;
             }
             throw new IllegalArgumentException("需控制器提供三轴MPos/WPos或WCO，不能用猜测坐标发送");
         }
@@ -245,19 +245,19 @@ public final /* data */ class MachineFrame {
         if (this.coordinateReportInches != other.coordinateReportInches || other.machine.size() != 3 || other.offset.size() != 3) {
             return false;
         }
-        List<Pair> listZip = CollectionsKt.zip(this.machine, other.machine);
-        if (!(listZip instanceof Collection) || !listZip.isEmpty()) {
-            for (Pair pair : listZip) {
+        List<Pair> zip = CollectionsKt.zip(this.machine, other.machine);
+        if (!(zip instanceof Collection) || !zip.isEmpty()) {
+            for (Pair pair : zip) {
                 if (Math.abs(((Number) pair.getFirst()).doubleValue() - ((Number) pair.getSecond()).doubleValue()) > tolerance) {
                     return false;
                 }
             }
         }
-        List<Pair> listZip2 = CollectionsKt.zip(this.offset, other.offset);
-        if ((listZip2 instanceof Collection) && listZip2.isEmpty()) {
+        List<Pair> zip2 = CollectionsKt.zip(this.offset, other.offset);
+        if ((zip2 instanceof Collection) && zip2.isEmpty()) {
             return true;
         }
-        for (Pair pair2 : listZip2) {
+        for (Pair pair2 : zip2) {
             if (Math.abs(((Number) pair2.getFirst()).doubleValue() - ((Number) pair2.getSecond()).doubleValue()) > 0.005d) {
                 return false;
             }

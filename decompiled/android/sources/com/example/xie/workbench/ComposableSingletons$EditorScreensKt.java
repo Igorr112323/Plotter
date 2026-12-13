@@ -16,13 +16,13 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: EditorScreens.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: EditorScreens.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$EditorScreensKt {
     public static final ComposableSingletons$EditorScreensKt INSTANCE = new ComposableSingletons$EditorScreensKt();
 
-    /* JADX INFO: renamed from: lambda$-661019183, reason: not valid java name */
+    /* renamed from: lambda$-661019183, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2050lambda$661019183 = ComposableLambdaKt.composableLambdaInstance(-661019183, false, new Function3() { // from class: com.example.xie.workbench.ComposableSingletons$EditorScreensKt$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -36,7 +36,7 @@ public final class ComposableSingletons$EditorScreensKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1934803636, reason: not valid java name */
+    /* renamed from: lambda$-1934803636, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2048lambda$1934803636 = ComposableLambdaKt.composableLambdaInstance(-1934803636, false, new Function3() { // from class: com.example.xie.workbench.ComposableSingletons$EditorScreensKt$$ExternalSyntheticLambda2
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -56,7 +56,7 @@ public final class ComposableSingletons$EditorScreensKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1520082978, reason: not valid java name */
+    /* renamed from: lambda$-1520082978, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2046lambda$1520082978 = ComposableLambdaKt.composableLambdaInstance(-1520082978, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$EditorScreensKt$$ExternalSyntheticLambda5
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -64,7 +64,7 @@ public final class ComposableSingletons$EditorScreensKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1528775200, reason: not valid java name */
+    /* renamed from: lambda$-1528775200, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2047lambda$1528775200 = ComposableLambdaKt.composableLambdaInstance(-1528775200, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$EditorScreensKt$$ExternalSyntheticLambda6
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -72,7 +72,7 @@ public final class ComposableSingletons$EditorScreensKt {
         }
     });
 
-    /* JADX INFO: renamed from: lambda$-1953587945, reason: not valid java name */
+    /* renamed from: lambda$-1953587945, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2049lambda$1953587945 = ComposableLambdaKt.composableLambdaInstance(-1953587945, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$EditorScreensKt$$ExternalSyntheticLambda7
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -80,27 +80,27 @@ public final class ComposableSingletons$EditorScreensKt {
         }
     });
 
-    /* JADX INFO: renamed from: getLambda$-1520082978$app, reason: not valid java name */
+    /* renamed from: getLambda$-1520082978$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8581getLambda$1520082978$app() {
         return f2046lambda$1520082978;
     }
 
-    /* JADX INFO: renamed from: getLambda$-1528775200$app, reason: not valid java name */
+    /* renamed from: getLambda$-1528775200$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8582getLambda$1528775200$app() {
         return f2047lambda$1528775200;
     }
 
-    /* JADX INFO: renamed from: getLambda$-1934803636$app, reason: not valid java name */
+    /* renamed from: getLambda$-1934803636$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8583getLambda$1934803636$app() {
         return f2048lambda$1934803636;
     }
 
-    /* JADX INFO: renamed from: getLambda$-1953587945$app, reason: not valid java name */
+    /* renamed from: getLambda$-1953587945$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8584getLambda$1953587945$app() {
         return f2049lambda$1953587945;
     }
 
-    /* JADX INFO: renamed from: getLambda$-661019183$app, reason: not valid java name */
+    /* renamed from: getLambda$-661019183$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8585getLambda$661019183$app() {
         return f2050lambda$661019183;
     }
@@ -227,9 +227,9 @@ public final class ComposableSingletons$EditorScreensKt {
             Glyph glyph = Glyph.UNDO;
             ProvidableCompositionLocal<Color> localContentColor = ContentColorKt.getLocalContentColor();
             ComposerKt.sourceInformationMarkerStart(composer, 2023513938, "CC(<get-current>):CompositionLocal.kt#9igjgp");
-            Object objConsume = composer.consume(localContentColor);
+            Object consume = composer.consume(localContentColor);
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ComponentsKt.m8572Symbolcf5BqRc(glyph, null, ((Color) objConsume).m5376unboximpl(), "撤销", composer, 3078, 2);
+            ComponentsKt.m8572Symbolcf5BqRc(glyph, null, ((Color) consume).m5376unboximpl(), "撤销", composer, 3078, 2);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -248,9 +248,9 @@ public final class ComposableSingletons$EditorScreensKt {
             Glyph glyph = Glyph.REDO;
             ProvidableCompositionLocal<Color> localContentColor = ContentColorKt.getLocalContentColor();
             ComposerKt.sourceInformationMarkerStart(composer, 2023513938, "CC(<get-current>):CompositionLocal.kt#9igjgp");
-            Object objConsume = composer.consume(localContentColor);
+            Object consume = composer.consume(localContentColor);
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ComponentsKt.m8572Symbolcf5BqRc(glyph, null, ((Color) objConsume).m5376unboximpl(), "恢复", composer, 3078, 2);
+            ComponentsKt.m8572Symbolcf5BqRc(glyph, null, ((Color) consume).m5376unboximpl(), "恢复", composer, 3078, 2);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }

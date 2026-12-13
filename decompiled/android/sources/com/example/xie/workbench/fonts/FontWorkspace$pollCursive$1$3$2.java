@@ -14,10 +14,10 @@ import kotlinx.coroutines.CoroutineScope;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* JADX INFO: compiled from: FontWorkspace.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontWorkspace.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.FontWorkspace$pollCursive$1$3$2", m455f = "FontWorkspace.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class FontWorkspace$pollCursive$1$3$2 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ String $name;
     final /* synthetic */ JSONObject $sample;
@@ -49,9 +49,9 @@ final class FontWorkspace$pollCursive$1$3$2 extends SuspendLambda implements Fun
         ResultKt.throwOnFailure(obj);
         FontManager fontManager = FontManager.INSTANCE;
         String str = this.$name;
-        JSONArray jSONArrayPut = new JSONArray().put(this.$sample);
-        Intrinsics.checkNotNullExpressionValue(jSONArrayPut, "put(...)");
-        fontManager.saveCursive(str, jSONArrayPut);
+        JSONArray put = new JSONArray().put(this.$sample);
+        Intrinsics.checkNotNullExpressionValue(put, "put(...)");
+        fontManager.saveCursive(str, put);
         return Unit.INSTANCE;
     }
 }

@@ -22,10 +22,10 @@ import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 
-/* JADX INFO: compiled from: TableOpenSheet.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: TableOpenSheet.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.table.TableOpenSheetKt$TableOpenSheet$5$1$1$1", m455f = "TableOpenSheet.kt", m456i = {}, m457l = {171}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class TableOpenSheetKt$TableOpenSheet$5$1$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableIntState $action$delegate;
     final /* synthetic */ MutableState<Boolean> $busy$delegate;
@@ -69,6 +69,7 @@ final class TableOpenSheetKt$TableOpenSheet$5$1$1$1 extends SuspendLambda implem
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
+        Function2 TableOpenSheet$lambda$15;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         try {
@@ -101,7 +102,8 @@ final class TableOpenSheetKt$TableOpenSheet$5$1$1$1 extends SuspendLambda implem
                             return TableOpenSheetKt$TableOpenSheet$5$1$1$1.invokeSuspend$lambda$1(z, editorDraft, list, mutableIntState, (EditorDraft) obj2);
                         }
                     });
-                    TableOpenSheetKt.TableOpenSheet$lambda$15(this.$rememberRecovery$delegate).invoke(null, null);
+                    TableOpenSheet$lambda$15 = TableOpenSheetKt.TableOpenSheet$lambda$15(this.$rememberRecovery$delegate);
+                    TableOpenSheet$lambda$15.invoke(null, null);
                     this.$state.setSheet(null);
                 } catch (CancellationException e) {
                     throw e;
@@ -124,9 +126,11 @@ final class TableOpenSheetKt$TableOpenSheet$5$1$1$1 extends SuspendLambda implem
     }
 
     static final EditorDraft invokeSuspend$lambda$1(boolean z, EditorDraft editorDraft, List list, MutableIntState mutableIntState, EditorDraft editorDraft2) {
-        if (!z || (Intrinsics.areEqual(editorDraft2.getLesson(), editorDraft.getLesson()) && editorDraft2.getPage() == editorDraft.getPage())) {
-            return TablePdfImportKt.importTablePages(editorDraft2, list, TableOpenSheetKt.TableOpenSheet$lambda$62(mutableIntState));
+        int TableOpenSheet$lambda$62;
+        if (z && (!Intrinsics.areEqual(editorDraft2.getLesson(), editorDraft.getLesson()) || editorDraft2.getPage() != editorDraft.getPage())) {
+            throw new IllegalArgumentException("目标表格已变化，请重新导入".toString());
         }
-        throw new IllegalArgumentException("目标表格已变化，请重新导入".toString());
+        TableOpenSheet$lambda$62 = TableOpenSheetKt.TableOpenSheet$lambda$62(mutableIntState);
+        return TablePdfImportKt.importTablePages(editorDraft2, list, TableOpenSheet$lambda$62);
     }
 }

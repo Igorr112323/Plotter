@@ -2,130 +2,132 @@
 
 Файлы, наиболее насыщенные словами о регистрации/лицензии:
 
-- **503** совпадений — `com/example/xie/workbench/machine/MotionController.java`
-- **458** совпадений — `com/example/xie/workbench/auth/AuthenticationState.java`
-- **343** совпадений — `com/example/xie/workbench/WorkbenchState.java`
-- **312** совпадений — `com/example/xie/workbench/LoginScreenKt.java`
-- **300** совпадений — `com/example/xie/workbench/WorkbenchAppKt.java`
-- **227** совпадений — `com/example/xie/workbench/writing/TextImportActionsKt.java`
-- **219** совпадений — `com/example/xie/workbench/ComponentsKt.java`
-- **198** совпадений — `com/example/xie/MainActivity.java`
-- **179** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2.java`
-- **178** совпадений — `com/example/xie/workbench/auth/AuthorizationClient.java`
-- **177** совпадений — `com/example/xie/workbench/machine/GrblReadGateway.java`
-- **160** совпадений — `com/example/xie/workbench/fonts/FontWorkspace.java`
-- **113** совпадений — `com/example/xie/workbench/lesson/LessonPreviewKt.java`
-- **113** совпадений — `com/example/xie/workbench/fonts/FontManagerScreenKt.java`
-- **108** совпадений — `com/example/xie/workbench/auth/AuthenticationState$restorePdfPickerSession$1.java`
-- **99** совпадений — `com/example/xie/workbench/machine/UsbMachineScreensKt.java`
+- **509** совпадений — `com/example/xie/workbench/LoginScreenKt.java`
+- **368** совпадений — `com/example/xie/workbench/auth/AuthenticationState.java`
+- **333** совпадений — `com/example/xie/workbench/WorkbenchState.java`
+- **176** совпадений — `com/example/xie/workbench/auth/AuthorizationClient.java`
+- **143** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2.java`
+- **139** совпадений — `com/example/xie/MainActivity.java`
+- **132** совпадений — `com/example/xie/workbench/machine/MotionController.java`
+- **104** совпадений — `com/example/xie/workbench/fonts/FontWorkspace.java`
 - **97** совпадений — `com/example/xie/workbench/auth/AccountStatus.java`
-- **91** совпадений — `com/example/xie/workbench/lesson/LessonSheetsKt.java`
-- **76** совпадений — `com/example/xie/workbench/LoginState.java`
-- **73** совпадений — `com/example/xie/workbench/EditorSheetsKt.java`
-- **73** совпадений — `com/example/xie/workbench/machine/AndroidUsbBackend.java`
-- **73** совпадений — `com/example/xie/workbench/auth/MembershipState.java`
-- **65** совпадений — `com/example/xie/workbench/fonts/PhotoPanelsKt.java`
+- **91** совпадений — `com/example/xie/workbench/machine/UsbMachineScreensKt.java`
+- **89** совпадений — `com/example/xie/workbench/fonts/FontManagerScreenKt.java`
+- **85** совпадений — `com/example/xie/workbench/machine/GrblReadGateway.java`
+- **68** совпадений — `com/example/xie/workbench/WorkbenchAppKt.java`
 - **64** совпадений — `com/example/xie/workbench/auth/MembershipClient.java`
-- **62** совпадений — `com/example/xie/C1825R.java`
-- **58** совпадений — `com/example/xie/workbench/MainScreensKt.java`
-- **56** совпадений — `com/example/xie/workbench/machine/MotionPlan.java`
-- **53** совпадений — `com/example/xie/workbench/auth/HttpsAuthorizationTransport.java`
-- **53** совпадений — `com/example/xie/workbench/fondant/FondantSheetsKt.java`
+- **62** совпадений — `com/example/xie/C1129R.java`
+- **59** совпадений — `com/example/xie/workbench/LoginState.java`
+- **59** совпадений — `com/example/xie/workbench/auth/MembershipState.java`
+- **57** совпадений — `com/example/xie/workbench/fonts/PhotoPanelsKt.java`
+- **55** совпадений — `com/example/xie/workbench/machine/AndroidUsbBackend.java`
+- **53** совпадений — `com/example/xie/workbench/EditorSheetsKt.java`
 - **52** совпадений — `com/example/xie/workbench/auth/AuthSession.java`
-- **51** совпадений — `com/example/xie/WorkbenchSession.java`
-- **47** совпадений — `com/example/xie/workbench/auth/AndroidBrowserBindingActivity.java`
+- **50** совпадений — `com/example/xie/workbench/auth/AndroidBrowserBindingActivity.java`
+- **50** совпадений — `com/example/xie/workbench/auth/HttpsFontCloudTransport.java`
 - **46** совпадений — `com/example/xie/workbench/auth/MemberPaymentStatus.java`
-- **46** совпадений — `com/example/xie/workbench/auth/HttpsFontCloudTransport.java`
+- **46** совпадений — `com/example/xie/workbench/machine/MotionRequest.java`
 - **45** совпадений — `com/example/xie/workbench/RememberedLogin.java`
-- **44** совпадений — `com/example/xie/workbench/machine/MotionRequest.java`
+- **43** совпадений — `com/example/xie/workbench/auth/AuthenticationState$login$1.java`
 - **41** совпадений — `com/example/xie/workbench/MembershipContentKt.java`
+- **41** совпадений — `com/example/xie/workbench/fondant/FondantSheetsKt.java`
+- **40** совпадений — `com/example/xie/WorkbenchSession.java`
 - **40** совпадений — `com/example/xie/workbench/AccountScreensKt.java`
+- **40** совпадений — `com/example/xie/workbench/auth/HttpsAuthorizationTransport.java`
 - **40** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$saveResult$3.java`
+- **40** совпадений — `com/example/xie/workbench/lesson/LessonSheetsKt.java`
+- **39** совпадений — `com/example/xie/MainActivity$onCreate$1.java`
 - **38** совпадений — `com/example/xie/workbench/auth/AuthenticationState$login$1$1$1.java`
 - **38** совпадений — `com/example/xie/workbench/auth/AuthenticationState$login$1$authenticated$1.java`
-- **37** совпадений — `com/example/xie/workbench/FontManager.java`
-- **35** совпадений — `com/example/xie/workbench/auth/AuthenticationState$installSession$1$latest$1.java`
-- **33** совпадений — `com/example/xie/workbench/DeviceLoginPreferences.java`
-- **30** совпадений — `com/example/xie/workbench/EditorScreensKt.java`
-- **30** совпадений — `com/example/xie/workbench/LoginScreenKt$LoginScreen$1$1$1$10$1.java`
+- **36** совпадений — `com/example/xie/workbench/MainScreensKt.java`
+- **36** совпадений — `com/example/xie/workbench/writing/TextImportActionsKt.java`
+- **31** совпадений — `com/example/xie/workbench/auth/AuthenticationState$installSession$1$latest$1.java`
 - **30** совпадений — `com/example/xie/workbench/LoginScreenKt$LoginScreen$1$1$1$12$1$1.java`
 - **30** совпадений — `com/example/xie/workbench/MainScreensKt$AccountScreen$12$1.java`
+- **30** совпадений — `com/example/xie/workbench/LoginScreenKt$LoginScreen$1$1$1$10$1.java`
+- **30** совпадений — `com/example/xie/workbench/FontManager.java`
 - **30** совпадений — `com/example/xie/workbench/auth/MembershipCheckoutContent.java`
 - **29** совпадений — `com/example/xie/workbench/MainScreensKt$AccountScreen$9$1.java`
-- **28** совпадений — `com/example/xie/workbench/machine/MachineConnectionState.java`
-- **28** совпадений — `com/example/xie/workbench/fonts/FontProjectStore.java`
-- **27** совпадений — `com/example/xie/workbench/machine/InterruptedTaskFinalizer.java`
-- **27** совпадений — `com/example/xie/workbench/auth/PhoneDeviceIdentity.java`
-- **26** совпадений — `com/example/xie/workbench/machine/BluetoothConnectionService.java`
-- **26** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$issue$2.java`
+- **28** совпадений — `com/example/xie/workbench/LoginState$initialize$1.java`
+- **28** совпадений — `com/example/xie/workbench/auth/AuthenticationState$logout$1.java`
+- **28** совпадений — `com/example/xie/workbench/auth/PhoneDeviceIdentity.java`
+- **27** совпадений — `com/example/xie/workbench/DeviceLoginPreferences.java`
 - **26** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$replacePage$3.java`
+- **26** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$issue$2.java`
+- **26** совпадений — `com/example/xie/workbench/machine/MotionController$startPrepared$1.java`
+- **26** совпадений — `com/example/xie/workbench/fonts/FontProjectStore.java`
 - **25** совпадений — `com/example/xie/workbench/ComposableSingletons$LoginScreenKt.java`
-- **25** совпадений — `com/example/xie/workbench/DeviceSettingsScreensKt.java`
+- **25** совпадений — `com/example/xie/workbench/auth/FontCloudClient.java`
 - **25** совпадений — `com/example/xie/workbench/auth/MemberOrder.java`
-- **24** совпадений — `com/example/xie/workbench/auth/FontCloudClient.java`
-- **24** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$saveResult$2.java`
-- **24** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$pendingPage$page$1.java`
 - **24** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$startPage$3.java`
+- **24** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$pendingPage$page$1.java`
+- **24** совпадений — `com/example/xie/workbench/auth/AuthenticationState$installSession$1.java`
+- **24** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$saveResult$2.java`
+- **24** совпадений — `com/example/xie/workbench/auth/AuthenticationState$restorePdfPickerSession$1.java`
 - **24** совпадений — `com/example/xie/workbench/auth/PdfPickerSessionStore.java`
-- **24** совпадений — `com/example/xie/workbench/writing/NoteBackgroundKt.java`
 - **23** совпадений — `com/example/xie/workbench/fonts/FontEntryState.java`
-- **22** совпадений — `com/example/xie/workbench/FontGlyphPreviewKt.java`
 - **22** совпадений — `com/example/xie/workbench/WorkbenchState$initializeWritingEngine$1$2$trial$1.java`
 - **22** совпадений — `com/example/xie/workbench/DefaultFontPack.java`
-- **22** совпадений — `com/example/xie/workbench/machine/WritePermitVerifier.java`
-- **22** совпадений — `com/example/xie/workbench/fonts/GlyphProject.java`
-- **22** совпадений — `com/example/xie/workbench/auth/AuthenticationState$1$2$1.java`
+- **22** совпадений — `com/example/xie/workbench/DeviceSettingsScreensKt.java`
 - **22** совпадений — `com/example/xie/workbench/auth/AuthenticationState$refreshMembership$latest$1.java`
 - **22** совпадений — `com/example/xie/workbench/auth/AuthenticationState$restorePdfPickerSession$1$verified$1.java`
-- **22** совпадений — `com/example/xie/workbench/writing/GfontData.java`
+- **22** совпадений — `com/example/xie/workbench/auth/AuthenticationState$1$2$1.java`
+- **22** совпадений — `com/example/xie/workbench/machine/WritePermitVerifier.java`
 - **22** совпадений — `com/example/xie/workbench/writing/TrialWritePolicy.java`
-- **21** совпадений — `com/example/xie/workbench/machine/AndroidBluetoothBackend.java`
-- **21** совпадений — `com/example/xie/workbench/lesson/LessonDocumentKt.java`
-- **20** совпадений — `com/example/xie/workbench/MachineScreenKt.java`
+- **22** совпадений — `com/example/xie/workbench/writing/GfontData.java`
+- **22** совпадений — `com/example/xie/workbench/fonts/GlyphProject.java`
+- **21** совпадений — `com/example/xie/workbench/writing/NoteBackgroundKt.java`
+- **20** совпадений — `com/example/xie/MainActivity$beginBackground$1.java`
+- **20** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$deferStoppedPage$2.java`
+- **20** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$pendingPage$1.java`
+- **20** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$saveResult$1.java`
+- **20** совпадений — `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2$reportProgress$2.java`
 
 ## Что именно проверяется
 
-### `com/example/xie/workbench/machine/MotionController.java`
+### `com/example/xie/workbench/LoginScreenKt.java`
 
 ```
-import com.example.xie.workbench.auth.AuthorizationFailure;
-@Metadata(m443d1 = {"\u0000Ö\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u00
-private final MotionAuthority authority;
-/* JADX INFO: renamed from: lastWasTrial$delegate, reason: from kotlin metadata */
-private final MutableState lastWasTrial;
-private MotionAuthority.Lease lease;
-@Metadata(m443d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u000f\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u
-AUTHORIZING,
-iArr[Phase.AUTHORIZING.ordinal()] = 7;
-/* JADX INFO: renamed from: com.example.xie.workbench.machine.MotionController$authorizeAfterEndingOldPage$1 */
-@DebugMetadata(m454c = "com.example.xie.workbench.machine.MotionController", m455f = "MotionController.kt", m456i = {0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6
-return MotionController.this.authorizeAfterEndingOldPage(null, null, null, this);
-@DebugMetadata(m454c = "com.example.xie.workbench.machine.MotionController", m455f = "MotionController.kt", m456i = {0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5
-@DebugMetadata(m454c = "com.example.xie.workbench.machine.MotionController", m455f = "MotionController.kt", m456i = {0, 0, 0, 0, 1, 1, 1, 1}, m457l = {Imgcodecs.IMWRITE_JPEGXL_QUALITY, Imgcodecs.IMWRITE_JPEGXL_EFFORT}, m
-public MotionController(CoroutineScope scope, MotionJobStore store, MotionAuthority authority, Endpoint endpoint, SessionLog sessionLog, Function0<CompletionOptions> completionOptions, Function0<Unit> playCompletionSound
-Intrinsics.checkNotNullParameter(authority, "authority");
-this.authority = authority;
-this.lastWasTrial = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
-this.interruptedTasks = new InterruptedTaskFinalizer(scope, store, authority, endpoint, new Function0() { // from class: com.example.xie.workbench.machine.MotionController$$ExternalSyntheticLambda14
-public /* synthetic */ MotionController(CoroutineScope coroutineScope, MotionJobStore motionJobStore, MotionAuthority motionAuthority, Endpoint endpoint, SessionLog sessionLog, Function0 function0, Function0 function1, F
-this(coroutineScope, motionJobStore, motionAuthority, endpoint, (i & 16) != 0 ? null : sessionLog, (i & 32) != 0 ? new Function0() { // from class: com.example.xie.workbench.machine.MotionController$$ExternalSyntheticLam
-@Metadata(m443d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u
-private final MotionAuthority.Lease authorization;
-public static /* synthetic */ PreparedStopReturn copy$default(PreparedStopReturn preparedStopReturn, MotionPlan motionPlan, MotionPlan motionPlan2, MotionAuthority.Lease lease, long j, Deferred deferred, int i, Object ob
-lease = preparedStopReturn.authorization;
-MotionAuthority.Lease lease2 = lease;
-public final MotionAuthority.Lease getAuthorization() {
-return this.authorization;
-public final PreparedStopReturn copy(MotionPlan parent, MotionPlan plan, MotionAuthority.Lease authorization, long generation, Deferred<Result<WritePermitVerifier.VerifiedPlan>> request) {
-return new PreparedStopReturn(parent, plan, authorization, generation, request);
+import androidx.activity.compose.ActivityResultRegistryKt;
+import androidx.activity.compose.ManagedActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import com.example.xie.workbench.auth.AuthenticationState;
+/* compiled from: LoginScreen.kt */
+@Metadata(m443d1 = {"\u00004\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002
+public final class LoginScreenKt {
+static final Unit LoginCheck$lambda$66(String str, boolean z, String str2, boolean z2, Function1 function1, int i, Composer composer, int i2) {
+LoginCheck(str, z, str2, z2, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
+static final Unit LoginFeedback$lambda$69(String str, String str2, int i, Composer composer, int i2) {
+LoginFeedback(str, str2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
+static final Unit LoginScreen$lambda$64(WorkbenchState workbenchState, LoginState loginState, int i, Composer composer, int i2) {
+LoginScreen(workbenchState, loginState, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
+public static final void LoginScreen(final WorkbenchState state, final LoginState login, Composer composer, final int i) {
+final LoginState loginState;
+Intrinsics.checkNotNullParameter(login, "login");
+ComposerKt.sourceInformation(startRestartGroup, "C(LoginScreen)N(state,login)41@1841L25,41@1824L42,42@1891L29,43@1945L29,44@2026L7,46@2097L7,47@2131L40,48@2276L105,48@2198L183,74@3488L5901,74@3445L5944:LoginScreen.kt#o00
+i2 |= startRestartGroup.changedInstance(login) ? 32 : 16;
+loginState = login;
+ComposerKt.traceEventStart(-750643596, i2, -1, "com.example.xie.workbench.LoginScreen (LoginScreen.kt:40)");
+ComposerKt.sourceInformationMarkerStart(startRestartGroup, 186014893, "CC(remember):LoginScreen.kt#9igjgp");
+rememberedValue = new Function0() { // from class: com.example.xie.workbench.LoginScreenKt$$ExternalSyntheticLambda12
+ComposerKt.sourceInformationMarkerStart(startRestartGroup, 186016497, "CC(remember):LoginScreen.kt#9igjgp");
+ComposerKt.sourceInformationMarkerStart(startRestartGroup, 186018225, "CC(remember):LoginScreen.kt#9igjgp");
+final AuthenticationState authentication = state.getAuthentication();
+ComposerKt.sourceInformationMarkerStart(startRestartGroup, 186024188, "CC(remember):LoginScreen.kt#9igjgp");
+ActivityResultContracts.RequestPermission requestPermission = new ActivityResultContracts.RequestPermission();
+ComposerKt.sourceInformationMarkerStart(startRestartGroup, 186028893, "CC(remember):LoginScreen.kt#9igjgp");
+rememberedValue5 = new Function1() { // from class: com.example.xie.workbench.LoginScreenKt$$ExternalSyntheticLambda13
+return LoginScreenKt.LoginScreen$lambda$10$lambda$9(MutableState.this, ((Boolean) obj).booleanValue());
 ```
 
 ### `com/example/xie/workbench/auth/AuthenticationState.java`
 
 ```
 package com.example.xie.workbench.auth;
+import com.example.xie.workbench.auth.AuthenticationState;
+import com.example.xie.workbench.auth.ServerProfile;
 import com.example.xie.workbench.machine.MotionAuthority;
-/* JADX INFO: compiled from: AuthenticationState.kt */
+/* compiled from: AuthenticationState.kt */
 @Metadata(m443d1 = {"\u0000\u0098\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\
 public final class AuthenticationState {
 private AuthorizationClient client;
@@ -151,26 +153,23 @@ if (session != null && session.getExpires().compareTo(Instant.now()) <= 0) {
 throw new IllegalStateException("登录已过期，请重新登录".toString());
 AuthorizationClient authorizationClient = this.client;
 Intrinsics.checkNotNull(authorizationClient);
-return authorizationClient.membership(session, (session == null || getBaseRenewalRequired()) ? false : true, new Function0() { // from class: com.example.xie.workbench.auth.AuthenticationState$$ExternalSyntheticLambda0
-return Boolean.valueOf(AuthenticationState.membershipClient$lambda$2(i, this, profile, session));
 ```
 
 ### `com/example/xie/workbench/WorkbenchState.java`
 
 ```
 import com.example.xie.workbench.auth.AuthenticationState;
-import com.example.xie.workbench.auth.FeedbackClient;
 import com.example.xie.workbench.auth.FontCloudClient;
 import com.example.xie.workbench.auth.ServerProfile;
 import com.example.xie.workbench.writing.TrialWritePolicy;
 @Metadata(m443d1 = {"\u0000À\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0007\n\u00
-/* JADX INFO: renamed from: activeTaskId$delegate, reason: from kotlin metadata */
+/* renamed from: activeTaskId$delegate, reason: from kotlin metadata */
 private final MutableState activeTaskId;
-/* JADX INFO: renamed from: authentication$delegate, reason: from kotlin metadata */
+/* renamed from: authentication$delegate, reason: from kotlin metadata */
 private final MutableState authentication;
 private long saveSerial;
 private boolean svipLoginPending;
-/* JADX INFO: renamed from: trialMode$delegate, reason: from kotlin metadata */
+/* renamed from: trialMode$delegate, reason: from kotlin metadata */
 private final MutableState trialMode;
 private final SnapshotStateMap<CreationMode, WritingResult> trialPathResults;
 iArr2[MotionController.WritingStep.LOGIN.ordinal()] = 3;
@@ -188,146 +187,77 @@ setAuthentication(AuthenticationState.INSTANCE.android$app(context, ViewModelKt.
 FileMotionJobStore fileMotionJobStore = new FileMotionJobStore(new File(context.getNoBackupFilesDir(), "motion-jobs"), new KeystoreLoginCipher("jinggan.motion-jobs.v1"));
 AuthenticationState authentication = getAuthentication();
 Intrinsics.checkNotNull(authentication);
+machine.enableMotion$app(fileMotionJobStore, authentication.motionAuthority$app(), new Function0() { // from class: com.example.xie.workbench.WorkbenchState$$ExternalSyntheticLambda19
 ```
 
-### `com/example/xie/workbench/LoginScreenKt.java`
+### `com/example/xie/workbench/auth/AuthorizationClient.java`
 
 ```
-import androidx.activity.compose.ActivityResultRegistryKt;
-import androidx.activity.compose.ManagedActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-import com.example.xie.workbench.auth.AuthenticationState;
-/* JADX INFO: compiled from: LoginScreen.kt */
-@Metadata(m443d1 = {"\u00004\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002
-public final class LoginScreenKt {
-static final Unit LoginCheck$lambda$66(String str, boolean z, String str2, boolean z2, Function1 function1, int i, Composer composer, int i2) {
-LoginCheck(str, z, str2, z2, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
-static final Unit LoginFeedback$lambda$69(String str, String str2, int i, Composer composer, int i2) {
-LoginFeedback(str, str2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
-static final Unit LoginScreen$lambda$64(WorkbenchState workbenchState, LoginState loginState, int i, Composer composer, int i2) {
-LoginScreen(workbenchState, loginState, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
-public static final void LoginScreen(final WorkbenchState state, final LoginState login, Composer composer, final int i) {
-final LoginState loginState;
-Intrinsics.checkNotNullParameter(login, "login");
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(LoginScreen)N(state,login)41@1841L25,41@1824L42,42@1891L29,43@1945L29,44@2026L7,46@2097L7,47@2131L40,48@2276L105,48@2198L183,74@3488L5901,74@3445L5944:LoginScree
-i2 |= composerStartRestartGroup.changedInstance(login) ? 32 : 16;
-loginState = login;
-ComposerKt.traceEventStart(-750643596, i2, -1, "com.example.xie.workbench.LoginScreen (LoginScreen.kt:40)");
-ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 186014893, "CC(remember):LoginScreen.kt#9igjgp");
-objRememberedValue = new Function0() { // from class: com.example.xie.workbench.LoginScreenKt$$ExternalSyntheticLambda12
-ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 186016497, "CC(remember):LoginScreen.kt#9igjgp");
-ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 186018225, "CC(remember):LoginScreen.kt#9igjgp");
-final AuthenticationState authentication = state.getAuthentication();
-ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 186024188, "CC(remember):LoginScreen.kt#9igjgp");
-ActivityResultContracts.RequestPermission requestPermission = new ActivityResultContracts.RequestPermission();
-ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 186028893, "CC(remember):LoginScreen.kt#9igjgp");
-objRememberedValue5 = new Function1() { // from class: com.example.xie.workbench.LoginScreenKt$$ExternalSyntheticLambda13
-return LoginScreenKt.LoginScreen$lambda$10$lambda$9(mutableState2, ((Boolean) obj).booleanValue());
+package com.example.xie.workbench.auth;
+/* compiled from: AuthorizationClient.kt */
+@Metadata(m443d1 = {"\u0000\u009a\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\
+public final class AuthorizationClient {
+private final AuthorizationTransport transport;
+public AuthorizationClient(AuthorizationTransport transport, DeviceProof identity, ServerProfile profile, String deviceName, Function0<Instant> now, PageCompletionStore completions) {
+public /* synthetic */ AuthorizationClient(AuthorizationTransport authorizationTransport, DeviceProof deviceProof, ServerProfile serverProfile, String str, Function0 function0, MemoryPageCompletionStore memoryPageComplet
+this(authorizationTransport, deviceProof, serverProfile, str, (i & 16) != 0 ? new Function0() { // from class: com.example.xie.workbench.auth.AuthorizationClient$$ExternalSyntheticLambda0
+public final MembershipClient membership(AuthSession session, boolean svip, Function0<Boolean> valid) {
+return new MembershipClient(this.transport, session != null ? session.getToken() : null, this.profile.getUrl(), svip, valid);
+public final FontCloudClient fontClient(AuthSession session, Function0<Boolean> valid) {
+public static /* synthetic */ AuthSession login$default(AuthorizationClient authorizationClient, String str, String str2, boolean z, int i, Object obj) {
+return authorizationClient.login(str, str2, z);
+public final AuthSession login(String username, String password, boolean replaceOtherSessions) {
+String deviceId = this.identity.getDeviceId();
+JSONObject call$default = AuthorizationTransport.call$default(this.transport, "api/auth/device-challenge", new JSONObject().put(HintConstants.AUTOFILL_HINT_USERNAME, obj).put("deviceId", deviceId).put("devicePublicKey", 
+Instant parse = Instant.parse(call$default.getString("expiresAtUtc"));
+JSONObject call$default2 = AuthorizationTransport.call$default(this.transport, replaceOtherSessions ? "api/auth/login-replacing-session" : "api/auth/login", new JSONObject().put(HintConstants.AUTOFILL_HINT_USERNAME, obj)
+throw new IllegalArgumentException("服务器返回账号与登录请求不一致".toString());
+Instant parse2 = Instant.parse(call$default2.getString("sessionExpiresAtUtc"));
+throw new IllegalArgumentException("登录会话已过期".toString());
+String optString2 = call$default2.optString("authorizationMessage");
+boolean optBoolean = call$default2.optBoolean("hasSvip", call$default2.getBoolean("canWrite"));
+Instant svipExpiry = svipExpiry(call$default2);
+String optString3 = call$default2.optString("authorizationCode");
+return new AuthSession(string4, optString, string3, parse2, z, optString2, optBoolean, svipExpiry, optString3, call$default2.optBoolean("requiresSvipForWriting"));
+public final AuthSession heartbeat(AuthSession session) {
+if (session.getExpires().compareTo(this.now.invoke()) <= 0) {
+throw new IllegalStateException("登录会话已过期，请重新登录".toString());
+JSONObject call = this.transport.call("api/license/heartbeat", new JSONObject(), session.getToken());
 ```
 
-### `com/example/xie/workbench/WorkbenchAppKt.java`
+### `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2.java`
 
 ```
-import androidx.activity.compose.BackHandlerKt;
-import com.example.xie.workbench.auth.AuthenticationState;
-@Metadata(m443d1 = {"\u00002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\b\n\u
-iArr[Route.LOGIN.ordinal()] = 22;
-static final Unit WorkbenchApp$lambda$42(WorkbenchState workbenchState, LoginState loginState, Function0 function0, boolean z, Function0 function1, int i, int i2, Composer composer, int i3) {
-WorkbenchApp(workbenchState, loginState, function0, z, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit WorkbenchContent$lambda$107(WorkbenchState workbenchState, LoginState loginState, Function0 function0, boolean z, Function0 function1, boolean z2, int i, Composer composer, int i2) {
-WorkbenchContent(workbenchState, loginState, function0, z, function1, z2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
-static final Unit WorkbenchContent$lambda$53(WorkbenchState workbenchState, LoginState loginState, Function0 function0, boolean z, Function0 function1, boolean z2, int i, Composer composer, int i2) {
-0x00cc: PHI (r3v46 com.example.xie.workbench.LoginState) =
-(r3v5 com.example.xie.workbench.LoginState)
-(r3v2 com.example.xie.workbench.LoginState)
-public static final void WorkbenchApp(final WorkbenchState state, LoginState loginState, Function0<Unit> function0, boolean z, Function0<Unit> function1, Composer composer, final int i, final int i2) {
-LoginState loginState2;
-final LoginState loginState3;
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(WorkbenchApp)N(state,loginState,onRunInBackground,backgroundStarting,onImportFont)32@1537L33,32@1520L50,33@1618L33,33@1601L50,34@1697L25,34@1680L42,35@1752L89,36
-loginState2 = loginState;
-int i8 = composerStartRestartGroup.changedInstance(loginState2) ? 32 : 16;
-LoginState loginState4 = new LoginState();
-loginState4.initialize(new MemoryLoginPreferences());
-composerStartRestartGroup.updateRememberedValue(loginState4);
-obj = loginState4;
-loginState2 = (LoginState) obj;
-LoginState loginState5 = loginState2;
-if (str == null && state.getRoute() == Route.LOGIN) {
-loginState3 = loginState5;
-return WorkbenchAppKt.WorkbenchApp$lambda$41(state, loginState3, function4, z4, function5, mutableState10, (Composer) obj2, ((Integer) obj3).intValue());
-LoginState loginState6 = loginState2;
-loginState3 = loginState6;
-return WorkbenchAppKt.WorkbenchApp$lambda$41(state, loginState3, function4, z4, function5, mutableState11, (Composer) obj2, ((Integer) obj3).intValue());
-```
-
-### `com/example/xie/workbench/writing/TextImportActionsKt.java`
-
-```
-import androidx.activity.compose.ActivityResultRegistryKt;
-import androidx.activity.compose.ManagedActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-ActivityResultContracts.OpenDocument openDocument;
-ActivityResultContracts.OpenDocument openDocument2;
-ActivityResultContracts.OpenDocument openDocument3 = new ActivityResultContracts.OpenDocument();
-final ManagedActivityResultLauncher managedActivityResultLauncherRememberLauncherForActivityResult = ActivityResultRegistryKt.rememberLauncherForActivityResult(openDocument3, (Function1) objRememberedValue9, composerStar
-openDocument = new ActivityResultContracts.OpenDocument();
-final ManagedActivityResultLauncher managedActivityResultLauncherRememberLauncherForActivityResult2 = ActivityResultRegistryKt.rememberLauncherForActivityResult(openDocument2, (Function1) objRememberedValue10, composerSt
-return TextImportActionsKt.TextImportActions$lambda$28(managedActivityResultLauncherRememberLauncherForActivityResult, mutableState4, mutableState11, mutableState10, (Composer) obj, ((Integer) obj2).intValue());
-return TextImportActionsKt.TextImportActions$lambda$31(managedActivityResultLauncherRememberLauncherForActivityResult2, mutableState4, mutableState11, mutableState10, (Composer) obj, ((Integer) obj2).intValue());
-return TextImportActionsKt.TextImportActions$lambda$38(managedActivityResultLauncherRememberLauncherForActivityResult, mutableState4, mutableState11, mutableState10, (Composer) obj, ((Integer) obj2).intValue());
-Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl3, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-final ManagedActivityResultLauncher managedActivityResultLauncherRememberLauncherForActivityResult3 = ActivityResultRegistryKt.rememberLauncherForActivityResult(openDocument3, (Function1) objRememberedValue9, composerSta
-final ManagedActivityResultLauncher managedActivityResultLauncherRememberLauncherForActivityResult4 = ActivityResultRegistryKt.rememberLauncherForActivityResult(openDocument2, (Function1) objRememberedValue10, composerSt
-return TextImportActionsKt.TextImportActions$lambda$28(managedActivityResultLauncherRememberLauncherForActivityResult3, mutableState4, mutableState11, mutableState10, (Composer) obj, ((Integer) obj2).intValue());
-return TextImportActionsKt.TextImportActions$lambda$31(managedActivityResultLauncherRememberLauncherForActivityResult4, mutableState4, mutableState11, mutableState10, (Composer) obj, ((Integer) obj2).intValue());
-return TextImportActionsKt.TextImportActions$lambda$38(managedActivityResultLauncherRememberLauncherForActivityResult3, mutableState4, mutableState11, mutableState10, (Composer) obj, ((Integer) obj2).intValue());
-Updater.m4642reconcileimpl(composerM4636constructorimpl4, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl5, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl6, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-ActivityResultContracts.OpenDocument openDocument4 = new ActivityResultContracts.OpenDocument();
-final ManagedActivityResultLauncher managedActivityResultLauncherRememberLauncherForActivityResult5 = ActivityResultRegistryKt.rememberLauncherForActivityResult(openDocument4, (Function1) objRememberedValue9, composerSta
-final ManagedActivityResultLauncher managedActivityResultLauncherRememberLauncherForActivityResult6 = ActivityResultRegistryKt.rememberLauncherForActivityResult(openDocument2, (Function1) objRememberedValue10, composerSt
-return TextImportActionsKt.TextImportActions$lambda$28(managedActivityResultLauncherRememberLauncherForActivityResult5, mutableState4, mutableState11, mutableState10, (Composer) obj, ((Integer) obj2).intValue());
-return TextImportActionsKt.TextImportActions$lambda$31(managedActivityResultLauncherRememberLauncherForActivityResult6, mutableState4, mutableState11, mutableState10, (Composer) obj, ((Integer) obj2).intValue());
-return TextImportActionsKt.TextImportActions$lambda$38(managedActivityResultLauncherRememberLauncherForActivityResult5, mutableState4, mutableState11, mutableState10, (Composer) obj, ((Integer) obj2).intValue());
-Updater.m4642reconcileimpl(composerM4636constructorimpl7, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-```
-
-### `com/example/xie/workbench/ComponentsKt.java`
-
-```
-@Metadata(m443d1 = {"\u0000\u0084\u0001\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\
-private static final GenericShape SvipBookmark = new GenericShape(new Function3() { // from class: com.example.xie.workbench.ComponentsKt$$ExternalSyntheticLambda8
-return ComponentsKt.SvipBookmark$lambda$18((Path) obj, (Size) obj2, (LayoutDirection) obj3);
-static final Unit SvipMark$lambda$21(Modifier modifier, int i, int i2, Composer composer, int i3) {
-SvipMark(modifier, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl3, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl4, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-static final Unit SvipBookmark$lambda$18(Path GenericShape, Size size, LayoutDirection layoutDirection) {
-public static final void SvipMark(Modifier modifier, Composer composer, final int i, final int i2) {
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(SvipMark)N(modifier)170@7943L7,181@8373L10,171@7955L472:Components.kt#o00eoc");
-ComposerKt.traceEventStart(-165630072, i3, -1, "com.example.xie.workbench.SvipMark (Components.kt:169)");
-Modifier modifierM1451paddingqDBjuR0$default = PaddingKt.m1451paddingqDBjuR0$default(BackgroundKt.m892backgroundbw27NRU(companion, ColorKt.Color(4294765767L), SvipBookmark), C1364Dp.m8149constructorimpl(6.0f), 0.0f, C136
-LocalizedUiKt.m8673UiTextIbK3jfQ("svip", modifierM1451paddingqDBjuR0$default, jColor, j, null, FontWeight.INSTANCE.getBold(), null, TextUnitKt.getSp(0), null, null, j2, 0, false, 1, 0, null, MaterialTheme.INSTANCE.getTyp
-return ComponentsKt.SvipMark$lambda$21(modifier3, i, i2, (Composer) obj, ((Integer) obj2).intValue());
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(SettingLink)N(glyph,title,subtitle,value,compact,svip,onClick)195@9093L21,195@9019L936:Components.kt#o00eoc");
-SvipMark(null, composer3, 0, 1);
-Updater.m4642reconcileimpl(composerM4636constructorimpl5, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl6, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl7, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl8, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl9, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl10, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl11, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl12, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl13, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl14, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl15, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-Updater.m4642reconcileimpl(composerM4636constructorimpl16, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+package com.example.xie.workbench.auth;
+import com.example.xie.workbench.machine.MotionAuthority;
+/* compiled from: AuthenticationState.kt */
+@Metadata(m443d1 = {"\u0000I\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002
+public final class AuthenticationState$motionAuthority$1$lease$2 implements MotionAuthority.Lease {
+final /* synthetic */ AuthorizationClient $api;
+final /* synthetic */ AuthSession $original;
+final /* synthetic */ AuthenticationState this$0;
+AuthenticationState$motionAuthority$1$lease$2(int i, AuthenticationState authenticationState, AuthSession authSession, AuthorizationClient authorizationClient) {
+this.this$0 = authenticationState;
+this.$original = authSession;
+this.$api = authorizationClient;
+@Override // com.example.xie.workbench.machine.MotionAuthority.Lease
+AuthSession session;
+return Intrinsics.areEqual(session != null ? session.getToken() : null, this.$original.getToken()) && this.$original.getExpires().compareTo(Instant.now()) > 0;
+boolean r0 = r9 instanceof com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$pendingPage$1
+com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$pendingPage$1 r0 = (com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$pendingPage$1) r0
+com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$pendingPage$1 r0 = new com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$pendingPage$1
+java.lang.String r3 = "登录状态已改变，请重新登录"
+com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$pendingPage$page$1 r2 = new com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$pendingPage$page$1
+com.example.xie.workbench.auth.AuthorizationClient r5 = r8.$api
+com.example.xie.workbench.auth.AuthSession r6 = r8.$original
+throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2.pendingPage(kotlin.coroutines.Continuation):java.lang.Object");
+boolean r0 = r9 instanceof com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$issue$1
+com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$issue$1 r0 = (com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$issue$1) r0
+com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$issue$1 r0 = new com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$issue$1
+com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$issue$2 r2 = new com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2$issue$2
+com.example.xie.workbench.auth.AuthorizationClient r4 = r7.$api
+com.example.xie.workbench.auth.AuthSession r5 = r7.$original
+throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.auth.AuthenticationState$motionAuthority$1$lease$2.issue(com.example.xie.workbench.machine.MotionPlan, kotlin.coroutines.Continuat
 ```
 
 ### `com/example/xie/MainActivity.java`
@@ -342,97 +272,202 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import com.example.xie.workbench.DeviceLoginPreferences;
 import com.example.xie.workbench.LoginState;
-/* JADX INFO: compiled from: MainActivity.kt */
+/* compiled from: MainActivity.kt */
 @Metadata(m443d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002
 public class MainActivity extends ComponentActivity {
 private final ActivityResultLauncher<String> notificationPermission;
 public MainActivity() {
-ActivityResultLauncher<String> activityResultLauncherRegisterForActivityResult = registerForActivityResult(new ActivityResultContracts.RequestPermission(), new ActivityResultCallback() { // from class: com.example.xie.Ma
+ActivityResultLauncher<String> registerForActivityResult = registerForActivityResult(new ActivityResultContracts.RequestPermission(), new ActivityResultCallback() { // from class: com.example.xie.MainActivity$$ExternalSy
 @Override // androidx.activity.result.ActivityResultCallback
 public final void onActivityResult(Object obj) {
-Intrinsics.checkNotNullExpressionValue(activityResultLauncherRegisterForActivityResult, "registerForActivityResult(...)");
-this.notificationPermission = activityResultLauncherRegisterForActivityResult;
+MainActivity.this.beginBackground();
+Intrinsics.checkNotNullExpressionValue(registerForActivityResult, "registerForActivityResult(...)");
+this.notificationPermission = registerForActivityResult;
 return ((WorkbenchSessionLease) new ViewModelProvider(this, new ViewModelProvider.Factory() { // from class: com.example.xie.MainActivity$workbenchSession$1
+Application application = MainActivity.this.getApplication();
 public final LoginState getLoginState() {
 return getWorkbenchSession$app().getLogin();
 this.requestedJobId = (machine2 == null || (motion2 = machine2.getMotion()) == null) ? null : motion2.getActiveJobId$app();
-/* JADX INFO: renamed from: com.example.xie.MainActivity$beginBackground$1 */
-@DebugMetadata(m454c = "com.example.xie.MainActivity$beginBackground$1", m455f = "MainActivity.kt", m456i = {0}, m457l = {60}, m458m = "invokeSuspend", m459n = {"session"}, m460s = {"L$0"})
-return MainActivity.this.new C18231(continuation);
-WorkbenchSession workbenchSession$app = MainActivity.this.getWorkbenchSession$app();
-if (MainActivity.this.requestedJobId != null) {
-String str = MainActivity.this.requestedJobId;
-if (Intrinsics.areEqual(str, (machine == null || (motion = machine.getMotion()) == null) ? null : motion.getActiveJobId$app())) {
+BuildersKt__Builders_commonKt.launch$default(LifecycleOwnerKt.getLifecycleScope(this), null, null, new MainActivity$beginBackground$1(this, null), 3, null);
+@Override // androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+MainActivity mainActivity = this;
+EdgeToEdge.enable(mainActivity, SystemBarStyle.INSTANCE.light(0, 0), SystemBarStyle.INSTANCE.light(0, 0));
+BuildersKt__Builders_commonKt.launch$default(LifecycleOwnerKt.getLifecycleScope(this), null, null, new MainActivity$onCreate$1(workbenchState, this, null), 3, null);
 ```
 
-### `com/example/xie/workbench/auth/AuthenticationState$motionAuthority$1$lease$2.java`
+### `com/example/xie/workbench/machine/MotionController.java`
 
 ```
-package com.example.xie.workbench.auth;
 import com.example.xie.workbench.machine.MotionAuthority;
-/* JADX INFO: compiled from: AuthenticationState.kt */
-@Metadata(m443d1 = {"\u0000I\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002
-public final class AuthenticationState$motionAuthority$1$lease$2 implements MotionAuthority.Lease {
-final /* synthetic */ AuthorizationClient $api;
-final /* synthetic */ AuthSession $original;
-final /* synthetic */ AuthenticationState this$0;
-AuthenticationState$motionAuthority$1$lease$2(int i, AuthenticationState authenticationState, AuthSession authSession, AuthorizationClient authorizationClient) {
-this.this$0 = authenticationState;
-this.$original = authSession;
-this.$api = authorizationClient;
-@Override // com.example.xie.workbench.machine.MotionAuthority.Lease
-AuthSession session = this.this$0.getSession();
-return Intrinsics.areEqual(session != null ? session.getToken() : null, this.$original.getToken()) && this.$original.getExpires().compareTo(Instant.now()) > 0;
-AuthenticationState$motionAuthority$1$lease$2$pendingPage$1 authenticationState$motionAuthority$1$lease$2$pendingPage$1;
-if (continuation instanceof AuthenticationState$motionAuthority$1$lease$2$pendingPage$1) {
-authenticationState$motionAuthority$1$lease$2$pendingPage$1 = (AuthenticationState$motionAuthority$1$lease$2$pendingPage$1) continuation;
-if ((authenticationState$motionAuthority$1$lease$2$pendingPage$1.label & Integer.MIN_VALUE) != 0) {
-authenticationState$motionAuthority$1$lease$2$pendingPage$1.label -= Integer.MIN_VALUE;
-authenticationState$motionAuthority$1$lease$2$pendingPage$1 = new AuthenticationState$motionAuthority$1$lease$2$pendingPage$1(this, continuation);
-Object objWithContext = authenticationState$motionAuthority$1$lease$2$pendingPage$1.result;
-int i = authenticationState$motionAuthority$1$lease$2$pendingPage$1.label;
-throw new IllegalStateException("登录状态已改变，请重新登录".toString());
-AuthenticationState$motionAuthority$1$lease$2$pendingPage$page$1 authenticationState$motionAuthority$1$lease$2$pendingPage$page$1 = new AuthenticationState$motionAuthority$1$lease$2$pendingPage$page$1(this.$api, this.$or
-authenticationState$motionAuthority$1$lease$2$pendingPage$1.label = 1;
-objWithContext = BuildersKt.withContext(io, authenticationState$motionAuthority$1$lease$2$pendingPage$page$1, authenticationState$motionAuthority$1$lease$2$pendingPage$1);
-AuthenticationState$motionAuthority$1$lease$2$issue$1 authenticationState$motionAuthority$1$lease$2$issue$1;
-if (continuation instanceof AuthenticationState$motionAuthority$1$lease$2$issue$1) {
-authenticationState$motionAuthority$1$lease$2$issue$1 = (AuthenticationState$motionAuthority$1$lease$2$issue$1) continuation;
+@Metadata(m443d1 = {"\u0000Ö\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u00
+private final MotionAuthority authority;
+/* renamed from: lastWasTrial$delegate, reason: from kotlin metadata */
+private final MutableState lastWasTrial;
+private MotionAuthority.Lease lease;
+iArr[Phase.AUTHORIZING.ordinal()] = 7;
+public MotionController(CoroutineScope scope, MotionJobStore store, MotionAuthority authority, Endpoint endpoint, SessionLog sessionLog, Function0<CompletionOptions> completionOptions, Function0<Unit> playCompletionSound
+Intrinsics.checkNotNullParameter(authority, "authority");
+this.authority = authority;
+this.lastWasTrial = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
+this.interruptedTasks = new InterruptedTaskFinalizer(scope, store, authority, endpoint, new Function0() { // from class: com.example.xie.workbench.machine.MotionController$$ExternalSyntheticLambda14
+public /* synthetic */ MotionController(CoroutineScope coroutineScope, MotionJobStore motionJobStore, MotionAuthority motionAuthority, Endpoint endpoint, SessionLog sessionLog, Function0 function0, Function0 function02, 
+this(coroutineScope, motionJobStore, motionAuthority, endpoint, (i & 16) != 0 ? null : sessionLog, (i & 32) != 0 ? new Function0() { // from class: com.example.xie.workbench.machine.MotionController$$ExternalSyntheticLam
+@Metadata(m443d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u
+private final MotionAuthority.Lease authorization;
+public static /* synthetic */ PreparedStopReturn copy$default(PreparedStopReturn preparedStopReturn, MotionPlan motionPlan, MotionPlan motionPlan2, MotionAuthority.Lease lease, long j, Deferred deferred, int i, Object ob
+lease = preparedStopReturn.authorization;
+MotionAuthority.Lease lease2 = lease;
+public final MotionAuthority.Lease getAuthorization() {
+return this.authorization;
+public final PreparedStopReturn copy(MotionPlan parent, MotionPlan plan, MotionAuthority.Lease authorization, long generation, Deferred<Result<WritePermitVerifier.VerifiedPlan>> request) {
+return new PreparedStopReturn(parent, plan, authorization, generation, request);
+return Intrinsics.areEqual(this.parent, preparedStopReturn.parent) && Intrinsics.areEqual(this.plan, preparedStopReturn.plan) && Intrinsics.areEqual(this.authorization, preparedStopReturn.authorization) && this.generatio
+MotionAuthority.Lease lease = this.authorization;
+return "PreparedStopReturn(parent=" + this.parent + ", plan=" + this.plan + ", authorization=" + this.authorization + ", generation=" + this.generation + ", request=" + this.request + ")";
+public PreparedStopReturn(MotionPlan parent, MotionPlan plan, MotionAuthority.Lease lease, long j, Deferred<Result<WritePermitVerifier.VerifiedPlan>> request) {
+this.authorization = lease;
+if (CollectionsKt.contains(CollectionsKt.listOf((Object[]) new MotionRequest.Kind[]{MotionRequest.Kind.WRITING, MotionRequest.Kind.TRIAL_WRITING}), this.kind)) {
+@Metadata(m443d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u000f\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u
 ```
 
-### `com/example/xie/workbench/auth/AuthorizationClient.java`
+### `com/example/xie/workbench/fonts/FontWorkspace.java`
+
+```
+import com.example.xie.workbench.auth.AuthorizationFailure;
+import com.example.xie.workbench.auth.FontCloudClient;
+@Metadata(m443d1 = {"\u0000Î\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u00
+/* renamed from: activeFormula$delegate, reason: from kotlin metadata */
+private final MutableState activeFormula;
+public FontWorkspace(android.content.Context r2, kotlinx.coroutines.CoroutineScope r3, kotlin.jvm.functions.Function0<java.lang.Boolean> r4, kotlin.jvm.functions.Function0<com.example.xie.workbench.auth.FontCloudClient> 
+private final void setActiveFormula(String str) {
+this.activeFormula.setValue(str);
+public final String getActiveFormula() {
+return (String) this.activeFormula.getValue();
+public final String getAuthorInput() {
+return getEntry().getAuthor();
+public final void setAuthorInput(String value) {
+return p.getId() + "\u0000" + p.getName() + "\u0000" + p.getAuthor() + "\u0000" + p.getEntryType();
+@Metadata(m443d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u00
+private final String author;
+String str29 = (i3 & 1024) != 0 ? generatedStyle.author : str8;
+public final String getAuthor() {
+return this.author;
+public final GeneratedStyle copy(String name, File file, String source, int count, String missing, String review, boolean saved, String id, String projectId, String projectName, String author, String entryType, AiCapture
+Intrinsics.checkNotNullParameter(author, "author");
+return new GeneratedStyle(name, file, source, count, missing, review, saved, id, projectId, projectName, author, entryType, method, createdAt, batchSize, originals, savedFontId);
+return Intrinsics.areEqual(this.name, generatedStyle.name) && Intrinsics.areEqual(this.file, generatedStyle.file) && Intrinsics.areEqual(this.source, generatedStyle.source) && this.count == generatedStyle.count && Intrin
+return (((((((((((((((((((((((((((((((this.name.hashCode() * 31) + this.file.hashCode()) * 31) + this.source.hashCode()) * 31) + Integer.hashCode(this.count)) * 31) + this.missing.hashCode()) * 31) + this.review.hashCode
+return "GeneratedStyle(name=" + this.name + ", file=" + this.file + ", source=" + this.source + ", count=" + this.count + ", missing=" + this.missing + ", review=" + this.review + ", saved=" + this.saved + ", id=" + this
+public GeneratedStyle(String name, File file, String source, int i, String missing, String review, boolean z, String id, String projectId, String projectName, String author, String entryType, AiCaptureMethod method, long
+this.author = author;
+private final ResultsView getActiveResultsView() {
+return getActiveResultsView() != null;
+ResultsView activeResultsView = getActiveResultsView();
+```
+
+### `com/example/xie/workbench/auth/AccountStatus.java`
 
 ```
 package com.example.xie.workbench.auth;
-/* JADX INFO: compiled from: AuthorizationClient.kt */
-@Metadata(m443d1 = {"\u0000\u009a\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\
-public final class AuthorizationClient {
-private final AuthorizationTransport transport;
-public AuthorizationClient(AuthorizationTransport transport, DeviceProof identity, ServerProfile profile, String deviceName, Function0<Instant> now, PageCompletionStore completions) {
-public /* synthetic */ AuthorizationClient(AuthorizationTransport authorizationTransport, DeviceProof deviceProof, ServerProfile serverProfile, String str, Function0 function0, MemoryPageCompletionStore memoryPageComplet
-this(authorizationTransport, deviceProof, serverProfile, str, (i & 16) != 0 ? new Function0() { // from class: com.example.xie.workbench.auth.AuthorizationClient$$ExternalSyntheticLambda0
-public final MembershipClient membership(AuthSession session, boolean svip, Function0<Boolean> valid) {
-return new MembershipClient(this.transport, session != null ? session.getToken() : null, this.profile.getUrl(), svip, valid);
-public final FontCloudClient fontClient(AuthSession session, Function0<Boolean> valid) {
-public static /* synthetic */ AuthSession login$default(AuthorizationClient authorizationClient, String str, String str2, boolean z, int i, Object obj) {
-return authorizationClient.login(str, str2, z);
-public final AuthSession login(String username, String password, boolean replaceOtherSessions) throws JSONException {
-String deviceId = this.identity.getDeviceId();
-JSONObject jSONObjectCall$default = AuthorizationTransport.call$default(this.transport, "api/auth/device-challenge", new JSONObject().put(HintConstants.AUTOFILL_HINT_USERNAME, string).put("deviceId", deviceId).put("devic
-Instant instant = Instant.parse(jSONObjectCall$default.getString("expiresAtUtc"));
-JSONObject jSONObjectCall$default2 = AuthorizationTransport.call$default(this.transport, replaceOtherSessions ? "api/auth/login-replacing-session" : "api/auth/login", new JSONObject().put(HintConstants.AUTOFILL_HINT_USER
-throw new IllegalArgumentException("服务器返回账号与登录请求不一致".toString());
-Instant instant2 = Instant.parse(jSONObjectCall$default2.getString("sessionExpiresAtUtc"));
-throw new IllegalArgumentException("登录会话已过期".toString());
-String strOptString2 = jSONObjectCall$default2.optString("authorizationMessage");
-boolean zOptBoolean = jSONObjectCall$default2.optBoolean("hasSvip", jSONObjectCall$default2.getBoolean("canWrite"));
-Instant instantSvipExpiry = svipExpiry(jSONObjectCall$default2);
-String strOptString3 = jSONObjectCall$default2.optString("authorizationCode");
-return new AuthSession(string5, strOptString, string4, instant2, z, strOptString2, zOptBoolean, instantSvipExpiry, strOptString3, jSONObjectCall$default2.optBoolean("requiresSvipForWriting"));
-public final AuthSession heartbeat(AuthSession session) throws JSONException {
-if (session.getExpires().compareTo(this.now.invoke()) <= 0) {
-throw new IllegalStateException("登录会话已过期，请重新登录".toString());
-JSONObject jSONObjectCall = this.transport.call("api/license/heartbeat", new JSONObject(), session.getToken());
+@Metadata(m443d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0018\u0002\n\u
+private final String authorizationCode;
+private final Instant expiresAt;
+private final boolean hasSvip;
+private final Instant svipExpiresAt;
+instant = accountStatus.expiresAt;
+instant2 = accountStatus.svipExpiresAt;
+z = accountStatus.hasSvip;
+str = accountStatus.authorizationCode;
+public final Instant getExpiresAt() {
+return this.expiresAt;
+public final Instant getSvipExpiresAt() {
+return this.svipExpiresAt;
+public final boolean getHasSvip() {
+return this.hasSvip;
+public final String getAuthorizationCode() {
+return this.authorizationCode;
+public final AccountStatus copy(int remainingDays, Instant expiresAt, Instant svipExpiresAt, boolean hasSvip, String authorizationCode) {
+Intrinsics.checkNotNullParameter(authorizationCode, "authorizationCode");
+return new AccountStatus(remainingDays, expiresAt, svipExpiresAt, hasSvip, authorizationCode);
+return this.remainingDays == accountStatus.remainingDays && Intrinsics.areEqual(this.expiresAt, accountStatus.expiresAt) && Intrinsics.areEqual(this.svipExpiresAt, accountStatus.svipExpiresAt) && this.hasSvip == accountS
+Instant instant = this.expiresAt;
+Instant instant2 = this.svipExpiresAt;
+return ((((hashCode2 + (instant2 != null ? instant2.hashCode() : 0)) * 31) + Boolean.hashCode(this.hasSvip)) * 31) + this.authorizationCode.hashCode();
+return "AccountStatus(remainingDays=" + this.remainingDays + ", expiresAt=" + this.expiresAt + ", svipExpiresAt=" + this.svipExpiresAt + ", hasSvip=" + this.hasSvip + ", authorizationCode=" + this.authorizationCode + ")"
+public AccountStatus(int i, Instant instant, Instant instant2, boolean z, String authorizationCode) {
+this.expiresAt = instant;
+this.svipExpiresAt = instant2;
+this.hasSvip = z;
+```
+
+### `com/example/xie/workbench/machine/UsbMachineScreensKt.java`
+
+```
+import androidx.activity.compose.ActivityResultRegistryKt;
+import androidx.activity.compose.ManagedActivityResultLauncher;
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.contract.ActivityResultContracts;
+ActivityResultContracts.StartActivityForResult startActivityForResult = new ActivityResultContracts.StartActivityForResult();
+return UsbMachineScreensKt.MachineConnectionContent$lambda$6$lambda$5(WorkbenchState.this, machine, mutableState2, (ActivityResult) obj);
+final ManagedActivityResultLauncher rememberLauncherForActivityResult = ActivityResultRegistryKt.rememberLauncherForActivityResult(startActivityForResult, (Function1) rememberedValue2, startRestartGroup, 0);
+ActivityResultContracts.RequestMultiplePermissions requestMultiplePermissions = new ActivityResultContracts.RequestMultiplePermissions();
+boolean changedInstance2 = startRestartGroup.changedInstance(state) | startRestartGroup.changedInstance(context2) | startRestartGroup.changed(mutableState2) | startRestartGroup.changedInstance(machine) | startRestartGrou
+return UsbMachineScreensKt.MachineConnectionContent$lambda$8$lambda$7(WorkbenchState.this, context, mutableState, machine, rememberLauncherForActivityResult, (Map) obj);
+final ManagedActivityResultLauncher rememberLauncherForActivityResult2 = ActivityResultRegistryKt.rememberLauncherForActivityResult(requestMultiplePermissions, (Function1) rememberedValue3, startRestartGroup, 0);
+return UsbMachineScreensKt.MachineConnectionContent$lambda$23(NoteDemoStep.this, contains, machine, z2, state, context3, mutableState3, rememberLauncherForActivityResult, rememberLauncherForActivityResult2, (ColumnScope)
+static final Unit MachineConnectionContent$lambda$6$lambda$5(WorkbenchState workbenchState, MachineConnectionState machineConnectionState, MutableState mutableState, ActivityResult it) {
+private static final void MachineConnectionContent$enableOrPerform(MachineConnectionState machineConnectionState, WorkbenchState workbenchState, ManagedActivityResultLauncher<Intent, ActivityResult> managedActivityResult
+managedActivityResultLauncher.launch(new Intent("android.bluetooth.adapter.action.REQUEST_ENABLE"));
+static final Unit MachineConnectionContent$lambda$8$lambda$7(WorkbenchState workbenchState, Context context, MutableState mutableState, MachineConnectionState machineConnectionState, ManagedActivityResultLauncher managed
+MachineConnectionContent$enableOrPerform(machineConnectionState, workbenchState, managedActivityResultLauncher, mutableState);
+static /* synthetic */ void MachineConnectionContent$bluetoothAction$default(Context context, WorkbenchState workbenchState, ManagedActivityResultLauncher managedActivityResultLauncher, MutableState mutableState, Machine
+MachineConnectionContent$bluetoothAction(context, workbenchState, managedActivityResultLauncher, mutableState, machineConnectionState, managedActivityResultLauncher2, usbPortInfo);
+private static final void MachineConnectionContent$bluetoothAction(Context context, WorkbenchState workbenchState, ManagedActivityResultLauncher<String[], Map<String, Boolean>> managedActivityResultLauncher, MutableState
+MachineConnectionContent$enableOrPerform(machineConnectionState, workbenchState, managedActivityResultLauncher2, mutableState);
+managedActivityResultLauncher.launch(BluetoothAccess.INSTANCE.getPermissions());
+private static final void MachineConnectionContent$searchAllDevices(WorkbenchState workbenchState, MachineConnectionState machineConnectionState, Context context, ManagedActivityResultLauncher<String[], Map<String, Boole
+MachineConnectionContent$bluetoothAction$default(context, workbenchState, managedActivityResultLauncher, mutableState, machineConnectionState, managedActivityResultLauncher2, null, 64, null);
+static final Unit MachineConnectionContent$lambda$23(NoteDemoStep noteDemoStep, final boolean z, final MachineConnectionState machineConnectionState, final boolean z2, final WorkbenchState workbenchState, final Context c
+return UsbMachineScreensKt.MachineConnectionContent$lambda$23$lambda$14(MachineConnectionState.this, z2, z, workbenchState, context, mutableState, managedActivityResultLauncher, managedActivityResultLauncher2, (ColumnSco
+arrayList = CollectionsKt.listOf(new UsbPortInfo("note-demo-usb", -1, 0, "USB Serial", 0, 0, "CH34x", false, null, null, 768, null));
+boolean changed = composer2.changed(z3) | composer2.changed(deviceTransport.ordinal()) | composer2.changed(mutableState) | composer2.changedInstance(context) | composer2.changedInstance(machineConnectionState) | composer
+return UsbMachineScreensKt.MachineConnectionContent$lambda$23$lambda$22$lambda$21$lambda$20(z5, deviceTransport, machineConnectionState, context, workbenchState, managedActivityResultLauncher2, mutableState, managedActiv
+static final Unit MachineConnectionContent$lambda$23$lambda$14(final MachineConnectionState machineConnectionState, boolean z, final boolean z2, final WorkbenchState workbenchState, final Context context, final MutableSt
+```
+
+### `com/example/xie/workbench/fonts/FontManagerScreenKt.java`
+
+```
+import androidx.activity.compose.ManagedActivityResultLauncher;
+import com.example.xie.workbench.auth.AuthenticationState;
+@Metadata(m443d1 = {"\u0000|\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002
+static final Unit FontManagerLogin$lambda$9(Function0 function0, int i, Composer composer, int i2) {
+FontManagerLogin(function0, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
+if (state.getAuthentication() != null) {
+AuthenticationState authentication = state.getAuthentication();
+if ((authentication != null ? authentication.getUsername() : null) == null) {
+FontManagerLogin((Function0) rememberedValue, startRestartGroup, 0);
+workbenchState.navigate(Route.LOGIN);
+public static final void FontManagerLogin(final Function0<Unit> onLogin, Composer composer, final int i) {
+Intrinsics.checkNotNullParameter(onLogin, "onLogin");
+ComposerKt.sourceInformation(startRestartGroup, "C(FontManagerLogin)N(onLogin)60@2585L123,60@2574L134:FontManagerScreen.kt#z4vgs6");
+i2 = (startRestartGroup.changedInstance(onLogin) ? 4 : 2) | i;
+ComposerKt.traceEventStart(400567021, i2, -1, "com.example.xie.workbench.fonts.FontManagerLogin (FontManagerScreen.kt:59)");
+return FontManagerScreenKt.FontManagerLogin$lambda$8(Function0.this, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
+return FontManagerScreenKt.FontManagerLogin$lambda$9(Function0.this, i, (Composer) obj, ((Integer) obj2).intValue());
+static final Unit FontManagerLogin$lambda$8(Function0 function0, ColumnScope ScrollPage, Composer composer, int i) {
+ComposerKt.traceEventStart(1479138120, i, -1, "com.example.xie.workbench.fonts.FontManagerLogin.<anonymous> (FontManagerScreen.kt:61)");
+ComponentsKt.EmptyState("请先登录", null, null, null, composer, 6, 14);
+ComponentsKt.PrimaryButton("前往登录", TestTagKt.testTag(Modifier.INSTANCE, "font_manager_login"), false, null, function0, composer, 54, 12);
+Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+Updater.m4642reconcileimpl(m4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+Updater.m4642reconcileimpl(m4636constructorimpl3, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+Updater.m4642reconcileimpl(m4636constructorimpl4, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+Updater.m4642reconcileimpl(m4636constructorimpl5, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+Updater.m4642reconcileimpl(m4636constructorimpl6, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+static final Unit GlyphRecordingPage$lambda$158(final boolean z, final FontWorkspace fontWorkspace, final boolean z2, final MutableState mutableState, final GlyphProject glyphProject, final MutableFloatState mutableFloat
+return FontManagerScreenKt.GlyphRecordingPage$lambda$158$lambda$113(FontWorkspace.this, z9, mutableState5, z, noteDemoStep, mutableState4, managedActivityResultLauncher, mutableState6, (Composer) obj2, ((Integer) obj3).i
+static final Unit GlyphRecordingPage$lambda$158$lambda$113(final FontWorkspace fontWorkspace, boolean z, final MutableState mutableState, final boolean z2, final NoteDemoStep noteDemoStep, final MutableState mutableState
 ```
 
 ### `com/example/xie/workbench/machine/GrblReadGateway.java`
@@ -442,150 +477,115 @@ import com.example.xie.workbench.writing.TrialWritePolicy;
 @Metadata(m443d1 = {"\u0000ö\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u00
 private boolean maintenanceActive;
 private final SerialBytes serial;
-@DebugMetadata(m454c = "com.example.xie.workbench.machine.GrblReadGateway", m455f = "GrblProtocol.kt", m456i = {0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2}, m457l = {855, 861, 863}, m458m = "reco
-@DebugMetadata(m454c = "com.example.xie.workbench.machine.GrblReadGateway", m455f = "GrblProtocol.kt", m456i = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 
 public GrblReadGateway(SerialBytes serial, DeviceTransport transport, Function0<Long> diagnosticSession, Function2<? super Boolean, ? super String, Unit> function2) {
 Intrinsics.checkNotNullParameter(serial, "serial");
 this.serial = serial;
-public /* synthetic */ GrblReadGateway(SerialBytes serialBytes, DeviceTransport deviceTransport, C21031 c21031, Function2 function2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+public /* synthetic */ GrblReadGateway(SerialBytes serialBytes, DeviceTransport deviceTransport, C13641 c13641, Function2 function2, int i, DefaultConstructorMarker defaultConstructorMarker) {
 this(serialBytes, (i & 2) != 0 ? DeviceTransport.USB : deviceTransport, (i & 4) != 0 ? new Function0() { // from class: com.example.xie.workbench.machine.GrblReadGateway.1
 if (this.plan != null || this.maintenanceActive) {
 appendBytes(bArr, readSerial(bArr, 100));
-public final int readSerial(byte[] buffer, int timeoutMs) throws IOException {
-int i = this.serial.read(buffer, timeoutMs);
+public final int readSerial(byte[] buffer, int timeoutMs) {
+int read = this.serial.read(buffer, timeoutMs);
 observeWire(false, "SERIAL_ERROR 串口断线");
 observeWire(false, "SERIAL_EXCEPTION " + e.getMessage());
-public final void writeSerial(byte[] bytes, int timeoutMs) throws IOException {
+public final void writeSerial(byte[] bytes, int timeoutMs) {
 this.serial.write(bytes, timeoutMs);
 if (!motionPlan.getIsTrialWrite() && !motionPlan.isLocalControl() && grblReadGateway.permit == null) {
 throw new IllegalStateException("任务未取得已验证许可".toString());
-if (str != null && (!grblReadGateway3.maintenanceActive || grblReadGateway3.plan != null || (grblReadGateway3.stopped && !grblReadGateway3.allowsStoppedSetup(motionPlan4) && (!Intrinsics.areEqual(str, "$X") || !grblReadG
-grblReadGateway3.writeSerial(bytes, 1000);
-JobKt.ensureActive(coroutineScope.getCoroutineContext());
-int serial = grblReadGateway.readSerial(bArr, Imgproc.COLOR_BGR2YUV_YVYU);
-if (serial < 0) {
-for (int i = 0; i < serial; i++) {
-if (this.plan == null || this.stopped || this.maintenanceActive || !function1.invoke().booleanValue()) {
-this.maintenanceActive = true;
-this.maintenanceActive = false;
-```
-
-### `com/example/xie/workbench/fonts/FontWorkspace.java`
-
-```
-import com.example.xie.workbench.auth.AuthorizationFailure;
-import com.example.xie.workbench.auth.FontCloudClient;
-import com.example.xie.workbench.auth.FontCloudClientKt;
-import com.example.xie.workbench.auth.MembershipClient;
-import com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationRubberStamp;
-@Metadata(m443d1 = {"\u0000Î\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u00
-/* JADX INFO: renamed from: activeFormula$delegate, reason: from kotlin metadata */
-private final MutableState activeFormula;
-@DebugMetadata(m454c = "com.example.xie.workbench.fonts.FontWorkspace", m455f = "FontWorkspace.kt", m456i = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}, m457l = {667, 675}, m458m = "receiveFo
-this.activeFormula = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(saved.getActiveFormula(), null, 2, null);
-private final void setActiveFormula(String str) {
-this.activeFormula.setValue(str);
-public final String getActiveFormula() {
-return (String) this.activeFormula.getValue();
-public final String getAuthorInput() {
-return getEntry().getAuthor();
-public final void setAuthorInput(String value) {
-return p.getId() + "\u0000" + p.getName() + "\u0000" + p.getAuthor() + "\u0000" + p.getEntryType();
-CoroutineScopeKt.ensureActive(coroutineScope);
-if (Intrinsics.areEqual(glyphProjectProject.getId(), glyphProject.getId()) && Intrinsics.areEqual(glyphProjectProject.getName(), glyphProject.getName()) && Intrinsics.areEqual(glyphProjectProject.getAuthor(), glyphProjec
-@Metadata(m443d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u00
-private final String author;
-String str21 = (i3 & 1024) != 0 ? generatedStyle.author : str8;
-public final String getAuthor() {
-return this.author;
-public final GeneratedStyle copy(String name, File file, String source, int count, String missing, String review, boolean saved, String id, String projectId, String projectName, String author, String entryType, AiCapture
-Intrinsics.checkNotNullParameter(author, "author");
-return new GeneratedStyle(name, file, source, count, missing, review, saved, id, projectId, projectName, author, entryType, method, createdAt, batchSize, originals, savedFontId);
-return Intrinsics.areEqual(this.name, generatedStyle.name) && Intrinsics.areEqual(this.file, generatedStyle.file) && Intrinsics.areEqual(this.source, generatedStyle.source) && this.count == generatedStyle.count && Intrin
-return (((((((((((((((((((((((((((((((this.name.hashCode() * 31) + this.file.hashCode()) * 31) + this.source.hashCode()) * 31) + Integer.hashCode(this.count)) * 31) + this.missing.hashCode()) * 31) + this.review.hashCode
+if (candidate.getIsTrialWrite()) {
+throw new IllegalStateException("试写任务不能冒用服务器许可通道".toString());
+if (this.stopped || this.plan != null || this.maintenanceActive || !stillValid.invoke().booleanValue()) {
+throw new IllegalStateException("连接或授权状态无效".toString());
+throw new IllegalStateException("书写许可已过期，请重新申请".toString());
+throw new IllegalStateException("整页许可超过开始时限或任务类型不符".toString());
+throw new IllegalStateException("许可不能重放".toString());
+public final void armTrial(MotionPlan candidate, Function0<Boolean> stillValid) {
+if (!candidate.getIsTrialWrite() || !Intrinsics.areEqual(candidate.getSourceTextSha256(), TrialWritePolicy.INSTANCE.getTextSha256()) || StringsKt.isBlank(candidate.getPathHash())) {
+checkAuthority();
+throw new IllegalStateException("整页授权不能续期或转换许可类型".toString());
 ```
 
 ## Частые строковые константы в коде регистрации
 
 ```
-  27× authorization
-  16× active
-  10× CC(remember):LoginScreen.kt#9igjgp
-   7× INTERRUPTED
-   7× author
-   6× hasSvip
-   6× authorizationCode
-   5× DISPATCHING
-   5× 连接、主板或登录状态已改变，请重新书写
-   5× STOPPED
-   5× svip
-   5× Lcom/example/xie/workbench/auth/MemberOffers;
-   4× COMPLETED
-   4× 连接或登录状态已改变，请重新书写
+  17× CC(remember):LoginScreen.kt#9igjgp
+   9× author
+   8× authorizationCode
+   7× hasSvip
+   6× active
+   5× INTERRUPTED
    4× login
+   4× Lcom/example/xie/workbench/auth/ServerProfile;
+   4× getHasSvip
    4× 请先登录
-   4× 登录状态已改变，请重新登录
-   4× AuthenticationState.kt
-   4× $i$a$-let-AuthenticationState$login$1$1
-   4× registered
+   4× READY
+   4× PEN_UP
+   4× JOG
+   4× PEN_DOWN
    4× registration
-   3× Lcom/example/xie/workbench/machine/MotionAuthority$Lease;
-   3× SENDING
-   3× DENIED
-   3× Lcom/example/xie/workbench/auth/ServerProfile;
-   3× getHasSvip
+   4× registrationUrl
+   3× Lcom/example/xie/workbench/LoginState;
    3× Lcom/example/xie/workbench/auth/MembershipClient;
    3× Lcom/example/xie/workbench/auth/FontCloudClient;
-   3× trialConfirm
-   3× Lcom/example/xie/workbench/LoginState;
+   3× 登录状态已改变，请重新登录
+   3× svip
+   3× svipFeatures
    3× deviceId
+   3× requiresSvipForWriting
    3× authenticated
    3× accountExpiresAtUtc
+   3× COMPLETED
+   3× Lcom/example/xie/workbench/machine/MotionAuthority$Lease;
+   3× Lcom/example/xie/workbench/auth/MemberOffers;
    3× Lcom/example/xie/workbench/auth/MemberOrder;
    3× 服务器会员报价无效
-   2× authority
-   2× Lcom/example/xie/workbench/machine/MotionAuthority;
-   2× authorizeAfterEndingOldPage
-   2× READY
-   2× WRITE_TASK_ACTIVE
-   2× NOT_STARTED
+   3× registrationCode
+   2× login_service_message
+   2× login_trial
+   2× login_membership
+   2× 开通会员
    2× Lcom/example/xie/workbench/auth/AuthSession;
    2× Lcom/example/xie/workbench/auth/AccountStatus;
+   2× Lcom/example/xie/workbench/machine/MotionAuthority;
    2× 登录已过期，请重新登录
+   2× AuthenticationState.kt
    2× Lcom/example/xie/workbench/auth/AuthenticationState;
    2× auth
-   2× loginState
-   2× registerForActivityResult(...)
-   2× MainActivity.kt
-   2× CC(remember):MainActivity.kt#9igjgp
-   2× svipFeatures
-   2× expiresAtUtc
-   2× requiresSvipForWriting
+   2× trial
+   2× getTrial
+   2× , trial=
+   2× trialConfirm
+   2× Lcom/example/xie/workbench/auth/DeviceProof;
    2× 登录会话已过期，请重新登录
    2× svipExpiresAtUtc
+   2× STOPPED
    2× 本页许可超过开始时限，请重新准备
+   2× loginState
+   2× registerForActivityResult(...)
+   2× CC(remember):MainActivity.kt#9igjgp
+   2× authority
+   2× authorization
+   2× IDLE
+   2× PREPARING
+   2× AUTHORIZING
+   2× SENDING
+   2× PAUSING
+   2× PAUSED
+   2× RESUMING
+   2× STOPPING
+   2× DENIED
+   2× CONNECT
+   2× LOGIN
+   2× CONFIGURE
+   2× SHORT_LINE
+   2× BUSY
+   2× BLOCKED
+   2× svipExpiresAt
+   2× getSvipExpiresAt
+   2× getAuthorizationCode
+   2× onLogin
    2× serial
    2× Lcom/example/xie/workbench/machine/SerialBytes;
    2× G21
    2× G90
-   2× G94
-   2× SERIAL_EXCEPTION 
-   2× 许可不能重放
-   2× onLogin
-   2× Lcom/example/xie/workbench/RememberedLogin;
-   2× ()Lcom/example/xie/workbench/RememberedLogin;
-   2× LoginState.kt
-   2× ()Lcom/example/xie/workbench/auth/MemberOffers;
-   2× Lcom/example/xie/workbench/auth/MemberPaymentStatus;
-   2× getSvip
-   2× ()Lcom/example/xie/workbench/auth/MemberOrder;
-   2× 登录状态已变更，请重新打开会员中心
-   1× lastWasTrial
-   1× getLastWasTrial
-   1× setLastWasTrial
-   1× lastWasTrial$delegate
-   1× canTrialWrite
-   1× getCanTrialWrite
-   1× canStartTrialWrite
-   1× getCanStartTrialWrite
 ```

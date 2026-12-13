@@ -1,16 +1,12 @@
 package com.example.xie.workbench;
 
 import android.content.Context;
-import android.content.pm.PackageManager;
 import com.example.xie.workbench.auth.AndroidUpdateInstaller;
 import com.example.xie.workbench.auth.AndroidUpdatePreparer;
 import com.example.xie.workbench.auth.AppUpdate;
 import com.example.xie.workbench.auth.PinnedUpdateDownload;
 import com.example.xie.workbench.auth.ServerProfile;
 import java.io.File;
-import java.io.IOException;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -28,10 +24,10 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.JobKt;
 
-/* JADX INFO: compiled from: MainScreens.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: MainScreens.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "Ljava/io/File;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.MainScreensKt$AccountScreen$14$1$file$1$1", m455f = "MainScreens.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class MainScreensKt$AccountScreen$14$1$file$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super File>, Object> {
     final /* synthetic */ Context $context;
     final /* synthetic */ ServerProfile $profile;
@@ -73,17 +69,17 @@ final class MainScreensKt$AccountScreen$14$1$file$1$1 extends SuspendLambda impl
         PinnedUpdateDownload pinnedUpdateDownload = new PinnedUpdateDownload(serverProfile, new Function0() { // from class: com.example.xie.workbench.MainScreensKt$AccountScreen$14$1$file$1$1$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainScreensKt$AccountScreen$14$1$file$1$1.invokeSuspend$lambda$0(coroutineContext);
+                return MainScreensKt$AccountScreen$14$1$file$1$1.invokeSuspend$lambda$0(CoroutineContext.this);
             }
         });
         File file = new File(this.$context.getApplicationInfo().sourceDir);
         File file2 = new File(this.$context.getCacheDir(), "app-updates");
         String packageName = this.$context.getPackageName();
         Intrinsics.checkNotNullExpressionValue(packageName, "getPackageName(...)");
-        C19051 c19051 = new C19051(pinnedUpdateDownload);
+        C12061 c12061 = new C12061(pinnedUpdateDownload);
         final Context context = this.$context;
         final AppUpdate appUpdate = this.$release;
-        AndroidUpdatePreparer androidUpdatePreparer = new AndroidUpdatePreparer(file, file2, packageName, c19051, new Function1() { // from class: com.example.xie.workbench.MainScreensKt$AccountScreen$14$1$file$1$1$$ExternalSyntheticLambda1
+        AndroidUpdatePreparer androidUpdatePreparer = new AndroidUpdatePreparer(file, file2, packageName, c12061, new Function1() { // from class: com.example.xie.workbench.MainScreensKt$AccountScreen$14$1$file$1$1$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj2) {
                 return MainScreensKt$AccountScreen$14$1$file$1$1.invokeSuspend$lambda$1(context, appUpdate, (File) obj2);
@@ -94,7 +90,7 @@ final class MainScreensKt$AccountScreen$14$1$file$1$1 extends SuspendLambda impl
         return androidUpdatePreparer.prepare(appUpdate2, new Function0() { // from class: com.example.xie.workbench.MainScreensKt$AccountScreen$14$1$file$1$1$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainScreensKt$AccountScreen$14$1$file$1$1.invokeSuspend$lambda$2(coroutineContext2);
+                return MainScreensKt$AccountScreen$14$1$file$1$1.invokeSuspend$lambda$2(CoroutineContext.this);
             }
         }, this.$progress);
     }
@@ -104,21 +100,21 @@ final class MainScreensKt$AccountScreen$14$1$file$1$1 extends SuspendLambda impl
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: renamed from: com.example.xie.workbench.MainScreensKt$AccountScreen$14$1$file$1$1$1 */
-    /* JADX INFO: compiled from: MainScreens.kt */
+    /* compiled from: MainScreens.kt */
     @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-    static final /* synthetic */ class C19051 extends FunctionReferenceImpl implements Function5<String, File, Long, String, Function1<? super Integer, ? extends Unit>, Unit> {
-        C19051(Object obj) {
+    /* renamed from: com.example.xie.workbench.MainScreensKt$AccountScreen$14$1$file$1$1$1 */
+    static final /* synthetic */ class C12061 extends FunctionReferenceImpl implements Function5<String, File, Long, String, Function1<? super Integer, ? extends Unit>, Unit> {
+        C12061(Object obj) {
             super(5, obj, PinnedUpdateDownload.class, "download", "download(Ljava/lang/String;Ljava/io/File;JLjava/lang/String;Lkotlin/jvm/functions/Function1;)V", 0);
         }
 
         @Override // kotlin.jvm.functions.Function5
-        public /* bridge */ /* synthetic */ Unit invoke(String str, File file, Long l, String str2, Function1<? super Integer, ? extends Unit> function1) throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        public /* bridge */ /* synthetic */ Unit invoke(String str, File file, Long l, String str2, Function1<? super Integer, ? extends Unit> function1) {
             invoke(str, file, l.longValue(), str2, (Function1<? super Integer, Unit>) function1);
             return Unit.INSTANCE;
         }
 
-        public final void invoke(String p0, File p1, long j, String p3, Function1<? super Integer, Unit> p4) throws NoSuchAlgorithmException, IOException, KeyManagementException {
+        public final void invoke(String p0, File p1, long j, String p3, Function1<? super Integer, Unit> p4) {
             Intrinsics.checkNotNullParameter(p0, "p0");
             Intrinsics.checkNotNullParameter(p1, "p1");
             Intrinsics.checkNotNullParameter(p3, "p3");
@@ -127,7 +123,7 @@ final class MainScreensKt$AccountScreen$14$1$file$1$1 extends SuspendLambda impl
         }
     }
 
-    static final Unit invokeSuspend$lambda$1(Context context, AppUpdate appUpdate, File file) throws PackageManager.NameNotFoundException {
+    static final Unit invokeSuspend$lambda$1(Context context, AppUpdate appUpdate, File file) {
         AndroidUpdateInstaller.INSTANCE.verify(context, file, appUpdate.getVersion());
         return Unit.INSTANCE;
     }

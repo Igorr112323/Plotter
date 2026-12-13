@@ -20,10 +20,10 @@ import kotlinx.coroutines.DelayKt;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
-/* JADX INFO: compiled from: LocalCapturePage.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: LocalCapturePage.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.LocalCapturePageKt$LocalCapturePage$2$1", m455f = "LocalCapturePage.kt", m456i = {0}, m457l = {41}, m458m = "invokeSuspend", m459n = {"$this$LaunchedEffect"}, m460s = {"L$0"})
+/* loaded from: classes2.dex */
 final class LocalCapturePageKt$LocalCapturePage$2$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<WebView> $browser$delegate;
     final /* synthetic */ String $connecting;
@@ -55,6 +55,7 @@ final class LocalCapturePageKt$LocalCapturePage$2$1 extends SuspendLambda implem
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
+        WebView LocalCapturePage$lambda$13;
         final CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -71,15 +72,15 @@ final class LocalCapturePageKt$LocalCapturePage$2$1 extends SuspendLambda implem
             }
             ResultKt.throwOnFailure(obj);
         }
-        WebView webViewLocalCapturePage$lambda$13 = LocalCapturePageKt.LocalCapturePage$lambda$13(this.$browser$delegate);
-        if (webViewLocalCapturePage$lambda$13 != null) {
+        LocalCapturePage$lambda$13 = LocalCapturePageKt.LocalCapturePage$lambda$13(this.$browser$delegate);
+        if (LocalCapturePage$lambda$13 != null) {
             final String str = this.$connecting;
             final MutableIntState mutableIntState = this.$progress$delegate;
             final MutableState<String> mutableState = this.$error$delegate;
-            webViewLocalCapturePage$lambda$13.evaluateJavascript("JSON.stringify({ready:document.readyState,notice:document.getElementById('notice')?.textContent?.trim()})", new ValueCallback() { // from class: com.example.xie.workbench.fonts.LocalCapturePageKt$LocalCapturePage$2$1$$ExternalSyntheticLambda0
+            LocalCapturePage$lambda$13.evaluateJavascript("JSON.stringify({ready:document.readyState,notice:document.getElementById('notice')?.textContent?.trim()})", new ValueCallback() { // from class: com.example.xie.workbench.fonts.LocalCapturePageKt$LocalCapturePage$2$1$$ExternalSyntheticLambda0
                 @Override // android.webkit.ValueCallback
                 public final void onReceiveValue(Object obj2) {
-                    LocalCapturePageKt$LocalCapturePage$2$1.invokeSuspend$lambda$1(coroutineScope, str, mutableIntState, mutableState, (String) obj2);
+                    LocalCapturePageKt$LocalCapturePage$2$1.invokeSuspend$lambda$1(CoroutineScope.this, str, mutableIntState, mutableState, (String) obj2);
                 }
             });
         }
@@ -87,19 +88,21 @@ final class LocalCapturePageKt$LocalCapturePage$2$1 extends SuspendLambda implem
     }
 
     static final void invokeSuspend$lambda$1(CoroutineScope coroutineScope, String str, MutableIntState mutableIntState, MutableState mutableState, String str2) {
-        Object objM8696constructorimpl;
+        Object m8696constructorimpl;
+        int LocalCapturePage$lambda$7;
         try {
             Result.Companion companion = Result.INSTANCE;
-            objM8696constructorimpl = Result.m8696constructorimpl(new JSONObject(new JSONTokener(str2).nextValue().toString()));
+            m8696constructorimpl = Result.m8696constructorimpl(new JSONObject(new JSONTokener(str2).nextValue().toString()));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+            m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
         }
-        if (Result.m8702isFailureimpl(objM8696constructorimpl)) {
-            objM8696constructorimpl = null;
+        if (Result.m8702isFailureimpl(m8696constructorimpl)) {
+            m8696constructorimpl = null;
         }
-        JSONObject jSONObject = (JSONObject) objM8696constructorimpl;
-        if (LocalCapturePageKt.LocalCapturePage$lambda$7(mutableIntState) >= 100) {
+        JSONObject jSONObject = (JSONObject) m8696constructorimpl;
+        LocalCapturePage$lambda$7 = LocalCapturePageKt.LocalCapturePage$lambda$7(mutableIntState);
+        if (LocalCapturePage$lambda$7 >= 100) {
             if (!CollectionsKt.contains(SetsKt.setOf((Object[]) new String[]{"连接中…", str}), jSONObject != null ? jSONObject.optString("notice") : null)) {
                 return;
             }

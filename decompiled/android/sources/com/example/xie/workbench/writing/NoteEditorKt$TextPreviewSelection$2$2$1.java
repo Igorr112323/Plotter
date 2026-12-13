@@ -15,9 +15,9 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function1;
 
-/* JADX INFO: compiled from: NoteEditor.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: NoteEditor.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 final class NoteEditorKt$TextPreviewSelection$2$2$1 implements PointerInputEventHandler {
     final /* synthetic */ CreationMode $mode;
     final /* synthetic */ WorkbenchState $state;
@@ -34,18 +34,18 @@ final class NoteEditorKt$TextPreviewSelection$2$2$1 implements PointerInputEvent
         Function1 function1 = new Function1() { // from class: com.example.xie.workbench.writing.NoteEditorKt$TextPreviewSelection$2$2$1$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return NoteEditorKt$TextPreviewSelection$2$2$1.invoke$lambda$0(workbenchState, creationMode, (Offset) obj);
+                return NoteEditorKt$TextPreviewSelection$2$2$1.invoke$lambda$0(WorkbenchState.this, creationMode, (Offset) obj);
             }
         };
         final WorkbenchState workbenchState2 = this.$state;
         final CreationMode creationMode2 = this.$mode;
-        Object objDetectTapGestures$default = TapGestureDetectorKt.detectTapGestures$default(pointerInputScope, function1, null, null, new Function1() { // from class: com.example.xie.workbench.writing.NoteEditorKt$TextPreviewSelection$2$2$1$$ExternalSyntheticLambda1
+        Object detectTapGestures$default = TapGestureDetectorKt.detectTapGestures$default(pointerInputScope, function1, null, null, new Function1() { // from class: com.example.xie.workbench.writing.NoteEditorKt$TextPreviewSelection$2$2$1$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return NoteEditorKt$TextPreviewSelection$2$2$1.invoke$lambda$1(workbenchState2, creationMode2, (Offset) obj);
+                return NoteEditorKt$TextPreviewSelection$2$2$1.invoke$lambda$1(WorkbenchState.this, creationMode2, (Offset) obj);
             }
         }, continuation, 6, null);
-        return objDetectTapGestures$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objDetectTapGestures$default : Unit.INSTANCE;
+        return detectTapGestures$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? detectTapGestures$default : Unit.INSTANCE;
     }
 
     static final Unit invoke$lambda$1(WorkbenchState workbenchState, CreationMode creationMode, Offset offset) {

@@ -5,10 +5,10 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 
-/* JADX INFO: compiled from: AuthenticationState.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: AuthenticationState.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.auth.AuthenticationState", m455f = "AuthenticationState.kt", m456i = {0, 0, 0}, m457l = {50}, m458m = "accountStatus$app", m459n = {"current", "api", "epoch"}, m460s = {"L$0", "L$1", "I$0"})
+/* loaded from: classes2.dex */
 final class AuthenticationState$accountStatus$1 extends ContinuationImpl {
     int I$0;
     Object L$0;

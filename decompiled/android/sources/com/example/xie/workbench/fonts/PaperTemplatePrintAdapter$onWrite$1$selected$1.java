@@ -15,10 +15,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: compiled from: PaperTemplatePrintAdapter.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: PaperTemplatePrintAdapter.kt */
 @Metadata(m443d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010 \n\u0002\u0010\b\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\n"}, m444d2 = {"<anonymous>", "", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.PaperTemplatePrintAdapter$onWrite$1$selected$1", m455f = "PaperTemplatePrintAdapter.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class PaperTemplatePrintAdapter$onWrite$1$selected$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super List<? extends Integer>>, Object> {
     final /* synthetic */ ParcelFileDescriptor $destination;
     final /* synthetic */ PrintAttributes $layout;
@@ -47,7 +47,7 @@ final class PaperTemplatePrintAdapter$onWrite$1$selected$1 extends SuspendLambda
         return invoke2(coroutineScope, (Continuation<? super List<Integer>>) continuation);
     }
 
-    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super List<Integer>> continuation) {
         return ((PaperTemplatePrintAdapter$onWrite$1$selected$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }

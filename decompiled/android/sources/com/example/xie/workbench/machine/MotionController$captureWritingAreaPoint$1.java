@@ -6,10 +6,10 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 
-/* JADX INFO: compiled from: MotionController.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: MotionController.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.machine.MotionController", m455f = "MotionController.kt", m456i = {0, 1, 1}, m457l = {ProgressIndicatorKt.FirstLineTailDelay, 251}, m458m = "captureWritingAreaPoint$app", m459n = {"connection", "connection", "gateway"}, m460s = {"L$0", "L$0", "L$1"})
+/* loaded from: classes2.dex */
 final class MotionController$captureWritingAreaPoint$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;

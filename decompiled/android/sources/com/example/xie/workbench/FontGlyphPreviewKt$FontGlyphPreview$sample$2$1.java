@@ -27,10 +27,10 @@ import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 
-/* JADX INFO: compiled from: FontGlyphPreview.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: FontGlyphPreview.kt */
 @Metadata(m443d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u0016\u0012\u0012\u0012\u0010\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00050\u0004\u0018\u00010\u00030\u0002H\n"}, m444d2 = {"<anonymous>", "", "Landroidx/compose/runtime/ProduceStateScope;", "Lkotlin/Result;", "", "Lcom/example/xie/workbench/writing/PenStroke;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.FontGlyphPreviewKt$FontGlyphPreview$sample$2$1", m455f = "FontGlyphPreview.kt", m456i = {0}, m457l = {33}, m458m = "invokeSuspend", m459n = {"$this$produceState"}, m460s = {"L$0"})
+/* loaded from: classes2.dex */
 final class FontGlyphPreviewKt$FontGlyphPreview$sample$2$1 extends SuspendLambda implements Function2<ProduceStateScope<Result<? extends List<? extends PenStroke>>>, Continuation<? super Unit>, Object> {
     final /* synthetic */ AssetManager $assets;
     final /* synthetic */ BundledFont $font;
@@ -52,7 +52,7 @@ final class FontGlyphPreviewKt$FontGlyphPreview$sample$2$1 extends SuspendLambda
         return fontGlyphPreviewKt$FontGlyphPreview$sample$2$1;
     }
 
-    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(ProduceStateScope<Result<List<PenStroke>>> produceStateScope, Continuation<? super Unit> continuation) {
         return ((FontGlyphPreviewKt$FontGlyphPreview$sample$2$1) create(produceStateScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
@@ -62,18 +62,18 @@ final class FontGlyphPreviewKt$FontGlyphPreview$sample$2$1 extends SuspendLambda
         return invoke2((ProduceStateScope<Result<List<PenStroke>>>) produceStateScope, continuation);
     }
 
-    /* JADX INFO: renamed from: com.example.xie.workbench.FontGlyphPreviewKt$FontGlyphPreview$sample$2$1$1 */
-    /* JADX INFO: compiled from: FontGlyphPreview.kt */
+    /* compiled from: FontGlyphPreview.kt */
     @Metadata(m443d1 = {"\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\u0001*\u00020\u0004H\n"}, m444d2 = {"<anonymous>", "Lkotlin/Result;", "", "Lcom/example/xie/workbench/writing/PenStroke;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     @DebugMetadata(m454c = "com.example.xie.workbench.FontGlyphPreviewKt$FontGlyphPreview$sample$2$1$1", m455f = "FontGlyphPreview.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-    static final class C18751 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Result<? extends List<? extends PenStroke>>>, Object> {
+    /* renamed from: com.example.xie.workbench.FontGlyphPreviewKt$FontGlyphPreview$sample$2$1$1 */
+    static final class C11761 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Result<? extends List<? extends PenStroke>>>, Object> {
         final /* synthetic */ AssetManager $assets;
         final /* synthetic */ BundledFont $font;
         private /* synthetic */ Object L$0;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C18751(AssetManager assetManager, BundledFont bundledFont, Continuation<? super C18751> continuation) {
+        C11761(AssetManager assetManager, BundledFont bundledFont, Continuation<? super C11761> continuation) {
             super(2, continuation);
             this.$assets = assetManager;
             this.$font = bundledFont;
@@ -81,9 +81,9 @@ final class FontGlyphPreviewKt$FontGlyphPreview$sample$2$1 extends SuspendLambda
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            C18751 c18751 = new C18751(this.$assets, this.$font, continuation);
-            c18751.L$0 = obj;
-            return c18751;
+            C11761 c11761 = new C11761(this.$assets, this.$font, continuation);
+            c11761.L$0 = obj;
+            return c11761;
         }
 
         @Override // kotlin.jvm.functions.Function2
@@ -91,14 +91,16 @@ final class FontGlyphPreviewKt$FontGlyphPreview$sample$2$1 extends SuspendLambda
             return invoke2(coroutineScope, (Continuation<? super Result<? extends List<PenStroke>>>) continuation);
         }
 
-        /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+        /* renamed from: invoke, reason: avoid collision after fix types in other method */
         public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Result<? extends List<PenStroke>>> continuation) {
-            return ((C18751) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C11761) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
-            Object objM8696constructorimpl;
+            Object m8696constructorimpl;
+            GfontData font;
+            GfontGlyph gfontGlyph;
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -109,22 +111,22 @@ final class FontGlyphPreviewKt$FontGlyphPreview$sample$2$1 extends SuspendLambda
             try {
                 Result.Companion companion = Result.INSTANCE;
                 Intrinsics.checkNotNull(assetManager);
-                GfontData gfontDataFont = new BundledFonts(assetManager).font(bundledFont.getName());
-                GfontGlyph gfontGlyph = gfontDataFont.getGlyphs().get(Boxing.boxChar(StringsKt.first(bundledFont.getSample())));
-                if (gfontGlyph == null && (gfontGlyph = gfontDataFont.getGlyphs().get(Boxing.boxChar('A'))) == null && (gfontGlyph = gfontDataFont.getGlyphs().get(Boxing.boxChar('1'))) == null) {
-                    Map.Entry entry = (Map.Entry) CollectionsKt.firstOrNull(gfontDataFont.getGlyphs().entrySet());
-                    gfontGlyph = entry != null ? (GfontGlyph) entry.getValue() : null;
+                font = new BundledFonts(assetManager).font(bundledFont.getName());
+                GfontGlyph gfontGlyph2 = font.getGlyphs().get(Boxing.boxChar(StringsKt.first(bundledFont.getSample())));
+                if (gfontGlyph2 == null && (gfontGlyph2 = font.getGlyphs().get(Boxing.boxChar('A'))) == null && (gfontGlyph2 = font.getGlyphs().get(Boxing.boxChar('1'))) == null) {
+                    Map.Entry entry = (Map.Entry) CollectionsKt.firstOrNull(font.getGlyphs().entrySet());
+                    gfontGlyph2 = entry != null ? (GfontGlyph) entry.getValue() : null;
                 }
-                GfontGlyph gfontGlyph2 = gfontGlyph;
-                if (gfontGlyph2 != null) {
-                    objM8696constructorimpl = Result.m8696constructorimpl(GlyphGeometry.INSTANCE.build(gfontGlyph2, 0.0f, gfontDataFont.getSourceSize(), gfontDataFont.getSourceSize(), gfontDataFont.getSourceSize(), (192 & 32) != 0 ? true : gfontDataFont.getNative(), (192 & 64) != 0 ? null : null, (192 & 128) != 0 ? null : null));
-                    return Result.m8695boximpl(objM8696constructorimpl);
-                }
-                throw new IllegalArgumentException("没有可预览字形".toString());
+                gfontGlyph = gfontGlyph2;
             } catch (Throwable th) {
                 Result.Companion companion2 = Result.INSTANCE;
-                objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+                m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
             }
+            if (gfontGlyph != null) {
+                m8696constructorimpl = Result.m8696constructorimpl(GlyphGeometry.build$default(GlyphGeometry.INSTANCE, gfontGlyph, 0.0f, font.getSourceSize(), font.getSourceSize(), font.getSourceSize(), font.getNative(), null, null, 192, null));
+                return Result.m8695boximpl(m8696constructorimpl);
+            }
+            throw new IllegalArgumentException("没有可预览字形".toString());
         }
     }
 
@@ -138,7 +140,7 @@ final class FontGlyphPreviewKt$FontGlyphPreview$sample$2$1 extends SuspendLambda
             this.L$0 = SpillingKt.nullOutSpilledVariable(produceStateScope);
             this.L$1 = produceStateScope;
             this.label = 1;
-            obj = BuildersKt.withContext(Dispatchers.getIO(), new C18751(this.$assets, this.$font, null), this);
+            obj = BuildersKt.withContext(Dispatchers.getIO(), new C11761(this.$assets, this.$font, null), this);
             if (obj == coroutine_suspended) {
                 return coroutine_suspended;
             }

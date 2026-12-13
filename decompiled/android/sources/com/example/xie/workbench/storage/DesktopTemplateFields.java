@@ -26,19 +26,18 @@ import kotlin.collections.MapsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: compiled from: DesktopTemplateFields.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: DesktopTemplateFields.kt */
 @Metadata(m443d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bR\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0007\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\f"}, m444d2 = {"Lcom/example/xie/workbench/storage/DesktopTemplateFields;", "", "<init>", "()V", "firstLine", "", "", "direction", "sharedFields", "Lorg/json/JSONObject;", "draft", "Lcom/example/xie/workbench/EditorDraft;", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class DesktopTemplateFields {
     public static final DesktopTemplateFields INSTANCE = new DesktopTemplateFields();
     private static final Map<String, String> firstLine = MapsKt.mapOf(TuplesKt.m451to("首行左对齐", "LeftAlign"), TuplesKt.m451to("首行右对齐", "RightAlign"), TuplesKt.m451to("首行居中", "Center"), TuplesKt.m451to("首行缩进", "Indent"));
     private static final Map<String, String> direction = MapsKt.mapOf(TuplesKt.m451to("横向", "Horizontal"), TuplesKt.m451to("竖向右向左", "VerticalRightToLeft"), TuplesKt.m451to("竖向左向右", "VerticalLeftToRight"));
     public static final int $stable = 8;
 
-    /* JADX INFO: compiled from: DesktopTemplateFields.kt */
+    /* compiled from: DesktopTemplateFields.kt */
     @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
@@ -72,9 +71,9 @@ public final class DesktopTemplateFields {
     private DesktopTemplateFields() {
     }
 
-    public final JSONObject sharedFields(EditorDraft draft) throws JSONException {
-        String strName;
-        Object objName;
+    public final JSONObject sharedFields(EditorDraft draft) {
+        String str;
+        Object obj;
         Intrinsics.checkNotNullParameter(draft, "draft");
         PageParameters parameters = draft.getParameters();
         JSONObject jSONObject = new JSONObject();
@@ -88,15 +87,15 @@ public final class DesktopTemplateFields {
         List<FontChoice> fontChoices2 = draft.getFontChoices();
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(fontChoices2, 10)), 16));
         for (FontChoice fontChoice : fontChoices2) {
-            Pair pairM451to = TuplesKt.m451to(fontChoice.getName(), Integer.valueOf(fontChoice.getPriority()));
-            linkedHashMap.put(pairM451to.getFirst(), pairM451to.getSecond());
+            Pair m451to = TuplesKt.m451to(fontChoice.getName(), Integer.valueOf(fontChoice.getPriority()));
+            linkedHashMap.put(m451to.getFirst(), m451to.getSecond());
         }
         jSONObject.put("FontPriorities", new JSONObject(linkedHashMap));
         List<FontChoice> fontChoices3 = draft.getFontChoices();
         LinkedHashMap linkedHashMap2 = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(fontChoices3, 10)), 16));
         for (FontChoice fontChoice2 : fontChoices3) {
-            Pair pairM451to2 = TuplesKt.m451to(fontChoice2.getName(), Integer.valueOf(fontChoice2.getSizePercent()));
-            linkedHashMap2.put(pairM451to2.getFirst(), pairM451to2.getSecond());
+            Pair m451to2 = TuplesKt.m451to(fontChoice2.getName(), Integer.valueOf(fontChoice2.getSizePercent()));
+            linkedHashMap2.put(m451to2.getFirst(), m451to2.getSecond());
         }
         jSONObject.put("FontSizePercents", new JSONObject(linkedHashMap2));
         int i = WhenMappings.$EnumSwitchMapping$0[draft.getMode().ordinal()];
@@ -119,10 +118,10 @@ public final class DesktopTemplateFields {
             List<GridAlignment> alignments = draft.getGrid().getAlignments();
             ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(alignments, 10));
             for (GridAlignment gridAlignment : alignments) {
-                if (gridAlignment == null || (objName = gridAlignment.name()) == null) {
-                    objName = JSONObject.NULL;
+                if (gridAlignment == null || (obj = gridAlignment.name()) == null) {
+                    obj = JSONObject.NULL;
                 }
-                arrayList2.add(objName);
+                arrayList2.add(obj);
             }
             jSONObject.put("LineAlignmentOverrides", new JSONArray((Collection) arrayList2));
             List<TextSizeOverride> textSizes = draft.getGrid().getTextSizes();
@@ -164,38 +163,38 @@ public final class DesktopTemplateFields {
         List<GridAlignment> alignments2 = draft.getNote().getAlignments();
         ArrayList arrayList5 = new ArrayList(CollectionsKt.collectionSizeOrDefault(alignments2, 10));
         for (GridAlignment gridAlignment2 : alignments2) {
-            if (gridAlignment2 == null || (strName = gridAlignment2.name()) == null) {
-                strName = "Left";
+            if (gridAlignment2 == null || (str = gridAlignment2.name()) == null) {
+                str = "Left";
             }
-            arrayList5.add(strName);
+            arrayList5.add(str);
         }
         jSONObject.put("LineAlignments", new JSONArray((Collection) arrayList5));
         jSONObject.put("Content", draft.getText());
         List<NoteTextStyle> spans = draft.getNote().getSpans();
         ArrayList arrayList6 = new ArrayList(CollectionsKt.collectionSizeOrDefault(spans, 10));
         for (NoteTextStyle noteTextStyle : spans) {
-            JSONObject jSONObjectPut = new JSONObject().put("StartChar", noteTextStyle.getStart()).put("EndChar", noteTextStyle.getEnd());
+            JSONObject put = new JSONObject().put("StartChar", noteTextStyle.getStart()).put("EndChar", noteTextStyle.getEnd());
             List<String> fonts = noteTextStyle.getFonts();
             if (fonts != null) {
-                jSONObjectPut.put("Fonts", new JSONArray((Collection) fonts));
+                put.put("Fonts", new JSONArray((Collection) fonts));
             }
             Integer size = noteTextStyle.getSize();
             if (size != null) {
-                jSONObjectPut.put("TextSizePercent", size.intValue());
+                put.put("TextSizePercent", size.intValue());
             }
             Float spacing = noteTextStyle.getSpacing();
             if (spacing != null) {
-                jSONObjectPut.put("LetterSpacingMm", Float.valueOf(spacing.floatValue()));
+                put.put("LetterSpacingMm", Float.valueOf(spacing.floatValue()));
             }
             Integer baseline = noteTextStyle.getBaseline();
             if (baseline != null) {
-                jSONObjectPut.put("BaselinePosition", baseline.intValue());
+                put.put("BaselinePosition", baseline.intValue());
             }
             NotePenColor color = noteTextStyle.getColor();
             if (color != null) {
-                jSONObjectPut.put("PenColor", color.ordinal());
+                put.put("PenColor", color.ordinal());
             }
-            arrayList6.add(jSONObjectPut);
+            arrayList6.add(put);
         }
         jSONObject.put("ContentTypography", new JSONArray((Collection) arrayList6));
         return jSONObject;

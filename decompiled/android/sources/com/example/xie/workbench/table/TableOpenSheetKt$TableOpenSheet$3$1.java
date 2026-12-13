@@ -18,10 +18,10 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Job;
 
-/* JADX INFO: compiled from: TableOpenSheet.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: TableOpenSheet.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.table.TableOpenSheetKt$TableOpenSheet$3$1", m455f = "TableOpenSheet.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class TableOpenSheetKt$TableOpenSheet$3$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<Bitmap> $bitmap$delegate;
     final /* synthetic */ MutableState<Boolean> $busy$delegate;
@@ -77,17 +77,25 @@ final class TableOpenSheetKt$TableOpenSheet$3$1 extends SuspendLambda implements
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
+        boolean TableOpenSheet$lambda$22;
+        Job TableOpenSheet$lambda$74;
+        String TableOpenSheet$lambda$34;
+        String TableOpenSheet$lambda$30;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label == 0) {
             ResultKt.throwOnFailure(obj);
-            if (!TableOpenSheetKt.TableOpenSheet$lambda$22(this.$picking$delegate) && TableOpenSheetKt.TableOpenSheet$lambda$74(this.$job$delegate) == null) {
-                String strTableOpenSheet$lambda$34 = TableOpenSheetKt.TableOpenSheet$lambda$34(this.$pendingUri$delegate);
-                if (strTableOpenSheet$lambda$34 != null) {
-                    TableOpenSheetKt.TableOpenSheet$openPdf(this.$scope, this.$job$delegate, this.$busy$delegate, this.$status$delegate, this.$context, this.$page$delegate, this.$source$delegate, this.$bitmap$delegate, this.$selectedUri$delegate, this.$pendingUri$delegate, this.$range$delegate, this.$selection$delegate, this.$sheet, this.$picking$delegate, this.$rememberRecovery$delegate, this.$checkpoint$delegate, this.$state, strTableOpenSheet$lambda$34, true);
-                } else {
-                    String strTableOpenSheet$lambda$30 = TableOpenSheetKt.TableOpenSheet$lambda$30(this.$selectedUri$delegate);
-                    if (strTableOpenSheet$lambda$30 != null) {
-                        TableOpenSheetKt.TableOpenSheet$openPdf(this.$scope, this.$job$delegate, this.$busy$delegate, this.$status$delegate, this.$context, this.$page$delegate, this.$source$delegate, this.$bitmap$delegate, this.$selectedUri$delegate, this.$pendingUri$delegate, this.$range$delegate, this.$selection$delegate, this.$sheet, this.$picking$delegate, this.$rememberRecovery$delegate, this.$checkpoint$delegate, this.$state, strTableOpenSheet$lambda$30, false);
+            TableOpenSheet$lambda$22 = TableOpenSheetKt.TableOpenSheet$lambda$22(this.$picking$delegate);
+            if (!TableOpenSheet$lambda$22) {
+                TableOpenSheet$lambda$74 = TableOpenSheetKt.TableOpenSheet$lambda$74(this.$job$delegate);
+                if (TableOpenSheet$lambda$74 == null) {
+                    TableOpenSheet$lambda$34 = TableOpenSheetKt.TableOpenSheet$lambda$34(this.$pendingUri$delegate);
+                    if (TableOpenSheet$lambda$34 != null) {
+                        TableOpenSheetKt.TableOpenSheet$openPdf(this.$scope, this.$job$delegate, this.$busy$delegate, this.$status$delegate, this.$context, this.$page$delegate, this.$source$delegate, this.$bitmap$delegate, this.$selectedUri$delegate, this.$pendingUri$delegate, this.$range$delegate, this.$selection$delegate, this.$sheet, this.$picking$delegate, this.$rememberRecovery$delegate, this.$checkpoint$delegate, this.$state, TableOpenSheet$lambda$34, true);
+                    } else {
+                        TableOpenSheet$lambda$30 = TableOpenSheetKt.TableOpenSheet$lambda$30(this.$selectedUri$delegate);
+                        if (TableOpenSheet$lambda$30 != null) {
+                            TableOpenSheetKt.TableOpenSheet$openPdf(this.$scope, this.$job$delegate, this.$busy$delegate, this.$status$delegate, this.$context, this.$page$delegate, this.$source$delegate, this.$bitmap$delegate, this.$selectedUri$delegate, this.$pendingUri$delegate, this.$range$delegate, this.$selection$delegate, this.$sheet, this.$picking$delegate, this.$rememberRecovery$delegate, this.$checkpoint$delegate, this.$state, TableOpenSheet$lambda$30, false);
+                        }
                     }
                 }
             }

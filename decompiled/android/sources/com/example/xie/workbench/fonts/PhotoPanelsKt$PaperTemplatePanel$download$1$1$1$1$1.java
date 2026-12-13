@@ -3,7 +3,6 @@ package com.example.xie.workbench.fonts;
 import android.content.Context;
 import android.net.Uri;
 import com.tom_roush.pdfbox.contentstream.operator.OperatorName;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import kotlin.Metadata;
@@ -20,10 +19,10 @@ import kotlin.p010io.ByteStreamsKt;
 import kotlin.p010io.CloseableKt;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: compiled from: PhotoPanels.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: PhotoPanels.kt */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\t\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.PhotoPanelsKt$PaperTemplatePanel$download$1$1$1$1$1", m455f = "PhotoPanels.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
+/* loaded from: classes2.dex */
 final class PhotoPanelsKt$PaperTemplatePanel$download$1$1$1$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Long>, Object> {
     final /* synthetic */ Context $context;
     final /* synthetic */ Uri $uri;
@@ -47,43 +46,31 @@ final class PhotoPanelsKt$PaperTemplatePanel$download$1$1$1$1$1 extends SuspendL
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-    public final Object invokeSuspend(Object obj) throws IOException {
+    public final Object invokeSuspend(Object obj) {
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
         }
         ResultKt.throwOnFailure(obj);
-        InputStream inputStreamOpen = this.$context.getAssets().open("fonts/paper-capture-template.pdf");
+        OutputStream open = this.$context.getAssets().open("fonts/paper-capture-template.pdf");
         Context context = this.$context;
         try {
-            InputStream inputStream = inputStreamOpen;
-            OutputStream outputStreamOpenOutputStream = context.getContentResolver().openOutputStream(this.$uri, OperatorName.SET_LINE_WIDTH);
+            InputStream inputStream = open;
+            open = context.getContentResolver().openOutputStream(this.$uri, OperatorName.SET_LINE_WIDTH);
             try {
-                OutputStream outputStream = outputStreamOpenOutputStream;
+                OutputStream outputStream = open;
                 if (outputStream == null) {
                     throw new IllegalArgumentException("Required value was null.".toString());
                 }
                 Intrinsics.checkNotNull(inputStream);
-                long jCopyTo$default = ByteStreamsKt.copyTo$default(inputStream, outputStream, 0, 2, null);
-                CloseableKt.closeFinally(outputStreamOpenOutputStream, null);
-                Long lBoxLong = Boxing.boxLong(jCopyTo$default);
-                CloseableKt.closeFinally(inputStreamOpen, null);
-                return lBoxLong;
-            } catch (Throwable th) {
-                try {
-                    throw th;
-                } catch (Throwable th2) {
-                    CloseableKt.closeFinally(outputStreamOpenOutputStream, th);
-                    throw th2;
-                }
+                long copyTo$default = ByteStreamsKt.copyTo$default(inputStream, outputStream, 0, 2, null);
+                CloseableKt.closeFinally(open, null);
+                Long boxLong = Boxing.boxLong(copyTo$default);
+                CloseableKt.closeFinally(open, null);
+                return boxLong;
+            } finally {
             }
-        } catch (Throwable th3) {
-            try {
-                throw th3;
-            } catch (Throwable th4) {
-                CloseableKt.closeFinally(inputStreamOpen, th3);
-                throw th4;
-            }
+        } finally {
         }
     }
 }

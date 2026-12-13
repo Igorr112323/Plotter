@@ -10,9 +10,9 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: compiled from: UsbMachineScreens.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: UsbMachineScreens.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+/* loaded from: classes2.dex */
 public final class ComposableSingletons$UsbMachineScreensKt {
     public static final ComposableSingletons$UsbMachineScreensKt INSTANCE = new ComposableSingletons$UsbMachineScreensKt();
     private static Function3<RowScope, Composer, Integer, Unit> lambda$1463841032 = ComposableLambdaKt.composableLambdaInstance(1463841032, false, new Function3() { // from class: com.example.xie.workbench.machine.ComposableSingletons$UsbMachineScreensKt$$ExternalSyntheticLambda0

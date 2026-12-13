@@ -6,10 +6,10 @@ import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import org.opencv.videoio.Videoio;
 
-/* JADX INFO: compiled from: GrblProtocol.kt */
-/* JADX INFO: loaded from: classes2.dex */
+/* compiled from: GrblProtocol.kt */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.machine.GrblReadGateway", m455f = "GrblProtocol.kt", m456i = {0, 0, 0, 0, 1, 1, 1, 1, 1}, m457l = {1468, Videoio.CAP_PROP_XI_AEAG_ROI_HEIGHT}, m458m = "readMotionConfiguration$app", m459n = {"stillCurrent", "$this$withLock_u24default$iv", "timeoutMs", "$i$f$withLock", "stillCurrent", "$this$withLock_u24default$iv", "timeoutMs", "$i$f$withLock", "$i$a$-withLock$default-GrblReadGateway$readMotionConfiguration$2"}, m460s = {"L$0", "L$1", "J$0", "I$0", "L$0", "L$1", "J$0", "I$0", "I$1"})
+/* loaded from: classes2.dex */
 final class GrblReadGateway$readMotionConfiguration$1 extends ContinuationImpl {
     int I$0;
     int I$1;
