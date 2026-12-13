@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using GrblPilot.Grbl;
 using GrblPilot.Profiles;
 
@@ -12,14 +13,6 @@ namespace GrblPilot.Dialogs;
 /// </summary>
 public partial class CalibrationWindow : Window
 {
-    private static readonly string[] CornerTitles =
-    {
-        "1. Верхний левый",
-        "2. Верхний правый",
-        "3. Нижний правый",
-        "4. Нижний левый"
-    };
-
     private readonly GrblClient _client;
     private readonly ProfileStore _store;
     private readonly bool _isNew;
@@ -135,15 +128,13 @@ public partial class CalibrationWindow : Window
     private void ShowHint(string text)
     {
         ErrorText.Text = text;
-        ErrorText.Foreground = new System.Windows.Media.SolidColorBrush(
-            System.Windows.Media.Color.FromRgb(0x6E, 0x6E, 0x73));
+        ErrorText.Foreground = new SolidColorBrush(Color.FromRgb(0x6E, 0x6E, 0x73));
     }
 
     private void ShowError(string text)
     {
         ErrorText.Text = text;
-        ErrorText.Foreground = new System.Windows.Media.SolidColorBrush(
-            System.Windows.Media.Color.FromRgb(0x9B, 0x1C, 0x1C));
+        ErrorText.Foreground = new SolidColorBrush(Color.FromRgb(0x9B, 0x1C, 0x1C));
     }
 
     // ---------- углы листа ----------
@@ -165,7 +156,7 @@ public partial class CalibrationWindow : Window
         RefreshCorners();
         ShowHint(_corners.Count == 4
             ? "Четыре угла сняты — проверьте размер и нажмите «Сохранить»."
-            : $"Снято {_corners.Count} из 4. Дальше — {CornerTitles[_corners.Count]} угол.");
+            : $"Снято {_corners.Count} из 4. Дальше — {CornerHints[_corners.Count]} угол.");
     }
 
     private void OnUndoCorner(object sender, RoutedEventArgs e)
@@ -184,28 +175,59 @@ public partial class CalibrationWindow : Window
         ShowHint("Углы очищены, обойдите лист заново.");
     }
 
+    /// <summary>
+    /// Рисуем состояние прямо на схеме листа: снятые углы — зелёные, следующий —
+    /// синий и пульсирует надписью «тут», остальные серые.
+    /// </summary>
     private void RefreshCorners()
     {
-        var items = new List<object>();
+        var boxes = new[] { Corner1, Corner2, Corner3, Corner4 };
+        var texts = new[] { Corner1Text, Corner2Text, Corner3Text, Corner4Text };
+
         for (var i = 0; i < 4; i++)
         {
-            items.Add(new
-            {
-                Title = CornerTitles[i],
-                Position = i < _corners.Count
-                    ? $"{_corners[i].X:0.00} ; {_corners[i].Y:0.00} мм"
-                    : "не снято"
-            });
-        }
-        CornersList.ItemsSource = items;
+            var captured = i < _corners.Count;
+            var isNext = i == _corners.Count;
 
-        ProgressText.Text = _corners.Count switch
+            boxes[i].BorderBrush = new SolidColorBrush(captured
+                ? Color.FromRgb(0x34, 0xC7, 0x59)          // снят — зелёный
+                : isNext
+                    ? Color.FromRgb(0x0A, 0x84, 0xFF)      // следующий — синий
+                    : Color.FromRgb(0xD8, 0xD8, 0xDE));    // ещё не снимали — серый
+            boxes[i].Background = new SolidColorBrush(captured
+                ? Color.FromRgb(0xF0, 0xFB, 0xF2)
+                : isNext
+                    ? Color.FromRgb(0xEE, 0xF6, 0xFF)
+                    : Colors.White);
+
+            texts[i].Text = captured
+                ? $"{_corners[i].X:0.0} ; {_corners[i].Y:0.0}"
+                : isNext ? "тут →" : "не снят";
+        }
+
+        StepProgressText.Text = _corners.Count == 4
+            ? "все четыре угла сняты"
+            : $"угол {_corners.Count + 1} из 4";
+
+        if (_corners.Count >= 4)
         {
-            0 => "Порядок: верхний левый → верхний правый → нижний правый → нижний левый.",
-            4 => "Готово: четыре угла сняты. Размер листа посчитан.",
-            _ => $"Снято {_corners.Count} из 4 углов. Следующий — {CornerTitles[_corners.Count]}."
-        };
+            CenterTitle.Text = "Готово";
+            CenterHint.Text = "нажмите «Сохранить»";
+        }
+        else
+        {
+            CenterTitle.Text = $"Угол {_corners.Count + 1}";
+            CenterHint.Text = CornerHints[_corners.Count];
+        }
     }
+
+    private static readonly string[] CornerHints =
+    {
+        "верхний левый",
+        "верхний правый",
+        "нижний правый",
+        "нижний левый"
+    };
 
     // ---------- сохранение ----------
 
