@@ -34,10 +34,15 @@
   ]
  },
  "7z_list_head": "\n7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12\n 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM\n\nScanning the drive for archives:\n1 file, 124208580 bytes (119 MiB)\n\nListing archive: work/pe/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe\n\n--\nPath = work/pe/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe\nType = bzip2\nWARNINGS:\nThere are data after the end of archive\nOffset = 2107770\nPhysical Size = 59691\nTail Size = 122041119\nStreams = 1\nBlocks = 1\n\n----------\nSize = 114247\nPacked Size = 59691\n\n\nWarnings: 1\n",
+ "innoextract_build": [
+  "build rc=2",
+  "gmake: Makefile: No such file or directory\ngmake: *** No rule to make target 'Makefile'.  Stop.\n"
+ ],
  "inno": {
   "tool": "innoextract",
-  "list": "Done with 1 error and 2 warnings.\n",
-  "list_err": "Warning: Unexpected setup loader revision: 2\nWarning: Setup loader checksum mismatch!\nCould not determine setup data version!\nIf you are sure the setup file is not corrupted, consider \nfiling a bug report at https://innoextract.constexpr.org/issues\n",
+  "binary": "/usr/bin/innoextract",
+  "list": "/usr/bin/innoextract: no input files specified\nTry the --help (-h) option for usage information.\n",
+  "list_err": "",
   "extract_rc": 2,
   "extract_out": "Warning: Unexpected setup loader revision: 2\nWarning: Setup loader checksum mismatch!\nCould not determine setup data version!\nIf you are sure the setup file is not corrupted, consider \nfiling a bug report at https://innoextract.constexpr.org/issues\nDone with 1 error and 2 warnings.\n",
   "files": 0

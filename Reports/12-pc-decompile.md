@@ -6,7 +6,7 @@
 ilspycmd: False
 monodis: /usr/bin/monodis
 innoextract: /usr/bin/innoextract
-binwalk: /usr/bin/binwalk
+binwalk: False
 7z: /usr/bin/7z
 strings: /usr/bin/strings
 java: /usr/bin/java

@@ -22,13 +22,9 @@ user32.dll
 ## Inno Setup
 
 ```
-Done with 1 error and 2 warnings.
+/usr/bin/innoextract: no input files specified
+Try the --help (-h) option for usage information.
 
-Warning: Unexpected setup loader revision: 2
-Warning: Setup loader checksum mismatch!
-Could not determine setup data version!
-If you are sure the setup file is not corrupted, consider 
-filing a bug report at https://innoextract.constexpr.org/issues
 
 Warning: Unexpected setup loader revision: 2
 Warning: Setup loader checksum mismatch!

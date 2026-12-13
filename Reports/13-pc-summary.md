@@ -24,13 +24,9 @@ user32.dll
 ## Inno Setup
 
 ```
-Done with 1 error and 2 warnings.
+/usr/bin/innoextract: no input files specified
+Try the --help (-h) option for usage information.
 
-Warning: Unexpected setup loader revision: 2
-Warning: Setup loader checksum mismatch!
-Could not determine setup data version!
-If you are sure the setup file is not corrupted, consider 
-filing a bug report at https://innoextract.constexpr.org/issues
 
 Warning: Unexpected setup loader revision: 2
 Warning: Setup loader checksum mismatch!
@@ -100,7 +96,7 @@ ERROR: CRC Failed : 金干书写-1.0.0.5-基础安装包
 ilspycmd: False
 monodis: /usr/bin/monodis
 innoextract: /usr/bin/innoextract
-binwalk: /usr/bin/binwalk
+binwalk: False
 7z: /usr/bin/7z
 strings: /usr/bin/strings
 java: /usr/bin/java
