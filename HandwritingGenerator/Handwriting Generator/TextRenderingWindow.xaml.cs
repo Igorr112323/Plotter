@@ -174,8 +174,8 @@ namespace Handwriting_Generator
                 return;
             }
 
-            // Pass the original input string through unchanged. TextConverter adds
-            // legacy syllable markers that are not used by Scribbler's SvgView engine.
+            // Pass the original input to the vector renderer. It reflows single
+            // Enter breaks as spaces; TextConverter adds legacy syllable markers.
             renderer = new TextRenderer(text, sheets, true);
             curPreviewPage = 0;
             UpdatePreview();

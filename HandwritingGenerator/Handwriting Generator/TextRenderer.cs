@@ -141,9 +141,10 @@ namespace Handwriting_Generator
         }
 
         /// <summary>
-        /// Creates a renderer from the original, unmodified input string. New UI
-        /// callers should use this overload rather than TextConverter, which adds
-        /// syllable markers that are not part of Scribbler's input stream.
+        /// Creates a renderer from the original input string. New UI callers should
+        /// use this overload rather than TextConverter, which adds syllable markers
+        /// that are not part of Scribbler's input stream. Single Enter breaks are
+        /// soft-wrapped as spaces; blank lines remain explicit paragraph breaks.
         /// </summary>
         public TextRenderer(string text, List<Sheet> notebook, bool autoGeneratePages)
         {
@@ -168,10 +169,50 @@ namespace Handwriting_Generator
         private static string NormalizeAndTrimText(string source)
         {
             string normalized = (source ?? string.Empty).Replace("\r\n", "\n").Replace('\r', '\n');
+            normalized = ReflowSingleLineBreaks(normalized);
+
             int end = normalized.Length;
             while (end > 0 && char.IsWhiteSpace(normalized[end - 1]))
                 end--;
             return end == normalized.Length ? normalized : normalized.Substring(0, end);
+        }
+
+        private static string ReflowSingleLineBreaks(string value)
+        {
+            var result = new StringBuilder(value.Length);
+            for (int position = 0; position < value.Length;)
+            {
+                if (value[position] != '\n')
+                {
+                    result.Append(value[position++]);
+                    continue;
+                }
+
+                int lineBreakStart = position;
+                while (position < value.Length && value[position] == '\n')
+                    position++;
+                int lineBreakCount = position - lineBreakStart;
+
+                while (result.Length > 0
+                    && (result[result.Length - 1] == ' ' || result[result.Length - 1] == '\t'))
+                    result.Length--;
+                while (position < value.Length && (value[position] == ' ' || value[position] == '\t'))
+                    position++;
+
+                if (lineBreakCount == 1)
+                {
+                    if (result.Length > 0 && position < value.Length)
+                        result.Append(' ');
+                }
+                else
+                {
+                    // Keep empty-line paragraph breaks, but don't preserve indentation
+                    // spaces that would otherwise create uneven word gaps.
+                    result.Append('\n', lineBreakCount);
+                }
+            }
+
+            return result.ToString();
         }
 
         private static string ConvertLegacyText(List<FChar> source)
