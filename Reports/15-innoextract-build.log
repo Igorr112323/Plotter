@@ -217,7 +217,7 @@ Configuration:
  - File time precision: nanoseconds
  - Charset conversion: iconv, builtin
 
--- Configuring done (12.0s)
+-- Configuring done (9.9s)
 -- Generating done (0.0s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
@@ -253,8 +253,8 @@ configure rc=0
 [ 86%] Building CXX object CMakeFiles/innoextract.dir/src/util/console.cpp.o
 [ 88%] Building CXX object CMakeFiles/innoextract.dir/src/util/encoding.cpp.o
 [ 90%] Building CXX object CMakeFiles/innoextract.dir/src/util/load.cpp.o
-[ 92%] Building CXX object CMakeFiles/innoextract.dir/src/util/log.cpp.o
 [ 94%] Building CXX object CMakeFiles/innoextract.dir/src/util/process.cpp.o
+[ 94%] Building CXX object CMakeFiles/innoextract.dir/src/util/log.cpp.o
 [ 96%] Building CXX object CMakeFiles/innoextract.dir/src/util/time.cpp.o
 [ 98%] Building CXX object CMakeFiles/innoextract.dir/release.cpp.o
 [100%] Linking CXX executable innoextract
@@ -266,7 +266,7 @@ build rc=0
 innoextract 1.10-dev + 6e9e34e
 Extracts installers created by Inno Setup 1.2.10 to 6.3.3
 total 812
-drwxr-xr-x 2 runner runner   4096 Dec 13 16:27 .
-drwxr-xr-x 4 runner runner   4096 Dec 13 16:27 ..
--rwxr-xr-x 1 runner runner 822728 Dec 13 16:27 innoextract
+drwxr-xr-x 2 runner runner   4096 Dec 13 17:01 .
+drwxr-xr-x 4 runner runner   4096 Dec 13 17:01 ..
+-rwxr-xr-x 1 runner runner 822728 Dec 13 17:01 innoextract
 готово

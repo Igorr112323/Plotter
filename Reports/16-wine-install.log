@@ -403,7 +403,7 @@ No containers need to be restarted.
 No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
-Xvfb pid=7793
+Xvfb pid=7505
 /usr/bin/wine
 /usr/bin/wine64
 /usr/bin/xvfb-run
