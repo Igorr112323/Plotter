@@ -75,7 +75,11 @@ def build_innoextract() -> Path | None:
     run(["apt-get", "install", "-y", "-qq", "cmake", "g++", "libboost-all-dev",
          "libboost-program-options-dev", "libboost-iostreams-dev", "zlib1g-dev",
          "liblzma-dev", "libbz2-dev", "libiconv-hook-dev"], timeout=1800)
-    run(["cmake", "-S", str(src), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release"], timeout=900)
+    conf = run(["cmake", "-S", str(src), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release",
+                "-DBoost_USE_STATIC_LIBS=OFF"], timeout=900)
+    if conf.returncode != 0:
+        INFO["innoextract_build"] = ["cmake configure failed", (conf.stderr or "")[-4000:]]
+        return None
     r = run(["cmake", "--build", str(build), "-j", "4"], timeout=3000)
     INFO["innoextract_build"] = [f"build rc={r.returncode}", (r.stderr or "")[-1500:]]
     found = list(build.rglob("innoextract"))
