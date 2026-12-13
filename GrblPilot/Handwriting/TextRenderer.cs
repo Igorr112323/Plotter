@@ -135,27 +135,41 @@ namespace GrblPilot.Handwriting
         }
 
         // Scribbler v1.1.1 Settings.ini defaults.
-        private const double fontSizeMm = 5.0;
+        /// <summary>Высота строки по умолчанию, мм (Scribbler v1.1.1).</summary>
+        private const double defaultFontSizeMm = 5.0;
         private const double letterSpacingMm = 1.0;
         private const double wordSpacingMm = 3.0;
-        private const double penWidthMm = 0.5;
-        private const double leftMarginRandomMm = 2.0;
+        /// <summary>
+        /// Толщина штриха, мм. Это не только вид линий: перекрывающиеся штрихи
+        /// в предпросмотре закрашиваются, а в G-code пера нет. Для плоттера берём
+        /// тонкое перо, чтобы предпросмотр и лист совпадали один в один.
+        /// </summary>
+        public static double PenWidthMm { get; set; } = 0.5;
+        /// <summary>
+        /// Случайный сдвиг строки вправо, мм. В «Рукописи» строки гуляли на ±2 мм,
+        /// от этого же края они и вылезали за лист. Для плоттера сдвиг выключен.
+        /// </summary>
+        public static double LeftMarginRandomMm { get; set; }
         private const double symbolJumpRandomMm = 0.3;
         private const double letterSpacingRandomMm = 0.1;
         private const int spacesInTab = 4;
         private const int scribblerDpi = 300;
         private const int dotsPerMillimeter = (int)(scribblerDpi / 25.4); // SvgView stores dpmm as int.
         private const int randomSeed = 12345678;
-        private const bool leftMarginRandomEnabled = true;
+        private static bool leftMarginRandomEnabled => LeftMarginRandomMm > 0.0;
         private const bool symbolJumpRandomEnabled = true;
         private const bool letterSpacingRandomEnabled = true;
         private const bool wordWrapEnabled = true;
         private const bool hyphenateWords = true;
         private const bool connectLetters = true;
 
-        private static readonly double fontSizeCm = fontSizeMm / 10.0;
-        private static readonly double penWidthLogical = penWidthMm * dotsPerMillimeter;
-        private static readonly double connectorWidthLogical = (int)(penWidthMm * dotsPerMillimeter);
+        /// <summary>Высота строки, мм. Меняется из настроек плоттера.</summary>
+        public static double FontSizeMm { get; set; } = defaultFontSizeMm;
+
+        private static double fontSizeMm => FontSizeMm;
+        private static double fontSizeCm => fontSizeMm / 10.0;
+        private static double penWidthLogical => PenWidthMm * dotsPerMillimeter;
+        private static double connectorWidthLogical => (int)(PenWidthMm * dotsPerMillimeter);
         // Как в «Рукописи»: логика считается в «точках» (11 на мм), а страница
         // рисуется в растр 220×440 px на 1.5×3 см, то есть в 14.667 px/мм.
         // Program.cs берёт из этого же масштаба штрихи, поэтому размеры совпадают.

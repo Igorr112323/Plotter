@@ -68,22 +68,32 @@ public sealed class HandwritingEngine
         var widthMm = profile.WidthMm!.Value;
         var heightMm = profile.HeightMm!.Value;
 
+        // Размер букв — как в окне «Лист»: крупно, но с гарантией, что строка
+        // целиком влезает в снятый лист. Высота строки = 0.9 шага строк.
+        var fontSizeMm = Math.Max(4.0, lineStepMm * 0.9);
+        var capacityMm = Math.Max(fontSizeMm + 1, heightMm - topInsetMm);
+        fontSizeMm = Math.Min(fontSizeMm, capacityMm);
+        TextRenderer.FontSizeMm = fontSizeMm;
+        TextRenderer.PenWidthMm = PenWidthMm;
+        // Случайный сдвиг строки вправо убран: именно он выносил строки за край.
+        TextRenderer.LeftMarginRandomMm = 0.0;
+        ScribblerFont.StrokeOnly = true;
+
+        var lines = Math.Max(1, (int)Math.Floor(capacityMm / Math.Max(1, lineStepMm)) + 1);
+        var firstLineBottomMm = Math.Min(topInsetMm + fontSizeMm, heightMm);
+
         // Лист — ровно снятый четырёхугольник, полей нет: письмо начинается от
-        // левого верхнего угла. FirstLineHeight у движка включает высоту глифа: задаём её так, чтобы
-        // верх букв оказался на topInsetMm ниже верхнего края листа.
-        var firstLineHeightMm = FontSizeMm + Math.Max(0, topInsetMm);
+        // левого верхнего угла. FirstLineHeight у движка — низ базовой линии
+        // первой строки, отсчитанный от верха листа.
         var sheet = new Sheet
         {
             Width = widthMm / 10.0,
             Height = heightMm / 10.0,
             LeftMargin = 0.0,
-            // Движок случайно сдвигает строку вправо до 4 мм — этот же запас
-            // забираем справа, чтобы последняя буква не вышла за край листа.
-            RightMargin = RightMarginMm / MmPerUnit,
-            FirstLineHeight = firstLineHeightMm / MmPerUnit,
+            RightMargin = 0.0,
+            FirstLineHeight = firstLineBottomMm / MmPerUnit,
             DistBetweenLines = lineStepMm / MmPerUnit,
-            LineCount = Math.Max(1,
-                (int)Math.Floor((heightMm - firstLineHeightMm) / Math.Max(1, lineStepMm)) + 1)
+            LineCount = lines
         };
 
         var renderer = new TextRenderer(text, new List<Sheet> { sheet }, false);
@@ -157,17 +167,14 @@ public sealed class HandwritingEngine
         return result;
     }
 
-    /// <summary>Высота шрифта в миллиметрах: у Scribbler 5 мм на строку.</summary>
-    private const double FontSizeMm = 5.0;
-
     /// <summary>
     /// Отступ сверху, мм. Верхушки букв и «й» выходят за рамку глифа, поэтому
     /// первая строка начинается не от самого края листа, а с запасом.
     /// </summary>
     public const double TopInsetMm = 6.0;
 
-    /// <summary>Запас справа под случайный сдвиг строки (leftMarginRandomMm движка).</summary>
-    private const double RightMarginMm = 4.0;
+    /// <summary>Толщина штриха для плоттера, мм: одна линия, без заливки пятен.</summary>
+    private const double PenWidthMm = 0.3;
 
     /// <summary>
     /// Страница движка нарисована в 14.667 px на миллиметр (220×440 px на 1.5×3 см).
