@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using GrblPilot.Dialogs;
 using GrblPilot.Grbl;
@@ -24,6 +25,7 @@ public partial class MainWindow : Window
     private readonly HandwritingEngine _engine = new();
     private CancellationTokenSource? _writing;
     private DispatcherTimer? _previewTimer;
+    private HandwritingEngine.Result? _lastResult;
 
     public MainWindow()
     {
@@ -197,6 +199,7 @@ public partial class MainWindow : Window
             if (Selected is not { } profile)
             {
                 PreviewImage.Source = null;
+                _lastResult = null;
                 PreviewTitle.Text = "Предпросмотр";
                 return;
             }
@@ -204,12 +207,13 @@ public partial class MainWindow : Window
             var step = profile.LineStepMm > 0 ? profile.LineStepMm : 8;
             var text = PlainText.Text;
             var result = _engine.Build(profile, text, step);
+            _lastResult = result;
             _strokes = result.Strokes;
 
             PreviewTitle.Text = text.Trim().Length == 0
                 ? "Предпросмотр"
                 : $"Предпросмотр · страниц: {result.Pages}";
-            PreviewImage.Source = result.Preview;
+            PreviewImage.Source = FitPreview(result);
 
             if (result.Error is not null) Status(result.Error);
         }
@@ -217,6 +221,20 @@ public partial class MainWindow : Window
         {
             Status("Предпросмотр: " + ex.Message);
         }
+    }
+
+    /// <summary>Предпросмотр подгоняется под панель: лист вписан целиком, без каши в углу.</summary>
+    private BitmapSource? FitPreview(HandwritingEngine.Result result)
+    {
+        var width = PreviewHost.ActualWidth - 24;
+        var height = PreviewHost.ActualHeight - 24;
+        return result.RenderPreview(width, height);
+    }
+
+    private void OnPreviewSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (_lastResult is null) return;
+        PreviewImage.Source = FitPreview(_lastResult);
     }
 
     private void OnTextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)

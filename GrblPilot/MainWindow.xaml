@@ -29,8 +29,6 @@
                 </StackPanel>
             </Border>
 
-            <Button DockPanel.Dock="Right" Content="Калибровка" Style="{StaticResource BaseButton}"
-                    Height="38" Width="126" Margin="8,0,0,0" Click="OnCalibrateClick" />
             <!-- После статуса: Word, Писать, Стоп -->
             <Button x:Name="LoadWordButton" DockPanel.Dock="Left" Content="Загрузить Word"
                     Style="{StaticResource BaseButton}" Height="38" Width="150"
@@ -86,12 +84,9 @@
                     <TextBlock Grid.Row="0" x:Name="PreviewTitle" Text="Предпросмотр"
                                Style="{StaticResource H2}" Margin="0,0,0,10" />
 
-                    <Border Grid.Row="1" Background="#F7F7F9" CornerRadius="10">
-                        <ScrollViewer VerticalScrollBarVisibility="Auto"
-                                      HorizontalScrollBarVisibility="Disabled" Padding="10">
-                            <Image x:Name="PreviewImage" Stretch="Uniform"
-                                   StretchDirection="DownOnly" />
-                        </ScrollViewer>
+                    <Border x:Name="PreviewHost" Grid.Row="1" Background="#F7F7F9"
+                            CornerRadius="10" Padding="12" SizeChanged="OnPreviewSizeChanged">
+                        <Image x:Name="PreviewImage" Stretch="Uniform" StretchDirection="DownOnly" />
                     </Border>
 
 

@@ -23,9 +23,21 @@ public sealed class HandwritingEngine
     {
         public List<PenStroke> Strokes { get; init; } = new();
         public BitmapSource? Preview { get; init; }
-        public int LineCount => 0;
         public int Pages { get; init; }
         public string? Error { get; init; }
+
+        /// <summary>Страница движка и её размеры в мм — чтобы перерисовать предпросмотр
+        /// под фактический размер панели, не раскладывая текст заново.</summary>
+        internal DrawingGroup? Page { get; init; }
+        internal double WidthMm { get; init; }
+        internal double HeightMm { get; init; }
+
+        /// <summary>Предпросмотр ровно по размеру панели: лист всегда вписан целиком.</summary>
+        public BitmapSource? RenderPreview(double widthPx, double heightPx)
+        {
+            if (Page is null || widthPx < 20 || heightPx < 20) return Preview;
+            return HandwritingEngine.RenderPreview(Page, WidthMm, HeightMm, widthPx, heightPx);
+        }
     }
 
     /// <summary>Текст → штрихи и предпросмотр, ровно движком «Рукописи».</summary>
@@ -36,34 +48,39 @@ public sealed class HandwritingEngine
         var widthMm = profile.WidthMm ?? 210;
         var heightMm = profile.HeightMm ?? 297;
 
-        // Лист описывается в тех же единицах, что и в «Рукописи» (см), но без полей:
-        // письмо начинается от левого верхнего снятого угла.
-        // Поля обнулены: письмо начинается от левого верхнего снятого угла.
-        // Первая строка сдвинута вниз на высоту шрифта, чтобы верх букв не вылезал
-        // за границу листа; дальше строки идут с шагом из калибровки.
+        // Лист — ровно снятый четырёхугольник, полей нет: письмо начинается от
+        // левого верхнего угла. FirstLineHeight в «Рукописи» включает высоту глифа,
+        // поэтому берём её равной высоте шрифта плюс 1 мм запаса на случайный
+        // вертикальный сдвиг строки — верх букв не выходит за край листа.
+        var insetMm = FontSizeMm + 1.0;
         var sheet = new Sheet
         {
             Width = widthMm / 10.0,
             Height = heightMm / 10.0,
             LeftMargin = 0.0,
             RightMargin = 0.0,
-            FirstLineHeight = FontSizeMm / 10.0,
-            DistBetweenLines = lineStepMm / 10.0,
+            FirstLineHeight = insetMm / MmPerUnit,
+            DistBetweenLines = lineStepMm / MmPerUnit,
             LineCount = Math.Max(1,
-                (int)Math.Floor((heightMm - FontSizeMm) / Math.Max(1, lineStepMm)))
+                (int)Math.Floor((heightMm - insetMm) / Math.Max(1, lineStepMm)) + 1)
         };
 
         var renderer = new TextRenderer(text, new List<Sheet> { sheet }, false);
         var pages = renderer.PageDrawings;
         if (pages.Count == 0) return new Result { Error = "Не удалось разложить текст." };
 
-        var strokes = Clamp(ExtractStrokes(pages), widthMm, heightMm);
-        var preview = RenderPreview(pages[0], widthMm, heightMm);
+        // Станок пишет один лист: берём первую страницу. Если текст не влез,
+        // в заголовке предпросмотра видно число страниц, а не печать страниц друг на друге.
+        var strokes = Clamp(ExtractStrokes(new[] { pages[0] }), widthMm, heightMm);
+        var preview = RenderPreview(pages[0], widthMm, heightMm, 620, 900);
 
         return new Result
         {
             Strokes = strokes,
             Preview = preview,
+            Page = pages[0],
+            WidthMm = widthMm,
+            HeightMm = heightMm,
             Pages = pages.Count
         };
     }
@@ -90,14 +107,15 @@ public sealed class HandwritingEngine
         return result;
     }
 
-    /// <summary>
-    /// Одна единица рисунка движка — «десятая доля миллиметра» (dotsPerMillimeter = 11).
-    /// Переводим штрихи в миллиметры от левого верхнего угла листа.
-    /// </summary>
     /// <summary>Высота шрифта в миллиметрах: у Scribbler 5 мм на строку.</summary>
     private const double FontSizeMm = 5.0;
 
-    private const double UnitsPerMm = 11.0;
+    /// <summary>
+    /// Страница движка нарисована в 14.667 px на миллиметр (220×440 px на 1.5×3 см).
+    /// Именно на этот масштаб делим штрихи, чтобы получить миллиметры от левого
+    /// верхнего угла листа — независимо от «точек» логики движка.
+    /// </summary>
+    private static readonly double UnitsPerMm = TextRenderer.PixelsPerMillimeter;
 
     private static List<PenStroke> ExtractStrokes(IReadOnlyList<DrawingGroup> pages)
     {
@@ -171,19 +189,23 @@ public sealed class HandwritingEngine
     /// Предпросмотр: та же страница, что нарисует движок (те же штрихи, те же переносы),
     /// отмасштабированная в пиксели окна.
     /// </summary>
-    private static BitmapSource RenderPreview(DrawingGroup page, double widthMm, double heightMm)
+    private static BitmapSource RenderPreview(DrawingGroup page, double widthMm, double heightMm,
+        double maxWidthPx, double maxHeightPx)
     {
-        const double pxPerMm = 3.2;
+        var pxPerMm = Math.Min(maxWidthPx / widthMm, maxHeightPx / heightMm);
+        if (pxPerMm <= 0 || double.IsNaN(pxPerMm) || double.IsInfinity(pxPerMm)) pxPerMm = 3.2;
+
+        var pixelWidth = Math.Max(1, (int)Math.Round(widthMm * pxPerMm));
+        var pixelHeight = Math.Max(1, (int)Math.Round(heightMm * pxPerMm));
         var scale = pxPerMm / UnitsPerMm;
 
         var visual = new DrawingVisual();
         using (var ctx = visual.RenderOpen())
         {
-            ctx.DrawRectangle(Brushes.White, null,
-                new Rect(0, 0, widthMm * pxPerMm, heightMm * pxPerMm));
+            ctx.DrawRectangle(Brushes.White, null, new Rect(0, 0, pixelWidth, pixelHeight));
             // Клип по листу: всё, что вылезло за границы калибровки, в предпросмотре
             // не рисуется — сразу видно, если текст не влезает.
-            ctx.PushClip(new RectangleGeometry(new Rect(0, 0, widthMm * pxPerMm, heightMm * pxPerMm)));
+            ctx.PushClip(new RectangleGeometry(new Rect(0, 0, pixelWidth, pixelHeight)));
             ctx.PushTransform(new ScaleTransform(scale, scale));
             ctx.DrawDrawing(page);
             ctx.Pop();
@@ -191,7 +213,7 @@ public sealed class HandwritingEngine
         }
 
         var bitmap = new RenderTargetBitmap(
-            (int)(widthMm * pxPerMm), (int)(heightMm * pxPerMm), 96, 96, PixelFormats.Pbgra32);
+            pixelWidth, pixelHeight, 96, 96, PixelFormats.Pbgra32);
         bitmap.Render(visual);
         bitmap.Freeze();
         return bitmap;
