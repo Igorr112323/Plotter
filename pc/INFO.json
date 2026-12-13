@@ -35,8 +35,8 @@
  },
  "7z_list_head": "\n7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12\n 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM\n\nScanning the drive for archives:\n1 file, 124208580 bytes (119 MiB)\n\nListing archive: work/pe/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe\n\n--\nPath = work/pe/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe\nType = bzip2\nWARNINGS:\nThere are data after the end of archive\nOffset = 2107770\nPhysical Size = 59691\nTail Size = 122041119\nStreams = 1\nBlocks = 1\n\n----------\nSize = 114247\nPacked Size = 59691\n\n\nWarnings: 1\n",
  "innoextract_build": [
-  "build rc=2",
-  "gmake: Makefile: No such file or directory\ngmake: *** No rule to make target 'Makefile'.  Stop.\n"
+  "cmake configure failed",
+  "CMake Error at /usr/lib/x86_64-linux-gnu/cmake/Boost-1.90.0/BoostConfig.cmake:141 (find_package):\n  Could not find a package configuration file provided by \"boost_system\"\n  (requested version 1.90.0) with any of the following names:\n\n    boost_system.cps\n    boost_systemConfig.cmake\n    boost_system-config.cmake\n\n  Add the installation prefix of \"boost_system\" to CMAKE_PREFIX_PATH or set\n  \"boost_system_DIR\" to a directory containing one of the above files.  If\n  \"boost_system\" provides a separate development package or SDK, be sure it\n  has been installed.\nCall Stack (most recent call first):\n  /usr/lib/x86_64-linux-gnu/cmake/Boost-1.90.0/BoostConfig.cmake:262 (boost_find_component)\n  CMakeLists.txt:176 (find_package)\n\n\n"
  ],
  "inno": {
   "tool": "innoextract",
