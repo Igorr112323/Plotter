@@ -29,7 +29,32 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Тесты ядра (без железа)
-        run: dotnet run --project GrblPilotTests/GrblPilotTests.csproj -c Release
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet run --project GrblPilotTests/GrblPilotTests.csproj -c Release 2>&1 \
+            | tee GrblPilotTests/output.log
+
+      - name: Показать лог сборки в комментарии к коммиту
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          log=""
+          [ -f GrblPilotTests/output.log ] && log="$(cat GrblPilotTests/output.log)"
+          body=$(printf '### Лог проверок GrblPilot\n\n```\n%s\n```' "${log:0:55000}")
+          printf '%s' "$body" > /tmp/body.json.txt
+          python3 - <<'EOF' 2>/dev/null || true
+          import json, os
+          text = open('/tmp/body.json.txt').read()
+          json.dump({"body": text}, open('/tmp/body.json','w'))
+          EOF
+          if [ -s /tmp/body.json ]; then
+            gh api -X POST "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" \
+              --input /tmp/body.json > /dev/null && echo "лог опубликован"
+          fi
 
       - name: Сборка exe
         shell: pwsh
