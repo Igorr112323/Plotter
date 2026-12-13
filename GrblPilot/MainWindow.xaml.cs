@@ -13,7 +13,7 @@ namespace GrblPilot;
 
 /// <summary>
 /// Одно окно: подключение, калибровка и письмо. Текст слева, предпросмотр справа,
-/// кнопки «Писать» и «Стоп» — в верхней строке рядом с калибровкой.
+/// «Загрузить Word», «Писать», «Стоп» — в верхней строке после статуса.
 /// </summary>
 public partial class MainWindow : Window
 {
@@ -37,7 +37,7 @@ public partial class MainWindow : Window
         _client.LogLine += line =>
         {
             if (line.StartsWith("error", StringComparison.OrdinalIgnoreCase))
-                Dispatcher.BeginInvoke(() => StatusText.Text = "Станок ответил ошибкой: " + line);
+                Dispatcher.BeginInvoke(() => Status("Станок ответил ошибкой: " + line));
         };
 
         Loaded += (_, _) => UpdatePreview();
@@ -83,7 +83,7 @@ public partial class MainWindow : Window
         var port = PortCombo.SelectedItem as string;
         if (string.IsNullOrWhiteSpace(port))
         {
-            StatusText.Text = "COM-порт не найден: подключите плоттер USB-кабелем.";
+            Status("COM-порт не найден: подключите плоттер USB-кабелем.");
             return;
         }
 
@@ -100,7 +100,7 @@ public partial class MainWindow : Window
             _client.DisconnectQuietly();
             SetConnection(false);
             ConnectButton.Content = "Подключить";
-            StatusText.Text = Explain(ex, port);
+            Status(Explain(ex, port));
         }
         finally
         {
@@ -124,8 +124,11 @@ public partial class MainWindow : Window
     {
         SetConnection(false);
         ConnectButton.Content = "Подключить";
-        StatusText.Text = "Связь потеряна: " + reason;
+        Status("Связь потеряна: " + reason);
     });
+
+    /// <summary>Короткое сообщение в заголовке окна: отдельной строки статуса в окне нет.</summary>
+    private void Status(string message) => Title = "GrblPilot — " + message;
 
     private void SetConnection(bool connected)
     {
@@ -163,7 +166,7 @@ public partial class MainWindow : Window
     {
         if (!_client.IsConnected)
         {
-            StatusText.Text = "Сначала подключитесь к станку: калибровка двигает каретку.";
+            Status("Сначала подключитесь к станку: калибровка двигает каретку.");
             return;
         }
 
@@ -176,37 +179,16 @@ public partial class MainWindow : Window
 
     private void LoadProfileSettings()
     {
+        // Поля параметров убраны из окна: берём сохранённые значения калибровки
+        // (шаг строк, подача, команды пера), которые задаются один раз в профиле.
         if (Selected is not { } profile) return;
-        LineStepBox.Text = profile.LineStepMm.ToString("0.##", CultureInfo.InvariantCulture);
-        FeedBox.Text = profile.WriteFeedMmPerMin.ToString("0", CultureInfo.InvariantCulture);
-        PenDownBox.Text = profile.PenDownCommand ?? "";
-        PenUpBox.Text = profile.PenUpCommand ?? "";
-        PenAlwaysDown.IsChecked = profile.PenAlwaysDown;
+        if (profile.LineStepMm <= 0) profile.LineStepMm = 8;
+        if (profile.WriteFeedMmPerMin <= 0) profile.WriteFeedMmPerMin = 1200;
     }
-
-    private void SaveProfileSettings()
-    {
-        if (Selected is not { } profile) return;
-        profile.LineStepMm = Number(LineStepBox.Text, profile.LineStepMm);
-        profile.WriteFeedMmPerMin = Number(FeedBox.Text, profile.WriteFeedMmPerMin);
-        profile.PenDownCommand = string.IsNullOrWhiteSpace(PenDownBox.Text) ? null : PenDownBox.Text.Trim();
-        profile.PenUpCommand = string.IsNullOrWhiteSpace(PenUpBox.Text) ? null : PenUpBox.Text.Trim();
-        profile.PenAlwaysDown = PenAlwaysDown.IsChecked == true;
-        _store.Save(profile);
-
-        LineStepBox.Text = profile.LineStepMm.ToString("0.##", CultureInfo.InvariantCulture);
-        FeedBox.Text = profile.WriteFeedMmPerMin.ToString("0", CultureInfo.InvariantCulture);
-    }
-
-    private static double Number(string text, double fallback) =>
-        double.TryParse(text.Replace(',', '.'), NumberStyles.Float,
-            CultureInfo.InvariantCulture, out var value) && value > 0
-            ? value
-            : fallback;
 
     private HandwritingLayout BuildLayout(CalibrationProfile profile)
     {
-        var step = Number(LineStepBox.Text, profile.LineStepMm);
+        var step = profile.LineStepMm > 0 ? profile.LineStepMm : 8;
         var pageWidth = profile.WidthMm ?? 210;
         var pageHeight = profile.HeightMm ?? 297;
         return new HandwritingLayout
@@ -239,12 +221,11 @@ public partial class MainWindow : Window
                 : $"Предпросмотр · строк: {_strokes.Count}";
             PreviewImage.Source = PreviewRenderer.Render(profile, layout, text);
 
-            if (text.Trim().Length == 0)
-                StatusText.Text = "Введите текст слева или загрузите документ Word.";
+
         }
         catch (Exception ex)
         {
-            StatusText.Text = "Предпросмотр: " + ex.Message;
+            Status("Предпросмотр: " + ex.Message);
         }
     }
 
@@ -282,7 +263,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            StatusText.Text = "Не удалось прочитать документ: " + ex.Message;
+            Status("Не удалось прочитать документ: " + ex.Message);
         }
     }
 
@@ -290,27 +271,26 @@ public partial class MainWindow : Window
 
     private async void OnWriteClick(object sender, RoutedEventArgs e)
     {
-        SaveProfileSettings();
         UpdatePreview();
 
         if (Selected is not { } profile)
         {
-            StatusText.Text = "Нет калибровки листа.";
+            Status("Нет калибровки листа.");
             return;
         }
         if (profile.Corners.Count < 4)
         {
-            StatusText.Text = "Сначала откалибруйте лист: нужны четыре угла.";
+            Status("Сначала откалибруйте лист: нужны четыре угла.");
             return;
         }
         if (!_client.IsConnected)
         {
-            StatusText.Text = "Нет связи со станком.";
+            Status("Нет связи со станком.");
             return;
         }
         if (_strokes.Count == 0)
         {
-            StatusText.Text = "Нет текста для письма.";
+            Status("Нет текста для письма.");
             return;
         }
 
@@ -319,7 +299,7 @@ public partial class MainWindow : Window
             profile.PenAlwaysDown);
         if (error is not null)
         {
-            StatusText.Text = error;
+            Status(error);
             return;
         }
 
@@ -345,19 +325,19 @@ public partial class MainWindow : Window
                 sent++;
                 if (!ok)
                 {
-                    StatusText.Text = $"Станок остановился на «{line}»: {err}";
+                    Status($"Станок остановился на «{line}»: {err}");
                     break;
                 }
                 if (sent % 25 == 0)
-                    StatusText.Text = $"Пишу… отправлено {sent} из {lines.Count}";
+                    Status($"Пишу… отправлено {sent} из {lines.Count}");
             }
 
             if (!_writing.IsCancellationRequested && sent >= lines.Count)
-                StatusText.Text = "Готово: текст написан.";
+                Status("Готово: текст написан.");
         }
         catch (Exception ex)
         {
-            StatusText.Text = "Ошибка письма: " + ex.Message;
+            Status("Ошибка письма: " + ex.Message);
         }
         finally
         {
@@ -373,6 +353,6 @@ public partial class MainWindow : Window
         _writing?.Cancel();
         _client.CancelJog();
         _client.FeedHold();
-        StatusText.Text = "Остановлено.";
+        Status("Остановлено.");
     }
 }
