@@ -83,3 +83,10 @@ public sealed class AxisMapping
     public int SignForY(bool wantForward) =>
         YPlusIs == "forward" ? (wantForward ? 1 : -1) : (wantForward ? -1 : 1);
 }
+
+/// <summary>Угол листа, снятый кареткой. Координаты — в системе станка, мм.</summary>
+public sealed class CornerPoint
+{
+    public double X { get; set; }
+    public double Y { get; set; }
+}
