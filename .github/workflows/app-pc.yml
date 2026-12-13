@@ -6,8 +6,7 @@ on:
       - arena/8dec4eae-plotter
     paths:
       - '.github/workflows/app-pc.yml'
-      - 'tools/recon/pc_exe.py'
-      - 'tools/recon/pc_decompile.py'
+      - 'tools/recon/**'
   workflow_dispatch:
 
 permissions:
