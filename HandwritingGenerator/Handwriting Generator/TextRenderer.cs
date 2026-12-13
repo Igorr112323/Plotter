@@ -1,6 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,7 +16,19 @@ namespace Handwriting_Generator
             public FChar corrCharacter;
             public Bitmap image;
             public int x;
+            public int yOffset;
             public int rightBorderX;
+            public PointF entryPoint;
+            public PointF exitPoint;
+            public bool canConnect;
+        }
+
+        struct GlyphAnchors
+        {
+            public PointF entryPoint;
+            public PointF exitPoint;
+            public bool hasEntryPoint;
+            public bool hasExitPoint;
         }
 
         class Paragraph
@@ -23,9 +37,15 @@ namespace Handwriting_Generator
             public bool centered = false;
         }
 
-        private const double letterDistance = 0;
-        private const double spaceSize = 1;
-        private const double tabSize = 2;
+        // Scribbler's default spacing is 1 mm between letters and 3 mm between words.
+        // Distances in this renderer are measured in centimetres.
+        private const double letterDistance = 0.1;
+        private const double spaceSize = 0.2;
+        private const double tabSize = 1.1;
+        private const double letterSpacingJitter = 0.01;
+        private const double symbolPositionJitter = 0.03;
+        private const float connectionPenWidth = 2.5f;
+        private static readonly Color inkColor = Color.FromArgb(0, 151, 255);
 
         private List<FChar> text;
         private List<Sheet> notebook;
@@ -33,6 +53,7 @@ namespace Handwriting_Generator
         private Font font;
         private bool autoGeneratePages;
         private Random random = new Random();
+        private Dictionary<Bitmap, GlyphAnchors> glyphAnchorCache = new Dictionary<Bitmap, GlyphAnchors>();
 
         private List<RenderUnit> renderSequence = new List<RenderUnit>();
 
@@ -73,35 +94,39 @@ namespace Handwriting_Generator
             if (!autoGeneratePages)
                 CreateSheetImages();
 
-            List<Paragraph> paragraphs = SplitIntoParagraphs(text);
-
-            int curSheet = 0;
-            int curLine = 0;
-            foreach (Paragraph paragraph in paragraphs)
+            using (ImageAttributes glyphAttributes = CreateGlyphImageAttributes())
+            using (Pen connectorPen = CreateConnectionPen())
             {
-                int pos = 0;
-                while (pos < paragraph.text.Count)
+                List<Paragraph> paragraphs = SplitIntoParagraphs(text);
+
+                int curSheet = 0;
+                int curLine = 0;
+                foreach (Paragraph paragraph in paragraphs)
                 {
-                    if (autoGeneratePages)
-                        EnsureSheetImage(curSheet);
-
-                    int endPos;
-                    int lineWidth = (int)((notebook[curSheet].Width - notebook[curSheet].LeftMargin - notebook[curSheet].RightMargin) * Font.pixelsPerCmH);
-                    List<RenderUnit> line = MakeLineRenderSequence(paragraph, font, random, pos, out endPos, lineWidth);
-                    pos = endPos + 1;
-
-                    RenderLine(line, curSheet, curLine);
-                    curLine++;
-
-                    int totalLines = notebook[curSheet].LineCount;
-                    if (curLine >= totalLines)
+                    int pos = 0;
+                    while (pos < paragraph.text.Count)
                     {
-                        curSheet++;
-                        curLine = 0;
-                    }
+                        if (autoGeneratePages)
+                            EnsureSheetImage(curSheet);
 
-                    if (!autoGeneratePages && curSheet >= notebook.Count)
-                        goto renderend;
+                        int endPos;
+                        int lineWidth = (int)((notebook[curSheet].Width - notebook[curSheet].LeftMargin - notebook[curSheet].RightMargin) * Font.pixelsPerCmH);
+                        List<RenderUnit> line = MakeLineRenderSequence(paragraph, font, random, pos, out endPos, lineWidth);
+                        pos = endPos + 1;
+
+                        RenderLine(line, curSheet, curLine, glyphAttributes, connectorPen);
+                        curLine++;
+
+                        int totalLines = notebook[curSheet].LineCount;
+                        if (curLine >= totalLines)
+                        {
+                            curSheet++;
+                            curLine = 0;
+                        }
+
+                        if (!autoGeneratePages && curSheet >= notebook.Count)
+                            goto renderend;
+                    }
                 }
             }
         renderend:;
@@ -133,21 +158,96 @@ namespace Handwriting_Generator
             return image;
         }
 
-        private void RenderLine(List<RenderUnit> line, int sheetNumber, int lineNumber)
+        private void RenderLine(List<RenderUnit> line, int sheetNumber, int lineNumber,
+            ImageAttributes glyphAttributes, Pen connectorPen)
         {
             int xOff = (int)(notebook[sheetNumber].LeftMargin * Font.pixelsPerCmH);
             int yOff = (int)((notebook[sheetNumber].FirstLineHeight + notebook[sheetNumber].DistBetweenLines * lineNumber - Font.lineHeight) * Font.pixelsPerCmV);
 
             using (Graphics gr = Graphics.FromImage(renderedText[sheetNumber]))
             {
+                gr.SmoothingMode = SmoothingMode.AntiAlias;
+
                 foreach (RenderUnit unit in line)
                 {
-                    if (unit.image != null)
-                        gr.DrawImageUnscaled(unit.image, new Point(unit.x + xOff, yOff));
-                    /*if (unit.corrCharacter == FChar.linebreak)
-                        gr.FillRectangle(Brushes.Red, unit.x + xOff, yOff + (int)(Font.lineHeight * Font.pixelsPerCmH - 100), 4, 100);*/
+                    if (unit.image == null)
+                        continue;
+
+                    Rectangle destination = new Rectangle(
+                        unit.x + xOff,
+                        yOff + unit.yOffset,
+                        unit.image.Width,
+                        unit.image.Height);
+                    gr.DrawImage(unit.image, destination,
+                        0, 0, unit.image.Width, unit.image.Height,
+                        GraphicsUnit.Pixel, glyphAttributes);
                 }
+
+                DrawConnections(gr, line, xOff, yOff, connectorPen);
             }
+        }
+
+        private static ImageAttributes CreateGlyphImageAttributes()
+        {
+            float red = inkColor.R / 255f;
+            float green = inkColor.G / 255f;
+            float blue = inkColor.B / 255f;
+            ColorMatrix colorMatrix = new ColorMatrix(new float[][]
+            {
+                new float[] { 0, 0, 0, 0, 0 },
+                new float[] { 0, 0, 0, 0, 0 },
+                new float[] { 0, 0, 0, 0, 0 },
+                new float[] { 0, 0, 0, 1, 0 },
+                new float[] { red, green, blue, 0, 1 }
+            });
+
+            ImageAttributes attributes = new ImageAttributes();
+            attributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
+            return attributes;
+        }
+
+        private static Pen CreateConnectionPen()
+        {
+            Pen pen = new Pen(inkColor, connectionPenWidth);
+            pen.StartCap = LineCap.Round;
+            pen.EndCap = LineCap.Round;
+            pen.LineJoin = LineJoin.Round;
+            return pen;
+        }
+
+        private static void DrawConnections(Graphics gr, List<RenderUnit> line,
+            int xOff, int yOff, Pen connectorPen)
+        {
+            RenderUnit previousLetter = null;
+            foreach (RenderUnit unit in line)
+            {
+                if (unit.image == null || !unit.canConnect || !IsLetter(unit.corrCharacter))
+                {
+                    previousLetter = null;
+                    continue;
+                }
+
+                if (previousLetter != null)
+                {
+                    PointF from = new PointF(
+                        previousLetter.x + xOff + previousLetter.exitPoint.X,
+                        yOff + previousLetter.yOffset + previousLetter.exitPoint.Y);
+                    PointF to = new PointF(
+                        unit.x + xOff + unit.entryPoint.X,
+                        yOff + unit.yOffset + unit.entryPoint.Y);
+
+                    if (Math.Abs(from.X - to.X) > 0.5f || Math.Abs(from.Y - to.Y) > 0.5f)
+                        gr.DrawLine(connectorPen, from, to);
+                }
+
+                previousLetter = unit;
+            }
+        }
+
+        private static bool IsLetter(FChar character)
+        {
+            int value = (int)character;
+            return value >= (int)FChar.rus_1 && value <= (int)FChar.rus_33_cap;
         }
 
         private static List<Paragraph> SplitIntoParagraphs(List<FChar> text)
@@ -204,7 +304,7 @@ namespace Handwriting_Generator
         /// <param name="startFrom">First char to process</param>
         /// <param name="end">Last processed character</param>
         /// <param name="lineWidth">in pixels</param>
-        private static List<RenderUnit> MakeLineRenderSequence(Paragraph text, Font font, Random random, int startFrom, out int end, int lineWidth)
+        private List<RenderUnit> MakeLineRenderSequence(Paragraph text, Font font, Random random, int startFrom, out int end, int lineWidth)
         {
             int fullWidth = lineWidth;
             if (text.centered)
@@ -296,7 +396,7 @@ namespace Handwriting_Generator
             return generatedLine;
         }
 
-        private static void InsertRenderUnit(List<RenderUnit> list, FChar character, Random random, int x, out int newX, Font font)
+        private void InsertRenderUnit(List<RenderUnit> list, FChar character, Random random, int x, out int newX, Font font)
         {
             RenderUnit unit = new RenderUnit();
 
@@ -313,14 +413,121 @@ namespace Handwriting_Generator
             }
 
             int selectedImageIndex = random.Next(font.images[character].Count());
+            double leftMargin = font.leftMargins[character][selectedImageIndex];
+            double rightMargin = font.rightMargins[character][selectedImageIndex];
 
-            unit.x = (int)(x - font.leftMargins[character][selectedImageIndex] * Font.pixelsPerCmV);
+            unit.x = (int)(x - leftMargin * Font.pixelsPerCmV);
             unit.image = font.images[character][selectedImageIndex];
             unit.corrCharacter = character;
-            unit.rightBorderX = unit.x + (int)(font.rightMargins[character][selectedImageIndex] * Font.pixelsPerCmH);
-            list.Add(unit);
 
-            newX = x + (int)((font.rightMargins[character][selectedImageIndex] - font.leftMargins[character][selectedImageIndex] + letterDistance) * Font.pixelsPerCmV);
+            int spacingJitterPixels = (int)Math.Round(letterSpacingJitter * Font.pixelsPerCmH);
+            int spacingJitter = random.Next(-spacingJitterPixels, spacingJitterPixels + 1);
+            int letterAdvance = (int)((rightMargin - leftMargin + letterDistance) * Font.pixelsPerCmV)
+                + spacingJitter;
+            unit.rightBorderX = unit.x + (int)(rightMargin * Font.pixelsPerCmH) + spacingJitter;
+            unit.rightBorderX += (int)(letterDistance * Font.pixelsPerCmH);
+
+            int verticalJitterPixels = (int)Math.Round(symbolPositionJitter * Font.pixelsPerCmV);
+            unit.yOffset = random.Next(-verticalJitterPixels, verticalJitterPixels + 1);
+
+            if (IsLetter(character))
+            {
+                GlyphAnchors anchors;
+                if (!glyphAnchorCache.TryGetValue(unit.image, out anchors))
+                {
+                    anchors = FindGlyphAnchors(unit.image, leftMargin, rightMargin);
+                    glyphAnchorCache.Add(unit.image, anchors);
+                }
+
+                unit.entryPoint = anchors.entryPoint;
+                unit.exitPoint = anchors.exitPoint;
+                unit.canConnect = anchors.hasEntryPoint && anchors.hasExitPoint;
+            }
+
+            list.Add(unit);
+            newX = x + letterAdvance;
+        }
+
+        private static GlyphAnchors FindGlyphAnchors(Bitmap image, double leftMargin, double rightMargin)
+        {
+            GlyphAnchors anchors = new GlyphAnchors();
+            anchors.hasEntryPoint = TryFindConnectionPoint(image, leftMargin, true, out anchors.entryPoint);
+            anchors.hasExitPoint = TryFindConnectionPoint(image, rightMargin, false, out anchors.exitPoint);
+            return anchors;
+        }
+
+        private static bool TryFindConnectionPoint(Bitmap image, double margin, bool isEntry, out PointF point)
+        {
+            int baseline = Math.Min(image.Height - 1, Font.imagePixelH / 2);
+            int edgeX = (int)Math.Round(margin * Font.pixelsPerCmH);
+            edgeX = Math.Max(0, Math.Min(image.Width - 1, edgeX));
+
+            int minY = Math.Max(0, baseline - (int)(image.Height * 0.13));
+            int maxY = Math.Min(image.Height - 1, baseline + (int)(image.Height * 0.09));
+            int edgeRadius = Math.Max(6, image.Width / 28);
+            int minX = Math.Max(0, edgeX - edgeRadius);
+            int maxX = Math.Min(image.Width - 1, edgeX + edgeRadius);
+
+            int bestX = -1;
+            int bestY = -1;
+            double bestScore = double.MaxValue;
+            for (int y = minY; y <= maxY; y++)
+            {
+                for (int x = minX; x <= maxX; x++)
+                {
+                    if (!IsInkPixel(image, x, y))
+                        continue;
+
+                    double score = Math.Abs(y - baseline) + 2.0 * Math.Abs(x - edgeX);
+                    if (score < bestScore)
+                    {
+                        bestScore = score;
+                        bestX = x;
+                        bestY = y;
+                    }
+                }
+            }
+
+            if (bestX < 0)
+            {
+                // Some forms have a short stroke that does not reach the measured margin.
+                // Fall back to the nearest ink at the normal writing height on that side.
+                int halfWidth = image.Width / 2;
+                int fallbackMinX = isEntry ? 0 : halfWidth;
+                int fallbackMaxX = isEntry ? halfWidth : image.Width - 1;
+                for (int y = minY; y <= maxY; y++)
+                {
+                    for (int x = fallbackMinX; x <= fallbackMaxX; x++)
+                    {
+                        if (!IsInkPixel(image, x, y))
+                            continue;
+
+                        double score = Math.Abs(y - baseline)
+                            + 2.0 * (isEntry ? x : image.Width - 1 - x);
+                        if (score < bestScore)
+                        {
+                            bestScore = score;
+                            bestX = x;
+                            bestY = y;
+                        }
+                    }
+                }
+            }
+
+            if (bestX < 0)
+            {
+                point = PointF.Empty;
+                return false;
+            }
+
+            point = new PointF(bestX + 0.5f, bestY + 0.5f);
+            return true;
+        }
+
+        private static bool IsInkPixel(Bitmap image, int x, int y)
+        {
+            Color pixel = image.GetPixel(x, y);
+            return pixel.A > 160 && BitmapUtils.GetGrayscale(pixel) < 200;
         }
 
         /// <summary>
