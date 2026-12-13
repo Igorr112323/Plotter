@@ -349,6 +349,51 @@ namespace Handwriting_Generator
             e.Handled = true;
         }
 
+        private const double MinPreviewZoom = 0.5;
+        private const double MaxPreviewZoom = 3.0;
+        private double previewZoom = 1.0;
+
+        private void SetPreviewZoom(double zoom)
+        {
+            previewZoom = Math.Max(MinPreviewZoom, Math.Min(MaxPreviewZoom, zoom));
+            PreviewScaleTransform.ScaleX = previewZoom;
+            PreviewScaleTransform.ScaleY = previewZoom;
+            ZoomLevelText.Content = Math.Round(previewZoom * 100).ToString("0", CultureInfo.InvariantCulture) + "%";
+        }
+
+        private void ZoomIn(object sender, RoutedEventArgs e)
+        {
+            SetPreviewZoom(previewZoom + 0.25);
+        }
+
+        private void ZoomOut(object sender, RoutedEventArgs e)
+        {
+            SetPreviewZoom(previewZoom - 0.25);
+        }
+
+        private void ResetPreviewZoom(object sender, RoutedEventArgs e)
+        {
+            SetPreviewZoom(1.0);
+        }
+
+        private void FitPreview(object sender, RoutedEventArgs e)
+        {
+            PreviewScrollViewer.UpdateLayout();
+            double availableWidth = Math.Max(1, PreviewScrollViewer.ViewportWidth);
+            double availableHeight = Math.Max(1, PreviewScrollViewer.ViewportHeight);
+            double fit = Math.Min(availableWidth / PreviewPage.Width, availableHeight / PreviewPage.Height);
+            SetPreviewZoom(Math.Min(1.0, fit));
+        }
+
+        private void PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+        {
+            if ((Keyboard.Modifiers & ModifierKeys.Control) == 0)
+                return;
+
+            SetPreviewZoom(previewZoom + (e.Delta > 0 ? 0.1 : -0.1));
+            e.Handled = true;
+        }
+
         private void WindowPreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Escape && PageSettingsOverlay.Visibility == Visibility.Visible)

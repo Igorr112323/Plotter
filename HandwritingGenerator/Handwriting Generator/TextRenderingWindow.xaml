@@ -11,33 +11,13 @@
         Background="{StaticResource CanvasBrush}"
         FontFamily="Segoe UI"
         PreviewKeyDown="WindowPreviewKeyDown">
-    <Grid x:Name="RootGrid" Margin="28">
+    <Grid x:Name="RootGrid" Margin="18">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="1" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
-            <Border Width="42" Height="42" CornerRadius="12" Background="{StaticResource AccentBrush}">
-                <Viewbox Margin="7" Stretch="Uniform">
-                    <Canvas Width="32" Height="32">
-                        <Path Fill="#FFFFFF" Data="M6,3 H19 L26,10 V29 H6 Z" />
-                        <Path Fill="#E9EDFF" Data="M19,3 V10 H26 Z" />
-                        <Path Stroke="#7B8BE0" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M10,15 C12,13 14,17 16,15 S20,17 22,15 M10,20 C12,18 14,22 16,20 S20,22 22,20" />
-                        <Path Fill="#E8B45D" Data="M20,25 L27,18 L30,21 L23,28 Z" />
-                        <Path Fill="#243056" Data="M20,25 L18,30 L23,28 Z" />
-                    </Canvas>
-                </Viewbox>
-            </Border>
-            <TextBlock Text="Рукопись" Margin="14,0,0,0" VerticalAlignment="Center"
-                       FontSize="22" FontWeight="SemiBold" />
-        </StackPanel>
-
-        <Border Grid.Row="1" Margin="0,18,0,18" Background="{StaticResource StrokeBrush}" />
-
-        <Grid Grid.Row="2">
+        <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" MinWidth="320" />
                 <ColumnDefinition Width="8" />
@@ -101,51 +81,78 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    <TextBlock Text="Предпросмотр" FontSize="16" FontWeight="SemiBold" />
+                    <DockPanel Grid.Row="0" VerticalAlignment="Center">
+                        <TextBlock Text="Предпросмотр" FontSize="16" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Width="34" Height="30" Margin="0,0,4,0" Padding="0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="−"
+                                    ToolTip="Уменьшить масштаб" AutomationProperties.Name="Уменьшить масштаб"
+                                    Click="ZoomOut" />
+                            <Button Name="ZoomLevelText" MinWidth="54" Height="30" Margin="0,0,4,0" Padding="4,0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="100%"
+                                    ToolTip="Сбросить масштаб до 100%" Click="ResetPreviewZoom" />
+                            <Button Width="34" Height="30" Margin="0,0,4,0" Padding="0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="+"
+                                    ToolTip="Увеличить масштаб" AutomationProperties.Name="Увеличить масштаб"
+                                    Click="ZoomIn" />
+                            <Button Height="30" Padding="8,0" Style="{StaticResource QuietButtonStyle}"
+                                    Content="По размеру" ToolTip="Уместить страницу в окне"
+                                    Click="FitPreview" />
+                        </StackPanel>
+                    </DockPanel>
                     <Border Grid.Row="1" Margin="0,12,0,0" Padding="18" CornerRadius="14"
                             Background="#F6F7FA" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
-                        <Viewbox Stretch="Uniform" MaxWidth="430" MaxHeight="600">
-                            <Border Width="420" Height="594" Background="#FFFFFF"
-                                    BorderBrush="#E3E8F0" BorderThickness="1"
-                                    Effect="{DynamicResource PageShadow}">
-                                <Grid>
-                                    <Image Name="PreviewImage" Margin="10" Stretch="Uniform" />
-                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                MaxWidth="250" IsHitTestVisible="False">
-                                        <StackPanel.Style>
-                                            <Style TargetType="{x:Type StackPanel}">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding ElementName=PreviewImage, Path=Source}" Value="{x:Null}">
-                                                        <Setter Property="Visibility" Value="Visible" />
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </StackPanel.Style>
-                                        <Border Width="44" Height="44" CornerRadius="14" Background="{StaticResource AccentSoftBrush}"
-                                                HorizontalAlignment="Center" Margin="0,0,0,14">
-                                            <TextBlock Text="✎" FontSize="24" Foreground="{StaticResource AccentBrush}"
-                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        </Border>
-                                        <TextBlock Text="Здесь появится результат" TextAlignment="Center"
-                                                   FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource InkBrush}" />
-                                        <TextBlock Text="Встроенный образец почерка уже выбран. Введите текст и нажмите «Создать»."
-                                                   Margin="0,7,0,0" TextAlignment="Center" TextWrapping="Wrap"
-                                                   FontSize="12" Foreground="{StaticResource MutedBrush}" />
-                                    </StackPanel>
-                                </Grid>
-                            </Border>
-                        </Viewbox>
+                        <ScrollViewer Name="PreviewScrollViewer" PreviewMouseWheel="PreviewMouseWheel"
+                                      HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      CanContentScroll="False">
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border x:Name="PreviewPage" Width="420" Height="594" Background="#FFFFFF"
+                                        BorderBrush="#E3E8F0" BorderThickness="1"
+                                        Effect="{DynamicResource PageShadow}">
+                                    <Border.LayoutTransform>
+                                        <ScaleTransform x:Name="PreviewScaleTransform" ScaleX="1" ScaleY="1" />
+                                    </Border.LayoutTransform>
+                                    <Grid>
+                                        <Image Name="PreviewImage" Margin="10" Stretch="Uniform" />
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                    MaxWidth="250" IsHitTestVisible="False">
+                                            <StackPanel.Style>
+                                                <Style TargetType="{x:Type StackPanel}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding ElementName=PreviewImage, Path=Source}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <Border Width="44" Height="44" CornerRadius="14" Background="{StaticResource AccentSoftBrush}"
+                                                    HorizontalAlignment="Center" Margin="0,0,0,14">
+                                                <TextBlock Text="✎" FontSize="24" Foreground="{StaticResource AccentBrush}"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Text="Здесь появится результат" TextAlignment="Center"
+                                                       FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource InkBrush}" />
+                                            <TextBlock Text="Встроенный образец почерка уже выбран. Введите текст и нажмите «Создать»."
+                                                       Margin="0,7,0,0" TextAlignment="Center" TextWrapping="Wrap"
+                                                       FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </ScrollViewer>
                     </Border>
                 </Grid>
             </Border>
         </Grid>
 
-        <Button Grid.Row="3" Margin="0,18,0,0" Width="220" Height="48"
+        <Button Grid.Row="1" Margin="0,12,0,0" Width="220" Height="48"
                 HorizontalAlignment="Center" Style="{StaticResource PrimaryButtonStyle}"
                 Click="Render" Content="Создать" />
 
-        <Grid x:Name="PageSettingsOverlay" Grid.RowSpan="4" Panel.ZIndex="50"
+        <Grid x:Name="PageSettingsOverlay" Grid.RowSpan="2" Panel.ZIndex="50"
               Background="#660D1423" Visibility="Collapsed"
               MouseLeftButtonDown="ClosePageSettings">
             <Border Width="500" MaxHeight="650" Padding="24" CornerRadius="18"
