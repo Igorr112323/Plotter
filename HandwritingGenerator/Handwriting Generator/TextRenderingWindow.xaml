@@ -38,7 +38,8 @@
                                  VerticalAlignment="Stretch" VerticalContentAlignment="Top"
                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                  FontSize="16" Padding="18" Background="#FBFCFE"
-                                 BorderBrush="{StaticResource StrokeBrush}" />
+                                 BorderBrush="{StaticResource StrokeBrush}"
+                                 ContextMenuService.IsEnabled="False" ContextMenu="{x:Null}" />
                         <TextBlock Text="Введите текст…" Margin="19,18,19,18"
                                    FontSize="15" Foreground="{StaticResource MutedBrush}"
                                    IsHitTestVisible="False" VerticalAlignment="Top">
@@ -63,47 +64,21 @@
 
             <Border x:Name="PreviewArea" Grid.Column="2" Margin="4,0,0,0" Padding="22" CornerRadius="16"
                     Background="{StaticResource CardBrush}"
-                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
-                <Border.ContextMenu>
-                    <ContextMenu>
-                        <MenuItem Header="Выбрать файл шрифта…" Click="SelectFont" />
-                        <MenuItem Header="Редактор шрифтов…" Click="OpenFontEditor" />
-                        <Separator />
-                        <MenuItem Header="Настройки страницы…" Click="ShowPageSettings" />
-                        <MenuItem Header="Предыдущая страница" Click="PreviousPage" />
-                        <MenuItem Header="Следующая страница" Click="NextPage" />
-                        <Separator />
-                        <MenuItem Header="Сохранить страницы в PNG…" Click="Export" />
-                    </ContextMenu>
-                </Border.ContextMenu>
+                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
+                    ContextMenuService.IsEnabled="False" ContextMenu="{x:Null}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <DockPanel Grid.Row="0" VerticalAlignment="Center">
-                        <TextBlock Text="Предпросмотр" FontSize="16" FontWeight="SemiBold"
-                                   VerticalAlignment="Center" />
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Width="34" Height="30" Margin="0,0,4,0" Padding="0"
-                                    Style="{StaticResource QuietButtonStyle}" Content="−"
-                                    ToolTip="Уменьшить масштаб" AutomationProperties.Name="Уменьшить масштаб"
-                                    Click="ZoomOut" />
-                            <Button Name="ZoomLevelText" MinWidth="54" Height="30" Margin="0,0,4,0" Padding="4,0"
-                                    Style="{StaticResource QuietButtonStyle}" Content="100%"
-                                    ToolTip="Сбросить масштаб до 100%" Click="ResetPreviewZoom" />
-                            <Button Width="34" Height="30" Margin="0,0,4,0" Padding="0"
-                                    Style="{StaticResource QuietButtonStyle}" Content="+"
-                                    ToolTip="Увеличить масштаб" AutomationProperties.Name="Увеличить масштаб"
-                                    Click="ZoomIn" />
-                            <Button Height="30" Padding="8,0" Style="{StaticResource QuietButtonStyle}"
-                                    Content="По размеру" ToolTip="Уместить страницу в окне"
-                                    Click="FitPreview" />
-                        </StackPanel>
-                    </DockPanel>
+                    <TextBlock Grid.Row="0" Text="Предпросмотр" FontSize="16" FontWeight="SemiBold"
+                               VerticalAlignment="Center" />
                     <Border Grid.Row="1" Margin="0,12,0,0" Padding="18" CornerRadius="14"
                             Background="#F6F7FA" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
                         <ScrollViewer Name="PreviewScrollViewer" PreviewMouseWheel="PreviewMouseWheel"
+                                      ContextMenuService.IsEnabled="False" ContextMenu="{x:Null}"
+                                      ToolTip="Колёсико — масштаб; Shift+колёсико — прокрутка страницы; Alt+колёсико — прокрутка по горизонтали; Ctrl+0 — 100%"
                                       HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
                                       HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                                       CanContentScroll="False">
@@ -144,6 +119,35 @@
                             </Grid>
                         </ScrollViewer>
                     </Border>
+                    <DockPanel Grid.Row="2" Margin="0,10,0,0" LastChildFill="True">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Name="PreviousPageButton" Width="32" Height="30" Margin="0,0,4,0" Padding="0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="‹"
+                                    ToolTip="Предыдущая страница" Click="PreviousPage" />
+                            <TextBlock Name="PageNumberText" MinWidth="52" Text="— / —"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       TextAlignment="Center" Foreground="{StaticResource MutedBrush}" />
+                            <Button Name="NextPageButton" Width="32" Height="30" Margin="4,0,0,0" Padding="0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="›"
+                                    ToolTip="Следующая страница" Click="NextPage" />
+                        </StackPanel>
+                        <WrapPanel VerticalAlignment="Center">
+                            <Button Height="30" Margin="0,0,4,0" Padding="9,0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="Шрифт"
+                                    ToolTip="Выбрать файл шрифта .hfs" Click="SelectFont" />
+                            <Button Height="30" Margin="0,0,4,0" Padding="9,0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="Редактор"
+                                    ToolTip="Открыть редактор шрифтов" Click="OpenFontEditor" />
+                            <Button Height="30" Margin="0,0,4,0" Padding="9,0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="Настройки"
+                                    ToolTip="Настройки страницы" Click="ShowPageSettings" />
+                            <Button Height="30" Margin="0,0,4,0" Padding="9,0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="PNG"
+                                    ToolTip="Сохранить страницы в PNG" Click="Export" />
+                            <Label Name="FontFileName" Margin="4,0,0,0" FontSize="12"
+                                   Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                        </WrapPanel>
+                    </DockPanel>
                 </Grid>
             </Border>
         </Grid>
@@ -267,10 +271,5 @@
             </Border>
         </Grid>
 
-        <StackPanel Visibility="Collapsed">
-            <Label Name="FontFileName" />
-            <Button Name="PreviousPageButton" Click="ChangePreview" />
-            <Button Name="NextPageButton" Click="ChangePreview" />
-        </StackPanel>
     </Grid>
 </Window>

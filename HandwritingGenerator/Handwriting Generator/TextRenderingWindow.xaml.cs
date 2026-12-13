@@ -215,11 +215,14 @@ namespace Handwriting_Generator
             {
                 PreviousPageButton.IsEnabled = false;
                 NextPageButton.IsEnabled = false;
+                PageNumberText.Text = "— / —";
                 return;
             }
 
             PreviousPageButton.IsEnabled = curPreviewPage != 0;
             NextPageButton.IsEnabled = curPreviewPage != renderer.GetPageCount() - 1;
+            PageNumberText.Text = (curPreviewPage + 1).ToString(CultureInfo.CurrentCulture)
+                + " / " + renderer.GetPageCount().ToString(CultureInfo.CurrentCulture);
 
             PreviewImage.Source = BitmapUtils.ImageSourceForBitmap(renderer.GetPage(curPreviewPage));
         }
@@ -237,7 +240,7 @@ namespace Handwriting_Generator
             if (selectedFont == null)
             {
                 MessageBox.Show(this,
-                    "Сначала выберите файл шрифта .hfs: щёлкните правой кнопкой мыши по предпросмотру и выберите «Выбрать файл шрифта…». Если такого файла нет, создайте его в редакторе шрифтов.",
+                    "Встроенный образец не загрузился. Выберите файл шрифта .hfs кнопкой «Шрифт» или создайте его в редакторе шрифтов.",
                     "Шрифт не выбран", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -358,39 +361,30 @@ namespace Handwriting_Generator
             previewZoom = Math.Max(MinPreviewZoom, Math.Min(MaxPreviewZoom, zoom));
             PreviewScaleTransform.ScaleX = previewZoom;
             PreviewScaleTransform.ScaleY = previewZoom;
-            ZoomLevelText.Content = Math.Round(previewZoom * 100).ToString("0", CultureInfo.InvariantCulture) + "%";
-        }
-
-        private void ZoomIn(object sender, RoutedEventArgs e)
-        {
-            SetPreviewZoom(previewZoom + 0.25);
-        }
-
-        private void ZoomOut(object sender, RoutedEventArgs e)
-        {
-            SetPreviewZoom(previewZoom - 0.25);
-        }
-
-        private void ResetPreviewZoom(object sender, RoutedEventArgs e)
-        {
-            SetPreviewZoom(1.0);
-        }
-
-        private void FitPreview(object sender, RoutedEventArgs e)
-        {
-            PreviewScrollViewer.UpdateLayout();
-            double availableWidth = Math.Max(1, PreviewScrollViewer.ViewportWidth);
-            double availableHeight = Math.Max(1, PreviewScrollViewer.ViewportHeight);
-            double fit = Math.Min(availableWidth / PreviewPage.Width, availableHeight / PreviewPage.Height);
-            SetPreviewZoom(Math.Min(1.0, fit));
         }
 
         private void PreviewMouseWheel(object sender, MouseWheelEventArgs e)
         {
-            if ((Keyboard.Modifiers & ModifierKeys.Control) == 0)
+            if (e.Delta == 0)
                 return;
 
-            SetPreviewZoom(previewZoom + (e.Delta > 0 ? 0.1 : -0.1));
+            double wheelSteps = e.Delta / 120.0;
+            double scrollDistance = Math.Abs(wheelSteps) * 60.0;
+            if ((Keyboard.Modifiers & ModifierKeys.Shift) != 0)
+            {
+                PreviewScrollViewer.ScrollToVerticalOffset(
+                    PreviewScrollViewer.VerticalOffset - Math.Sign(e.Delta) * scrollDistance);
+            }
+            else if ((Keyboard.Modifiers & ModifierKeys.Alt) != 0)
+            {
+                PreviewScrollViewer.ScrollToHorizontalOffset(
+                    PreviewScrollViewer.HorizontalOffset - Math.Sign(e.Delta) * scrollDistance);
+            }
+            else
+            {
+                SetPreviewZoom(previewZoom + wheelSteps * 0.1);
+            }
+
             e.Handled = true;
         }
 
@@ -399,6 +393,14 @@ namespace Handwriting_Generator
             if (e.Key == Key.Escape && PageSettingsOverlay.Visibility == Visibility.Visible)
             {
                 PageSettingsOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+                return;
+            }
+
+            if ((Keyboard.Modifiers & ModifierKeys.Control) != 0
+                && (e.Key == Key.D0 || e.Key == Key.NumPad0))
+            {
+                SetPreviewZoom(1.0);
                 e.Handled = true;
             }
         }
