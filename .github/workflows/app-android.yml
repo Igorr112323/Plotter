@@ -1,0 +1,76 @@
+name: Разбор приложения пишущей машинки
+
+on:
+  push:
+    branches:
+      - arena/8dec4eae-plotter
+    paths:
+      - '.github/workflows/app-*.yml'
+      - 'tools/recon/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_TAG: xieziji-v1.0
+  ASSET_NAME: 1.zip
+
+jobs:
+  android:
+    name: Android — декомпиляция APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        id: cache-asset
+        with:
+          path: work/1.zip
+          key: asset-xieziji-v1.0-1.zip
+
+      - name: Скачать архив релиза
+        if: steps.cache-asset.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern "$ASSET_NAME" --dir work
+
+      - name: Инструменты
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq p7zip-full binutils jq || true
+          which 7z strings
+
+      - name: Декомпилировать приложение
+        run: python3 tools/recon/extract_app.py
+
+      - name: Отчёт по регистрации и управлению станком
+        continue-on-error: true
+        run: |
+          mkdir -p work/decompiled
+          [ -d decompiled/android ] && cp -r decompiled/android work/decompiled/ || true
+          python3 tools/recon/report.py work
+
+      - name: Опубликовать код приложения и отчёты
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A decompiled Reports
+          git commit -m "Декомпилированный код Android-приложения и отчёты" || echo "нечего коммитить"
+          for i in 1 2 3; do git pull --rebase --quiet && git push && break || sleep 5; done
+
+      - name: Артефакт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-decompiled-${{ github.run_id }}
+          path: |
+            work/jadx-out
+            decompiled
+          if-no-files-found: warn
+          retention-days: 14

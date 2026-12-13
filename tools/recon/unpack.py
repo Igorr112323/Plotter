@@ -119,7 +119,11 @@ def walk(path: Path, depth: int, origin: list[str]) -> None:
         except OSError:
             continue
         origin_chain = origin + [entry.name]
-        record.append({"path": str(entry.relative_to(ROOT)), "size": size,
+        try:
+            rel = str(entry.relative_to(ROOT))
+        except ValueError:
+            rel = str(entry)
+        record.append({"path": rel, "size": size,
                        "origin": origin_chain, "depth": depth})
         if depth >= MAX_DEPTH or size < 1024:
             continue
@@ -136,12 +140,12 @@ def walk(path: Path, depth: int, origin: list[str]) -> None:
         label = "installer" if installer else "archive"
         print(f"[d{depth}] {label}: {entry} -> {stage}", flush=True)
         if extract(entry, stage):
-            record.append({"path": str(entry.relative_to(ROOT)), "size": size,
+            record.append({"path": rel, "size": size,
                            "origin": origin_chain, "kind": "expanded_to",
                            "target": str(stage)})
             walk(stage, depth + 1, origin_chain)
         else:
-            record.append({"path": str(entry.relative_to(ROOT)), "size": size,
+            record.append({"path": rel, "size": size,
                            "origin": origin_chain, "kind": "extract_failed"})
 
 

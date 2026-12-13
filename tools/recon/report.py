@@ -44,6 +44,12 @@ def score(path: Path, pattern: re.Pattern) -> int:
     return len(pattern.findall(text))
 
 
+def app_roots() -> list[Path]:
+    """Ищем код самого приложения, а не библиотек AndroidX/Kotlin."""
+    cands = [p for p in DECOMP.rglob("com/example/xie") if p.is_dir()]
+    return cands or ([DECOMP] if DECOMP.exists() else [])
+
+
 def rank(root: Path, pattern: re.Pattern, limit: int = 40) -> list[tuple[int, Path]]:
     scored = []
     for f in files(root, SRC_EXT):
@@ -52,6 +58,16 @@ def rank(root: Path, pattern: re.Pattern, limit: int = 40) -> list[tuple[int, Pa
             scored.append((s, f))
     scored.sort(key=lambda x: -x[0])
     return scored[:limit]
+
+
+def short(path: Path) -> str:
+    parts = path.parts
+    if "com" in parts:
+        return "/".join(parts[parts.index("com"):])
+    try:
+        return str(path.relative_to(DECOMP))
+    except ValueError:
+        return str(path)
 
 
 def sniff(path: Path, pattern: re.Pattern, limit: int = 25) -> list[str]:
@@ -86,15 +102,23 @@ def summarize() -> None:
     (REPORTS / "06-decompiled.md").write_text("\n".join(out))
 
 
+def rank_apps(pattern: re.Pattern, limit: int = 60) -> list[tuple[int, Path]]:
+    scored: list[tuple[int, Path]] = []
+    for root in app_roots():
+        scored.extend(rank(root, pattern, limit))
+    scored.sort(key=lambda x: -x[0])
+    return scored[:limit]
+
+
 def registration() -> None:
-    top = rank(DECOMP, REG_PAT, 60)
+    top = rank_apps(REG_PAT, 80)
     out = ["# Регистрация, лицензия, активация", "",
            "Файлы, наиболее насыщенные словами о регистрации/лицензии:", ""]
     for s, f in top:
-        out.append(f"- **{s}** совпадений — `{f.relative_to(DECOMP)}`")
+        out.append(f"- **{s}** совпадений — `{short(f)}`")
     out += ["", "## Что именно проверяется", ""]
     for s, f in top[:12]:
-        out += [f"### `{f.relative_to(DECOMP)}`", "", "```"]
+        out += [f"### `{short(f)}`", "", "```"]
         out += sniff(f, REG_PAT, 30)
         out += ["```", ""]
 
@@ -116,14 +140,14 @@ def registration() -> None:
 
 
 def motion() -> None:
-    top = rank(DECOMP, MOTION_PAT, 60)
+    top = rank_apps(MOTION_PAT, 80)
     out = ["# Управление станком: порт, протокол, команды", "",
            "Файлы, наиболее насыщенные логикой движения/связи:", ""]
     for s, f in top:
-        out.append(f"- **{s}** совпадений — `{f.relative_to(DECOMP)}`")
+        out.append(f"- **{s}** совпадений — `{short(f)}`")
     out += ["", "## Фрагменты", ""]
     for s, f in top[:15]:
-        out += [f"### `{f.relative_to(DECOMP)}`", "", "```"]
+        out += [f"### `{short(f)}`", "", "```"]
         out += sniff(f, MOTION_PAT, 40)
         out += ["```", ""]
     (REPORTS / "08-motion.md").write_text("\n".join(out))
