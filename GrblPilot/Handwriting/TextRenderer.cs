@@ -752,10 +752,10 @@ namespace GrblPilot.Handwriting
         private static void RandomizeMargins(PageState state)
         {
             state.CurrentLeftMargin = state.BaseLeftMargin;
-            if (!leftMarginRandomEnabled || leftMarginRandomMm == 0.0)
+            if (!leftMarginRandomEnabled || LeftMarginRandomMm == 0.0)
                 return;
 
-            int randomRange = (int)(leftMarginRandomMm * dotsPerMillimeter);
+            int randomRange = (int)(LeftMarginRandomMm * dotsPerMillimeter);
             if (randomRange <= 0)
                 return;
 

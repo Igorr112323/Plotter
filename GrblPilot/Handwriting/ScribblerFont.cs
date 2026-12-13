@@ -78,13 +78,6 @@ namespace GrblPilot.Handwriting
                 cursorY + (point.Y - Bounds.Y) * fullHeight);
         }
 
-        /// <summary>
-        /// Рисовать только контур линии, без заливки. Иначе у плоттера перекрывающиеся
-        /// штрихи (соединения букв, «заливка» толстого пера) превращались в чёрные
-        /// пятна вместо тонкой линии — предпросмотр расходился с тем, что пишет перо.
-        /// </summary>
-        public static bool StrokeOnly { get; set; }
-
         public void Draw(DrawingContext context, double cursorX, double cursorY,
             double fontHeight, Brush brush, double strokeWidth)
         {
@@ -113,7 +106,7 @@ namespace GrblPilot.Handwriting
             // scene-space width back to the SVG's local coordinates; passing the
             // final pixel width directly would make the rendered stroke far too thin.
             double localStrokeWidth = strokeWidth * source.ViewBox.Height * Bounds.Height / fontHeight;
-            if (StrokeOnly)
+            if (ScribblerFont.StrokeOnly)
                 localStrokeWidth = 0.0;
             var pen = new Pen(brush, localStrokeWidth)
             {
@@ -145,6 +138,13 @@ namespace GrblPilot.Handwriting
     /// </summary>
     internal sealed class ScribblerFont
     {
+        /// <summary>
+        /// Рисовать только контур линии, без заливки. Иначе у плоттера перекрывающиеся
+        /// штрихи (соединения букв, «заливка» толстого пера) превращались в чёрные
+        /// пятна вместо тонкой линии — предпросмотр расходился с тем, что пишет перо.
+        /// </summary>
+        public static bool StrokeOnly { get; set; }
+
         private const string FontResourceName = "GrblPilot.Resources.ScribblerDefaultFont.zip";
         private const uint SymbolDataListType = 127;
         private const string SymbolDataListTypeName = "QList<SymbolData>";
