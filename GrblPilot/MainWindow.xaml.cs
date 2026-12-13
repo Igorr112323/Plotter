@@ -124,10 +124,10 @@ public partial class MainWindow : Window
         ConnectionDot.Fill = new SolidColorBrush(connected
             ? Color.FromRgb(0x34, 0xC7, 0x59)
             : Color.FromRgb(0xB0, 0xB0, 0xB5));
-        var version = _client.FirmwareVersion;
-        ConnectionText.Text = connected
-            ? "Подключено" + (string.IsNullOrEmpty(version) ? "" : " · прошивка " + version)
-            : "Станок не подключён";
+        ConnectionText.Text = connected ? "Подключено" : "Не подключено";
+        ConnectionText.Foreground = new SolidColorBrush(connected
+            ? Color.FromRgb(0x1D, 0x1D, 0x1F)
+            : Color.FromRgb(0x9A, 0x9A, 0x9F));
         PortCombo.IsEnabled = !connected;
     }
 

@@ -9,41 +9,37 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Одна строка: порт, подключение, калибровка -->
-        <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="200" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="18" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+        <!-- Одна строка: порт, подключение, статус, калибровка, калибровка -->
+        <DockPanel Grid.Row="0" LastChildFill="False">
 
-            <ComboBox Grid.Column="0" x:Name="PortCombo" Height="38" VerticalContentAlignment="Center" />
-
-            <Button Grid.Column="1" x:Name="ConnectButton" Content="Подключить"
-                    Style="{StaticResource PrimaryButton}" Height="38" Width="140"
+            <!-- Слева: порт и кнопка подключения -->
+            <ComboBox x:Name="PortCombo" DockPanel.Dock="Left" Width="118" Height="38"
+                      VerticalContentAlignment="Center" />
+            <Button x:Name="ConnectButton" DockPanel.Dock="Left" Content="Подключить"
+                    Style="{StaticResource PrimaryButton}" Height="38" Width="128"
                     Margin="10,0,0,0" Click="OnConnectClick" />
 
-            <ComboBox Grid.Column="3" x:Name="ProfileCombo" Height="38"
+            <!-- Статус подключения — в той же строке -->
+            <Border DockPanel.Dock="Left" Background="#F4F4F7" CornerRadius="19"
+                    Height="38" Padding="14,0" Margin="10,0,0,0" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="ConnectionDot" Width="8" Height="8" Fill="#B0B0B5"
+                             VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock x:Name="ConnectionText" Text="Не подключено"
+                               Style="{StaticResource Caption}" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!-- Справа: компактный выбор калибровки и кнопка -->
+            <Button DockPanel.Dock="Right" Content="Калибровка" Style="{StaticResource PrimaryButton}"
+                    Height="38" Width="140" Margin="10,0,0,0" Click="OnCalibrateClick" />
+            <ComboBox x:Name="ProfileCombo" DockPanel.Dock="Right" Width="230" Height="38"
                       VerticalContentAlignment="Center" DisplayMemberPath="Title" />
+        </DockPanel>
 
-            <Button Grid.Column="4" Content="Калибровка" Style="{StaticResource PrimaryButton}"
-                    Height="38" Width="150" Margin="10,0,0,0" Click="OnCalibrateClick" />
-        </Grid>
-
-        <!-- Строка состояния (появляется только когда есть что сказать) -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="2,10,0,0">
-            <Ellipse x:Name="ConnectionDot" Width="8" Height="8" Fill="#B0B0B5"
-                     VerticalAlignment="Center" Margin="0,0,7,0" />
-            <TextBlock x:Name="ConnectionText" Text="Станок не подключён"
-                       Style="{StaticResource Caption}" VerticalAlignment="Center" />
-        </StackPanel>
-
-        <Border Grid.Row="2" x:Name="ErrorBox" Background="#FFEBE9" CornerRadius="8"
+        <Border Grid.Row="1" x:Name="ErrorBox" Background="#FFEBE9" CornerRadius="8"
                 Padding="10,8" Margin="0,10,0,0" Visibility="Collapsed">
             <TextBlock x:Name="ErrorText" FontSize="12" TextWrapping="Wrap"
                        Foreground="#9B1C1C" />
