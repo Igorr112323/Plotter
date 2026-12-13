@@ -526,7 +526,7 @@ public partial class MainWindow : Window
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
             {
-                FileName = _store.Directory,
+                FileName = _store.FolderPath,
                 UseShellExecute = true
             });
         }

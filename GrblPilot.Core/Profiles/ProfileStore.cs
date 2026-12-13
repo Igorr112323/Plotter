@@ -21,15 +21,15 @@ public sealed class ProfileStore
         _dir = directory ?? Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "GrblPilot", "profiles");
-        Directory.CreateDirectory(_dir);
+        System.IO.Directory.CreateDirectory(_dir);
     }
 
-    public string Directory => _dir;
+    public string FolderPath => _dir;
 
     public List<CalibrationProfile> LoadAll()
     {
         var result = new List<CalibrationProfile>();
-        foreach (var file in Directory.EnumerateFiles(_dir, "*.json"))
+        foreach (var file in System.IO.Directory.EnumerateFiles(_dir, "*.json"))
         {
             try
             {

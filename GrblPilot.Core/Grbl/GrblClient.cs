@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.IO.Ports;
-using System.Threading.Channels;
 
 namespace GrblPilot.Grbl;
 
@@ -12,11 +11,8 @@ namespace GrblPilot.Grbl;
 public sealed class GrblClient : IDisposable
 {
     private readonly SemaphoreSlim _sendLock = new(1, 1);
-    private readonly Channel<string> _lines = Channel.CreateUnbounded<string>();
     private GrblTransport? _transport;
     private CancellationTokenSource? _pollerCts;
-    private Task? _lineTask;
-    private volatile bool _awaitingOk;
     private TaskCompletionSource<string?>? _ack;
 
     public GrblStatus? Status { get; private set; }
@@ -49,7 +45,6 @@ public sealed class GrblClient : IDisposable
             throw;
         }
         _transport = transport;
-        _lineTask = Task.Run(ProcessLinesAsync);
 
         // Arduino после открытия порта перезагружается: даём ей время и ждём приветствие.
         await Task.Delay(1200, ct);
@@ -61,10 +56,10 @@ public sealed class GrblClient : IDisposable
         await Task.Delay(700, ct);
 
         // Только read-only опрос. Никаких движений и Home.
-        await QueryAsync("$I", ct).ConfigureAwait(false);
+        await QueryAsync("$I", 3000, ct).ConfigureAwait(false);
         await QueryAsync("$$", 4000, ct).ConfigureAwait(false);
-        await QueryAsync("$G", ct).ConfigureAwait(false);
-        await QueryAsync("?", ct).ConfigureAwait(false);
+        await QueryAsync("$G", 3000, ct).ConfigureAwait(false);
+        await QueryAsync("?", 3000, ct).ConfigureAwait(false);
 
         _pollerCts = new CancellationTokenSource();
         _ = PollStatusLoopAsync(_pollerCts.Token);
@@ -221,7 +216,6 @@ public sealed class GrblClient : IDisposable
         // ok / error / alarm — закрывают ожидание
         if (line.StartsWith("ok", StringComparison.OrdinalIgnoreCase))
         {
-            _awaitingOk = false;
             _ack?.TrySetResult(null);
             return;
         }
@@ -229,18 +223,12 @@ public sealed class GrblClient : IDisposable
         if (line.StartsWith("error", StringComparison.OrdinalIgnoreCase) ||
             line.StartsWith("ALARM", StringComparison.OrdinalIgnoreCase))
         {
-            _awaitingOk = false;
             _ack?.TrySetResult(line);
             return;
         }
 
-        // всё остальное считаем строкой ответа, если кто-то ждёт
-        if (_awaitingOk) _ack?.TrySetResult(line);
-    }
-
-    private async Task ProcessLinesAsync()
-    {
-        await foreach (var _ in _lines.Reader.ReadAllAsync().ConfigureAwait(false)) { }
+        // всё остальное (данные $$/$I/…) отдаём ожидающему запросу
+        _ack?.TrySetResult(line);
     }
 
     private void OnFault(string message)
