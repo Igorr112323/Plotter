@@ -59,34 +59,10 @@ def find_installer() -> Path | None:
 
 def build_innoextract() -> Path | None:
     """Свежий innoextract из исходников: версия из Ubuntu не знает новые Inno Setup."""
-    local = WORK / "innoextract" / "innoextract"
-    if local.exists():
-        return local
-    src = WORK / "innoextract-src"
-    if (src / ".git").exists():
-        shutil.rmtree(src, ignore_errors=True)
-    src.parent.mkdir(parents=True, exist_ok=True)
-    r = run(["git", "clone", "--depth", "1",
-             "https://github.com/dscharrer/innoextract.git", str(src)], timeout=900)
-    if r.returncode != 0:
-        INFO["innoextract_build"] = ["clone failed", (r.stderr or "")[-1000:]]
-        return None
-    build = src / "build"
-    run(["apt-get", "install", "-y", "-qq", "cmake", "g++", "libboost-all-dev",
-         "libboost-program-options-dev", "libboost-iostreams-dev", "zlib1g-dev",
-         "liblzma-dev", "libbz2-dev", "libiconv-hook-dev"], timeout=1800)
-    conf = run(["cmake", "-S", str(src), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release",
-                "-DBoost_USE_STATIC_LIBS=OFF"], timeout=900)
-    if conf.returncode != 0:
-        INFO["innoextract_build"] = ["cmake configure failed", (conf.stderr or "")[-4000:]]
-        return None
-    r = run(["cmake", "--build", str(build), "-j", "4"], timeout=3000)
-    INFO["innoextract_build"] = [f"build rc={r.returncode}", (r.stderr or "")[-1500:]]
-    found = list(build.rglob("innoextract"))
-    for f in found:
-        if f.is_file():
-            f.chmod(0o755)
-            return f
+    for cand in (WORK / "innoextract" / "innoextract",
+                 WORK / "innoextract" / "bin" / "innoextract"):
+        if cand.exists():
+            return cand
     return None
 
 

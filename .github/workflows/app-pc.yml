@@ -43,13 +43,17 @@ jobs:
           exec > >(tee -a Reports/00-pc-tools.log) 2>&1
           sudo apt-get update -qq || true
           sudo apt-get install -y -qq p7zip-full binutils file unzip \
-            innoextract cabextract mono-utils cmake g++ \
+            innoextract cabextract mono-utils cmake g++ make pkg-config \
             libboost-all-dev zlib1g-dev liblzma-dev libbz2-dev \
             libboost-program-options-dev libboost-iostreams-dev || true
           pip install --quiet --break-system-packages pyinstxtractor-ng || true
           which 7z innoextract monodis cmake g++ || true
           innoextract --version || true
           exit 0
+
+      - name: Собрать innoextract 1.10 из исходников
+        continue-on-error: true
+        run: bash tools/recon/build_innoextract.sh
 
       - name: Что за установщик и что внутри
         run: python3 tools/recon/pc_exe.py
