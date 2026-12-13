@@ -1,6 +1,7 @@
 using System.Globalization;
 using GrblPilot.Grbl;
 using GrblPilot.Profiles;
+using GrblPilot.Writing;
 
 namespace GrblPilot.Tests;
 
@@ -22,6 +23,7 @@ internal static class Program
         TestCalibration();
         TestAxisMapping();
         EndToEnd();
+        TestGCode();
 
         Console.WriteLine();
         Console.WriteLine(_failed == 0
@@ -204,5 +206,41 @@ internal static class Program
 
         client.DisconnectQuietly();
         Check("отключение", !client.IsConnected);
+    }
+
+    private static void TestGCode()
+    {
+        Console.WriteLine("\n[письмо: G-code]");
+        var profile = new CalibrationProfile { Name = "Тест" };
+        profile.Corners = new List<CornerPoint>
+        {
+            new() { X = 10, Y = 20 },    // верхний левый
+            new() { X = 210, Y = 20 },   // верхний правый
+            new() { X = 210, Y = 317 },  // нижний правый
+            new() { X = 10, Y = 317 }    // нижний левый
+        };
+        profile.UpdateBounds();
+
+        var stroke = new PenStroke();
+        stroke.Points.Add(new StrokePoint(0, 0));
+        stroke.Points.Add(new StrokePoint(100, 100));
+        var strokes = new List<PenStroke> { stroke };
+
+        var (lines, error) = GCodeWriter.Build(profile, strokes, 1200, null, null, penAlwaysDown: true);
+        Check("G-code построен", error is null, error);
+        Check("есть команда движения", lines.Any(l => l.StartsWith("G1 ")));
+        Check("начало письма — верхний левый угол",
+            lines.Contains("G0 X10.000 Y20.000"));
+        Check("центр листа — середина снятых углов",
+            lines.Any(l => l == "G1 X110.000 Y168.500"));
+        Check("подача в программе", lines.Any(l => l.StartsWith("F")));
+
+        var (withPen, _) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
+        Check("команды пера вставлены",
+            withPen.Contains("M3 S1000") && withPen.Contains("M5"));
+
+        var broken = new CalibrationProfile();
+        var (_, brokenError) = GCodeWriter.Build(broken, strokes, 800, "M3", "M5", false);
+        Check("без калибровки письмо не строится", brokenError is not null);
     }
 }

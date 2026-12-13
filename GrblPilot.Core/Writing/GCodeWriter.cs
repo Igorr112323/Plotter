@@ -1,8 +1,7 @@
 using System.Globalization;
-using System.Windows;
 using GrblPilot.Profiles;
 
-namespace GrblPilot.Handwriting;
+namespace GrblPilot.Writing;
 
 /// <summary>
 /// Переводит штрихи (мм от левого верхнего угла листа) в G-code станка.
@@ -77,11 +76,11 @@ public static class GCodeWriter
 
         return (lines, null);
 
-        Point Map(Point page)
+        StrokePoint Map(StrokePoint page)
         {
             var u = page.X / width;    // 0..1 вправо по листу
             var v = page.Y / height;   // 0..1 вниз по листу
-            return new Point(
+            return new StrokePoint(
                 c1.X + rightX * u + downX * v,
                 c1.Y + rightY * u + downY * v);
         }

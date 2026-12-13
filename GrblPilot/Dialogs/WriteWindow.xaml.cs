@@ -5,6 +5,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using GrblPilot.Grbl;
 using GrblPilot.Handwriting;
+using GrblPilot.Writing;
 using GrblPilot.Profiles;
 using Microsoft.Win32;
 

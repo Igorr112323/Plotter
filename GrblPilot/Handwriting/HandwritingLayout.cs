@@ -1,15 +1,9 @@
-using System.Globalization;
 using System.Text;
 using System.Windows;
 using System.Windows.Media;
+using GrblPilot.Writing;
 
 namespace GrblPilot.Handwriting;
-
-/// <summary>Один штрих пера: точка старта, конец и точки в миллиметрах от левого верхнего угла листа.</summary>
-public sealed class PenStroke
-{
-    public List<Point> Points { get; } = new();
-}
 
 /// <summary>
 /// Раскладывает рукописный текст по строкам листа и превращает штрихи в G-code.
@@ -218,5 +212,5 @@ public sealed class HandwritingLayout
     }
 
     /// <summary>Scribbler рисует в «десятых долях миллиметра» — переводим в мм.</summary>
-    private static Point ToMm(Point p) => new(p.X / 10.0, p.Y / 10.0);
+    private static StrokePoint ToMm(Point p) => new(p.X / 10.0, p.Y / 10.0);
 }
