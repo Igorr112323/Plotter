@@ -24,11 +24,11 @@
 - **73** совпадений — `com/example/xie/workbench/EditorSheetsKt.java`
 - **73** совпадений — `com/example/xie/workbench/machine/AndroidUsbBackend.java`
 - **73** совпадений — `com/example/xie/workbench/auth/MembershipState.java`
-- **67** совпадений — `com/example/xie/workbench/machine/MotionPlan.java`
 - **65** совпадений — `com/example/xie/workbench/fonts/PhotoPanelsKt.java`
 - **64** совпадений — `com/example/xie/workbench/auth/MembershipClient.java`
 - **62** совпадений — `com/example/xie/C1825R.java`
 - **58** совпадений — `com/example/xie/workbench/MainScreensKt.java`
+- **56** совпадений — `com/example/xie/workbench/machine/MotionPlan.java`
 - **53** совпадений — `com/example/xie/workbench/auth/HttpsAuthorizationTransport.java`
 - **53** совпадений — `com/example/xie/workbench/fondant/FondantSheetsKt.java`
 - **52** совпадений — `com/example/xie/workbench/auth/AuthSession.java`
@@ -527,7 +527,6 @@ return (((((((((((((((((((((((((((((((this.name.hashCode() * 31) + this.file.has
    4× 登录状态已改变，请重新登录
    4× AuthenticationState.kt
    4× $i$a$-let-AuthenticationState$login$1$1
-   4× G90
    4× registered
    4× registration
    3× Lcom/example/xie/workbench/machine/MotionAuthority$Lease;
@@ -539,7 +538,6 @@ return (((((((((((((((((((((((((((((((this.name.hashCode() * 31) + this.file.has
    3× Lcom/example/xie/workbench/auth/FontCloudClient;
    3× trialConfirm
    3× Lcom/example/xie/workbench/LoginState;
-   3× svipFeatures
    3× deviceId
    3× authenticated
    3× accountExpiresAtUtc
@@ -556,11 +554,11 @@ return (((((((((((((((((((((((((((((((this.name.hashCode() * 31) + this.file.has
    2× 登录已过期，请重新登录
    2× Lcom/example/xie/workbench/auth/AuthenticationState;
    2× auth
-   2× MobileTrial
    2× loginState
    2× registerForActivityResult(...)
    2× MainActivity.kt
    2× CC(remember):MainActivity.kt#9igjgp
+   2× svipFeatures
    2× expiresAtUtc
    2× requiresSvipForWriting
    2× 登录会话已过期，请重新登录
@@ -569,6 +567,7 @@ return (((((((((((((((((((((((((((((((this.name.hashCode() * 31) + this.file.has
    2× serial
    2× Lcom/example/xie/workbench/machine/SerialBytes;
    2× G21
+   2× G90
    2× G94
    2× SERIAL_EXCEPTION 
    2× 许可不能重放
@@ -588,4 +587,5 @@ return (((((((((((((((((((((((((((((((this.name.hashCode() * 31) + this.file.has
    1× canTrialWrite
    1× getCanTrialWrite
    1× canStartTrialWrite
+   1× getCanStartTrialWrite
 ```
