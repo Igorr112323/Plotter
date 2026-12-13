@@ -26,7 +26,11 @@ public sealed class ProfileStore
 
     public string FolderPath => _dir;
 
-    public List<CalibrationProfile> LoadAll()
+    /// <summary>
+    /// Прочитать профили. <paramref name="ensureDefaults"/> = false — не создавать
+    /// отсутствующие A4/тетрадь (нужно, чтобы удалённый профиль не «воскресал»).
+    /// </summary>
+    public List<CalibrationProfile> LoadAll(bool ensureDefaults = true)
     {
         var result = new List<CalibrationProfile>();
         foreach (var file in System.IO.Directory.EnumerateFiles(_dir, "*.json"))
@@ -43,14 +47,16 @@ public sealed class ProfileStore
             }
         }
 
-        // гарантируем базовые профили: A4 и тетрадный лист
-        if (result.All(p => p.Kind != ProfileKind.A4))
+        if (!ensureDefaults) return result.OrderBy(p => p.Kind).ThenBy(p => p.Name).ToList();
+
+        // при первом запуске гарантируем базовые профили: A4 и тетрадный лист
+        if (result.Count == 0 || result.All(p => p.Kind != ProfileKind.A4))
         {
             var a4 = new CalibrationProfile { Name = "A4 — стандартный", Kind = ProfileKind.A4 };
             Save(a4);
             result.Add(a4);
         }
-        if (result.All(p => p.Kind != ProfileKind.Notebook))
+        if (result.Count == 0 || result.All(p => p.Kind != ProfileKind.Notebook))
         {
             var nb = new CalibrationProfile { Name = "Тетрадный лист", Kind = ProfileKind.Notebook };
             Save(nb);

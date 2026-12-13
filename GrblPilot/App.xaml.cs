@@ -9,6 +9,17 @@ public partial class App : Application
     {
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandled;
+
+        // Первый запуск: создаём A4 и тетрадный лист. Никаких движений станка здесь нет.
+        try
+        {
+            new Profiles.ProfileStore().LoadAll();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Не удалось создать папку профилей: " + ex.Message,
+                "GrblPilot", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)

@@ -1,9 +1,11 @@
 using System.Globalization;
 using System.Windows;
+using System.Windows.Controls;
 using GrblPilot.Dialogs;
 using GrblPilot.Grbl;
+using GrblPilot.Profiles;
 
-namespace GrblPilot.Profiles;
+namespace GrblPilot.Dialogs;
 
 public partial class CalibrationWindow : Window
 {
@@ -26,6 +28,9 @@ public partial class CalibrationWindow : Window
         JogFeedBox.Text = profile.Speeds.JogFeed.ToString("0", CultureInfo.InvariantCulture);
         FineFeedBox.Text = profile.Speeds.FineJogFeed.ToString("0", CultureInfo.InvariantCulture);
         NotesBox.Text = profile.Notes;
+
+        _client.StatusChanged += OnStatusChanged;
+        Closed += (_, _) => _client.StatusChanged -= OnStatusChanged;
 
         RowsCard.Visibility = profile.Kind == ProfileKind.Notebook
             ? Visibility.Visible
@@ -55,11 +60,102 @@ public partial class CalibrationWindow : Window
             ? ""
             : string.Join(Environment.NewLine,
                 _rows.Select((y, i) => $"строка {i + 1}: Y = {y:0.###} мм"));
+        JogHint.Text = _client.IsConnected
+            ? "Двигайте станок кнопками, шаг выбирается слева. Движение возможно только при проверенных " +
+              "направлениях — иначе сначала пройдите мастер направлений на главном экране."
+            : "Станок не подключён: подвести перо нельзя. Подключитесь на главном экране.";
+        UpdateJogButtons();
+
         RowsHint.Text = _rows.Count >= 2
             ? $"Шаг строк по отметкам: {_profile.RowPitchMm:0.###} мм"
             : _rows.Count == 1
                 ? "Для расчёта шага нужно минимум две отметки."
                 : "Отметок пока нет.";
+    }
+
+    private void OnStatusChanged(GrblStatus status)
+    {
+        Dispatcher.BeginInvoke(() =>
+        {
+            LivePosText.Text = status.X is { } x && status.Y is { } y
+                ? $"X {x:0.00}  ·  Y {y:0.00}  ·  Z {status.Z ?? 0:0.00}"
+                : "—";
+            UpdateJogButtons();
+        });
+    }
+
+    private void UpdateJogButtons()
+    {
+        var ready = _client.IsConnected && _client.Status?.IsReadyForJog == true;
+        var directions = _profile.AxisMapping?.Verified == true;
+        var canJog = ready && directions;
+        BtnXLeft.IsEnabled = canJog;
+        BtnXRight.IsEnabled = canJog;
+        BtnYBack.IsEnabled = canJog;
+        BtnYForward.IsEnabled = canJog;
+        BtnYFwd.IsEnabled = canJog;
+        BtnXLeft.IsEnabled = canJog;
+        BtnXRight.IsEnabled = canJog;
+        StepBox.IsEnabled = canJog;
+    }
+
+    private double JogStep()
+    {
+        if (StepBox.SelectedItem is ComboBoxItem item && item.Tag is string tag &&
+            double.TryParse(tag, NumberStyles.Float, CultureInfo.InvariantCulture, out var step))
+            return step;
+        return 10;
+    }
+
+    private Task JogAxisAsync(char axis, bool positive)
+    {
+        var mapping = _profile.AxisMapping;
+        if (mapping?.Verified != true)
+        {
+            ValidationText.Text = "Направления не проверены: пройдите мастер направлений на главном экране.";
+            return Task.CompletedTask;
+        }
+        var sign = axis == 'X' ? mapping.SignForX(positive) : mapping.SignForY(positive);
+        return _client.JogAsync(axis, JogStep() * sign, _profile.Speeds.JogFeed)
+            .ContinueWith(t =>
+            {
+                if (t.IsFaulted) Dispatcher.BeginInvoke(() => ValidationText.Text =
+                    "Ошибка движения: " + t.Exception?.GetBaseException().Message);
+            });
+    }
+
+    private void OnJogXLeft(object sender, RoutedEventArgs e) => _ = JogAxisAsync('X', false);
+    private void OnJogXRight(object sender, RoutedEventArgs e) => _ = JogAxisAsync('X', true);
+    private void OnJogYForward(object sender, RoutedEventArgs e) => _ = JogAxisAsync('Y', false);
+    private void OnJogYBack(object sender, RoutedEventArgs e) => _ = JogAxisAsync('Y', true);
+
+    private async void OnPenUp(object sender, RoutedEventArgs e) => await MovePenAsync(down: false);
+    private async void OnPenDown(object sender, RoutedEventArgs e) => await MovePenAsync(down: true);
+
+    private async Task MovePenAsync(bool down)
+    {
+        var pen = _profile.Pen;
+        if (!pen.IsConfigured)
+        {
+            ValidationText.Text = "Перо не настроено: на главном экране нажмите «Настроить перо…».";
+            return;
+        }
+        if (!_client.IsConnected)
+        {
+            ValidationText.Text = "Нет связи со станком.";
+            return;
+        }
+        string command;
+        if (pen.Mode == PenMode.ZAxis)
+            command = "G90 G21 G1 Z" +
+                      (down ? pen.DownZ!.Value : pen.UpZ!.Value)
+                      .ToString("0.###", CultureInfo.InvariantCulture) +
+                      " F" + pen.ZFeed.ToString("0", CultureInfo.InvariantCulture);
+        else
+            command = (down ? pen.DownCommand : pen.UpCommand)!;
+        var (ok, error) = await _client.SendAsync(command);
+        ValidationText.Text = ok ? "" : "Перо не переехало: " + error;
+        RefreshView();
     }
 
     private string DescribeMachinePosition()

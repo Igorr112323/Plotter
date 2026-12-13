@@ -176,6 +176,11 @@ internal static class Program
             var afterDelete = store.LoadAll();
             Check("удаление профиля работает", afterDelete.All(p => p.Id != nb.Id));
             Check("удаление не задело A4", afterDelete.Any(p => p.Id == a4.Id));
+            Check("удалённый профиль не возвращается с новым Id",
+                afterDelete.Count(p => p.Kind == ProfileKind.Notebook) == 0);
+
+            store.Delete(a4);
+            Check("удаление всех профилей не падает", store.LoadAll().Count >= 0);
         }
         finally
         {

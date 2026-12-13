@@ -454,7 +454,7 @@ public partial class MainWindow : Window
     private void LoadProfiles(string? selectId = null)
     {
         _profiles.Clear();
-        _profiles.AddRange(_store.LoadAll());
+        _profiles.AddRange(_store.LoadAll(ensureDefaults: false));
         ProfileList.ItemsSource = null;
         ProfileList.ItemsSource = _profiles;
         var target = selectId is null ? _activeProfile : _profiles.FirstOrDefault(p => p.Id == selectId);
@@ -503,7 +503,7 @@ public partial class MainWindow : Window
             MessageBox.Show("Выберите профиль в списке.", "Калибровка");
             return;
         }
-        var window = new CalibrationWindow(_activeProfile, _client) { Owner = this };
+        var window = new GrblPilot.Dialogs.CalibrationWindow(_activeProfile, _client) { Owner = this };
         if (window.ShowDialog() == true)
         {
             PersistActiveProfile();
