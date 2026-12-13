@@ -554,7 +554,9 @@ namespace Handwriting_Generator
 
             state.CursorX = state.PreviousSymbolCursorX + state.PreviousSymbolWidth;
             state.CursorY += state.LineStep;
-            if (state.CursorY > state.BottomY - state.LineStep)
+            // BottomY is the lower edge of the last allowed glyph. Use the same
+            // fit threshold as the render loop so the final row is not discarded.
+            if (state.CursorY > state.BottomY - state.FontHeight)
                 state.ItemsToRemove = symbolsToWrap;
 
             return true;
@@ -618,7 +620,7 @@ namespace Handwriting_Generator
 
             state.CursorX = state.PreviousSymbolCursorX + state.PreviousSymbolWidth;
             state.CursorY = state.PreviousSymbolCursorY;
-            if (state.CursorY > state.BottomY - state.LineStep)
+            if (state.CursorY > state.BottomY - state.FontHeight)
                 state.ItemsToRemove = symbolsToWrap;
 
             return true;
