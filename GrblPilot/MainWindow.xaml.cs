@@ -159,12 +159,12 @@ public partial class MainWindow : Window
         // Выбранная калибровка открывается как есть, иначе начинается новая.
         if (ProfileList.SelectedItem is CalibrationProfile profile)
         {
-            var existing = new CalibrationProfileWindow(profile, _client, _store) { Owner = this };
+            var existing = new CalibrationWindow(profile, _client, _store) { Owner = this };
             existing.ShowDialog();
         }
         else
         {
-            var fresh = new CalibrationProfileWindow(null, _client, _store) { Owner = this };
+            var fresh = new CalibrationWindow(null, _client, _store) { Owner = this };
             fresh.ShowDialog();
         }
 
