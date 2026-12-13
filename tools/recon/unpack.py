@@ -106,7 +106,13 @@ def walk(path: Path, depth: int, origin: list[str]) -> None:
     except OSError:
         return
     for entry in entries:
-        if entry.is_symlink() or not entry.is_file():
+        if entry.is_symlink():
+            continue
+        if entry.is_dir():
+            # обычные каталоги просто обходим, архивы внутри обрабатываем отдельно
+            walk(entry, depth, origin + [entry.name])
+            continue
+        if not entry.is_file():
             continue
         try:
             size = entry.stat().st_size
