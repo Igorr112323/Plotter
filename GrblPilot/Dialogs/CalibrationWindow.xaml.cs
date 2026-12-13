@@ -142,7 +142,7 @@ public partial class CalibrationWindow : Window
             return;
         }
         _rows.Add(y);
-        _rows.Sort(raw => raw);
+        _rows.Sort();
         ValidationText.Text = "";
         _profile.RowLinesMm = new List<double>(_rows);
         RefreshView();

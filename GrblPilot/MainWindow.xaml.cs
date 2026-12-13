@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Windows.Controls;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -72,7 +73,7 @@ public partial class MainWindow : Window
             ConnectionError("COM-порт не выбран. Подключите плоттер USB-кабелем и обновите список (↻).");
             return;
         }
-        if (BaudCombo.SelectedItem is not ComboBoxItem baudItem ||
+        if (BaudCombo.SelectedItem is not System.Windows.Controls.ComboBoxItem baudItem ||
             !int.TryParse(baudItem.Content?.ToString(), out var baud))
         {
             baud = 115200;
