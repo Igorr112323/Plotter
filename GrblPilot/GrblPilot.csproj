@@ -5,6 +5,7 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <AssemblyName>GrblPilot</AssemblyName>
     <RootNamespace>GrblPilot</RootNamespace>
@@ -23,7 +24,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
     <ProjectReference Include="..\GrblPilot.Core\GrblPilot.Core.csproj" />
   </ItemGroup>
 
