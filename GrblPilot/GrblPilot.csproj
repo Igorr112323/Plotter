@@ -4,8 +4,6 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
-    <!-- System.Drawing нужен движку «Рукописи» (страницы как Bitmap) -->
-    <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
@@ -27,6 +25,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GrblPilot.Core\GrblPilot.Core.csproj" />
+    <!-- System.Drawing нужен движку «Рукописи» (страницы как Bitmap) -->
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
   </ItemGroup>
 
   <ItemGroup>

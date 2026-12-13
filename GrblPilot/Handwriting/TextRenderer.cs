@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing.Imaging;
-using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -11,8 +10,11 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Bitmap = System.Drawing.Bitmap;
-using Rectangle = System.Drawing.Rectangle;
 using WpfColor = System.Windows.Media.Color;
+using Rectangle = System.Drawing.Rectangle;
+using BitmapData = System.Drawing.Imaging.BitmapData;
+using ImageLockMode = System.Drawing.Imaging.ImageLockMode;
+using PixelFormat32 = System.Drawing.Imaging.PixelFormat;
 using WpfPoint = System.Windows.Point;
 
 namespace GrblPilot.Handwriting
