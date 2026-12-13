@@ -10,6 +10,9 @@ public sealed class CalibrationProfile
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
     public string Name { get; set; } = "Лист";
 
+    /// <summary>Углы листа в координатах станка в порядке обхода по часовой стрелке.</summary>
+    public List<CornerPoint> Corners { get; set; } = new();
+
     /// <summary>Верхний левый угол листа в координатах станка, мм.</summary>
     public double? OriginX { get; set; }
     public double? OriginY { get; set; }
@@ -22,12 +25,25 @@ public sealed class CalibrationProfile
     public double? WidthMm { get; set; }
     public double? HeightMm { get; set; }
 
-    public PenSettings Pen { get; set; } = new();
-
     /// <summary>Что выяснили про направления стрелок (без этого движение не идёт).</summary>
     public AxisMapping? AxisMapping { get; set; }
 
     public string UpdatedAt { get; set; } = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+
+    /// <summary>
+    /// Пересчитать границы по снятым углам: начало — минимум по осям, конец — максимум.
+    /// Так размер листа берётся из реальных замеров, а не из предположений.
+    /// </summary>
+    public void UpdateBounds()
+    {
+        if (Corners.Count == 0) return;
+        OriginX = Math.Round(Corners.Min(c => c.X), 3);
+        OriginY = Math.Round(Corners.Min(c => c.Y), 3);
+        EndX = Math.Round(Corners.Max(c => c.X), 3);
+        EndY = Math.Round(Corners.Max(c => c.Y), 3);
+        WidthMm = Math.Round(EndX.Value - OriginX.Value, 3);
+        HeightMm = Math.Round(EndY.Value - OriginY.Value, 3);
+    }
 
     /// <summary>Строка для списка калибровок.</summary>
     public string Summary
@@ -43,40 +59,6 @@ public sealed class CalibrationProfile
             return size + origin;
         }
     }
-}
-
-/// <summary>Как поднимается и опускается перо. Значения задаёт пользователь.</summary>
-public sealed class PenSettings
-{
-    public const string ModeUnknown = "unknown";
-    public const string ModeZAxis = "z";
-    public const string ModeCommand = "command";
-
-    /// <summary>Тип механизма. Unknown — команды пера не отправляются.</summary>
-    public string Mode { get; set; } = ModeUnknown;
-
-    /// <summary>Положение «перо поднято» по Z, мм.</summary>
-    public double? UpZ { get; set; }
-
-    /// <summary>Положение «перо опущено» по Z, мм.</summary>
-    public double? DownZ { get; set; }
-
-    /// <summary>Подача при подъёме и опускании, мм/мин.</summary>
-    public double ZFeed { get; set; } = 300;
-
-    /// <summary>Команда «перо опустить» (соленоид/серво), например «M3 S1000».</summary>
-    public string? DownCommand { get; set; }
-
-    /// <summary>Команда «перо поднять», например «M5».</summary>
-    public string? UpCommand { get; set; }
-
-    public bool IsConfigured => Mode switch
-    {
-        ModeZAxis => UpZ.HasValue && DownZ.HasValue,
-        ModeCommand => !string.IsNullOrWhiteSpace(UpCommand) &&
-                       !string.IsNullOrWhiteSpace(DownCommand),
-        _ => false
-    };
 }
 
 /// <summary>

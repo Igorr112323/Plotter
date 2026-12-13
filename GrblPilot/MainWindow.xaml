@@ -15,7 +15,7 @@
         <!-- Одна строка: порт, подключение, калибровка -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="170" />
+                <ColumnDefinition Width="200" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="18" />
                 <ColumnDefinition Width="*" />

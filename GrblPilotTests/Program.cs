@@ -98,15 +98,24 @@ internal static class Program
             a4.EndY = 317;
             a4.WidthMm = 210;
             a4.HeightMm = 297;
-            a4.Pen.Mode = PenSettings.ModeZAxis;
-            a4.Pen.UpZ = 2;
-            a4.Pen.DownZ = -0.5;
+            a4.Corners = new List<CornerPoint>
+            {
+                new() { X = 10, Y = 20 },
+                new() { X = 220, Y = 20 },
+                new() { X = 220, Y = 317 },
+                new() { X = 10, Y = 317 }
+            };
+            a4.UpdateBounds();
             store.Save(a4);
 
-            notebook.OriginX = 0;
-            notebook.OriginY = 0;
-            notebook.EndX = 165;
-            notebook.EndY = 240;
+            notebook.Corners = new List<CornerPoint>
+            {
+                new() { X = 0, Y = 0 },
+                new() { X = 165, Y = 0 },
+                new() { X = 165, Y = 240 },
+                new() { X = 0, Y = 240 }
+            };
+            notebook.UpdateBounds();
             store.Save(notebook);
 
             var afterA4 = store.LoadAll();
@@ -116,9 +125,12 @@ internal static class Program
             var savedNb = afterA4.First(p => p.Id == notebook.Id);
             Check("границы A4 сохранены", savedA4.OriginX == 10 && savedA4.EndX == 220);
             Check("размер посчитан", savedA4.WidthMm == 210 && savedA4.HeightMm == 297);
-            Check("перо сохранено", savedA4.Pen.IsConfigured && savedA4.Pen.DownZ == -0.5);
+            Check("четыре угла сохранены", savedA4.Corners.Count == 4);
+            Check("размер из углов: 210×297",
+                savedA4.WidthMm == 210 && savedA4.HeightMm == 297);
+            Check("границы тетради из углов", savedNb.WidthMm == 165 && savedNb.HeightMm == 240);
             Check("калибровка A4 не задела тетрадь",
-                savedNb.WidthMm is null && !savedNb.Pen.IsConfigured);
+                savedNb.Corners.Count == 0 && savedNb.WidthMm is null);
 
             savedNb.OriginX = 0;
             savedNb.WidthMm = 165;
@@ -186,7 +198,7 @@ internal static class Program
         Check("команда джога в нужном формате", fake.Received.Contains("$J=G91 G21 X1 F500"));
 
         var (okPen, _) = client.SendAsync("G90 G21 G1 Z-0.5 F300").GetAwaiter().GetResult();
-        Check("опускание пера принято", okPen);
+        Check("команда по Z принята", okPen);
         Check("Z = -0.5", Math.Abs(fake.Z + 0.5) < 1e-9);
 
         var (badOk, badError) = client.SendAsync("$Z").GetAwaiter().GetResult();

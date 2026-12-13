@@ -1,119 +1,140 @@
 <Window x:Class="GrblPilot.Dialogs.CalibrationWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Калибровка" Height="560" Width="560" MinHeight="520" MinWidth="520"
+        Title="Калибровка" Height="740" Width="860" MinHeight="700" MinWidth="820"
         WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
         ShowInTaskbar="False">
 
-    <Grid Margin="26">
+    <Grid Margin="26,20,26,20">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+        <!-- Заголовок и координаты -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
             <TextBlock Text="Калибровка листа" Style="{StaticResource H1}" />
             <TextBlock x:Name="PositionText" Style="{StaticResource Subtle}" Margin="0,4,0,0"
                        Text="Координаты станка: —" />
         </StackPanel>
 
-        <!-- Границы листа -->
-        <Border Grid.Row="1" Style="{StaticResource Card}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <StackPanel>
-                    <TextBlock Text="Начало листа (верхний левый угол)" Style="{StaticResource Caption}" />
-                    <TextBlock x:Name="OriginText" Text="не снято" FontSize="15"
-                               FontWeight="SemiBold" Margin="0,2,0,8" />
-                    <Button Content="Снять начало" Style="{StaticResource PrimaryButton}"
-                            Height="36" Click="OnCaptureOrigin" />
-                    <Button Content="Настроить перо" Style="{StaticResource GhostButton}"
-                            HorizontalAlignment="Left" Margin="0,6,0,0" Click="OnConfigurePen" />
-                </StackPanel>
-                <StackPanel Grid.Column="1" Margin="12,0,0,0">
-                    <TextBlock Text="Конец листа (нижний правый угол)" Style="{StaticResource Caption}" />
-                    <TextBlock x:Name="EndText" Text="не снято" FontSize="15"
-                               FontWeight="SemiBold" Margin="0,2,0,8" />
-                    <Button Content="Снять конец" Style="{StaticResource PrimaryButton}"
-                            Height="36" Click="OnCaptureEnd" />
-                </StackPanel>
-            </Grid>
-        </Border>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
 
-        <!-- Крестовина -->
-        <Border Grid.Row="2" Style="{StaticResource Card}" VerticalAlignment="Stretch">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+            <!-- Углы и крестовина -->
+            <Border Grid.Column="0" Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
-                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                        <TextBlock Text="Шаг" Style="{StaticResource Caption}"
-                                   VerticalAlignment="Center" Margin="0,0,8,0" />
-                        <ComboBox x:Name="StepCombo" Width="100" Height="32" SelectedIndex="1">
-                            <ComboBoxItem Content="1 мм" Tag="1" />
-                            <ComboBoxItem Content="10 мм" Tag="10" />
-                            <ComboBoxItem Content="50 мм" Tag="50" />
-                        </ComboBox>
-                    </StackPanel>
+                    <TextBlock Grid.Row="0" Style="{StaticResource Subtle}"
+                               Text="Обойдите лист по часовой стрелке: подведите перо к углу и нажмите «Зафиксировать угол». Первым — верхний левый угол, затем верхний правый, нижний правый, нижний левый." />
 
-                    <Grid HorizontalAlignment="Center">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
+                    <Grid Grid.Row="1" Margin="0,14,0,0">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
-                        <Button Grid.Row="0" Grid.Column="1" x:Name="BtnYForward" Content="↑"
-                                Style="{StaticResource JogButton}" Width="64" Height="52"
-                                Margin="6,0,6,6" Click="OnJogUp" />
-                        <Button Grid.Row="1" Grid.Column="0" x:Name="BtnXLeft" Content="←"
-                                Style="{StaticResource JogButton}" Width="64" Height="52"
-                                Margin="0,0,6,0" Click="OnJogLeft" />
-                        <Button Grid.Row="1" Grid.Column="1" x:Name="BtnPen" Content="✎"
-                                Style="{StaticResource BaseButton}" Width="64" Height="52"
-                                Margin="6,0,6,0" Click="OnPenToggle" />
-                        <Button Grid.Row="1" Grid.Column="2" x:Name="BtnXRight" Content="→"
-                                Style="{StaticResource JogButton}" Width="64" Height="52"
-                                Margin="6,0,0,0" Click="OnJogRight" />
-                        <Button Grid.Row="2" Grid.Column="1" x:Name="BtnYBack" Content="↓"
-                                Style="{StaticResource JogButton}" Width="64" Height="52"
-                                Margin="6,6,6,0" Click="OnJogDown" />
+                        <!-- Список углов -->
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Угол" Style="{StaticResource Caption}" />
+                                <TextBlock Grid.Column="1" Text="Координаты" Style="{StaticResource Caption}" />
+                            </Grid>
+                            <ItemsControl x:Name="CornersList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Title}" FontSize="13" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Position}" FontSize="13"
+                                                       FontWeight="Medium" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <!-- Крестовина и шаг -->
+                        <StackPanel Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                        Margin="0,0,0,8">
+                                <TextBlock Text="Шаг" Style="{StaticResource Caption}"
+                                           VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <ComboBox x:Name="StepCombo" Width="96" Height="32" SelectedIndex="1">
+                                    <ComboBoxItem Content="1 мм" Tag="1" />
+                                    <ComboBoxItem Content="10 мм" Tag="10" />
+                                    <ComboBoxItem Content="50 мм" Tag="50" />
+                                </ComboBox>
+                            </StackPanel>
+
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Button Grid.Row="0" Grid.Column="1" x:Name="BtnYForward" Content="↑"
+                                        Style="{StaticResource JogButton}" Width="62" Height="50"
+                                        Margin="6,0,6,6" Click="OnJogUp" />
+                                <Button Grid.Row="1" Grid.Column="0" x:Name="BtnXLeft" Content="←"
+                                        Style="{StaticResource JogButton}" Width="62" Height="50"
+                                        Margin="0,0,6,0" Click="OnJogLeft" />
+                                <Button Grid.Row="1" Grid.Column="2" x:Name="BtnXRight" Content="→"
+                                        Style="{StaticResource JogButton}" Width="62" Height="50"
+                                        Margin="6,0,0,0" Click="OnJogRight" />
+                                <Button Grid.Row="2" Grid.Column="1" x:Name="BtnYBack" Content="↓"
+                                        Style="{StaticResource JogButton}" Width="62" Height="50"
+                                        Margin="6,6,6,0" Click="OnJogDown" />
+                            </Grid>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                        Margin="0,10,0,0">
+                                <Button Content="Поменять верх/низ" Style="{StaticResource GhostButton}"
+                                        FontSize="12" Click="OnFlipY" />
+                                <Button Content="Поменять лево/право" Style="{StaticResource GhostButton}"
+                                        FontSize="12" Margin="6,0,0,0" Click="OnFlipX" />
+                            </StackPanel>
+                        </StackPanel>
                     </Grid>
+                </Grid>
+            </Border>
 
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
-                                Margin="0,10,0,0">
-                        <Button Content="Поменять верх/низ" Style="{StaticResource GhostButton}"
-                                FontSize="12" Click="OnFlipY" />
-                        <Button Content="Поменять лево/право" Style="{StaticResource GhostButton}"
-                                FontSize="12" Margin="6,0,0,0" Click="OnFlipX" />
-                    </StackPanel>
-
-                    <TextBlock x:Name="PenHint" Style="{StaticResource Caption}"
-                               HorizontalAlignment="Center" TextAlignment="Center"
-                               Margin="0,10,0,0" MaxWidth="250" />
-                </StackPanel>
-
-                <TextBlock Grid.Column="1" Style="{StaticResource Caption}" Width="180"
-                           VerticalAlignment="Center" Margin="16,0,0,0"
-                           Text="Подведите перо к углам листа стрелками и снимите координаты. ✎ опускает и поднимает перо. Если стрелка ведёт не туда — нажмите «Поменять верх/низ»." />
-            </Grid>
-        </Border>
+            <!-- Кнопки справа -->
+            <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Top" Width="210">
+                <Button Content="Зафиксировать угол" Style="{StaticResource PrimaryButton}"
+                        Height="52" FontSize="14" Click="OnCaptureCorner" />
+                <Button Content="Отменить последний угол" Style="{StaticResource BaseButton}"
+                        Height="40" Margin="0,8,0,0" Click="OnUndoCorner" />
+                <Button Content="Начать заново" Style="{StaticResource BaseButton}"
+                        Height="40" Margin="0,8,0,0" Click="OnResetCorners" />
+                <TextBlock x:Name="ProgressText" Style="{StaticResource Caption}"
+                           Margin="0,12,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
 
         <!-- Имя и сохранение -->
-        <Grid Grid.Row="3" Margin="0,14,0,0">
+        <Grid Grid.Row="2" Margin="0,14,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -121,13 +142,15 @@
             </Grid.ColumnDefinitions>
             <StackPanel>
                 <TextBlock Text="Название калибровки" Style="{StaticResource Caption}" />
-                <TextBox x:Name="NameBox" Height="36" Margin="0,4,0,0" />
+                <TextBox x:Name="NameBox" Height="38" Margin="0,4,0,0" />
+                <TextBlock x:Name="ErrorText" Style="{StaticResource Caption}"
+                           Foreground="#9B1C1C" Margin="0,6,0,0" TextWrapping="Wrap" />
             </StackPanel>
             <Button Grid.Column="1" x:Name="DeleteButton" Content="Удалить"
-                    Style="{StaticResource BaseButton}" Height="36" Margin="10,18,0,0"
+                    Style="{StaticResource BaseButton}" Height="38" Margin="10,18,0,0"
                     Click="OnDelete" />
             <Button Grid.Column="2" Content="Сохранить" Style="{StaticResource PrimaryButton}"
-                    Height="36" Margin="8,18,0,0" Width="130" Click="OnSave" />
+                    Height="38" Margin="8,18,0,0" Width="140" Click="OnSave" />
         </Grid>
     </Grid>
 </Window>
