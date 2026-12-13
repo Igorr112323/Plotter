@@ -188,11 +188,11 @@ namespace Handwriting_Generator
             byte[] pixels = new byte[height * stride];
             rendered.CopyPixels(pixels, stride, 0);
 
-            Bitmap bitmap = new Bitmap(width, height, PixelFormat.Format32bppPArgb);
+            Bitmap bitmap = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
             BitmapData bitmapData = bitmap.LockBits(
                 new Rectangle(0, 0, width, height),
                 ImageLockMode.WriteOnly,
-                PixelFormat.Format32bppPArgb);
+                System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
             try
             {
                 int targetStride = Math.Abs(bitmapData.Stride);
@@ -464,7 +464,7 @@ namespace Handwriting_Generator
                         {
                             int unusedX;
                             InsertRenderUnit(generatedLine, FChar.minus, font,
-                                generatedLine[generatedLine.Count - 1].rightBorderX,
+                                (int)generatedLine[generatedLine.Count - 1].rightBorderX,
                                 out unusedX, fontHeight);
                         }
 
