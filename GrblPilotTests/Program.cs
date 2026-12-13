@@ -240,6 +240,15 @@ internal static class Program
         Check("команды пера вставлены",
             withPen.Contains("M3 S1000") && withPen.Contains("M5"));
 
+        // G-code строится только из точек внутри листа: клип делается в движке,
+        // а здесь проверяем, что точка ровно в правом нижнем углу листа не выходит за него.
+        var corner = new PenStroke();
+        corner.Points.Add(new StrokePoint(210, 297));
+        var (cornerCode, cornerError) = GCodeWriter.Build(profile, new List<PenStroke> { corner },
+            800, null, null, true);
+        Check("правый нижний угол листа = правый нижний снятый угол",
+            cornerError is null && cornerCode.Contains("G0 X220.000 Y317.000"));
+
         var broken = new CalibrationProfile();
         var (_, brokenError) = GCodeWriter.Build(broken, strokes, 800, "M3", "M5", false);
         Check("без калибровки письмо не строится", brokenError is not null);

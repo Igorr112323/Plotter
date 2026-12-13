@@ -38,23 +38,26 @@ public sealed class HandwritingEngine
 
         // Лист описывается в тех же единицах, что и в «Рукописи» (см), но без полей:
         // письмо начинается от левого верхнего снятого угла.
+        // Поля обнулены: письмо начинается от левого верхнего снятого угла.
+        // Первая строка сдвинута вниз на высоту шрифта, чтобы верх букв не вылезал
+        // за границу листа; дальше строки идут с шагом из калибровки.
         var sheet = new Sheet
         {
             Width = widthMm / 10.0,
             Height = heightMm / 10.0,
             LeftMargin = 0.0,
             RightMargin = 0.0,
-            FirstLineHeight = 0.0,
+            FirstLineHeight = FontSizeMm / 10.0,
             DistBetweenLines = lineStepMm / 10.0,
             LineCount = Math.Max(1,
-                (int)Math.Floor((heightMm / 10.0) / Math.Max(0.1, lineStepMm / 10.0)))
+                (int)Math.Floor((heightMm - FontSizeMm) / Math.Max(1, lineStepMm)))
         };
 
         var renderer = new TextRenderer(text, new List<Sheet> { sheet }, false);
         var pages = renderer.PageDrawings;
         if (pages.Count == 0) return new Result { Error = "Не удалось разложить текст." };
 
-        var strokes = ExtractStrokes(pages);
+        var strokes = Clamp(ExtractStrokes(pages), widthMm, heightMm);
         var preview = RenderPreview(pages[0], widthMm, heightMm);
 
         return new Result
@@ -66,36 +69,61 @@ public sealed class HandwritingEngine
     }
 
     /// <summary>
-    /// Штрихи из рисунка страницы. DrawingGroup движка уже в «пиксельных» координатах
-    /// (dotsPerMillimeter = 300 dpi / 25.4 около 11.8), переводим в миллиметры.
+    /// Жёсткая страховка: ни одна точка не выходит за снятые границы листа.
+    /// Если движок что-то поставил за край, точка прижимается к краю, а не уходит
+    /// за калибровку. Пустые после прижатия штрихи отбрасываются.
     /// </summary>
+    private static List<PenStroke> Clamp(List<PenStroke> strokes, double widthMm, double heightMm)
+    {
+        var result = new List<PenStroke>(strokes.Count);
+        foreach (var stroke in strokes)
+        {
+            var clamped = new PenStroke();
+            foreach (var p in stroke.Points)
+            {
+                clamped.Points.Add(new StrokePoint(
+                    Math.Clamp(p.X, 0, widthMm),
+                    Math.Clamp(p.Y, 0, heightMm)));
+            }
+            if (clamped.Points.Count > 0) result.Add(clamped);
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// Одна единица рисунка движка — «десятая доля миллиметра» (dotsPerMillimeter = 11).
+    /// Переводим штрихи в миллиметры от левого верхнего угла листа.
+    /// </summary>
+    /// <summary>Высота шрифта в миллиметрах: у Scribbler 5 мм на строку.</summary>
+    private const double FontSizeMm = 5.0;
+
+    private const double UnitsPerMm = 11.0;
+
     private static List<PenStroke> ExtractStrokes(IReadOnlyList<DrawingGroup> pages)
     {
-        const int scribblerDpi = 300;
-        var dotsPerMillimeter = (int)(scribblerDpi / 25.4);
         var strokes = new List<PenStroke>();
         foreach (var page in pages)
-            Collect(page, dotsPerMillimeter, strokes);
+            Collect(page, strokes);
         return strokes;
     }
 
-    private static void Collect(DrawingGroup group, int dotsPerMm, List<PenStroke> strokes)
+    private static void Collect(DrawingGroup group, List<PenStroke> strokes)
     {
         foreach (var child in group.Children)
         {
             switch (child)
             {
                 case DrawingGroup sub:
-                    Collect(sub, dotsPerMm, strokes);
+                    Collect(sub, strokes);
                     break;
                 case GeometryDrawing geometryDrawing:
-                    Flatten(geometryDrawing.Geometry, dotsPerMm, strokes);
+                    Flatten(geometryDrawing.Geometry, strokes);
                     break;
             }
         }
     }
 
-    private static void Flatten(Geometry geometry, int dotsPerMm, List<PenStroke> strokes)
+    private static void Flatten(Geometry geometry, List<PenStroke> strokes)
     {
         var flattened = geometry.GetFlattenedPathGeometry(0.02, ToleranceType.Absolute);
         foreach (var figure in flattened.Figures)
@@ -128,13 +156,13 @@ public sealed class HandwritingEngine
             }
         }
 
-        StrokePoint Pt(Point p) => new(p.X / dotsPerMm, p.Y / dotsPerMm);
+        StrokePoint Pt(Point p) => new(p.X / UnitsPerMm, p.Y / UnitsPerMm);
     }
 
     private static PenStroke Start(Point start, List<PenStroke> strokes)
     {
         var stroke = new PenStroke();
-        stroke.Points.Add(new StrokePoint(start.X / (300 / 25.4), start.Y / (300 / 25.4)));
+        stroke.Points.Add(new StrokePoint(start.X / UnitsPerMm, start.Y / UnitsPerMm));
         strokes.Add(stroke);
         return stroke;
     }
@@ -146,16 +174,19 @@ public sealed class HandwritingEngine
     private static BitmapSource RenderPreview(DrawingGroup page, double widthMm, double heightMm)
     {
         const double pxPerMm = 3.2;
-        const int dotsPerMm = 300 / 25;   // 11 — как в движке (int 300/25.4)
-        var scale = pxPerMm / dotsPerMm;
+        var scale = pxPerMm / UnitsPerMm;
 
         var visual = new DrawingVisual();
         using (var ctx = visual.RenderOpen())
         {
             ctx.DrawRectangle(Brushes.White, null,
                 new Rect(0, 0, widthMm * pxPerMm, heightMm * pxPerMm));
+            // Клип по листу: всё, что вылезло за границы калибровки, в предпросмотре
+            // не рисуется — сразу видно, если текст не влезает.
+            ctx.PushClip(new RectangleGeometry(new Rect(0, 0, widthMm * pxPerMm, heightMm * pxPerMm)));
             ctx.PushTransform(new ScaleTransform(scale, scale));
             ctx.DrawDrawing(page);
+            ctx.Pop();
             ctx.Pop();
         }
 

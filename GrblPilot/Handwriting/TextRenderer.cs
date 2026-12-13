@@ -156,8 +156,11 @@ namespace GrblPilot.Handwriting
         private static readonly double fontSizeCm = fontSizeMm / 10.0;
         private static readonly double penWidthLogical = penWidthMm * dotsPerMillimeter;
         private static readonly double connectorWidthLogical = (int)(penWidthMm * dotsPerMillimeter);
-        private static readonly double bitmapPixelsPerMillimeterX = FontMetrics.PixelsPerCmH / 10.0;
-        private static readonly double bitmapPixelsPerMillimeterY = FontMetrics.PixelsPerCmV / 10.0;
+        // «Рукопись» рисовала страницу в растр 440 px на 3 см (~146.7 px/мм) и затем
+        // уменьшала до страницы. Нам штрихи нужны в миллиметрах, поэтому страница
+        // рисуется в тех же «десятых долях миллиметра», что и координаты движка.
+        private static readonly double bitmapPixelsPerMillimeterX = dotsPerMillimeter;
+        private static readonly double bitmapPixelsPerMillimeterY = dotsPerMillimeter;
         private static readonly Brush inkBrush = new SolidColorBrush(WpfColor.FromRgb(0, 151, 255));
         private static readonly Regex nonLetterPattern = new Regex(@"[^\p{L}]", RegexOptions.Compiled);
         private static readonly Regex[] hyphenationRules = CreateHyphenationRules();
@@ -381,8 +384,10 @@ namespace GrblPilot.Handwriting
             if (lineStep <= 0.0)
                 lineStep = (fontSizeMm + 5.0) * dotsPerMillimeter;
 
-            double initialCursorY = (sheet.FirstLineHeight - fontSizeCm)
-                * 10.0 * dotsPerMillimeter;
+            // В «Рукописи» курсор — верх левой границы глифа; FirstLineHeight отсчитывался
+            // от верха страницы с вычетом высоты шрифта. Нам нужна строка, начинающаяся
+            // ровно на FirstLineHeight (по умолчанию 0 — сразу от края листа).
+            double initialCursorY = sheet.FirstLineHeight * 10.0 * dotsPerMillimeter;
             int lineCount = Math.Max(1, sheet.LineCount);
             double bottomY = initialCursorY + fontHeight + (lineCount - 1) * lineStep;
 
