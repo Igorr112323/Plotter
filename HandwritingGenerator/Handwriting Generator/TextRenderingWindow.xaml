@@ -237,20 +237,10 @@
                                 </StackPanel>
                             </Grid>
 
-                            <Grid Grid.Row="8" Margin="0,0,0,8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Margin="0,0,8,0">
-                                    <TextBlock Text="Строк на странице" Margin="0,0,0,5" FontSize="12" />
-                                    <TextBox Name="LineCountTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
-                                </StackPanel>
-                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
-                                    <TextBlock Text="Максимум страниц" Margin="0,0,0,5" FontSize="12" />
-                                    <TextBox Name="PageCountTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6">10</TextBox>
-                                </StackPanel>
-                            </Grid>
+                            <StackPanel Grid.Row="8" Margin="0,0,0,8">
+                                <TextBlock Text="Строк на странице" Margin="0,0,0,5" FontSize="12" />
+                                <TextBox Name="LineCountTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                            </StackPanel>
                             <CheckBox Grid.Row="9" Name="InvertCheckBox" Content="Перевернуть первую страницу"
                                       Margin="0,6,0,0" />
                         </Grid>

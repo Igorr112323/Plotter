@@ -29,7 +29,9 @@ namespace Handwriting_Generator
 
         private List<FChar> text;
         private List<Sheet> notebook;
+        private List<Sheet> sheetTemplates;
         private Font font;
+        private bool autoGeneratePages;
         private Random random = new Random();
 
         private List<RenderUnit> renderSequence = new List<RenderUnit>();
@@ -38,10 +40,28 @@ namespace Handwriting_Generator
         private bool done = false;
 
         public TextRenderer(List<FChar> text, List<Sheet> notebook, Font font)
+            : this(text, notebook, font, false)
+        {
+        }
+
+        public TextRenderer(List<FChar> text, List<Sheet> notebook, Font font, bool autoGeneratePages)
         {
             this.text = text;
-            this.notebook = notebook;
             this.font = font;
+            this.autoGeneratePages = autoGeneratePages;
+
+            if (autoGeneratePages)
+            {
+                if (notebook == null || notebook.Count == 0)
+                    throw new ArgumentException("At least one page template is required.", "notebook");
+
+                sheetTemplates = notebook.Select(sheet => sheet.Copy()).ToList();
+                this.notebook = new List<Sheet>();
+            }
+            else
+            {
+                this.notebook = notebook;
+            }
         }
 
         private void Render()
@@ -50,7 +70,8 @@ namespace Handwriting_Generator
                 return;
             done = true;
 
-            CreateSheetImages();
+            if (!autoGeneratePages)
+                CreateSheetImages();
 
             List<Paragraph> paragraphs = SplitIntoParagraphs(text);
 
@@ -61,6 +82,9 @@ namespace Handwriting_Generator
                 int pos = 0;
                 while (pos < paragraph.text.Count)
                 {
+                    if (autoGeneratePages)
+                        EnsureSheetImage(curSheet);
+
                     int endPos;
                     int lineWidth = (int)((notebook[curSheet].Width - notebook[curSheet].LeftMargin - notebook[curSheet].RightMargin) * Font.pixelsPerCmH);
                     List<RenderUnit> line = MakeLineRenderSequence(paragraph, font, random, pos, out endPos, lineWidth);
@@ -76,7 +100,7 @@ namespace Handwriting_Generator
                         curLine = 0;
                     }
 
-                    if (curSheet >= notebook.Count)
+                    if (!autoGeneratePages && curSheet >= notebook.Count)
                         goto renderend;
                 }
             }
@@ -86,14 +110,27 @@ namespace Handwriting_Generator
         private void CreateSheetImages()
         {
             foreach (Sheet sheet in notebook)
+                renderedText.Add(CreateSheetImage(sheet));
+        }
+
+        private void EnsureSheetImage(int sheetNumber)
+        {
+            while (notebook.Count <= sheetNumber)
             {
-                Bitmap image = new Bitmap((int)(sheet.Width * Font.pixelsPerCmH), (int)(sheet.Height * Font.pixelsPerCmV));
-                using (Graphics gr = Graphics.FromImage(image))
-                {
-                    gr.Clear(Color.Transparent);
-                }
-                renderedText.Add(image);
+                Sheet sheet = sheetTemplates[notebook.Count % sheetTemplates.Count].Copy();
+                notebook.Add(sheet);
+                renderedText.Add(CreateSheetImage(sheet));
             }
+        }
+
+        private static Bitmap CreateSheetImage(Sheet sheet)
+        {
+            Bitmap image = new Bitmap((int)(sheet.Width * Font.pixelsPerCmH), (int)(sheet.Height * Font.pixelsPerCmV));
+            using (Graphics gr = Graphics.FromImage(image))
+            {
+                gr.Clear(Color.Transparent);
+            }
+            return image;
         }
 
         private void RenderLine(List<RenderUnit> line, int sheetNumber, int lineNumber)

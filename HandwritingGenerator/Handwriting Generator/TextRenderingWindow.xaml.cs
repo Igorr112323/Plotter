@@ -173,7 +173,6 @@ namespace Handwriting_Generator
         private List<Sheet> CreateSheetSequence()
         {
             Sheet defined = new Sheet();
-            int pageCount;
             try
             {
                 defined.Width = double.Parse(WidthTextBox.Text, CultureInfo.InvariantCulture);
@@ -183,7 +182,6 @@ namespace Handwriting_Generator
                 defined.FirstLineHeight = double.Parse(LineHeightTextBox.Text, CultureInfo.InvariantCulture);
                 defined.DistBetweenLines = double.Parse(LineDistanceTextBox.Text, CultureInfo.InvariantCulture);
                 defined.LineCount = int.Parse(LineCountTextBox.Text, CultureInfo.InvariantCulture);
-                pageCount = int.Parse(PageCountTextBox.Text, CultureInfo.InvariantCulture);
             }
             catch (FormatException)
             {
@@ -199,18 +197,19 @@ namespace Handwriting_Generator
             inverted.DistBetweenLines = defined.DistBetweenLines;
             inverted.LineCount = defined.LineCount;
 
-            List<Sheet> sheets = new List<Sheet>();
-            int startInverted = InvertCheckBox.IsChecked == true ? 1 : 0;
-
-            for (int i = 0; i < pageCount; i++)
+            List<Sheet> sheetTemplates = new List<Sheet>();
+            if (InvertCheckBox.IsChecked == true)
             {
-                if (i % 2 == startInverted)
-                    sheets.Add(defined.Copy());
-                else
-                    sheets.Add(inverted.Copy());
+                sheetTemplates.Add(inverted.Copy());
+                sheetTemplates.Add(defined.Copy());
+            }
+            else
+            {
+                sheetTemplates.Add(defined.Copy());
+                sheetTemplates.Add(inverted.Copy());
             }
 
-            return sheets;
+            return sheetTemplates;
         }
 
         private void UpdatePreview()
@@ -223,10 +222,20 @@ namespace Handwriting_Generator
                 return;
             }
 
+            int pageCount = renderer.GetPageCount();
+            if (pageCount == 0)
+            {
+                PreviousPageButton.IsEnabled = false;
+                NextPageButton.IsEnabled = false;
+                PageNumberText.Text = "— / —";
+                PreviewImage.Source = null;
+                return;
+            }
+
             PreviousPageButton.IsEnabled = curPreviewPage != 0;
-            NextPageButton.IsEnabled = curPreviewPage != renderer.GetPageCount() - 1;
+            NextPageButton.IsEnabled = curPreviewPage != pageCount - 1;
             PageNumberText.Text = (curPreviewPage + 1).ToString(CultureInfo.CurrentCulture)
-                + " / " + renderer.GetPageCount().ToString(CultureInfo.CurrentCulture);
+                + " / " + pageCount.ToString(CultureInfo.CurrentCulture);
 
             PreviewImage.Source = BitmapUtils.ImageSourceForBitmap(renderer.GetPage(curPreviewPage));
         }
@@ -256,7 +265,7 @@ namespace Handwriting_Generator
             }
 
             TextConverter textConverter = new TextConverter(text);
-            renderer = new TextRenderer(textConverter.Convert(), sheets, selectedFont);
+            renderer = new TextRenderer(textConverter.Convert(), sheets, selectedFont, true);
             curPreviewPage = 0;
             UpdatePreview();
         }
@@ -383,7 +392,7 @@ namespace Handwriting_Generator
                 return;
 
             isPreviewPanning = true;
-            PreviewScrollViewer.Cursor = Cursors.SizeAll;
+            PreviewScrollViewer.Cursor = Cursors.Hand;
             e.Handled = true;
         }
 
