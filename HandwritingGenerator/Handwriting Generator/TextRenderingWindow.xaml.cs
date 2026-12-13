@@ -26,6 +26,11 @@ namespace Handwriting_Generator
         Font selectedFont = null;
         TextRenderer renderer = null;
         int curPreviewPage = 0;
+        bool isPreviewPanning;
+        Point previewPanStartPoint;
+        double previewPanStartHorizontalOffset;
+        double previewPanStartVerticalOffset;
+        Cursor previewCursorBeforePan;
 
         public TextRenderingWindow()
         {
@@ -33,7 +38,6 @@ namespace Handwriting_Generator
             try
             {
                 selectedFont = LoadBuiltInFont();
-                FontFileName.Content = "Встроенный образец";
             }
             catch (Exception)
             {
@@ -277,8 +281,6 @@ namespace Handwriting_Generator
                 MessageBox.Show(this, "Не удалось загрузить шрифт. Проверьте, что выбран файл формата .hfs.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-
-            FontFileName.Content = dialog.SafeFileName;
         }
 
         private void ChangePreview(object sender, RoutedEventArgs e)
@@ -361,6 +363,72 @@ namespace Handwriting_Generator
             previewZoom = Math.Max(MinPreviewZoom, Math.Min(MaxPreviewZoom, zoom));
             PreviewScaleTransform.ScaleX = previewZoom;
             PreviewScaleTransform.ScaleY = previewZoom;
+        }
+
+        private void StartPreviewPan(object sender, MouseButtonEventArgs e)
+        {
+            if (e.LeftButton != MouseButtonState.Pressed || !PreviewPage.IsMouseOver)
+                return;
+
+            PreviewScrollViewer.UpdateLayout();
+            if (PreviewScrollViewer.ExtentWidth <= PreviewScrollViewer.ViewportWidth
+                && PreviewScrollViewer.ExtentHeight <= PreviewScrollViewer.ViewportHeight)
+                return;
+
+            previewPanStartPoint = e.GetPosition(PreviewScrollViewer);
+            previewPanStartHorizontalOffset = PreviewScrollViewer.HorizontalOffset;
+            previewPanStartVerticalOffset = PreviewScrollViewer.VerticalOffset;
+            previewCursorBeforePan = PreviewScrollViewer.Cursor;
+            if (!PreviewScrollViewer.CaptureMouse())
+                return;
+
+            isPreviewPanning = true;
+            PreviewScrollViewer.Cursor = Cursors.SizeAll;
+            e.Handled = true;
+        }
+
+        private void UpdatePreviewPan(object sender, MouseEventArgs e)
+        {
+            if (!isPreviewPanning)
+                return;
+
+            if (e.LeftButton != MouseButtonState.Pressed)
+            {
+                StopPreviewPan();
+                return;
+            }
+
+            Point currentPoint = e.GetPosition(PreviewScrollViewer);
+            double deltaX = currentPoint.X - previewPanStartPoint.X;
+            double deltaY = currentPoint.Y - previewPanStartPoint.Y;
+            PreviewScrollViewer.ScrollToHorizontalOffset(previewPanStartHorizontalOffset - deltaX);
+            PreviewScrollViewer.ScrollToVerticalOffset(previewPanStartVerticalOffset - deltaY);
+            e.Handled = true;
+        }
+
+        private void EndPreviewPan(object sender, MouseButtonEventArgs e)
+        {
+            if (!isPreviewPanning)
+                return;
+
+            StopPreviewPan();
+            e.Handled = true;
+        }
+
+        private void PreviewLostMouseCapture(object sender, MouseEventArgs e)
+        {
+            StopPreviewPan();
+        }
+
+        private void StopPreviewPan()
+        {
+            if (!isPreviewPanning)
+                return;
+
+            isPreviewPanning = false;
+            PreviewScrollViewer.Cursor = previewCursorBeforePan;
+            if (PreviewScrollViewer.IsMouseCaptured)
+                PreviewScrollViewer.ReleaseMouseCapture();
         }
 
         private void PreviewMouseWheel(object sender, MouseWheelEventArgs e)
