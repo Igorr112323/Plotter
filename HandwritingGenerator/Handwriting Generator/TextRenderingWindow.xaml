@@ -39,7 +39,8 @@
                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                  FontSize="16" Padding="18" Background="#FBFCFE"
                                  BorderBrush="{StaticResource StrokeBrush}"
-                                 ContextMenuService.IsEnabled="False" ContextMenu="{x:Null}" />
+                                 ContextMenuService.IsEnabled="False" ContextMenu="{x:Null}"
+                                 ContextMenuOpening="SuppressContextMenu" />
                         <TextBlock Text="Введите текст…" Margin="19,18,19,18"
                                    FontSize="15" Foreground="{StaticResource MutedBrush}"
                                    IsHitTestVisible="False" VerticalAlignment="Top">

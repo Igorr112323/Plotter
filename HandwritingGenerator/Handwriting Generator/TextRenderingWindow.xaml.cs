@@ -388,6 +388,11 @@ namespace Handwriting_Generator
             e.Handled = true;
         }
 
+        private void SuppressContextMenu(object sender, ContextMenuEventArgs e)
+        {
+            e.Handled = true;
+        }
+
         private void WindowPreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Escape && PageSettingsOverlay.Visibility == Visibility.Visible)
