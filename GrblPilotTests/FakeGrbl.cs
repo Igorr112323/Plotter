@@ -157,8 +157,8 @@ internal sealed class FakeGrbl : Stream
             Write("ok\r\n");
             return;
         }
-        if (command.StartsWith("G1 ", StringComparison.Ordinal) ||
-            command.StartsWith("G0 ", StringComparison.Ordinal))
+        // приложение шлёт «G90 G21 G1 Z…» / «G90 G21 G0 X… Y…» — модальные слова впереди
+        if (System.Text.RegularExpressions.Regex.IsMatch(command, @"\bG[01]\b"))
         {
             ApplyMotion(command);
             Write("ok\r\n");
@@ -189,18 +189,8 @@ internal sealed class FakeGrbl : Stream
     private void ApplyMotion(string body)
     {
         State = "Jog";
-        foreach (var token in body.Split(' ', StringSplitOptions.RemoveEmptyEntries))
-        {
-            var axis = token[0];
-            var value = token[1..];
-            if (axis is not ('X' or 'Y' or 'Z')) continue;
-            if (double.TryParse(value, System.Globalization.NumberStyles.Float,
-                    System.Globalization.CultureInfo.InvariantCulture, out var v))
-                Write("");
-            // абсолютная команда (без G91 в теле) трактуется как абсолютная
-        }
         // G91-джоги приходят одним смещением: X<d> / Y<d>
-        var relative = body.Contains("G91") || body.Contains('F') && !body.Contains("G90");
+        var relative = body.Contains("G91");
         foreach (var token in body.Split(' ', StringSplitOptions.RemoveEmptyEntries))
         {
             if (token.Length < 2) continue;
