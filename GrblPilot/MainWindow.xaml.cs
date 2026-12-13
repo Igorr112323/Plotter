@@ -8,20 +8,20 @@ using GrblPilot.Profiles;
 namespace GrblPilot;
 
 /// <summary>
-/// Главное окно: подключение к станку, выбор сохранённой калибровки и вход в калибровку.
-/// Никаких движений здесь нет — только порт, «Подключить» и калибровка.
+/// Всё управление — в одной строке сверху: порт, «Подключить», выбор калибровки,
+/// «Калибровка». Остальное окно пустое; движения — только в окне калибровки.
 /// </summary>
 public partial class MainWindow : Window
 {
     private readonly GrblClient _client = new();
     private readonly ProfileStore _store = new();
     private readonly DispatcherTimer _portRefreshTimer;
-    private CalibrationProfile? _selected;
 
     public MainWindow()
     {
         InitializeComponent();
         RefreshPorts();
+        LoadProfiles();
 
         _portRefreshTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
         _portRefreshTimer.Tick += (_, _) => { if (!_client.IsConnected) RefreshPorts(); };
@@ -33,18 +33,24 @@ public partial class MainWindow : Window
             if (line.StartsWith("error", StringComparison.OrdinalIgnoreCase))
                 Dispatcher.BeginInvoke(() => ShowError("Станок ответил ошибкой: " + line));
         };
-
-        LoadProfiles();
     }
 
-    // ---------- порты и подключение ----------
+    /// <summary>Короткая подпись для выпадающего списка.</summary>
+    private sealed record ProfileItem(CalibrationProfile Profile)
+    {
+        public string Title => Profile.WidthMm is { } w && Profile.HeightMm is { } h
+            ? $"{Profile.Name} — {w:0.#}×{h:0.#} мм"
+            : Profile.Name;
+        public override string ToString() => Title;
+    }
+
+    // ---------- порт ----------
 
     private void RefreshPorts()
     {
         var ports = GrblClient.GetPorts();
         var current = PortCombo.SelectedItem as string;
         PortCombo.ItemsSource = ports;
-        PortCombo.IsEnabled = ports.Length > 0;
         if (ports.Length == 0)
         {
             PortCombo.SelectedItem = null;
@@ -69,7 +75,7 @@ public partial class MainWindow : Window
         var port = PortCombo.SelectedItem as string;
         if (string.IsNullOrWhiteSpace(port))
         {
-            ShowError("COM-порт не выбран: подключите плоттер USB-кабелем и нажмите «Подключить» ещё раз.");
+            ShowError("COM-порт не найден: подключите плоттер USB-кабелем.");
             return;
         }
 
@@ -140,12 +146,12 @@ public partial class MainWindow : Window
 
     private void LoadProfiles(string? selectId = null)
     {
-        var profiles = _store.LoadAll();
-        ProfileList.ItemsSource = profiles;
-        var target = selectId is null
-            ? profiles.FirstOrDefault(p => p.Id == _selected?.Id)
-            : profiles.FirstOrDefault(p => p.Id == selectId);
-        ProfileList.SelectedItem = target ?? profiles.FirstOrDefault();
+        var items = _store.LoadAll().Select(p => new ProfileItem(p)).ToList();
+        var previous = selectId ?? (ProfileCombo.SelectedItem as ProfileItem)?.Profile.Id;
+        ProfileCombo.ItemsSource = items;
+        ProfileCombo.SelectedItem = items.FirstOrDefault(i => i.Profile.Id == previous)
+                                    ?? items.FirstOrDefault();
+        ProfileCombo.IsEnabled = items.Count > 0;
     }
 
     private void OnCalibrateClick(object sender, RoutedEventArgs e)
@@ -156,20 +162,11 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Выбранная калибровка открывается как есть, иначе начинается новая.
-        if (ProfileList.SelectedItem is CalibrationProfile profile)
-        {
-            var existing = new CalibrationWindow(profile, _client, _store) { Owner = this };
-            existing.ShowDialog();
-        }
-        else
-        {
-            var fresh = new CalibrationWindow(null, _client, _store) { Owner = this };
-            fresh.ShowDialog();
-        }
+        var selected = (ProfileCombo.SelectedItem as ProfileItem)?.Profile;
+        var window = new CalibrationWindow(selected, _client, _store) { Owner = this };
+        window.ShowDialog();
 
-        _selected = ProfileList.SelectedItem as CalibrationProfile;
-        LoadProfiles();
+        LoadProfiles(window.SavedProfileId);
         ShowError(null);
     }
 }

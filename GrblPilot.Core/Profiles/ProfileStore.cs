@@ -41,8 +41,17 @@ public sealed class ProfileStore
                 // повреждённый файл не должен ронять программу
             }
         }
+        // Записи прежних версий («A4 — стандартный», «Тетрадный лист») границ не имеют
+        // и только путают: показываем калибровки с реально снятыми углами листа.
+        if (result.Any(HasBounds) || result.Count == 0)
+            result = result.Where(HasBounds).ToList();
+
         return result.OrderByDescending(p => p.UpdatedAt).ThenBy(p => p.Name).ToList();
     }
+
+    /// <summary>Сняты ли оба угла листа.</summary>
+    public static bool HasBounds(CalibrationProfile p) =>
+        p.OriginX.HasValue && p.OriginY.HasValue && p.EndX.HasValue && p.EndY.HasValue;
 
     public void Save(CalibrationProfile profile)
     {

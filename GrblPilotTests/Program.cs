@@ -90,8 +90,7 @@ internal static class Program
             var notebook = new CalibrationProfile { Name = "Тетрадь" };
             store.Save(a4);
             store.Save(notebook);
-            Check("две калибровки сохранены", store.LoadAll().Count == 2);
-            Check("у калибровок разные Id", a4.Id != notebook.Id);
+            Check("записи без границ листа в списке не показываются", store.LoadAll().Count == 0);
 
             a4.OriginX = 10;
             a4.OriginY = 20;
@@ -104,15 +103,22 @@ internal static class Program
             a4.Pen.DownZ = -0.5;
             store.Save(a4);
 
+            notebook.OriginX = 0;
+            notebook.OriginY = 0;
+            notebook.EndX = 165;
+            notebook.EndY = 240;
+            store.Save(notebook);
+
             var afterA4 = store.LoadAll();
+            Check("две калибровки с границами видны", afterA4.Count == 2);
+            Check("у калибровок разные Id", a4.Id != notebook.Id);
             var savedA4 = afterA4.First(p => p.Id == a4.Id);
             var savedNb = afterA4.First(p => p.Id == notebook.Id);
             Check("границы A4 сохранены", savedA4.OriginX == 10 && savedA4.EndX == 220);
             Check("размер посчитан", savedA4.WidthMm == 210 && savedA4.HeightMm == 297);
             Check("перо сохранено", savedA4.Pen.IsConfigured && savedA4.Pen.DownZ == -0.5);
             Check("калибровка A4 не задела тетрадь",
-                savedNb.OriginX is null && savedNb.WidthMm is null &&
-                !savedNb.Pen.IsConfigured);
+                savedNb.WidthMm is null && !savedNb.Pen.IsConfigured);
 
             savedNb.OriginX = 0;
             savedNb.WidthMm = 165;

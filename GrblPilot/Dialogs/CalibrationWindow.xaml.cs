@@ -18,6 +18,9 @@ public partial class CalibrationWindow : Window
     private CalibrationProfile _profile;
     private bool _penDown;
 
+    /// <summary>Id сохранённой калибровки — чтобы главное окно выбрало её в списке.</summary>
+    public string? SavedProfileId { get; private set; }
+
     /// <summary>
     /// Соответствие стрелок осям. Программа не догадывается, куда едут «+X» и «+Y»:
     /// при первом движении она делает 1 мм, показывает результат и спрашивает
@@ -198,9 +201,8 @@ public partial class CalibrationWindow : Window
         var setup = new PenSetupWindow(_profile, _client) { Owner = this };
         if (setup.ShowDialog() == true)
         {
-            _store.Save(_profile);
             Refresh();
-            ShowHint("Настройки пера сохранены.");
+            ShowHint("Перо настроено. Нажмите «Сохранить», чтобы записать это в калибровку.");
         }
     }
 
@@ -292,6 +294,7 @@ public partial class CalibrationWindow : Window
 
         _profile.Name = name;
         _store.Save(_profile);
+        SavedProfileId = _profile.Id;
         DialogResult = true;
         Close();
     }
