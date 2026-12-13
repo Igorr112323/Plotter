@@ -16,8 +16,16 @@ if [ -x "$PREFIX/innoextract" ]; then
   exit 0
 fi
 
-sudo apt-get install -y -qq cmake g++ make libboost-all-dev zlib1g-dev \
-  liblzma-dev libbz2-dev libiconv-hook-dev pkg-config || true
+sudo apt-get install -y -qq cmake g++ make pkg-config \
+  liblzma-dev libbz2-dev zlib1g-dev libiconv-hook-dev || true
+# Boost 1.90 (Ubuntu 25.10) не отдаёт boost_system, а CMake-конфиг ломается.
+# Ставим заголовочный Boost и линкуем статические .a вручную.
+sudo apt-get install -y -qq libboost-dev libboost-filesystem-dev \
+  libboost-program-options-dev libboost-iostreams-dev \
+  libboost-date-time-dev libboost-system-dev || true
+sudo apt-get install -y -qq libboost1.83-dev libboost-filesystem1.83-dev \
+  libboost-program-options1.83-dev libboost-iostreams1.83-dev \
+  libboost-date-time1.83-dev libboost-system1.83-dev || true
 cmake --version | head -1
 g++ --version | head -1
 dpkg -l | grep -c 'libboost'
@@ -27,8 +35,11 @@ git clone --depth 1 https://github.com/dscharrer/innoextract.git "$SRC" || exit 
 cat "$SRC/VERSION" | head -1
 
 echo "=== cmake configure ==="
+BOOST_ROOT_GUESS=$(ls -d /usr/include/boost 2>/dev/null | xargs -r dirname)
 cmake -S "$SRC" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_INSTALL_PREFIX="$PWD/$PREFIX" 2>&1 | tail -40
+      -DCMAKE_INSTALL_PREFIX="$PWD/$PREFIX" \
+      -DBoost_NO_BOOST_CMAKE=ON -DBoost_NO_SYSTEM_PATHS=OFF \
+      -DUSE_STATIC_LIBS=OFF -DBUILD_TESTS=OFF 2>&1 | tail -40
 CONF_RC=${PIPESTATUS[0]}
 echo "configure rc=$CONF_RC"
 if [ "$CONF_RC" -ne 0 ]; then
@@ -36,6 +47,7 @@ if [ "$CONF_RC" -ne 0 ]; then
   rm -rf "$BUILD"
   cmake -S "$SRC" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release \
         -DUSE_STATIC_LIBS=OFF -DBUILD_TESTS=OFF -DWITH_ICONV=OFF \
+        -DBoost_NO_BOOST_CMAKE=ON \
         -DCMAKE_INSTALL_PREFIX="$PWD/$PREFIX" 2>&1 | tail -40
   CONF_RC=${PIPESTATUS[0]}
   echo "configure(retry) rc=$CONF_RC"
