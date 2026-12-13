@@ -1,0 +1,99 @@
+name: Сборка приложения Рукопись
+
+on:
+  push:
+    branches:
+      - arena/682c4b2f-plotter
+  pull_request:
+    branches:
+      - arena/682c4b2f-plotter
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Сборка WPF-приложения для Windows
+    runs-on: windows-2022
+    permissions:
+      contents: read
+    steps:
+      - name: Получить исходный код
+        uses: actions/checkout@v4
+
+      - name: Установить пакет для .NET Framework 4.6.1
+        run: choco install netfx-4.6.1-devpack --yes --no-progress
+
+      - name: Настроить MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Настроить NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Восстановить пакеты NuGet
+        run: nuget restore "HandwritingGenerator/Handwriting Generator.sln" -NonInteractive
+
+      - name: Собрать выпускную версию
+        shell: pwsh
+        run: |
+          $buildOutput = & msbuild "HandwritingGenerator/Handwriting Generator.sln" /m /p:Configuration=Release /p:Platform="Any CPU" /v:minimal 2>&1
+          $buildExitCode = $LASTEXITCODE
+          foreach ($line in $buildOutput) {
+            $text = "$line"
+            Write-Host $text
+            if ($text -match '(?i)\berror\s+(CS|MSB|MC|XDG)\d+') {
+              $annotation = $text.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+              Write-Host "::error::$annotation"
+            }
+          }
+          exit $buildExitCode
+
+      - name: Сохранить файлы сборки
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rukopis-Windows-Release
+          path: HandwritingGenerator/Handwriting Generator/bin/Release/
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-release:
+    name: Опубликовать файлы для Windows
+    if: github.event_name == 'push' && github.ref == 'refs/heads/arena/682c4b2f-plotter' && contains(github.event.head_commit.message, '[publish-release]')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Получить файлы сборки
+        uses: actions/download-artifact@v4
+        with:
+          name: Rukopis-Windows-Release
+          path: release-files
+
+      - name: Опубликовать приложение и необходимые файлы
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="rukopis-${GITHUB_SHA:0:12}"
+          files=(
+            "release-files/Handwriting Generator.exe"
+            "release-files/Handwriting Generator.exe.config"
+            "release-files/Microsoft.Xaml.Behaviors.dll"
+          )
+          for file in "${files[@]}"; do
+            if [[ ! -f "$file" ]]; then
+              echo "Expected release file not found: $file" >&2
+              exit 1
+            fi
+          done
+          if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber --repo "$GH_REPO"
+          else
+            gh release create "$tag" "${files[@]}" \
+              --repo "$GH_REPO" \
+              --title "Рукопись для Windows ${GITHUB_SHA:0:7}" \
+              --notes "Сборка приложения для Windows из коммита ${GITHUB_SHA}. Скачайте исполняемый файл вместе с файлами .config и DLL. Требуется Windows и .NET Framework 4.6.1 или новее." \
+              --target "$GITHUB_SHA"
+          fi

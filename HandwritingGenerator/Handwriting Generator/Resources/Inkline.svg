@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Значок приложения Рукопись">
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="#5b70d6"/>
+  <path d="M70 44h90l30 30v138H70z" fill="#fff"/>
+  <path d="M160 44v30h30" fill="#e9edff"/>
+  <path d="M95 106c9-4 16 4 25 0s17 3 26 0 14 1 18 0M95 137c10-4 17 4 26 0s17 3 25 0 15 1 18 0M95 168c9-4 16 4 24 0s17 3 24 0" fill="none" stroke="#7b8be0" stroke-linecap="round" stroke-width="7"/>
+  <path d="m166 199 34-35 11 11-35 34-16 5z" fill="#e8b45d"/>
+  <path d="m160 214 5-16 11 11z" fill="#243056"/>
+</svg>

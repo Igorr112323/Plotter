@@ -1,0 +1,268 @@
+<Window x:Class="Handwriting_Generator.TextRenderingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Рукопись"
+        Icon="Resources/Inkline.ico"
+        Height="820" Width="1360" MinHeight="600" MinWidth="920"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource CanvasBrush}"
+        FontFamily="Segoe UI"
+        PreviewKeyDown="WindowPreviewKeyDown">
+    <Grid x:Name="RootGrid" Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="320" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" MinWidth="390" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Margin="0,0,4,0" Padding="22" CornerRadius="16"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Текст" FontSize="16" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Margin="4,0,0,0" Width="126" Height="42" Padding="6,7"
+                                Style="{StaticResource QuietButtonStyle}"
+                                Click="LoadWordDocument" Content="Загрузить Word"
+                                ToolTip="Открыть документ Word в формате DOCX" />
+                        <Button Grid.Column="2" Margin="4,0,0,0" Width="96" Height="42"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Click="Render" Content="Создать" />
+                    </Grid>
+                    <Grid Grid.Row="1" Margin="0,12,0,0">
+                        <TextBox Name="TextToRender" TextWrapping="Wrap" AcceptsReturn="True" AcceptsTab="True"
+                                 VerticalAlignment="Stretch" VerticalContentAlignment="Top"
+                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                 FontSize="16" Padding="18" Background="#FBFCFE"
+                                 BorderBrush="{StaticResource StrokeBrush}"
+                                 ContextMenuService.IsEnabled="False" ContextMenu="{x:Null}"
+                                 ContextMenuOpening="SuppressContextMenu" />
+                        <TextBlock Text="Введите текст…" Margin="19,18,19,18"
+                                   FontSize="15" Foreground="{StaticResource MutedBrush}"
+                                   IsHitTestVisible="False" VerticalAlignment="Top">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=TextToRender, Path=Text}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <GridSplitter Grid.Column="1" Width="8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                          Background="#D6DCE7" ShowsPreview="True" Cursor="SizeWE"
+                          ResizeBehavior="PreviousAndNext" ResizeDirection="Columns" />
+
+            <Border x:Name="PreviewArea" Grid.Column="2" Margin="4,0,0,0" Padding="22" CornerRadius="16"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
+                    ContextMenuService.IsEnabled="False" ContextMenu="{x:Null}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Предпросмотр" FontSize="16" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button Name="PreviousPageButton" Width="32" Height="30" Margin="0,0,4,0" Padding="0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="‹"
+                                    ToolTip="Предыдущая страница" Click="PreviousPage" />
+                            <TextBlock Name="PageNumberText" MinWidth="52" Text="— / —"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       TextAlignment="Center" Foreground="{StaticResource MutedBrush}" />
+                            <Button Name="NextPageButton" Width="32" Height="30" Margin="4,0,0,0" Padding="0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="›"
+                                    ToolTip="Следующая страница" Click="NextPage" />
+                        </StackPanel>
+                    </Grid>
+                    <Border Grid.Row="1" Margin="0,12,0,0" Padding="18" CornerRadius="14"
+                            Background="#F6F7FA" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
+                        <ScrollViewer Name="PreviewScrollViewer" PreviewMouseWheel="PreviewMouseWheel"
+                                      PreviewMouseLeftButtonDown="StartPreviewPan"
+                                      PreviewMouseLeftButtonUp="EndPreviewPan"
+                                      PreviewMouseMove="UpdatePreviewPan"
+                                      LostMouseCapture="PreviewLostMouseCapture"
+                                      ContextMenuService.IsEnabled="False" ContextMenu="{x:Null}"
+                                      Cursor="Hand"
+                                      HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                      CanContentScroll="False">
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Border x:Name="PreviewPage" Width="420" Height="594" Background="#FFFFFF"
+                                        BorderBrush="#E3E8F0" BorderThickness="1"
+                                        Effect="{DynamicResource PageShadow}">
+                                    <Border.LayoutTransform>
+                                        <ScaleTransform x:Name="PreviewScaleTransform" ScaleX="1" ScaleY="1" />
+                                    </Border.LayoutTransform>
+                                    <Grid>
+                                        <Image Name="PreviewImage" Margin="10" Stretch="Uniform" />
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                    MaxWidth="250" IsHitTestVisible="False">
+                                            <StackPanel.Style>
+                                                <Style TargetType="{x:Type StackPanel}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding ElementName=PreviewImage, Path=Source}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <Border Width="44" Height="44" CornerRadius="14" Background="{StaticResource AccentSoftBrush}"
+                                                    HorizontalAlignment="Center" Margin="0,0,0,14">
+                                                <TextBlock Text="✎" FontSize="24" Foreground="{StaticResource AccentBrush}"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Text="Здесь появится результат" TextAlignment="Center"
+                                                       FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource InkBrush}" />
+                                            <TextBlock Text="Встроенный образец почерка уже выбран. Введите текст и нажмите «Создать»."
+                                                       Margin="0,7,0,0" TextAlignment="Center" TextWrapping="Wrap"
+                                                       FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid x:Name="PageSettingsOverlay" Grid.Row="0" Panel.ZIndex="50"
+              Background="#660D1423" Visibility="Collapsed"
+              MouseLeftButtonDown="ClosePageSettings">
+            <Border Width="500" MaxHeight="650" Padding="24" CornerRadius="18"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
+                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                    MouseLeftButtonDown="KeepPageSettingsOpen">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="0,0,0,18">
+                        <TextBlock Text="Настройки страницы" FontSize="19" FontWeight="SemiBold" />
+                        <TextBlock Text="Щёлкните вне окна или нажмите клавишу выхода, чтобы закрыть."
+                                   Margin="0,5,0,0" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" MaxHeight="500" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <Grid Margin="0,0,8,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="Шаблон бумаги" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedBrush}" />
+                            <ComboBox Grid.Row="1" Name="PresetsComboBox" Margin="0,7,0,15"
+                                      SelectionChanged="SelectPreset">
+                                <ComboBoxItem>Линованная</ComboBoxItem>
+                                <ComboBoxItem>В клетку</ComboBoxItem>
+                                <ComboBoxItem>А4</ComboBoxItem>
+                            </ComboBox>
+
+                            <TextBlock Grid.Row="2" Text="Размер страницы" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedBrush}" />
+                            <Grid Grid.Row="3" Margin="0,8,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Ширина (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="WidthTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Высота (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="HeightTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Grid.Row="4" Text="Поля" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedBrush}" />
+                            <Grid Grid.Row="5" Margin="0,8,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Левое (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="LeftMarginTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Правое (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="RightMarginTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock Grid.Row="6" Text="Строки" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{StaticResource MutedBrush}" />
+                            <Grid Grid.Row="7" Margin="0,8,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="Первая строка (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="LineHeightTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                                    <TextBlock Text="Расстояние (см)" Margin="0,0,0,5" FontSize="12" />
+                                    <TextBox Name="LineDistanceTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Grid.Row="8" Margin="0,0,0,8">
+                                <TextBlock Text="Строк на странице" Margin="0,0,0,5" FontSize="12" />
+                                <TextBox Name="LineCountTextBox" PreviewTextInput="FilterNumbers" Height="36" Padding="9,6" />
+                            </StackPanel>
+                            <CheckBox Grid.Row="9" Name="InvertCheckBox" Content="Перевернуть первую страницу"
+                                      Margin="0,6,0,0" />
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+    </Grid>
+</Window>

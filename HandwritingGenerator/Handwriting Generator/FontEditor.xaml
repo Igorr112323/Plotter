@@ -1,0 +1,115 @@
+<Window x:Class="Handwriting_Generator.FontEditor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Handwriting_Generator"
+        mc:Ignorable="d"
+        Title="Рукопись — Шрифты"
+        Icon="Resources/Inkline.ico"
+        Height="760" Width="1240" MinHeight="600" MinWidth="940"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,20" LastChildFill="False" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="42" Height="42" CornerRadius="12" Background="{StaticResource AccentBrush}">
+                    <Viewbox Margin="7" Stretch="Uniform">
+                        <Canvas Width="32" Height="32">
+                            <Path Fill="#FFFFFF" Data="M6,3 H19 L26,10 V29 H6 Z" />
+                            <Path Fill="#E9EDFF" Data="M19,3 V10 H26 Z" />
+                            <Path Stroke="#7B8BE0" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M10,15 C12,13 14,17 16,15 S20,17 22,15 M10,20 C12,18 14,22 16,20 S20,22 22,20" />
+                            <Path Fill="#E8B45D" Data="M20,25 L27,18 L30,21 L23,28 Z" />
+                            <Path Fill="#243056" Data="M20,25 L18,30 L23,28 Z" />
+                        </Canvas>
+                    </Viewbox>
+                </Border>
+                <StackPanel Margin="13,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Рукопись" FontSize="21" FontWeight="SemiBold" />
+                    <TextBlock Text="БИБЛИОТЕКА ШРИФТОВ" Margin="0,2,0,0" FontSize="10" FontWeight="SemiBold"
+                               Foreground="{StaticResource MutedBrush}" />
+                </StackPanel>
+            </StackPanel>
+            <TextBlock DockPanel.Dock="Right" Text="Создайте шрифт из собственных образцов почерка"
+                       Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="230" MinWidth="215" />
+                <ColumnDefinition Width="0.9*" MinWidth="250" />
+                <ColumnDefinition Width="1.35*" MinWidth="340" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Margin="0,0,14,0" Padding="18"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1" CornerRadius="16">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock Text="Инструменты" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="Добавьте образцы, настройте границы и сохраните шрифт в формате .hfs."
+                                   Margin="0,6,0,16" FontSize="12" TextWrapping="Wrap"
+                                   Foreground="{StaticResource MutedBrush}" />
+
+                        <TextBlock Text="Добавление образцов" Margin="0,0,0,8" FontSize="11" FontWeight="Bold"
+                                   Foreground="{StaticResource MutedBrush}" />
+                        <Button Margin="0,0,0,8" Height="40" Click="LoadHfsFile" Content="Открыть файл .hfs" />
+                        <Button Margin="0,0,0,8" Height="40" Click="LoadFormImage" Content="Сканировать бланк" />
+                        <TextBlock Text="Обработка изображения может занять время."
+                                   Margin="0,0,0,18" FontSize="11" TextWrapping="Wrap"
+                                   Foreground="{StaticResource MutedBrush}" />
+
+                        <Border Height="1" Margin="0,0,0,16" Background="{StaticResource StrokeBrush}" />
+                        <TextBlock Text="Обработка" Margin="0,0,0,8" FontSize="11" FontWeight="Bold"
+                                   Foreground="{StaticResource MutedBrush}" />
+                        <Button Margin="0,0,0,8" Height="40" Click="Autoalign" Content="Выровнять границы" />
+                        <Button Margin="0,0,0,18" Height="40" Click="ClearList" Content="Удалить все символы" />
+                        <Button Height="42" Style="{StaticResource PrimaryButtonStyle}" Click="SaveHfs"
+                                Content="Сохранить файл .hfs" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <Border Grid.Column="1" Margin="0,0,14,0" Padding="16"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1" CornerRadius="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="0,0,0,14">
+                        <TextBlock Text="Символы" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="Выберите символ, чтобы увидеть его образцы."
+                                   Margin="0,5,0,0" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                    </StackPanel>
+                    <ListBox Grid.Row="1" Name="CharacterList" SelectionChanged="UpdateSampleList" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Padding="18"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1" CornerRadius="16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="0,0,0,14">
+                        <TextBlock Text="Образцы" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="Выберите образец, чтобы изменить его левую и правую границы."
+                                   Margin="0,5,0,0" FontSize="12" Foreground="{StaticResource MutedBrush}" />
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <WrapPanel Name="SampleList" Margin="0,2,0,0" />
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

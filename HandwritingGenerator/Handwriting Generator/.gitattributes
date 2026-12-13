@@ -1,0 +1,2 @@
+# Preserve the upstream CRLF blob without normalizing its original source file.
+FontCreator.cs -text
