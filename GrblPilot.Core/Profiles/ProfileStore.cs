@@ -43,8 +43,7 @@ public sealed class ProfileStore
         }
         // Записи прежних версий («A4 — стандартный», «Тетрадный лист») границ не имеют
         // и только путают: показываем калибровки с реально снятыми углами листа.
-        if (result.Any(HasBounds) || result.Count == 0)
-            result = result.Where(HasBounds).ToList();
+        result = result.Where(HasBounds).ToList();
 
         return result.OrderByDescending(p => p.UpdatedAt).ThenBy(p => p.Name).ToList();
     }
