@@ -3,7 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -28,8 +30,103 @@ namespace Handwriting_Generator
         public TextRenderingWindow()
         {
             InitializeComponent();
+            try
+            {
+                selectedFont = LoadBuiltInFont();
+                FontFileName.Content = "Встроенный образец";
+            }
+            catch (Exception)
+            {
+                // Keep the editor usable if the embedded sample cannot be prepared.
+                selectedFont = null;
+            }
             UpdatePreview();
             PresetsComboBox.SelectedIndex = 0;
+        }
+
+        private Font LoadBuiltInFont()
+        {
+            string cacheDirectory = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Рукопись");
+            Directory.CreateDirectory(cacheDirectory);
+
+            string cachePath = Path.Combine(cacheDirectory, "default-handwriting-v2.hfs");
+            string previousDirectory = Environment.CurrentDirectory;
+            try
+            {
+                // Font.Load and Font.Save use a temporary folder relative to the current directory.
+                // Keep their working files in the user's writable cache, never beside the installed EXE.
+                Environment.CurrentDirectory = cacheDirectory;
+
+                if (File.Exists(cachePath))
+                {
+                    try
+                    {
+                        return new Font(cachePath);
+                    }
+                    catch (Exception)
+                    {
+                        File.Delete(cachePath);
+                    }
+                }
+
+                string formsDirectory = Path.Combine(Path.GetTempPath(), "RukopisForms-" + Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(formsDirectory);
+                try
+                {
+                    FontCreator creator = new FontCreator();
+                    string[] resources =
+                    {
+                        "Handwriting_Generator.Resources.testing.0.jpg",
+                        "Handwriting_Generator.Resources.testing.1.jpg",
+                        "Handwriting_Generator.Resources.testing.2.jpg"
+                    };
+
+                    for (int i = 0; i < resources.Length; i++)
+                    {
+                        string formPath = Path.Combine(formsDirectory, i.ToString(CultureInfo.InvariantCulture) + ".jpg");
+                        using (Stream resource = Assembly.GetExecutingAssembly().GetManifestResourceStream(resources[i]))
+                        {
+                            if (resource == null)
+                                throw new FileNotFoundException("Не найден встроенный образец бланка.");
+
+                            using (FileStream formFile = File.Create(formPath))
+                                resource.CopyTo(formFile);
+                        }
+                        creator.Add(formPath);
+                    }
+
+                    Font font = creator.GetFont();
+                    new FontAligner(font).Align();
+                    try
+                    {
+                        font.Save(cachePath);
+                    }
+                    catch (Exception)
+                    {
+                        // The in-memory font still works even if the local cache cannot be written.
+                    }
+                    return font;
+                }
+                finally
+                {
+                    try
+                    {
+                        if (Directory.Exists(formsDirectory))
+                            Directory.Delete(formsDirectory, true);
+                    }
+                    catch (IOException)
+                    {
+                    }
+                    catch (UnauthorizedAccessException)
+                    {
+                    }
+                }
+            }
+            finally
+            {
+                Environment.CurrentDirectory = previousDirectory;
+            }
         }
 
         private void SelectPreset(object sender, RoutedEventArgs e)

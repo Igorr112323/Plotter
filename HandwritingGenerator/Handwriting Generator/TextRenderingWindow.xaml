@@ -129,7 +129,7 @@
                                         </Border>
                                         <TextBlock Text="Здесь появится результат" TextAlignment="Center"
                                                    FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource InkBrush}" />
-                                        <TextBlock Text="Выберите файл шрифта в меню предпросмотра, введите текст и нажмите «Создать»."
+                                        <TextBlock Text="Встроенный образец почерка уже выбран. Введите текст и нажмите «Создать»."
                                                    Margin="0,7,0,0" TextAlignment="Center" TextWrapping="Wrap"
                                                    FontSize="12" Foreground="{StaticResource MutedBrush}" />
                                     </StackPanel>
