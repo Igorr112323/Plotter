@@ -63,6 +63,7 @@ jobs:
 
       - name: Установить exe под Wine и забрать файлы
         continue-on-error: true
+        timeout-minutes: 25
         run: bash tools/recon/wine_install.sh
 
       - name: Декомпилировать содержимое

@@ -14,14 +14,20 @@ echo "установщик: $EXE"
 [ -f "$EXE" ] || { echo "файл установщика не найден"; exit 1; }
 
 export WINEPREFIX="$PWD/work/wineprefix"
+export WINEDLLOVERRIDES="mscoree,mshtml="
+export DISPLAY=:99
 export WINEDEBUG=-all
 export WINEDLLOVERRIDES="mscoree,mshtml="
 
 echo "=== установка wine ==="
 sudo dpkg --add-architecture i386 >/dev/null 2>&1
 sudo apt-get update -qq || true
-sudo apt-get install -y -qq wine64 wine32:i386 xvfb cabextract || \
-  sudo apt-get install -y -qq wine xvfb || true
+sudo apt-get install -y -qq wine wine64 xvfb cabextract || true
+# Xvfb поднимаем сами: xvfb-run с вложенными процессами иногда не отдаёт DISPLAY
+Xvfb :99 -screen 0 1280x1024x24 >/dev/null 2>&1 &
+XVFB_PID=$!
+sleep 3
+echo "Xvfb pid=$XVFB_PID"
 which wine wine64 xvfb-run || true
 wine --version || true
 
@@ -32,19 +38,25 @@ chmod +x work/wine-in/setup.exe
 
 mkdir -p "$WINEPREFIX"
 echo "=== wineboot ==="
-xvfb-run -a wineboot -u 2>&1 | tail -5
+timeout 180 wineboot -u 2>&1 | tail -5
 sleep 5
 
 run_install() {
   local args="$1"
   echo "=== попытка: setup.exe $args ==="
-  xvfb-run -a wine work/wine-in/setup.exe $args 2>&1 | tail -40
-  echo "код возврата: $?"
+  timeout -k 20 600 wine work/wine-in/setup.exe $args 2>&1 | tail -60
+  echo "код возврата: ${PIPESTATUS[0]}"
 }
 
 # Inno Setup: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
 run_install "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /LOG=C:\\install.log"
-sleep 20
+sleep 15
+# если тихая установка не сработала, пробуем «как есть» (с GUI под Xvfb)
+if ! ls "$WINEPREFIX/drive_c/users"/*/AppData/Local >/dev/null 2>&1; then
+  echo "тихая установка не дала результата, пробуем обычный запуск"
+  run_install ""
+  sleep 15
+fi
 
 find_installed() {
   find "$WINEPREFIX/drive_c" -maxdepth 6 -type d \
