@@ -1,0 +1,113 @@
+Selecting previously unselected package libiconv-hook1.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 242949 files and directories currently installed.)
+Preparing to unpack .../libiconv-hook1_0.0.20021209-12build2_amd64v3.deb ...
+Unpacking libiconv-hook1 (0.0.20021209-12build2) ...
+Selecting previously unselected package libiconv-hook-dev.
+Preparing to unpack .../libiconv-hook-dev_0.0.20021209-12build2_amd64v3.deb ...
+Unpacking libiconv-hook-dev (0.0.20021209-12build2) ...
+Setting up libiconv-hook1 (0.0.20021209-12build2) ...
+Setting up libiconv-hook-dev (0.0.20021209-12build2) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+cmake version 4.5.1
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+105
+Cloning into 'work/innoextract-src'...
+innoextract 1.10-dev
+=== cmake configure ===
+-- Checking compiler flag: -Wredundant-decls
+-- Checking compiler flag: -Wreserved-id-macro - unsupported
+-- Checking compiler flag: -Wshift-overflow
+-- Checking compiler flag: -Wsign-conversion
+-- Checking compiler flag: -Wstrict-null-sentinel
+-- Checking compiler flag: -Wstringop-overflow=4
+-- Checking compiler flag: -Wundef
+-- Checking compiler flag: -Wunused-const-variable=1
+-- Checking compiler flag: -Wunused-macros
+-- Checking compiler flag: -Wvla
+-- Checking compiler flag: -Wold-style-cast
+-- Checking compiler flag: -Wshadow
+-- Checking linker flag: -Wl,--no-undefined
+-- Checking compiler flag: -Wmaybe-uninitialized
+-- Checking compiler flag: -Wno-maybe-uninitialized
+-- Checking linker flag: -Wl,--as-needed
+-- Checking compiler flag: -ffast-math
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Found Python: /usr/bin/python3.14 (found version "3.14.4") found components: Interpreter
+-- Checking for module 'liblzma'
+--   Found liblzma, version 5.8.3
+-- Found LZMA: /usr/lib/x86_64-linux-gnu/liblzma.so
+CMake Error at /usr/lib/x86_64-linux-gnu/cmake/Boost-1.90.0/BoostConfig.cmake:141 (find_package):
+  Could not find a package configuration file provided by "boost_system"
+  (requested version 1.90.0) with any of the following names:
+
+    boost_system.cps
+    boost_systemConfig.cmake
+    boost_system-config.cmake
+
+  Add the installation prefix of "boost_system" to CMAKE_PREFIX_PATH or set
+  "boost_system_DIR" to a directory containing one of the above files.  If
+  "boost_system" provides a separate development package or SDK, be sure it
+  has been installed.
+Call Stack (most recent call first):
+  /usr/lib/x86_64-linux-gnu/cmake/Boost-1.90.0/BoostConfig.cmake:262 (boost_find_component)
+  CMakeLists.txt:176 (find_package)
+
+
+-- Configuring incomplete, errors occurred!
+configure rc=1
+--- повтор с отключёнными опциями ---
+-- Checking compiler flag: -Wredundant-decls
+-- Checking compiler flag: -Wreserved-id-macro - unsupported
+-- Checking compiler flag: -Wshift-overflow
+-- Checking compiler flag: -Wsign-conversion
+-- Checking compiler flag: -Wstrict-null-sentinel
+-- Checking compiler flag: -Wstringop-overflow=4
+-- Checking compiler flag: -Wundef
+-- Checking compiler flag: -Wunused-const-variable=1
+-- Checking compiler flag: -Wunused-macros
+-- Checking compiler flag: -Wvla
+-- Checking compiler flag: -Wold-style-cast
+-- Checking compiler flag: -Wshadow
+-- Checking linker flag: -Wl,--no-undefined
+-- Checking compiler flag: -Wmaybe-uninitialized
+-- Checking compiler flag: -Wno-maybe-uninitialized
+-- Checking linker flag: -Wl,--as-needed
+-- Checking compiler flag: -ffast-math
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Found Python: /usr/bin/python3.14 (found version "3.14.4") found components: Interpreter
+-- Checking for module 'liblzma'
+--   Found liblzma, version 5.8.3
+-- Found LZMA: /usr/lib/x86_64-linux-gnu/liblzma.so
+CMake Error at /usr/lib/x86_64-linux-gnu/cmake/Boost-1.90.0/BoostConfig.cmake:141 (find_package):
+  Could not find a package configuration file provided by "boost_system"
+  (requested version 1.90.0) with any of the following names:
+
+    boost_system.cps
+    boost_systemConfig.cmake
+    boost_system-config.cmake
+
+  Add the installation prefix of "boost_system" to CMAKE_PREFIX_PATH or set
+  "boost_system_DIR" to a directory containing one of the above files.  If
+  "boost_system" provides a separate development package or SDK, be sure it
+  has been installed.
+Call Stack (most recent call first):
+  /usr/lib/x86_64-linux-gnu/cmake/Boost-1.90.0/BoostConfig.cmake:262 (boost_find_component)
+  CMakeLists.txt:176 (find_package)
+
+
+-- Configuring incomplete, errors occurred!
+configure(retry) rc=1
+конфигурация не удалась — innoextract не собран
