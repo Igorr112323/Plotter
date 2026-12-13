@@ -454,7 +454,7 @@ public partial class MainWindow : Window
     private void LoadProfiles(string? selectId = null)
     {
         _profiles.Clear();
-        _profiles.AddRange(_store.LoadAll(ensureDefaults: false));
+        _profiles.AddRange(_store.LoadAll());
         ProfileList.ItemsSource = null;
         ProfileList.ItemsSource = _profiles;
         var target = selectId is null ? _activeProfile : _profiles.FirstOrDefault(p => p.Id == selectId);

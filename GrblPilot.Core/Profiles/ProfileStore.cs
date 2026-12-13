@@ -26,11 +26,8 @@ public sealed class ProfileStore
 
     public string FolderPath => _dir;
 
-    /// <summary>
-    /// Прочитать профили. <paramref name="ensureDefaults"/> = false — не создавать
-    /// отсутствующие A4/тетрадь (нужно, чтобы удалённый профиль не «воскресал»).
-    /// </summary>
-    public List<CalibrationProfile> LoadAll(bool ensureDefaults = true)
+    /// <summary>Прочитать профили с диска. Ничего не создаёт и не меняет.</summary>
+    public List<CalibrationProfile> LoadAll()
     {
         var result = new List<CalibrationProfile>();
         foreach (var file in System.IO.Directory.EnumerateFiles(_dir, "*.json"))
@@ -47,23 +44,30 @@ public sealed class ProfileStore
             }
         }
 
-        if (!ensureDefaults) return result.OrderBy(p => p.Kind).ThenBy(p => p.Name).ToList();
-
-        // при первом запуске гарантируем базовые профили: A4 и тетрадный лист
-        if (result.Count == 0 || result.All(p => p.Kind != ProfileKind.A4))
-        {
-            var a4 = new CalibrationProfile { Name = "A4 — стандартный", Kind = ProfileKind.A4 };
-            Save(a4);
-            result.Add(a4);
-        }
-        if (result.Count == 0 || result.All(p => p.Kind != ProfileKind.Notebook))
-        {
-            var nb = new CalibrationProfile { Name = "Тетрадный лист", Kind = ProfileKind.Notebook };
-            Save(nb);
-            result.Add(nb);
-        }
-
         return result.OrderBy(p => p.Kind).ThenBy(p => p.Name).ToList();
+    }
+
+    /// <summary>
+    /// Первый запуск: создать базовые профили A4 и тетрадного листа, если профилей нет вовсе.
+    /// Удалённый пользователем профиль не возвращается.
+    /// </summary>
+    public List<CalibrationProfile> EnsureDefaults()
+    {
+        var existing = LoadAll();
+        if (existing.Count > 0) return existing;
+
+        var a4Size = ProfileKind.PaperSize(ProfileKind.A4);
+        var a4 = new CalibrationProfile
+        {
+            Name = "A4 — стандартный",
+            Kind = ProfileKind.A4,
+            WidthMm = a4Size?.Width,   // 210×297 — стандарт ISO 216, не замер станка
+            HeightMm = a4Size?.Height
+        };
+        Save(a4);
+        var nb = new CalibrationProfile { Name = "Тетрадный лист", Kind = ProfileKind.Notebook };
+        Save(nb);
+        return LoadAll();
     }
 
     public void Save(CalibrationProfile profile)

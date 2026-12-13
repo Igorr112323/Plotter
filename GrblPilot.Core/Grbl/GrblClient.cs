@@ -11,9 +11,16 @@ namespace GrblPilot.Grbl;
 public sealed class GrblClient : IDisposable
 {
     private readonly SemaphoreSlim _sendLock = new(1, 1);
+    private readonly Func<string, int, GrblTransport> _transportFactory;
     private GrblTransport? _transport;
     private CancellationTokenSource? _pollerCts;
     private TaskCompletionSource<string?>? _ack;
+
+    public GrblClient() : this((port, baud) => new GrblTransport(port, baud)) { }
+
+    /// <summary>Конструктор для автотестов: подменяет физический порт виртуальным.</summary>
+    public GrblClient(Func<string, int, GrblTransport> transportFactory)
+        => _transportFactory = transportFactory;
 
     public GrblStatus? Status { get; private set; }
     public GrblSettings Settings { get; } = new();
@@ -32,7 +39,7 @@ public sealed class GrblClient : IDisposable
     {
         DisconnectQuietly();
 
-        var transport = new GrblTransport(portName, baudRate);
+        var transport = _transportFactory(portName, baudRate);
         transport.LineReceived += OnLine;
         transport.Faulted += OnFault;
         try
@@ -194,10 +201,11 @@ public sealed class GrblClient : IDisposable
             return;
         }
 
-        if (line.StartsWith("VER:", StringComparison.OrdinalIgnoreCase) ||
-            line.StartsWith("OPT:", StringComparison.OrdinalIgnoreCase))
+        if (line.StartsWith("[VER:", StringComparison.OrdinalIgnoreCase) ||
+            line.StartsWith("[OPT:", StringComparison.OrdinalIgnoreCase))
         {
-            FirmwareInfo.Add(line);
+            // $I отдаёт «[VER:1.1f.20170801:]» — в интерфейсе нужен чистый текст
+            FirmwareInfo.Add(line.Trim('[', ']'));
             return;
         }
 

@@ -60,7 +60,8 @@ jobs:
         run: |
           $log = 'GrblPilotTests/output.log'
           if (-not (Test-Path $log)) { exit 0 }
-          $body = "### Проверки GrblPilot`n``````n" + (Get-Content $log -Raw) + "`n``````"
+          $ticks = [string]::new([char]96, 3)
+          $body = "### Проверки GrblPilot`n" + $ticks + "`n" + (Get-Content $log -Raw) + "`n" + $ticks
           $body | Set-Content -Path body.md -Encoding utf8
           Get-Content body.md -Raw | gh api -X POST "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" -F body=@- | Out-Null
           Write-Output "лог опубликован"
@@ -89,7 +90,7 @@ jobs:
               Write-Output "::error::$t"
             }
           } else {
-            Write-Output "::error::publish.log отсутствует — сборка не запускалась"
+            Write-Output "publish.log нет: шаг сборки не выполнялся (проверки не прошли)."
           }
 
       - name: Проверка запуска (запуск и корректный выход)

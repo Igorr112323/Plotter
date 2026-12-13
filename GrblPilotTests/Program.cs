@@ -26,7 +26,7 @@ internal static class Program
         }
     }
 
-    private static int Main()
+    private static int Main(string[] args)
     {
         Console.WriteLine("GrblPilot — проверки");
 
@@ -36,6 +36,7 @@ internal static class Program
         TestJogCommand();
         TestProfiles();
         TestAxisMapping();
+        EndToEndAsync().GetAwaiter().GetResult();
 
         Console.WriteLine();
         Console.WriteLine(_failed == 0
@@ -136,7 +137,7 @@ internal static class Program
         try
         {
             var store = new ProfileStore(dir);
-            var all = store.LoadAll();
+            var all = store.EnsureDefaults();
             Check("созданы A4 и тетрадь",
                 all.Any(p => p.Kind == ProfileKind.A4) && all.Any(p => p.Kind == ProfileKind.Notebook));
 
@@ -180,7 +181,11 @@ internal static class Program
                 afterDelete.Count(p => p.Kind == ProfileKind.Notebook) == 0);
 
             store.Delete(a4);
-            Check("удаление всех профилей не падает", store.LoadAll().Count >= 0);
+            var empty = store.LoadAll();
+            Check("после удаления всех профилей список пуст", empty.Count == 0);
+            Check("базовые профили создаются только при первом запуске",
+                store.EnsureDefaults().Count == 2 &&
+                store.EnsureDefaults().Count == 2);
         }
         finally
         {
@@ -206,5 +211,50 @@ internal static class Program
 
         var profile = new CalibrationProfile();
         Check("без проверки направлений станок не двигается", profile.AxisMapping is null);
+    }
+
+    private static async Task EndToEndAsync()
+    {
+        Console.WriteLine("\n[сценарий с виртуальным станком]");
+        var fake = new FakeGrbl();
+        var client = new GrblClient((_, _) => new GrblTransport("VIRTUAL", 115200, fake));
+
+        await client.ConnectAsync("VIRTUAL", 115200);
+        Check("подключение установлено", client.IsConnected);
+        Check("позиция получена автоматически (только опрос)",
+            client.Status is { State: GrblState.Idle, X: 0, Y: 0 });
+        Check("при подключении не было ни одного движения",
+            fake.Received.All(c => !c.StartsWith("$H") && !c.StartsWith("$J=") && !c.StartsWith("G1 ") &&
+                                   !c.StartsWith("G0 ")));
+        Check("$$ прочитан", client.Settings.Get(100) == 800);
+        Check("$I прочитан", client.FirmwareInfo.Any(f => f.StartsWith("VER:")));
+
+        var (okJog, err) = await client.JogAsync('X', 1, 500);
+        Check("джог X принят", okJog, err);
+        Check("станок сдвинулся ровно на 1 мм", Math.Abs(fake.X - 1) < 1e-9);
+        Check("джог отправлен с G91 и подачей",
+            fake.Received.Contains("$J=G91 G21 X1 F500"));
+
+        var (okNeg, _) = await client.JogAsync('Y', -10, 1000);
+        Check("джог в минус принят", okNeg);
+        Check("станок сдвинулся по Y на -10 мм", Math.Abs(fake.Y + 10) < 1e-9);
+
+        var (okG1, _) = await client.SendAsync("G90 G21 G1 Z2 F300");
+        Check("подъём пера по Z принят", okG1);
+        Check("Z = 2", Math.Abs(fake.Z - 2) < 1e-9);
+
+        var (okHome, _) = await client.HomeAsync();
+        Check("Home выполняется только по явной команде", okHome &&
+            fake.Received.Count(c => c == "$H") == 1);
+
+        var (okBad, badErr) = await client.SendAsync("$Z");
+        Check("ошибка станка распознана", !okBad && badErr == "error:3");
+
+        client.CancelJog();
+        client.FeedHold();
+        client.FeedHold();
+        client.Resume();
+        client.DisconnectQuietly();
+        Check("отключение", !client.IsConnected);
     }
 }

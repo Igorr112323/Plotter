@@ -13,7 +13,7 @@ public partial class App : Application
         // Первый запуск: создаём A4 и тетрадный лист. Никаких движений станка здесь нет.
         try
         {
-            new Profiles.ProfileStore().LoadAll();
+            new Profiles.ProfileStore().EnsureDefaults();
         }
         catch (Exception ex)
         {
