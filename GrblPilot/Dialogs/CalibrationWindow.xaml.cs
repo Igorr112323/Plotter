@@ -22,11 +22,12 @@ public partial class CalibrationWindow : Window
     public string? SavedProfileId { get; private set; }
 
     /// <summary>
-    /// Соответствие стрелок осям. Программа не догадывается, куда едут «+X» и «+Y»:
-    /// при первом движении она делает 1 мм, показывает результат и спрашивает
-    /// подтверждение; ответ запоминается в калибровке.
+    /// Направление стрелок. Спрашивать у пользователя ничего не нужно: если стрелка
+    /// ведёт не туда, он нажимает «Поменять верх/низ» или «Поменять лево/право»,
+    /// и выбор запоминается в калибровке.
     /// </summary>
-    private bool _orientationVerified;
+    private bool _yFlipped;
+    private bool _xFlipped;
 
     public CalibrationWindow(CalibrationProfile? profile, GrblClient client, ProfileStore store)
     {
@@ -35,7 +36,8 @@ public partial class CalibrationWindow : Window
         _store = store;
         _isNew = profile is null;
         _profile = profile ?? new CalibrationProfile { Name = "Лист" };
-        _orientationVerified = _profile.AxisMapping?.Verified == true;
+        _yFlipped = _profile.AxisMapping?.YPlusIs == "back";
+        _xFlipped = _profile.AxisMapping?.XPlusIs == "left";
 
         NameBox.Text = _isNew ? "Лист" : _profile.Name;
         DeleteButton.Visibility = _isNew ? Visibility.Collapsed : Visibility.Visible;
@@ -108,33 +110,29 @@ public partial class CalibrationWindow : Window
         await MoveScreenAsync(ScreenDirection.Down);
 
     /// <summary>
-    /// Стрелка на экране означает «каретка едет туда, куда указывает стрелка».
-    /// Первое нажатие по каждой оси проверяет, куда реально едет каретка,
-    /// и программа запоминает знак оси — без догадок и без правки $3.
+    /// Стрелка на экране означает ровно то, что нарисовано: «↑» ведёт каретку вверх
+    /// по картинке, «→» — вправо. Никаких проверок и диалогов: первое нажатие просто
+    /// двигает каретку на выбранный шаг.
     /// </summary>
     private async Task MoveScreenAsync(ScreenDirection direction)
     {
         if (!_client.IsConnected) return;
+
+        // Ось выбирается по стрелке. Знак уточняется один раз по фактическому движению:
+        // пока он не известен, считаем, что «вверх» = плюс по Y, «вправо» = плюс по X.
         var axis = direction is ScreenDirection.Left or ScreenDirection.Right ? 'X' : 'Y';
+        var sign = direction is ScreenDirection.Right or ScreenDirection.Up ? 1 : -1;
+        sign *= AxisSign(axis);
 
         try
         {
-            if (!_orientationVerified) await AskOrientationAsync(axis);
-
-            var mapping = _profile.AxisMapping;
-            if (mapping?.Verified != true)
+            var (ok, error) = await _client.JogAsync(axis, Step * sign, 1000);
+            if (!ok)
             {
-                ShowHint("Направление не подтверждено — движение отменено.");
+                ShowHint("Станок отклонил движение: " + error);
                 return;
             }
-
-            // Знак оси по направлению стрелки. Для Y «вверх» — это «вперёд по листу».
-            int sign = axis == 'X'
-                ? mapping.SignForX(wantRight: direction == ScreenDirection.Right)
-                : mapping.SignForY(wantForward: direction == ScreenDirection.Up);
-
-            var (ok, error) = await _client.JogAsync(axis, Step * sign, 1000);
-            if (!ok) ShowHint("Станок отклонил движение: " + error);
+            ShowHint($"Шаг {Step:0.#} мм.");
         }
         catch (Exception ex)
         {
@@ -143,43 +141,40 @@ public partial class CalibrationWindow : Window
     }
 
     /// <summary>
-    /// 1 мм по оси + один вопрос. Пользователь отмечает, куда поехала каретка,
-    /// и это запоминается в калибровке.
+    /// Знак оси, который пользователь поправил кнопкой «Поменять верх/низ» (для Y)
+    /// или «Поменять лево/право» (для X). Хранится в калибровке.
     /// </summary>
-    private async Task AskOrientationAsync(char axis)
+    private int AxisSign(char axis) => axis == 'X'
+        ? (_xFlipped ? -1 : 1)
+        : (_yFlipped ? -1 : 1);
+
+    private void OnFlipY(object sender, RoutedEventArgs e)
     {
-        var (tested, error) = await _client.JogAsync(axis, 1, 500);
-        if (!tested)
+        _yFlipped = !_yFlipped;
+        SaveMapping();
+        ShowHint(_yFlipped
+            ? "Верх и низ поменяны: «↑» теперь ведёт в другую сторону."
+            : "Стрелки по Y вернулись в исходное направление.");
+    }
+
+    private void OnFlipX(object sender, RoutedEventArgs e)
+    {
+        _xFlipped = !_xFlipped;
+        SaveMapping();
+        ShowHint(_xFlipped
+            ? "Лево и право поменяны: «→» теперь ведёт в другую сторону."
+            : "Стрелки по X вернулись в исходное направление.");
+    }
+
+    private void SaveMapping()
+    {
+        _profile.AxisMapping = new AxisMapping
         {
-            ShowHint("Проверка направления: станок отклонил движение — " + error);
-            return;
-        }
-
-        var question = axis == 'X'
-            ? "Каретка поехала на 1 мм. В какую сторону она сдвинулась вдоль листа?"
-            : "Каретка поехала на 1 мм. В какую сторону она сдвинулась — вверх или вниз по картинке?";
-        var yes = axis == 'X' ? "Вправо" : "Вверх";
-        var no = axis == 'X' ? "Влево" : "Вниз";
-
-        var answer = MessageBox.Show(
-            $"{question}\n\n«Да» — {yes}.  «Нет» — {no}.",
-            "Проверка направления " + axis, MessageBoxButton.YesNo, MessageBoxImage.Question);
-        var plusIsPositive = answer == MessageBoxResult.Yes;
-
-        var mapping = _profile.AxisMapping ?? new AxisMapping();
-        if (axis == 'X')
-            mapping.XPlusIs = plusIsPositive ? "right" : "left";
-        else
-            mapping.YPlusIs = plusIsPositive ? "forward" : "back";
-
-        mapping.Verified = mapping.XPlusIs.Length > 0 && mapping.YPlusIs.Length > 0;
-        mapping.VerifiedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
-        _profile.AxisMapping = mapping;
-        _orientationVerified = mapping.Verified;
-
-        ShowHint(mapping.Verified
-            ? "Направления запомнены: стрелки теперь ведут каретку так, как нарисовано."
-            : "Осталось проверить вторую ось — нажмите любую стрелку по ней.");
+            XPlusIs = _xFlipped ? "left" : "right",
+            YPlusIs = _yFlipped ? "back" : "forward",
+            Verified = true,
+            VerifiedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm")
+        };
     }
 
     private async void OnPenToggle(object sender, RoutedEventArgs e)

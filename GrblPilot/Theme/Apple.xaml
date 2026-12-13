@@ -177,9 +177,12 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="8">
-                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
-                                      VerticalAlignment="Center"
-                                      Background="Transparent" />
+                        <!-- Внутренний отступ задаётся Padding самого TextBox: ScrollViewer
+                             обязан растянуться, иначе строка обрезается по высоте. -->
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      VerticalAlignment="Stretch"
+                                      Background="Transparent"
+                                      Padding="{TemplateBinding Padding}" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocused" Value="True">

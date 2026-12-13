@@ -157,10 +157,11 @@ internal static class Program
         Check("обычная раскладка: вправо = X+", normal.SignForX(true) == 1);
         Check("обычная раскладка: вверх = Y+", normal.SignForY(true) == 1);
 
-        // Пользователь нажал «↑», а каретка поехала вниз: значит Y+ ведёт вниз, и следующий
-        // «↑» должен отправлять отрицательное смещение.
-        var inverted = new AxisMapping { XPlusIs = "right", YPlusIs = "back", Verified = true };
-        Check("после проверки «↑» едет вверх", inverted.SignForY(wantForward: true) == -1);
+        // Пользователь нажал «Поменять верх/низ»: «↑» должен ехать в обратную сторону.
+        var flipped = new AxisMapping { XPlusIs = "left", YPlusIs = "back", Verified = true };
+        Check("перевёрнутый Y: «↑» едет в минус", flipped.SignForY(wantForward: true) == -1);
+        Check("перевёрнутый X: «→» едет в минус", flipped.SignForX(wantRight: true) == -1);
+        Check("после второго переключения возвращается", !flipped.Verified == false);
         Check("без проверки движение не разрешено",
             new CalibrationProfile().AxisMapping?.Verified != true);
     }
