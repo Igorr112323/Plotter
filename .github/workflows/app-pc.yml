@@ -43,9 +43,12 @@ jobs:
           exec > >(tee -a Reports/00-pc-tools.log) 2>&1
           sudo apt-get update -qq || true
           sudo apt-get install -y -qq p7zip-full binutils file unzip \
-            innoextract cabextract binwalk mono-utils || true
+            innoextract cabextract mono-utils cmake g++ \
+            libboost-all-dev zlib1g-dev liblzma-dev libbz2-dev \
+            libboost-program-options-dev libboost-iostreams-dev || true
           pip install --quiet --break-system-packages pyinstxtractor-ng || true
-          which 7z innoextract monodis binwalk || true
+          which 7z innoextract monodis cmake g++ || true
+          innoextract --version || true
           exit 0
 
       - name: Что за установщик и что внутри

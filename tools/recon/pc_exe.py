@@ -56,6 +56,36 @@ def find_installer() -> Path | None:
     return exes[0]
 
 
+
+def build_innoextract() -> Path | None:
+    """Свежий innoextract из исходников: версия из Ubuntu не знает новые Inno Setup."""
+    local = WORK / "innoextract" / "innoextract"
+    if local.exists():
+        return local
+    src = WORK / "innoextract-src"
+    if (src / ".git").exists():
+        shutil.rmtree(src, ignore_errors=True)
+    src.parent.mkdir(parents=True, exist_ok=True)
+    r = run(["git", "clone", "--depth", "1",
+             "https://github.com/dscharrer/innoextract.git", str(src)], timeout=900)
+    if r.returncode != 0:
+        INFO["innoextract_build"] = ["clone failed", (r.stderr or "")[-1000:]]
+        return None
+    build = src / "build"
+    run(["apt-get", "install", "-y", "-qq", "cmake", "g++", "libboost-all-dev",
+         "libboost-program-options-dev", "libboost-iostreams-dev", "zlib1g-dev",
+         "liblzma-dev", "libbz2-dev", "libiconv-hook-dev"], timeout=1800)
+    run(["cmake", "-S", str(src), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release"], timeout=900)
+    r = run(["cmake", "--build", str(build), "-j", "4"], timeout=3000)
+    INFO["innoextract_build"] = [f"build rc={r.returncode}", (r.stderr or "")[-1500:]]
+    found = list(build.rglob("innoextract"))
+    for f in found:
+        if f.is_file():
+            f.chmod(0o755)
+            return f
+    return None
+
+
 def sniff(path: Path) -> None:
     """Определяем упаковщик по сигнатурам и строкам."""
     head = path.open("rb").read(2 * 1024 * 1024)
@@ -98,11 +128,15 @@ def sniff(path: Path) -> None:
 def try_inno(path: Path) -> dict:
     dest = OUT / "inno"
     res: dict = {"tool": "innoextract"}
-    exe = shutil.which("innoextract")
+    exe = build_innoextract() or shutil.which("innoextract")
     if not exe:
         res["error"] = "innoextract не установлен"
         return res
+    res["binary"] = str(exe)
     r = run([exe, "-l", "-i", str(path)])
+    if r.returncode != 0:
+        # некоторые сборки понимают длинные опции иначе
+        r = run([exe, "--list", "--include", str(path)])
     res["list"] = (r.stdout or "")[:8000]
     res["list_err"] = (r.stderr or "")[:4000]
     dest.mkdir(parents=True, exist_ok=True)
