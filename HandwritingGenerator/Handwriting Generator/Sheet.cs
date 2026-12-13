@@ -94,8 +94,8 @@ namespace Handwriting_Generator
         public static Sheet A4Sheet()
         {
             // Requested A4 layout: 30 mm left, 10 mm right, and 10 mm top/bottom.
-            // FirstLineHeight includes the 5 mm glyph height, so its effective
-            // first-line cursor is exactly 10 mm from the top.
+            // A 9 mm baseline pitch fits 31 lines while keeping the final glyph
+            // inside the 10 mm bottom margin; FirstLineHeight includes glyph height.
             Sheet sheet = new Sheet()
             {
                 Width = 21.0,
@@ -103,8 +103,8 @@ namespace Handwriting_Generator
                 LeftMargin = 3.0,
                 RightMargin = 1.0,
                 FirstLineHeight = 1.5,
-                DistBetweenLines = 1.0,
-                LineCount = 28,
+                DistBetweenLines = 0.9,
+                LineCount = 31,
             };
             return sheet;
         }
