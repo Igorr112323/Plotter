@@ -73,19 +73,8 @@
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <DockPanel Grid.Row="0" VerticalAlignment="Center" LastChildFill="True">
-                        <Menu DockPanel.Dock="Right" VerticalAlignment="Center">
-                            <MenuItem Header="Действия">
-                                <MenuItem Header="Выбрать файл шрифта…" Click="SelectFont" />
-                                <MenuItem Header="Редактор шрифтов…" Click="OpenFontEditor" />
-                                <Separator />
-                                <MenuItem Header="Настройки страницы…" Click="ShowPageSettings" />
-                                <MenuItem Header="Сохранить страницы в PNG…" Click="Export" />
-                            </MenuItem>
-                        </Menu>
-                        <TextBlock Text="Предпросмотр" FontSize="16" FontWeight="SemiBold"
-                                   VerticalAlignment="Center" />
-                    </DockPanel>
+                    <TextBlock Grid.Row="0" Text="Предпросмотр" FontSize="16" FontWeight="SemiBold"
+                               VerticalAlignment="Center" />
                     <Border Grid.Row="1" Margin="0,12,0,0" Padding="18" CornerRadius="14"
                             Background="#F6F7FA" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
                         <ScrollViewer Name="PreviewScrollViewer" PreviewMouseWheel="PreviewMouseWheel"

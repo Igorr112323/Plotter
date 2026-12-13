@@ -244,7 +244,7 @@ namespace Handwriting_Generator
             if (selectedFont == null)
             {
                 MessageBox.Show(this,
-                    "Встроенный образец не загрузился. Выберите файл шрифта .hfs кнопкой «Шрифт» или создайте его в редакторе шрифтов.",
+                    "Встроенный образец не загрузился. Нажмите Ctrl+Shift+F, чтобы выбрать файл .hfs, или Ctrl+Shift+E, чтобы открыть редактор шрифтов.",
                     "Шрифт не выбран", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -466,6 +466,30 @@ namespace Handwriting_Generator
             if (e.Key == Key.Escape && PageSettingsOverlay.Visibility == Visibility.Visible)
             {
                 PageSettingsOverlay.Visibility = Visibility.Collapsed;
+                e.Handled = true;
+                return;
+            }
+
+            if (Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
+            {
+                switch (e.Key)
+                {
+                    case Key.F:
+                        SelectFont(this, e);
+                        break;
+                    case Key.E:
+                        OpenFontEditor(this, e);
+                        break;
+                    case Key.P:
+                        ShowPageSettings(this, e);
+                        break;
+                    case Key.S:
+                        Export(this, e);
+                        break;
+                    default:
+                        return;
+                }
+
                 e.Handled = true;
                 return;
             }
