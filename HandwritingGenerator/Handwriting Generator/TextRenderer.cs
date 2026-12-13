@@ -1,74 +1,76 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Runtime.InteropServices;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using Bitmap = System.Drawing.Bitmap;
+using Rectangle = System.Drawing.Rectangle;
+using WpfColor = System.Windows.Media.Color;
+using WpfPoint = System.Windows.Point;
 
 namespace Handwriting_Generator
 {
+    /// <summary>
+    /// Lays out the embedded Scribbler SVG font on the application's existing page
+    /// templates. Glyph outlines, measured limits, and connection points come from
+    /// Scribbler's original DefaultFont.ini and SVG files.
+    /// </summary>
     public class TextRenderer
     {
-        class RenderUnit
+        private sealed class RenderUnit
         {
             public FChar corrCharacter;
-            public Bitmap image;
-            public int x;
-            public int yOffset;
-            public int rightBorderX;
-            public PointF entryPoint;
-            public PointF exitPoint;
-            public bool canConnect;
+            public ScribblerGlyph glyph;
+            public double x;
+            public double yOffset;
+            public double rightBorderX;
         }
 
-        struct GlyphAnchors
+        private sealed class Paragraph
         {
-            public PointF entryPoint;
-            public PointF exitPoint;
-            public bool hasEntryPoint;
-            public bool hasExitPoint;
+            public readonly List<FChar> text = new List<FChar>();
+            public bool centered;
         }
 
-        class Paragraph
-        {
-            public List<FChar> text = new List<FChar>();
-            public bool centered = false;
-        }
+        // Original Scribbler defaults, converted from millimetres to centimetres.
+        private const double fontSizeCm = 0.5;        // 5 mm
+        private const double letterDistanceCm = 0.1; // 1 mm
+        private const double spaceSizeCm = 0.2;      // 3 mm word gap minus 1 mm letter gap
+        private const double tabSizeCm = 1.1;        // 4 * 3 mm word spacing minus 1 mm
+        private const double penWidthCm = 0.05;      // 0.5 mm
+        private const double leftMarginRandomMm = 2.0;
+        private const double symbolJumpRandomMm = 0.3;
+        private const int scribblerDpi = 300;
+        private static readonly double dotsPerMillimeter = scribblerDpi / 25.4;
+        private static readonly Brush inkBrush = new SolidColorBrush(WpfColor.FromRgb(0, 151, 255));
 
-        // Scribbler's default spacing is 1 mm between letters and 3 mm between words.
-        // Distances in this renderer are measured in centimetres.
-        private const double letterDistance = 0.1;
-        private const double spaceSize = 0.2;
-        private const double tabSize = 1.1;
-        private const double letterSpacingJitter = 0.01;
-        private const double symbolPositionJitter = 0.03;
-        private const float connectionPenWidth = 2.5f;
-        private static readonly Color inkColor = Color.FromArgb(0, 151, 255);
+        private readonly List<FChar> text;
+        private readonly List<Sheet> notebook;
+        private readonly List<Sheet> sheetTemplates;
+        private readonly bool autoGeneratePages;
+        private readonly Random random = new Random(12345678);
+        private readonly List<Bitmap> renderedText = new List<Bitmap>();
+        private readonly List<DrawingGroup> pageDrawings = new List<DrawingGroup>();
+        private bool done;
 
-        private List<FChar> text;
-        private List<Sheet> notebook;
-        private List<Sheet> sheetTemplates;
-        private Font font;
-        private bool autoGeneratePages;
-        private Random random = new Random();
-        private Dictionary<Bitmap, GlyphAnchors> glyphAnchorCache = new Dictionary<Bitmap, GlyphAnchors>();
-
-        private List<RenderUnit> renderSequence = new List<RenderUnit>();
-
-        private List<Bitmap> renderedText = new List<Bitmap>();
-        private bool done = false;
-
+        /// <summary>
+        /// Compatibility overload retained for the existing callers. The Scribbler
+        /// engine uses its embedded original default font instead of the old bitmap font.
+        /// </summary>
         public TextRenderer(List<FChar> text, List<Sheet> notebook, Font font)
             : this(text, notebook, font, false)
         {
         }
 
+        /// <summary>
+        /// Compatibility overload retained for the existing callers. The font argument
+        /// is no longer needed because the Scribbler font is embedded in the assembly.
+        /// </summary>
         public TextRenderer(List<FChar> text, List<Sheet> notebook, Font font, bool autoGeneratePages)
         {
-            this.text = text;
-            this.font = font;
+            this.text = text ?? new List<FChar>();
             this.autoGeneratePages = autoGeneratePages;
 
             if (autoGeneratePages)
@@ -81,7 +83,8 @@ namespace Handwriting_Generator
             }
             else
             {
-                this.notebook = notebook;
+                this.notebook = notebook ?? new List<Sheet>();
+                sheetTemplates = null;
             }
         }
 
@@ -91,51 +94,61 @@ namespace Handwriting_Generator
                 return;
             done = true;
 
+            ScribblerFont font = ScribblerFont.Default;
             if (!autoGeneratePages)
                 CreateSheetImages();
 
-            using (ImageAttributes glyphAttributes = CreateGlyphImageAttributes())
-            using (Pen connectorPen = CreateConnectionPen())
+            List<Paragraph> paragraphs = SplitIntoParagraphs(text);
+            int curSheet = 0;
+            int curLine = 0;
+
+            foreach (Paragraph paragraph in paragraphs)
             {
-                List<Paragraph> paragraphs = SplitIntoParagraphs(text);
-
-                int curSheet = 0;
-                int curLine = 0;
-                foreach (Paragraph paragraph in paragraphs)
+                int pos = 0;
+                while (pos < paragraph.text.Count)
                 {
-                    int pos = 0;
-                    while (pos < paragraph.text.Count)
+                    if (!autoGeneratePages && curSheet >= notebook.Count)
+                        goto renderend;
+
+                    if (autoGeneratePages)
+                        EnsureSheetImage(curSheet);
+
+                    double baseLineWidth = (notebook[curSheet].Width
+                        - notebook[curSheet].LeftMargin - notebook[curSheet].RightMargin)
+                        * Font.pixelsPerCmH;
+                    double leftIndent = NextLineIndent();
+                    int lineWidth = Math.Max(1, (int)(baseLineWidth - leftIndent));
+
+                    int endPos;
+                    List<RenderUnit> line = MakeLineRenderSequence(
+                        paragraph, font, pos, out endPos, lineWidth);
+
+                    if (endPos < pos)
+                        endPos = pos;
+                    pos = endPos + 1;
+
+                    RenderLine(line, curSheet, curLine, leftIndent);
+                    curLine++;
+
+                    if (curLine >= notebook[curSheet].LineCount)
                     {
-                        if (autoGeneratePages)
-                            EnsureSheetImage(curSheet);
-
-                        int endPos;
-                        int lineWidth = (int)((notebook[curSheet].Width - notebook[curSheet].LeftMargin - notebook[curSheet].RightMargin) * Font.pixelsPerCmH);
-                        List<RenderUnit> line = MakeLineRenderSequence(paragraph, font, random, pos, out endPos, lineWidth);
-                        pos = endPos + 1;
-
-                        RenderLine(line, curSheet, curLine, glyphAttributes, connectorPen);
-                        curLine++;
-
-                        int totalLines = notebook[curSheet].LineCount;
-                        if (curLine >= totalLines)
-                        {
-                            curSheet++;
-                            curLine = 0;
-                        }
-
-                        if (!autoGeneratePages && curSheet >= notebook.Count)
-                            goto renderend;
+                        curSheet++;
+                        curLine = 0;
                     }
                 }
             }
-        renderend:;
+
+        renderend:
+            RenderPages();
         }
 
         private void CreateSheetImages()
         {
             foreach (Sheet sheet in notebook)
-                renderedText.Add(CreateSheetImage(sheet));
+            {
+                renderedText.Add(null);
+                pageDrawings.Add(new DrawingGroup());
+            }
         }
 
         private void EnsureSheetImage(int sheetNumber)
@@ -144,84 +157,104 @@ namespace Handwriting_Generator
             {
                 Sheet sheet = sheetTemplates[notebook.Count % sheetTemplates.Count].Copy();
                 notebook.Add(sheet);
-                renderedText.Add(CreateSheetImage(sheet));
+                renderedText.Add(null);
+                pageDrawings.Add(new DrawingGroup());
             }
         }
 
-        private static Bitmap CreateSheetImage(Sheet sheet)
+        private void RenderPages()
         {
-            Bitmap image = new Bitmap((int)(sheet.Width * Font.pixelsPerCmH), (int)(sheet.Height * Font.pixelsPerCmV));
-            using (Graphics gr = Graphics.FromImage(image))
-            {
-                gr.Clear(Color.Transparent);
-            }
-            return image;
+            for (int i = 0; i < notebook.Count; i++)
+                renderedText[i] = CreateSheetImage(notebook[i], pageDrawings[i]);
         }
 
-        private void RenderLine(List<RenderUnit> line, int sheetNumber, int lineNumber,
-            ImageAttributes glyphAttributes, Pen connectorPen)
+        private static Bitmap CreateSheetImage(Sheet sheet, DrawingGroup pageDrawing)
         {
-            int xOff = (int)(notebook[sheetNumber].LeftMargin * Font.pixelsPerCmH);
-            int yOff = (int)((notebook[sheetNumber].FirstLineHeight + notebook[sheetNumber].DistBetweenLines * lineNumber - Font.lineHeight) * Font.pixelsPerCmV);
+            int width = (int)(sheet.Width * Font.pixelsPerCmH);
+            int height = (int)(sheet.Height * Font.pixelsPerCmV);
+            if (width <= 0 || height <= 0)
+                throw new ArgumentException("The page dimensions must be positive.", "sheet");
 
-            using (Graphics gr = Graphics.FromImage(renderedText[sheetNumber]))
+            DrawingVisual visual = new DrawingVisual();
+            using (DrawingContext context = visual.RenderOpen())
+                context.DrawDrawing(pageDrawing);
+
+            RenderTargetBitmap rendered = new RenderTargetBitmap(
+                width, height, 96, 96, PixelFormats.Pbgra32);
+            rendered.Render(visual);
+
+            const int bytesPerPixel = 4;
+            int stride = width * bytesPerPixel;
+            byte[] pixels = new byte[height * stride];
+            rendered.CopyPixels(pixels, stride, 0);
+
+            Bitmap bitmap = new Bitmap(width, height, PixelFormat.Format32bppPArgb);
+            BitmapData bitmapData = bitmap.LockBits(
+                new Rectangle(0, 0, width, height),
+                ImageLockMode.WriteOnly,
+                PixelFormat.Format32bppPArgb);
+            try
             {
-                gr.SmoothingMode = SmoothingMode.AntiAlias;
+                int targetStride = Math.Abs(bitmapData.Stride);
+                for (int y = 0; y < height; y++)
+                {
+                    IntPtr row = bitmapData.Stride >= 0
+                        ? IntPtr.Add(bitmapData.Scan0, y * bitmapData.Stride)
+                        : IntPtr.Add(bitmapData.Scan0, (height - 1 - y) * targetStride);
+                    Marshal.Copy(pixels, y * stride, row, stride);
+                }
+            }
+            finally
+            {
+                bitmap.UnlockBits(bitmapData);
+            }
 
+            return bitmap;
+        }
+
+        private void RenderLine(List<RenderUnit> line, int sheetNumber, int lineNumber, double leftIndent)
+        {
+            Sheet sheet = notebook[sheetNumber];
+            double xOffset = (sheet.LeftMargin * Font.pixelsPerCmH) + leftIndent;
+            double fontHeight = fontSizeCm * Font.pixelsPerCmV;
+            double yOffset = (sheet.FirstLineHeight - fontSizeCm
+                + sheet.DistBetweenLines * lineNumber) * Font.pixelsPerCmV;
+            double strokeWidth = penWidthCm * Font.pixelsPerCmH;
+
+            DrawingGroup lineDrawing = new DrawingGroup();
+            using (DrawingContext context = lineDrawing.Open())
+            {
                 foreach (RenderUnit unit in line)
                 {
-                    if (unit.image == null)
+                    if (unit.glyph == null)
                         continue;
 
-                    Rectangle destination = new Rectangle(
-                        unit.x + xOff,
-                        yOff + unit.yOffset,
-                        unit.image.Width,
-                        unit.image.Height);
-                    gr.DrawImage(unit.image, destination,
-                        0, 0, unit.image.Width, unit.image.Height,
-                        GraphicsUnit.Pixel, glyphAttributes);
+                    unit.glyph.Draw(context, xOffset + unit.x, yOffset + unit.yOffset,
+                        fontHeight, inkBrush, strokeWidth);
                 }
 
-                DrawConnections(gr, line, xOff, yOff, connectorPen);
+                DrawConnections(context, line, xOffset, yOffset, fontHeight, strokeWidth);
             }
+
+            pageDrawings[sheetNumber].Children.Add(lineDrawing);
         }
 
-        private static ImageAttributes CreateGlyphImageAttributes()
+        private static void DrawConnections(DrawingContext context, List<RenderUnit> line,
+            double xOffset, double yOffset, double fontHeight, double strokeWidth)
         {
-            float red = inkColor.R / 255f;
-            float green = inkColor.G / 255f;
-            float blue = inkColor.B / 255f;
-            ColorMatrix colorMatrix = new ColorMatrix(new float[][]
+            Pen connectorPen = new Pen(inkBrush, strokeWidth)
             {
-                new float[] { 0, 0, 0, 0, 0 },
-                new float[] { 0, 0, 0, 0, 0 },
-                new float[] { 0, 0, 0, 0, 0 },
-                new float[] { 0, 0, 0, 1, 0 },
-                new float[] { red, green, blue, 0, 1 }
-            });
+                StartLineCap = PenLineCap.Round,
+                EndLineCap = PenLineCap.Round,
+                LineJoin = PenLineJoin.Round
+            };
+            if (connectorPen.CanFreeze)
+                connectorPen.Freeze();
 
-            ImageAttributes attributes = new ImageAttributes();
-            attributes.SetColorMatrix(colorMatrix, ColorMatrixFlag.Default, ColorAdjustType.Bitmap);
-            return attributes;
-        }
-
-        private static Pen CreateConnectionPen()
-        {
-            Pen pen = new Pen(inkColor, connectionPenWidth);
-            pen.StartCap = LineCap.Round;
-            pen.EndCap = LineCap.Round;
-            pen.LineJoin = LineJoin.Round;
-            return pen;
-        }
-
-        private static void DrawConnections(Graphics gr, List<RenderUnit> line,
-            int xOff, int yOff, Pen connectorPen)
-        {
             RenderUnit previousLetter = null;
             foreach (RenderUnit unit in line)
             {
-                if (unit.image == null || !unit.canConnect || !IsLetter(unit.corrCharacter))
+                if (unit.glyph == null || !IsLetter(unit.corrCharacter))
                 {
                     previousLetter = null;
                     continue;
@@ -229,19 +262,42 @@ namespace Handwriting_Generator
 
                 if (previousLetter != null)
                 {
-                    PointF from = new PointF(
-                        previousLetter.x + xOff + previousLetter.exitPoint.X,
-                        yOff + previousLetter.yOffset + previousLetter.exitPoint.Y);
-                    PointF to = new PointF(
-                        unit.x + xOff + unit.entryPoint.X,
-                        yOff + unit.yOffset + unit.entryPoint.Y);
-
-                    if (Math.Abs(from.X - to.X) > 0.5f || Math.Abs(from.Y - to.Y) > 0.5f)
-                        gr.DrawLine(connectorPen, from, to);
+                    WpfPoint from = previousLetter.glyph.GetConnectionPoint(
+                        xOffset + previousLetter.x,
+                        yOffset + previousLetter.yOffset,
+                        fontHeight,
+                        true);
+                    WpfPoint to = unit.glyph.GetConnectionPoint(
+                        xOffset + unit.x,
+                        yOffset + unit.yOffset,
+                        fontHeight,
+                        false);
+                    context.DrawLine(connectorPen, from, to);
                 }
 
                 previousLetter = unit;
             }
+        }
+
+        private double NextLineIndent()
+        {
+            int randomPixels = random.Next((int)(leftMarginRandomMm * dotsPerMillimeter));
+            if (random.Next(2) == 1)
+                randomPixels = -randomPixels;
+
+            double indentCm = leftMarginRandomMm / 10.0
+                + randomPixels / dotsPerMillimeter / 10.0;
+            return indentCm * Font.pixelsPerCmH;
+        }
+
+        private double NextSymbolPositionJitter()
+        {
+            int maximumPixels = (int)(symbolJumpRandomMm * dotsPerMillimeter);
+            int randomPixels = random.Next(Math.Max(1, maximumPixels));
+            if (random.Next(2) == 1)
+                randomPixels = -randomPixels;
+
+            return randomPixels / dotsPerMillimeter / 10.0 * Font.pixelsPerCmV;
         }
 
         private static bool IsLetter(FChar character)
@@ -253,11 +309,10 @@ namespace Handwriting_Generator
         private static List<Paragraph> SplitIntoParagraphs(List<FChar> text)
         {
             List<Paragraph> result = new List<Paragraph>();
-
             int pos = 0;
-            int endPos;
             while (pos < text.Count)
             {
+                int endPos;
                 Paragraph paragraph = FillOneParagraph(text, pos, out endPos);
                 result.Add(paragraph);
                 pos = endPos + 1;
@@ -266,95 +321,112 @@ namespace Handwriting_Generator
             return result;
         }
 
-        /// <summary>
-        /// Isolates one paragraph from text
-        /// </summary>
-        /// <param name="text">Text</param>
-        /// <param name="startPos">first character to process</param>
-        /// <param name="endPos">last processed character</param>
-        /// <returns></returns>
+        /// <summary>Isolates one paragraph from text.</summary>
         private static Paragraph FillOneParagraph(List<FChar> text, int startPos, out int endPos)
         {
             Paragraph paragraph = new Paragraph();
-
-            while (text[startPos] == FChar.nextline || text[startPos] == FChar.align_center)
+            while (startPos < text.Count
+                && (text[startPos] == FChar.nextline || text[startPos] == FChar.align_center))
             {
                 if (text[startPos] == FChar.align_center)
                     paragraph.centered = true;
 
                 startPos++;
-
-                if (startPos >= text.Count)
-                    break;
             }
+
             endPos = startPos - 1;
             for (int i = startPos; i < text.Count; i++)
             {
                 if (text[i] == FChar.nextline || text[i] == FChar.align_center)
-                {
                     break;
-                }
+
                 paragraph.text.Add(text[i]);
                 endPos = i;
             }
 
+            // Consume the paragraph separator as well. This also protects the caller
+            // from looping forever on consecutive newline/center markers.
+            if (endPos + 1 < text.Count
+                && (text[endPos + 1] == FChar.nextline || text[endPos + 1] == FChar.align_center))
+                endPos++;
+
             return paragraph;
         }
 
-        /// <param name="startFrom">First char to process</param>
-        /// <param name="end">Last processed character</param>
-        /// <param name="lineWidth">in pixels</param>
-        private List<RenderUnit> MakeLineRenderSequence(Paragraph text, Font font, Random random, int startFrom, out int end, int lineWidth)
+        /// <param name="startFrom">First character to process.</param>
+        /// <param name="end">Last processed character.</param>
+        /// <param name="lineWidth">Line width in page pixels.</param>
+        private List<RenderUnit> MakeLineRenderSequence(Paragraph paragraph, ScribblerFont font,
+            int startFrom, out int end, int lineWidth)
         {
             int fullWidth = lineWidth;
-            if (text.centered)
-                lineWidth = lineWidth * 2 / 3;
+            if (paragraph.centered)
+                lineWidth = Math.Max(1, lineWidth * 2 / 3);
 
             List<RenderUnit> generatedLine = new List<RenderUnit>();
             end = startFrom - 1;
             int x = 0;
-            for (int i = startFrom; i < text.text.Count; i++)
+            double fontHeight = fontSizeCm * Font.pixelsPerCmV;
+            int letterDistance = (int)(letterDistanceCm * Font.pixelsPerCmH);
+            int spaceSize = (int)(spaceSizeCm * Font.pixelsPerCmH);
+            int tabSize = (int)(tabSizeCm * Font.pixelsPerCmH);
+
+            for (int i = startFrom; i < paragraph.text.Count; i++)
             {
-                FChar character = text.text[i];
+                FChar character = paragraph.text[i];
 
                 switch (character)
                 {
                     case FChar.space:
                         if (i == startFrom)
                             break;
-                        RenderUnit space = new RenderUnit();
-                        space.corrCharacter = FChar.space;
-                        space.image = null;
-                        space.x = x;
-                        x += (int)(spaceSize * Font.pixelsPerCmH);
+
+                        RenderUnit space = new RenderUnit
+                        {
+                            corrCharacter = FChar.space,
+                            x = x
+                        };
+                        x += spaceSize;
                         space.rightBorderX = x;
                         generatedLine.Add(space);
                         break;
+
                     case FChar.tab:
-                        x += (int)(tabSize * Font.pixelsPerCmH);
+                        RenderUnit tab = new RenderUnit
+                        {
+                            corrCharacter = FChar.tab,
+                            x = x
+                        };
+                        x += tabSize;
+                        tab.rightBorderX = x;
+                        generatedLine.Add(tab);
                         break;
+
                     case FChar.linebreak:
-                        RenderUnit linebreak = new RenderUnit();
-                        linebreak.corrCharacter = FChar.linebreak;
-                        linebreak.x = x;
-                        linebreak.image = null;
-                        generatedLine.Add(linebreak);
+                        generatedLine.Add(new RenderUnit
+                        {
+                            corrCharacter = FChar.linebreak,
+                            x = x
+                        });
                         break;
+
                     default:
-                        InsertRenderUnit(generatedLine, character, random, x, out x, font);
+                        InsertRenderUnit(generatedLine, character, font, x, out x, fontHeight);
                         break;
                 }
-                end = i;
 
-                if (generatedLine.Count > 0 && generatedLine.Last().rightBorderX >= lineWidth)
+                end = i;
+                if (generatedLine.Count > 0 && generatedLine[generatedLine.Count - 1].rightBorderX >= lineWidth)
                 {
                     bool notFirstIteration = false;
-                    while (generatedLine.Last().rightBorderX >= lineWidth)
+                    bool keepOversizedFirstUnit = false;
+                    while (generatedLine.Count > 0
+                        && generatedLine[generatedLine.Count - 1].rightBorderX >= lineWidth)
                     {
                         bool needsWrapping;
-                        int breakPos = FindBreakPos(generatedLine, out needsWrapping); //index of the last character on a line
+                        int breakPos = FindBreakPos(generatedLine, out needsWrapping);
 
-                        if (breakPos == -1) //proper wrapping is not possible
+                        if (breakPos == -1)
                         {
                             for (int j = generatedLine.Count - 1; j >= 0; j--)
                             {
@@ -365,202 +437,181 @@ namespace Handwriting_Generator
                                     break;
                                 }
                             }
+
+                            if (breakPos == -1)
+                            {
+                                // A single unusually wide Scribbler glyph cannot fit
+                                // within the page width. Keep it and continue on the next
+                                // character instead of dropping text or looping forever.
+                                int removed = generatedLine.Count - 1;
+                                if (removed > 0)
+                                {
+                                    generatedLine.RemoveRange(1, removed);
+                                    end -= removed;
+                                }
+                                keepOversizedFirstUnit = true;
+                                break;
+                            }
                         }
 
                         int count = generatedLine.Count - breakPos - 1;
                         generatedLine.RemoveRange(breakPos + 1, count);
                         end -= count;
                         if (notFirstIteration && needsWrapping)
+                            end++;
+
+                        if (needsWrapping && generatedLine.Count > 0)
                         {
-                            end++;//compensate for prev. inserted minus
+                            int unusedX;
+                            InsertRenderUnit(generatedLine, FChar.minus, font,
+                                generatedLine[generatedLine.Count - 1].rightBorderX,
+                                out unusedX, fontHeight);
                         }
 
-                        int uselessX;
-                        if (needsWrapping)
-                            InsertRenderUnit(generatedLine, FChar.minus, random, generatedLine.Last().rightBorderX, out uselessX, font);
                         notFirstIteration = true;
                     }
+
+                    if (keepOversizedFirstUnit)
+                        break;
                     break;
                 }
             }
 
-            if (text.centered && generatedLine.Count > 0)
+            if (paragraph.centered && generatedLine.Count > 0)
             {
-                int rightDist = fullWidth - generatedLine.Last().rightBorderX;
+                int rightDistance = fullWidth - (int)generatedLine[generatedLine.Count - 1].rightBorderX;
                 foreach (RenderUnit unit in generatedLine)
-                {
-                    unit.x += rightDist / 2;
-                }
+                    unit.x += rightDistance / 2;
             }
 
             return generatedLine;
         }
 
-        private void InsertRenderUnit(List<RenderUnit> list, FChar character, Random random, int x, out int newX, Font font)
+        private void InsertRenderUnit(List<RenderUnit> list, FChar character, ScribblerFont font,
+            int x, out int newX, double fontHeight)
         {
-            RenderUnit unit = new RenderUnit();
-
-            if (!font.images.ContainsKey(character))
+            char symbol = ToScribblerCharacter(character);
+            IList<ScribblerGlyph> variants = symbol == '\0' ? null : font.GetVariants(symbol);
+            if (variants == null || variants.Count == 0)
             {
-                unit.x = x;
-                unit.image = null;
-                unit.corrCharacter = character;
-                unit.rightBorderX = unit.x + (int)(0.3 * Font.pixelsPerCmH);
-                list.Add(unit);
-
-                newX = x + (int)(0.3 * Font.pixelsPerCmV);
+                int unknownWidth = (int)((fontSizeCm + letterDistanceCm) * Font.pixelsPerCmH);
+                RenderUnit unknown = new RenderUnit
+                {
+                    x = x,
+                    corrCharacter = character,
+                    rightBorderX = x + unknownWidth
+                };
+                list.Add(unknown);
+                newX = x + unknownWidth;
                 return;
             }
 
-            int selectedImageIndex = random.Next(font.images[character].Count());
-            double leftMargin = font.leftMargins[character][selectedImageIndex];
-            double rightMargin = font.rightMargins[character][selectedImageIndex];
-
-            unit.x = (int)(x - leftMargin * Font.pixelsPerCmV);
-            unit.image = font.images[character][selectedImageIndex];
-            unit.corrCharacter = character;
-
-            int spacingJitterPixels = (int)Math.Round(letterSpacingJitter * Font.pixelsPerCmH);
-            int spacingJitter = random.Next(-spacingJitterPixels, spacingJitterPixels + 1);
-            int letterAdvance = (int)((rightMargin - leftMargin + letterDistance) * Font.pixelsPerCmV)
-                + spacingJitter;
-            unit.rightBorderX = unit.x + (int)(rightMargin * Font.pixelsPerCmH) + spacingJitter;
-            unit.rightBorderX += (int)(letterDistance * Font.pixelsPerCmH);
-
-            int verticalJitterPixels = (int)Math.Round(symbolPositionJitter * Font.pixelsPerCmV);
-            unit.yOffset = random.Next(-verticalJitterPixels, verticalJitterPixels + 1);
-
-            if (IsLetter(character))
+            ScribblerGlyph glyph = variants[random.Next(variants.Count)];
+            double advance = glyph.GetAdvanceWidth(fontHeight);
+            RenderUnit unit = new RenderUnit
             {
-                GlyphAnchors anchors;
-                if (!glyphAnchorCache.TryGetValue(unit.image, out anchors))
-                {
-                    anchors = FindGlyphAnchors(unit.image, leftMargin, rightMargin);
-                    glyphAnchorCache.Add(unit.image, anchors);
-                }
-
-                unit.entryPoint = anchors.entryPoint;
-                unit.exitPoint = anchors.exitPoint;
-                unit.canConnect = anchors.hasEntryPoint && anchors.hasExitPoint;
-            }
-
+                x = x,
+                yOffset = NextSymbolPositionJitter(),
+                glyph = glyph,
+                corrCharacter = character,
+                rightBorderX = x + advance + letterDistanceCm * Font.pixelsPerCmH
+            };
             list.Add(unit);
-            newX = x + letterAdvance;
+            newX = x + (int)advance + (int)(letterDistanceCm * Font.pixelsPerCmH);
         }
 
-        private static GlyphAnchors FindGlyphAnchors(Bitmap image, double leftMargin, double rightMargin)
+        private static char ToScribblerCharacter(FChar character)
         {
-            GlyphAnchors anchors = new GlyphAnchors();
-            anchors.hasEntryPoint = TryFindConnectionPoint(image, leftMargin, true, out anchors.entryPoint);
-            anchors.hasExitPoint = TryFindConnectionPoint(image, rightMargin, false, out anchors.exitPoint);
-            return anchors;
-        }
+            int value = (int)character;
+            int lowerStart = (int)FChar.rus_1;
+            int lowerEnd = (int)FChar.rus_33;
+            int upperStart = (int)FChar.rus_1_cap;
+            int upperEnd = (int)FChar.rus_33_cap;
+            const string lowerLetters = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
+            const string upperLetters = "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
 
-        private static bool TryFindConnectionPoint(Bitmap image, double margin, bool isEntry, out PointF point)
-        {
-            int baseline = Math.Min(image.Height - 1, Font.imagePixelH / 2);
-            int edgeX = (int)Math.Round(margin * Font.pixelsPerCmH);
-            edgeX = Math.Max(0, Math.Min(image.Width - 1, edgeX));
+            if (value >= lowerStart && value <= lowerEnd)
+                return lowerLetters[value - lowerStart];
+            if (value >= upperStart && value <= upperEnd)
+                return upperLetters[value - upperStart];
 
-            int minY = Math.Max(0, baseline - (int)(image.Height * 0.13));
-            int maxY = Math.Min(image.Height - 1, baseline + (int)(image.Height * 0.09));
-            int edgeRadius = Math.Max(6, image.Width / 28);
-            int minX = Math.Max(0, edgeX - edgeRadius);
-            int maxX = Math.Min(image.Width - 1, edgeX + edgeRadius);
-
-            int bestX = -1;
-            int bestY = -1;
-            double bestScore = double.MaxValue;
-            for (int y = minY; y <= maxY; y++)
+            switch (character)
             {
-                for (int x = minX; x <= maxX; x++)
-                {
-                    if (!IsInkPixel(image, x, y))
-                        continue;
-
-                    double score = Math.Abs(y - baseline) + 2.0 * Math.Abs(x - edgeX);
-                    if (score < bestScore)
-                    {
-                        bestScore = score;
-                        bestX = x;
-                        bestY = y;
-                    }
-                }
+                case FChar.period: return '.';
+                case FChar.exclamation_mark: return '!';
+                case FChar.question_mark: return '?';
+                case FChar.number: return '№';
+                case FChar.lower_quote: return '”';
+                case FChar.upper_quote: return '“';
+                case FChar.minus: return '-';
+                case FChar.plus: return '+';
+                case FChar.equals: return '=';
+                case FChar.slash: return '/';
+                case FChar.open_parenthesis: return '(';
+                case FChar.close_parenthesis: return ')';
+                case FChar.colon: return ':';
+                case FChar.semicolon: return ';';
+                case FChar.email: return '@';
+                case FChar.hash: return '#';
+                case FChar.dollar: return '$';
+                case FChar.ampersand: return '&';
+                case FChar.backslash: return '\\';
+                case FChar.open_square_bracket: return '[';
+                case FChar.close_square_bracket: return ']';
+                case FChar.open_curly_bracket: return '{';
+                case FChar.close_curly_bracket: return '}';
+                case FChar.less_than: return '<';
+                case FChar.greater_than: return '>';
+                case FChar.percent: return '%';
+                case FChar.tilde: return '~';
+                case FChar.underscore: return '_';
+                case FChar.comma: return ',';
+                case FChar.digit_0: return '0';
+                case FChar.digit_1: return '1';
+                case FChar.digit_2: return '2';
+                case FChar.digit_3: return '3';
+                case FChar.digit_4: return '4';
+                case FChar.digit_5: return '5';
+                case FChar.digit_6: return '6';
+                case FChar.digit_7: return '7';
+                case FChar.digit_8: return '8';
+                case FChar.digit_9: return '9';
+                case FChar.en_dash: return '–';
+                case FChar.em_dash: return '—';
+                default: return '\0';
             }
-
-            if (bestX < 0)
-            {
-                // Some forms have a short stroke that does not reach the measured margin.
-                // Fall back to the nearest ink at the normal writing height on that side.
-                int halfWidth = image.Width / 2;
-                int fallbackMinX = isEntry ? 0 : halfWidth;
-                int fallbackMaxX = isEntry ? halfWidth : image.Width - 1;
-                for (int y = minY; y <= maxY; y++)
-                {
-                    for (int x = fallbackMinX; x <= fallbackMaxX; x++)
-                    {
-                        if (!IsInkPixel(image, x, y))
-                            continue;
-
-                        double score = Math.Abs(y - baseline)
-                            + 2.0 * (isEntry ? x : image.Width - 1 - x);
-                        if (score < bestScore)
-                        {
-                            bestScore = score;
-                            bestX = x;
-                            bestY = y;
-                        }
-                    }
-                }
-            }
-
-            if (bestX < 0)
-            {
-                point = PointF.Empty;
-                return false;
-            }
-
-            point = new PointF(bestX + 0.5f, bestY + 0.5f);
-            return true;
-        }
-
-        private static bool IsInkPixel(Bitmap image, int x, int y)
-        {
-            Color pixel = image.GetPixel(x, y);
-            return pixel.A > 160 && BitmapUtils.GetGrayscale(pixel) < 200;
         }
 
         /// <summary>
         /// Finds a place where a line could be broken, starting from the end.
-        /// Returns an index of a last character that should stay in the fist part of a line.
+        /// Returns the last character that should remain on the current line.
         /// </summary>
         private static int FindBreakPos(List<RenderUnit> line, out bool needsWrapping)
         {
-            int breakPos = -1; //index of the last character on a line
+            int breakPos = -1;
             needsWrapping = false;
-            for (int j = line.Count - 1; j >= 0; j--)
+            for (int i = line.Count - 1; i >= 0; i--)
             {
-                if (line[j].corrCharacter == FChar.space)
+                if (line[i].corrCharacter == FChar.space || line[i].corrCharacter == FChar.tab)
                 {
-                    breakPos = j - 1;
+                    breakPos = i - 1;
                     break;
                 }
-                else if (line[j].corrCharacter == FChar.linebreak)
+                if (line[i].corrCharacter == FChar.linebreak)
                 {
-                    breakPos = j - 1;
+                    breakPos = i - 1;
                     needsWrapping = true;
                     break;
                 }
             }
+
             return breakPos;
         }
 
         public Bitmap GetPage(int number)
         {
             Render();
-            if (number >= renderedText.Count)
-                return null;
-            if (number < 0)
+            if (number < 0 || number >= renderedText.Count)
                 return null;
             return renderedText[number];
         }

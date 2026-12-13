@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -90,7 +90,12 @@ namespace Handwriting_Generator
             //{ '', FChar.lower_quote},
             { '"', FChar.upper_quote},
             { '-', FChar.minus},
-            { '—', FChar.minus},
+            { '–', FChar.en_dash},
+            { '—', FChar.em_dash},
+            { '“', FChar.upper_quote},
+            { '”', FChar.lower_quote},
+            { '«', FChar.upper_quote},
+            { '»', FChar.lower_quote},
             { '+', FChar.plus},
             { '=', FChar.equals},
             { '/', FChar.slash},

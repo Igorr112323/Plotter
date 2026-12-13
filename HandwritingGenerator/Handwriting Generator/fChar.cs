@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -125,5 +125,9 @@ namespace Handwriting_Generator
         empty,
 
         align_center,
+
+        // Scribbler's default font distinguishes hyphens and long dashes.
+        en_dash,
+        em_dash,
     }
 }

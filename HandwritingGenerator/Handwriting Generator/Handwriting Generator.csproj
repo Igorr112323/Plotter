@@ -80,6 +80,7 @@
     <Compile Include="SampleSettings.xaml.cs">
       <DependentUpon>SampleSettings.xaml</DependentUpon>
     </Compile>
+    <Compile Include="ScribblerFont.cs" />
     <Compile Include="Sheet.cs" />
     <Compile Include="TextConverter.cs" />
     <Compile Include="TextRenderer.cs" />
@@ -173,6 +174,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\testing\2.jpg">
       <LogicalName>Handwriting_Generator.Resources.testing.2.jpg</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ScribblerDefaultFont.zip">
+      <LogicalName>Handwriting_Generator.Resources.ScribblerDefaultFont.zip</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ScribblerFont.LICENSE.txt">
+      <LogicalName>Handwriting_Generator.Resources.ScribblerFont.LICENSE.txt</LogicalName>
     </EmbeddedResource>
     <Resource Include="ToDoList.txt" />
   </ItemGroup>
