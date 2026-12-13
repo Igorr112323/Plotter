@@ -163,11 +163,12 @@ internal static class Program
         Check("обычная раскладка: вправо = X+", normal.SignForX(true) == 1);
         Check("обычная раскладка: вверх = Y+", normal.SignForY(true) == 1);
 
-        // Пользователь нажал «Поменять верх/низ»: «↑» должен ехать в обратную сторону.
-        var flipped = new AxisMapping { XPlusIs = "left", YPlusIs = "back", Verified = true };
-        Check("перевёрнутый Y: «↑» едет в минус", flipped.SignForY(wantForward: true) == -1);
-        Check("перевёрнутый X: «→» едет в минус", flipped.SignForX(wantRight: true) == -1);
-        Check("после второго переключения возвращается", !flipped.Verified == false);
+        // Стрелки больше не переворачиваются вручную: шлём плюс/минус как есть.
+        var raw = new AxisMapping { XPlusIs = "right", YPlusIs = "forward" };
+        Check("«→» отправляет плюс по X", raw.SignForX(true) == 1);
+        Check("«←» отправляет минус по X", raw.SignForX(false) == -1);
+        Check("«↑» отправляет плюс по Y", raw.SignForY(true) == 1);
+        Check("«↓» отправляет минус по Y", raw.SignForY(false) == -1);
         Check("без проверки движение не разрешено",
             new CalibrationProfile().AxisMapping?.Verified != true);
     }

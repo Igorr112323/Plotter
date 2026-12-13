@@ -19,9 +19,6 @@ public partial class CalibrationWindow : Window
     private readonly CalibrationProfile _profile;
     private readonly List<CornerPoint> _corners = new();
 
-    private bool _yFlipped;
-    private bool _xFlipped;
-
     /// <summary>Id сохранённой калибровки — чтобы главное окно выбрало её в списке.</summary>
     public string? SavedProfileId { get; private set; }
 
@@ -33,8 +30,6 @@ public partial class CalibrationWindow : Window
         _isNew = profile is null;
         _profile = profile ?? new CalibrationProfile { Name = "Лист" };
 
-        _yFlipped = _profile.AxisMapping?.YPlusIs == "back";
-        _xFlipped = _profile.AxisMapping?.XPlusIs == "left";
         _corners.AddRange(_profile.Corners.Select(c => new CornerPoint { X = c.X, Y = c.Y }));
 
         NameBox.Text = _isNew ? "Лист" : _profile.Name;
@@ -84,14 +79,11 @@ public partial class CalibrationWindow : Window
     private async void OnJogUp(object sender, RoutedEventArgs e) => await MoveAsync('Y', 1);
     private async void OnJogDown(object sender, RoutedEventArgs e) => await MoveAsync('Y', -1);
 
-    /// <summary>
-    /// Стрелка означает ровно то, что нарисовано: «↑» — вверх по картинке.
-    /// Знак оси поправляется кнопками «Поменять верх/низ» и «Поменять лево/право».
-    /// </summary>
+    /// <summary>Стрелка означает ровно то, что нарисовано: «↑» — плюс по Y, «→» — плюс по X.</summary>
     private async Task MoveAsync(char axis, int direction)
     {
         if (!_client.IsConnected) return;
-        var sign = direction * (axis == 'X' ? (_xFlipped ? -1 : 1) : (_yFlipped ? -1 : 1));
+        var sign = direction;
         try
         {
             var (ok, error) = await _client.JogAsync(axis, Step * sign, 1000);
@@ -102,28 +94,6 @@ public partial class CalibrationWindow : Window
             ShowHint("Ошибка связи: " + ex.Message);
         }
     }
-
-    private void OnFlipY(object sender, RoutedEventArgs e)
-    {
-        _yFlipped = !_yFlipped;
-        SaveMapping();
-        ShowHint(_yFlipped ? "Верх и низ поменяны." : "Направление по Y вернулось.");
-    }
-
-    private void OnFlipX(object sender, RoutedEventArgs e)
-    {
-        _xFlipped = !_xFlipped;
-        SaveMapping();
-        ShowHint(_xFlipped ? "Лево и право поменяны." : "Направление по X вернулось.");
-    }
-
-    private void SaveMapping() => _profile.AxisMapping = new AxisMapping
-    {
-        XPlusIs = _xFlipped ? "left" : "right",
-        YPlusIs = _yFlipped ? "back" : "forward",
-        Verified = true,
-        VerifiedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm")
-    };
 
     private void ShowHint(string text)
     {
@@ -251,7 +221,6 @@ public partial class CalibrationWindow : Window
             .Select(c => new CornerPoint { X = c.X, Y = c.Y })
             .ToList();
         _profile.UpdateBounds();
-        SaveMapping();
         _store.Save(_profile);
 
         SavedProfileId = _profile.Id;
