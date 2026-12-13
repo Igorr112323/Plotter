@@ -6,6 +6,7 @@ on:
       - arena/8dec4eae-plotter
     paths:
       - '.github/workflows/recon.yml'
+      - 'tools/recon/**'
   workflow_dispatch:
 
 permissions:
@@ -17,264 +18,107 @@ env:
 
 jobs:
   recon:
-    name: Инвентаризация и декомпиляция
+    name: Распаковка и декомпиляция
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 175
     steps:
       - name: Получить исходный код
         uses: actions/checkout@v4
 
+      - name: Кэш архива релиза
+        id: cache-asset
+        uses: actions/cache@v4
+        with:
+          path: work/1.zip
+          key: asset-xieziji-v1.0-1.zip
+
       - name: Скачать архив из релиза
+        if: steps.cache-asset.outputs.cache-hit != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
           mkdir -p work
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --pattern "$ASSET_NAME" --dir work
           ls -la work
-          file work/$ASSET_NAME
 
-      - name: Распаковать
+      - name: Подготовить инструменты
+        run: |
+          set -x
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq p7zip-full p7zip-rar binutils innoextract cabextract unrar-free jq python3-pip openjdk-17-jre-headless
+          pip install --quiet --break-system-packages pyinstxtractor-ng || true
+          npx --yes @electron/asar --version || true
+          curl -sSL --max-time 300 -o /tmp/cfr.jar \
+            https://github.com/leibnitz27/cfr/releases/download/0.152/cfr-0.152.jar || true
+          ls -la /tmp/cfr.jar || true
+
+      - name: Рекурсивная распаковка
+        continue-on-error: true
         run: |
           mkdir -p work/app Reports
           exec > >(tee Reports/00-unpack.log) 2>&1
-          echo "== что скачали =="
-          ls -la work
-          md5sum work/1.zip
           file work/1.zip
-          echo "== первые байты =="
-          xxd -l 64 work/1.zip
-          echo "== zipinfo =="
-          unzip -l work/1.zip 2>&1 | head -20 || true
-
-          ok=0
-          if unzip -q -o work/1.zip -d work/app; then ok=1; fi
-          if [ "$ok" -eq 0 ]; then
-            echo "== unzip не справился, пробуем 7z =="
-            if 7z x -y -owork/app work/1.zip; then ok=1; fi
-          fi
-          if [ "$ok" -eq 0 ]; then
-            echo "== пробуем bsdtar / unar =="
-            if bsdtar -xf work/1.zip -C work/app; then ok=1; fi
-          fi
-          echo "распаковка успешна: $ok"
-
-          # вложенные архивы (иногда сборщик кладёт zip внутрь zip)
-          find work/app -maxdepth 3 -name '*.zip' -print0 | while IFS= read -r -d '' z; do
-            unzip -q -o "$z" -d "${z%.zip}_unpacked" || true
-          done
-          echo "== размер =="
+          # unzip не умеет этот архив (перекрывающиеся компоненты), 7z умеет
+          7z x -y -owork/app -bd work/1.zip
           du -sh work/app
-          echo "== верхний уровень =="
-          find work/app -maxdepth 2 | head -100
-          exit 0
+          find work/app -maxdepth 3 | head -60
+          python3 tools/recon/unpack.py work/app work/expanded work/expansion-map.json
+          du -sh work/expanded
 
-      - name: Инвентаризация файлов
+      - name: Классификация и поиск логики
         continue-on-error: true
+        run: python3 tools/recon/analyze.py work
+
+      - name: Декомпиляция
+        continue-on-error: true
+        run: bash tools/recon/decompile.sh work/expanded work/decompiled
+
+      - name: Отчёты по регистрации и управлению станком
+        continue-on-error: true
+        run: python3 tools/recon/report.py work
+
+      - name: Краткая сводка в корень
+        if: always()
         run: |
-          set -euo pipefail
-          mkdir -p Reports
           {
-            echo "# Инвентаризация xieziji-v1.0 / 1.zip"
+            echo "# Разбор архива 写字机 (xieziji-v1.0)"
             echo
-            echo "Сформировано: $(date -u +%Y-%m-%dT%H:%M:%SZ), коммит ${GITHUB_SHA:0:12}"
+            echo "Дата прогона: $(date -u +%Y-%m-%dT%H:%M:%SZ), коммит ${GITHUB_SHA:0:12}"
             echo
-            echo "## Сводка по расширениям"
+            echo "## Отчёты"
             echo
-            echo '| Расширение | Файлов | Размер |'
-            echo '|---|---:|---:|'
-            find work/app -type f -printf '%f\n' \
-              | sed -n 's/.*\.\([A-Za-z0-9_+-]\{1,12\}\)$/\1/p' \
-              | tr 'A-Z' 'a-z' | sort | uniq -c | sort -rn \
-              | while read -r n ext; do
-                  bytes=$(find work/app -type f -iname "*.$ext" -printf '%s\n' | awk '{s+=$1} END {printf "%.1f MB", s/1048576}')
-                  echo "| .$ext | $n | $bytes |"
-                done
-            echo
-            echo "## Самые большие файлы"
-            echo
-            echo '```'
-            find work/app -type f -printf '%10s  %p\n' | sort -rn | head -40
-            echo '```'
-            echo
-            echo "## Исполняемые файлы и библиотеки"
-            echo
-            echo '```'
-            find work/app -type f \( -iname '*.exe' -o -iname '*.dll' -o -iname '*.so' -o -iname '*.dylib' -o -iname '*.node' \) \
-              -printf '%10s  %p\n' | sort -rn | head -200
-            echo '```'
-          } > Reports/01-inventory.md
-
-      - name: Определить технологию исполняемых файлов
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          {
-            echo "# Разбор бинарников"
-            echo
-            echo '```'
-            find work/app -type f \( -iname '*.exe' -o -iname '*.dll' -o -iname '*.so' \) \
-              -not -path '*/node_modules/*' -size -80M | head -40 | while read -r f; do
-                echo "=== $f"
-                file -b "$f"
-                # признаки конкретных упаковщиков/фреймворков
-                head -c 4000 "$f" | strings -n 5 | grep -Eio 'pyinstaller|py2exe|_MEIPASS|electron|nw\.js|tauri|delphi|borland|\.NET|mscoree|UnityPlayer|Qt5Core|AutoIt|Inno Setup|NSIS|VMProtect|Themida|Enigma' | sort -u | tr '\n' ' '
-                echo
-                objdump -p "$f" 2>/dev/null | awk '/DLL Name/{print "  импорт: " $3}' | head -25
-              done
-            echo '```'
-          } > Reports/02-binaries.md
-
-      - name: Найти признаки лицензирования и управления станком
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          mkdir -p work/strings
-          find work/app -type f -size -40M \( -iname '*.exe' -o -iname '*.dll' -o -iname '*.js' -o -iname '*.json' -o -iname '*.pyc' -o -iname '*.html' -o -iname '*.xml' -o -iname '*.ini' -o -iname '*.conf' -o -iname '*.txt' \) \
-            -not -path '*/node_modules/.cache/*' | head -400 | while IFS= read -r f; do
-              safe=$(echo "$f" | md5sum | cut -c1-10)
-              strings -n 6 "$f" > "work/strings/$safe.txt" 2>/dev/null || true
-              echo "$f" > "work/strings/$safe.path"
+            for f in Reports/*.md; do
+              echo "- [$f]($f) — $(wc -l < "$f") строк"
             done
-          {
-            echo "# Ключевые строки: регистрация, лицензия, управление станком"
             echo
-            for topic in \
-              'регистрац|register|activation|активац|лиценз|licen[cs]e|serial|product.?key|trial|демо|verif' \
-              'G-?code|gcode|G0|G1 |M3|M5|feed|serialport|COM[0-9]|baud|speed|repetier|marlin|grbl|cnc|step|motor|plot' \
-              'http[s]?://|api\.|\.com|\.ru|\.cn' ; do
-              echo "## Фильтр: \`$topic\`"
-              echo
-              echo '```'
-              grep -Eil "$topic" work/strings/*.txt 2>/dev/null | head -60 | while read -r s; do
-                src=$(cat "${s%.txt}.path")
-                echo "--- $src"
-                grep -Eio ".{0,60}($topic).{0,60}" "$s" | sort -u | head -12
-              done
-              echo '```'
-              echo
-            done
-          } > Reports/03-strings.md
-
-      - name: Декомпилировать .NET сборки
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          mkdir -p work/dotnet work/decompiled
-          count=0
-          while IFS= read -r f; do
-            if file -b "$f" | grep -qi 'Mono/.Net assembly\|\.Net assembly'; then
-              count=$((count+1))
-              cp "$f" "work/dotnet/$(basename "$f")"
-            fi
-          done < <(find work/app -type f \( -iname '*.dll' -o -iname '*.exe' \) -size -60M)
-          echo "Найдено .NET сборок: $count"
-          if [ "$count" -gt 0 ]; then
-            dotnet tool install -g ilspycmd || true
-            export PATH="$PATH:$HOME/.dotnet/tools"
-            for f in work/dotnet/*; do
-              out="work/decompiled/$(basename "${f%.*}")"
-              mkdir -p "$out"
-              echo "Декомпиляция: $f"
-              timeout 600 ilspycmd -p -o "$out" "$f" 2>&1 | tail -5 || echo "не удалось: $f"
-            done
-          fi
-          du -sh work/decompiled || true
-
-      - name: Распаковать Electron / asar / Python
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          mkdir -p work/unpacked
-          find work/app -name 'app.asar' -o -name 'resources.neu' -o -name '*.nupkg' | while IFS= read -r a; do
-            echo "Распаковка asar: $a"
-            npx --yes @electron/asar extract "$a" "work/unpacked/$(basename "$(dirname "$a")")-asar" || true
-          done
-          find work/app -name '*.pyc' | head -5
-          pip install --quiet pyinstxtractor-ng 2>/dev/null || pip install --quiet https://github.com/extremecoders-re/pyinstxtractor/archive/refs/heads/master.zip 2>/dev/null || true
-          find work/app -type f -iname '*.exe' -size -200M | while IFS= read -r e; do
-            if strings -n 6 "$e" | grep -qi 'pyinstaller\|_MEIPASS'; then
-              echo "PyInstaller: $e"
-              python3 -m pyinstxtractor-ng "$e" 2>/dev/null || python3 pyinstxtractor.py "$e" 2>/dev/null || true
-            fi
-          done
-          ls -la
-
-      - name: Собрать отчёт о декомпиляции
-        run: |
-          set -euo pipefail
-          {
-            echo "# Декомпиляция"
+            echo "## Что нашли в архиве"
             echo
-            echo "## .NET сборки"
+            sed -n '1,40p' Reports/01-inventory.md 2>/dev/null
             echo
-            if [ -d work/decompiled ] && [ -n "$(ls -A work/decompiled 2>/dev/null)" ]; then
-              find work/decompiled -name '*.cs' | wc -l | sed 's/^/Файлов исходников: /'
-              echo
-              echo '```'
-              find work/decompiled -maxdepth 1 -mindepth 1 | head -40
-              echo '```'
-              echo
-              echo "### Где ищут регистрацию / лицензию"
-              echo
-              echo '```'
-              grep -ril 'licen\|regist\|activat\|serial\|trial\|ключ\|регистрац' work/decompiled --include=*.cs 2>/dev/null | head -40
-              echo '```'
-              echo
-              echo "### Где работа с портом / G-code / мотором"
-              echo
-              echo '```'
-              grep -ril 'SerialPort\|G0\|G1 \|M3\|step\|motor\|comPort\|baud' work/decompiled --include=*.cs 2>/dev/null | head -40
-              echo '```'
-            else
-              echo "Управляемых (.NET) сборок в архиве нет."
-            fi
+            echo "## Регистрация (кратко)"
             echo
-            echo "## Прочее распакованное"
-            echo
-            echo '```'
-            find work/unpacked -maxdepth 3 2>/dev/null | head -60
-            echo '```'
-          } > Reports/04-decompile.md
-
-      - name: Проверить, есть ли уже исходники плоттера в репозитории
-        run: |
-          set -euo pipefail
-          {
-            echo "# Что уже есть в репозитории"
-            echo
-            echo '```'
-            grep -rn "SerialPort\|System.IO.Ports\|G-code\|gcode\|Marlin\|GRBL" HandwritingGenerator --include=*.cs --include=*.csproj -i | head -40 || echo "совпадений нет"
-            echo '```'
-            echo
-            echo "## Ключевые файлы текущего проекта"
-            echo
-            echo '```'
-            ls -la "HandwritingGenerator/Handwriting Generator"/*.cs | head -40
-            echo '```'
-          } > Reports/05-repo-context.md
+            sed -n '1,40p' Reports/07-registration.md 2>/dev/null
+          } > RECON.md
+          du -sh work/* 2>/dev/null | head -20 || true
 
       - name: Опубликовать отчёты в ветку
         if: always()
         run: |
-          set -euo pipefail
-          du -sh work/strings work/decompiled work/unpacked 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Reports
-          git commit -m "Отчёт по разбору архива пишущей машинки" || echo "нечего коммитить"
+          git add -A Reports RECON.md
+          git commit -m "Отчёт: распаковка и декомпиляция архива пишущей машинки" || echo "нечего коммитить"
           git push || echo "push не потребовался"
-          du -sh work 2>/dev/null || true
 
-      - name: Сохранить декомпилированное как артефакт
+      - name: Сохранить результат как артефакт
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: decompiled
+          name: decompiled-${{ github.run_id }}
           path: |
             work/decompiled
-            work/strings
-            work/unpacked
+            work/expanded
+            work/expansion-map.json
           if-no-files-found: warn
           retention-days: 14
