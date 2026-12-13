@@ -23,6 +23,7 @@ public partial class MainWindow : Window
     private List<PenStroke> _strokes = new();
     private readonly HandwritingEngine _engine = new();
     private CancellationTokenSource? _writing;
+    private DispatcherTimer? _previewTimer;
 
     public MainWindow()
     {

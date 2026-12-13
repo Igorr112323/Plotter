@@ -21,7 +21,7 @@ public sealed class HandwritingEngine
 
     public sealed class Result
     {
-        public List<PenStroke> Strokes { get; } = new();
+        public List<PenStroke> Strokes { get; init; } = new();
         public BitmapSource? Preview { get; init; }
         public int LineCount => 0;
         public int Pages { get; init; }
