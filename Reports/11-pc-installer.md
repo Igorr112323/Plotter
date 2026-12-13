@@ -22,7 +22,7 @@ user32.dll
 ## Inno Setup
 
 ```
-/usr/bin/innoextract: no input files specified
+work/innoextract/innoextract: no input files specified
 Try the --help (-h) option for usage information.
 
 
