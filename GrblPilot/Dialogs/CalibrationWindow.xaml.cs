@@ -10,7 +10,7 @@ namespace GrblPilot.Dialogs;
 /// Окно калибровки: стрелки, снятие границ листа и сохранение под своим названием.
 /// Движение выполняется только по нажатию стрелок.
 /// </summary>
-public partial class CalibrationProfileWindow : Window
+public partial class CalibrationWindow : Window
 {
     private readonly GrblClient _client;
     private readonly ProfileStore _store;
