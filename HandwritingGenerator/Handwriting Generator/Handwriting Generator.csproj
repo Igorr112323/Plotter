@@ -84,6 +84,7 @@
     <Compile Include="Sheet.cs" />
     <Compile Include="TextConverter.cs" />
     <Compile Include="TextRenderer.cs" />
+    <Compile Include="WordDocumentImporter.cs" />
     <Compile Include="TextRenderingWindow.xaml.cs">
       <DependentUpon>TextRenderingWindow.xaml</DependentUpon>
     </Compile>

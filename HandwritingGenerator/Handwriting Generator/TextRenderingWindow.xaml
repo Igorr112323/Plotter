@@ -35,10 +35,15 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBlock Text="Текст" FontSize="16" FontWeight="SemiBold"
                                    VerticalAlignment="Center" />
-                        <Button Grid.Column="1" Margin="12,0,0,0" Width="190" Height="42"
+                        <Button Grid.Column="1" Margin="4,0,0,0" Width="126" Height="42" Padding="6,7"
+                                Style="{StaticResource QuietButtonStyle}"
+                                Click="LoadWordDocument" Content="Загрузить Word"
+                                ToolTip="Открыть документ Word в формате DOCX" />
+                        <Button Grid.Column="2" Margin="4,0,0,0" Width="96" Height="42"
                                 Style="{StaticResource PrimaryButtonStyle}"
                                 Click="Render" Content="Создать" />
                     </Grid>

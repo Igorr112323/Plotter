@@ -20,6 +20,8 @@ namespace Handwriting_Generator
     {
         Font selectedFont = null;
         TextRenderer renderer = null;
+        ImportedWordDocument importedWordDocument;
+        string importedWordTextSnapshot;
         int curPreviewPage = 0;
         bool isPreviewPanning;
         Point previewPanStartPoint;
@@ -157,6 +159,38 @@ namespace Handwriting_Generator
             PreviewImage.Source = BitmapUtils.ImageSourceForBitmap(renderer.GetPage(curPreviewPage));
         }
 
+        private void LoadWordDocument(object sender, RoutedEventArgs e)
+        {
+            var dialog = new OpenFileDialog
+            {
+                Filter = "Документ Word (*.docx)|*.docx",
+                Title = "Загрузить документ Word",
+                DefaultExt = ".docx",
+                AddExtension = true,
+                CheckFileExists = true,
+                Multiselect = false
+            };
+            if (dialog.ShowDialog() != true)
+                return;
+
+            try
+            {
+                ImportedWordDocument document = WordDocumentImporter.Load(dialog.FileName);
+                TextToRender.Text = document.Text;
+                importedWordDocument = document;
+                importedWordTextSnapshot = TextToRender.Text;
+                TextToRender.Focus();
+                TextToRender.CaretIndex = TextToRender.Text.Length;
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this,
+                    "Не удалось загрузить документ Word. Поддерживается формат .docx.\n\n"
+                        + exception.Message,
+                    "Ошибка загрузки", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void Render(object sender, RoutedEventArgs e)
         {
             string text = TextToRender.Text;
@@ -174,9 +208,19 @@ namespace Handwriting_Generator
                 return;
             }
 
-            // Pass the original input to the vector renderer. It reflows single
-            // Enter breaks as spaces; TextConverter adds legacy syllable markers.
-            renderer = new TextRenderer(text, sheets, true);
+            // Preserve Word paragraph alignment while the imported text is unchanged.
+            // Manually entered text is reflowed through the regular Scribbler layout.
+            if (importedWordDocument != null
+                && string.Equals(text, importedWordTextSnapshot, StringComparison.Ordinal))
+            {
+                renderer = new TextRenderer(importedWordDocument, sheets, true);
+            }
+            else
+            {
+                importedWordDocument = null;
+                importedWordTextSnapshot = null;
+                renderer = new TextRenderer(text, sheets, true);
+            }
             curPreviewPage = 0;
             UpdatePreview();
         }

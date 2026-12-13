@@ -33,6 +33,7 @@ namespace Handwriting_Generator
             public double AdvanceWidth;
             public double FullWidth;
             public bool IsTextSymbol;
+            public bool IsCentered;
             public bool IsActive = true;
         }
 
@@ -46,6 +47,9 @@ namespace Handwriting_Generator
         {
             public string Text;
             public QtRandom Random;
+            public bool[] CenteredCharacters;
+            public int SourceOffset;
+            public double InitialCursorY;
             public readonly List<GlyphPlacement> PlacedSymbols = new List<GlyphPlacement>();
             public readonly List<List<GlyphPlacement>> StoredWordItems = new List<List<GlyphPlacement>>();
 
@@ -63,6 +67,15 @@ namespace Handwriting_Generator
             public double BottomY;
             public int ItemsToRemove;
             public int ProcessedCharacters;
+
+            public bool IsCenteredSymbol(int localTextIndex)
+            {
+                int documentIndex = SourceOffset + localTextIndex;
+                return CenteredCharacters != null
+                    && documentIndex >= 0
+                    && documentIndex < CenteredCharacters.Length
+                    && CenteredCharacters[documentIndex];
+            }
         }
 
         /// <summary>
@@ -117,6 +130,7 @@ namespace Handwriting_Generator
         private static readonly Regex[] hyphenationRules = CreateHyphenationRules();
 
         private readonly string text;
+        private readonly bool[] centeredCharacters;
         private readonly List<Sheet> notebook;
         private readonly List<Sheet> sheetTemplates;
         private readonly bool autoGeneratePages;
@@ -147,8 +161,24 @@ namespace Handwriting_Generator
         /// soft-wrapped as spaces; blank lines remain explicit paragraph breaks.
         /// </summary>
         public TextRenderer(string text, List<Sheet> notebook, bool autoGeneratePages)
+            : this(NormalizeAndTrimText(text), notebook, autoGeneratePages, null)
         {
-            this.text = NormalizeAndTrimText(text);
+        }
+
+        /// <summary>Creates a renderer retaining imported paragraph boundaries and alignment.</summary>
+        internal TextRenderer(ImportedWordDocument document, List<Sheet> notebook, bool autoGeneratePages)
+            : this(document == null ? string.Empty : document.Text, notebook, autoGeneratePages,
+                document == null ? null : document.CenteredCharacters)
+        {
+            if (document == null)
+                throw new ArgumentNullException("document");
+        }
+
+        private TextRenderer(string normalizedText, List<Sheet> notebook,
+            bool autoGeneratePages, bool[] centeredCharacters)
+        {
+            text = normalizedText ?? string.Empty;
+            this.centeredCharacters = centeredCharacters;
             this.autoGeneratePages = autoGeneratePages;
 
             if (autoGeneratePages)
@@ -347,7 +377,7 @@ namespace Handwriting_Generator
                     EnsureSheetImage(sheetNumber);
 
                 PageRenderResult page = RenderTextOnSheet(
-                    text.Substring(sourcePosition), font, notebook[sheetNumber]);
+                    text.Substring(sourcePosition), sourcePosition, font, notebook[sheetNumber]);
                 pageDrawings[sheetNumber].Children.Add(page.Drawing);
                 sourcePosition += page.Consumed;
                 sheetNumber++;
@@ -387,7 +417,8 @@ namespace Handwriting_Generator
                 renderedText[i] = CreateSheetImage(notebook[i], pageDrawings[i]);
         }
 
-        private PageRenderResult RenderTextOnSheet(string pageText, ScribblerFont font, Sheet sheet)
+        private PageRenderResult RenderTextOnSheet(
+            string pageText, int sourceOffset, ScribblerFont font, Sheet sheet)
         {
             if (sheet == null)
                 throw new ArgumentNullException("sheet");
@@ -407,6 +438,9 @@ namespace Handwriting_Generator
             var state = new PageState
             {
                 Text = pageText,
+                CenteredCharacters = centeredCharacters,
+                SourceOffset = sourceOffset,
+                InitialCursorY = initialCursorY,
                 Random = new QtRandom((uint)randomSeed),
                 BaseLeftMargin = sheet.LeftMargin * 10.0 * dotsPerMillimeter,
                 RightMargin = (sheet.Width - sheet.RightMargin) * 10.0 * dotsPerMillimeter,
@@ -458,6 +492,7 @@ namespace Handwriting_Generator
                 double symbolJitter = GetSymbolPositionJitter(state);
                 GlyphPlacement placement = CreatePlacement(symbol, glyph,
                     state.CursorX, state.CursorY + symbolJitter, state.FontHeight, true);
+                placement.IsCentered = state.IsCenteredSymbol(currentSymbolNumber);
                 state.PlacedSymbols.Add(placement);
 
                 state.PreviousSymbolCursorX = state.CursorX;
@@ -473,6 +508,7 @@ namespace Handwriting_Generator
             }
 
             RemoveLastSymbols(state);
+            CenterParagraphLines(state);
             int consumed = Math.Max(0, state.ProcessedCharacters - state.ItemsToRemove);
             DrawingGroup drawing = DrawPage(state);
             return new PageRenderResult { Drawing = drawing, Consumed = consumed };
@@ -616,7 +652,10 @@ namespace Handwriting_Generator
             }
 
             if (hyphen != null)
+            {
+                hyphen.IsCentered = state.IsCenteredSymbol(currentSymbolIndex);
                 state.PlacedSymbols.Add(hyphen);
+            }
 
             state.CursorX = state.PreviousSymbolCursorX + state.PreviousSymbolWidth;
             state.CursorY = state.PreviousSymbolCursorY;
@@ -846,6 +885,30 @@ namespace Handwriting_Generator
                 || category == UnicodeCategory.InitialQuotePunctuation
                 || category == UnicodeCategory.FinalQuotePunctuation
                 || category == UnicodeCategory.OtherPunctuation;
+        }
+
+        private static void CenterParagraphLines(PageState state)
+        {
+            if (state.CenteredCharacters == null || state.PlacedSymbols.Count == 0)
+                return;
+
+            double contentCenter = (state.BaseLeftMargin + state.RightMargin) / 2.0;
+            var centeredLines = state.PlacedSymbols
+                .Where(placement => placement.IsActive && placement.IsCentered)
+                .GroupBy(placement => (int)Math.Round(
+                    (placement.CursorY - state.InitialCursorY) / state.LineStep));
+
+            foreach (IGrouping<int, GlyphPlacement> line in centeredLines)
+            {
+                double left = line.Min(placement => placement.CursorX);
+                double right = line.Max(placement => placement.CursorX + placement.AdvanceWidth);
+                if (right <= left)
+                    continue;
+
+                double horizontalShift = contentCenter - (left + right) / 2.0;
+                foreach (GlyphPlacement placement in line)
+                    placement.CursorX += horizontalShift;
+            }
         }
 
         private static DrawingGroup DrawPage(PageState state)
