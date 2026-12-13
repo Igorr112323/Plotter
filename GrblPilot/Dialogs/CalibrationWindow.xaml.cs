@@ -1,305 +1,308 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
-using GrblPilot.Dialogs;
 using GrblPilot.Grbl;
 using GrblPilot.Profiles;
 
 namespace GrblPilot.Dialogs;
 
-public partial class CalibrationWindow : Window
+/// <summary>
+/// Окно калибровки: стрелки, снятие границ листа и сохранение под своим названием.
+/// Движение выполняется только по нажатию стрелок.
+/// </summary>
+public partial class CalibrationProfileWindow : Window
 {
-    private readonly CalibrationProfile _profile;
     private readonly GrblClient _client;
-    private readonly List<double> _rows = new();
+    private readonly ProfileStore _store;
+    private readonly bool _isNew;
+    private CalibrationProfile _profile;
+    private bool _penDown;
 
-    public CalibrationWindow(CalibrationProfile profile, GrblClient client)
+    /// <summary>
+    /// Соответствие стрелок осям. Программа не догадывается, куда едут «+X» и «+Y»:
+    /// при первом движении она делает 1 мм, показывает результат и спрашивает
+    /// подтверждение; ответ запоминается в калибровке.
+    /// </summary>
+    private bool _orientationVerified;
+
+    public CalibrationWindow(CalibrationProfile? profile, GrblClient client, ProfileStore store)
     {
         InitializeComponent();
-        _profile = profile;
         _client = client;
+        _store = store;
+        _isNew = profile is null;
+        _profile = profile ?? new CalibrationProfile { Name = "Лист" };
+        _orientationVerified = _profile.AxisMapping?.Verified == true;
 
-        TitleText.Text = "Калибровка · " + profile.Name;
-        SubtitleText.Text = ProfileKind.Title(profile.Kind) +
-                            (ProfileKind.PaperSize(profile.Kind) is { } paper
-                                ? $" · стандарт {paper.Width:0}×{paper.Height:0} мм"
-                                : " · размер задаётся вручную");
-        _rows.AddRange(profile.RowLinesMm);
-        JogFeedBox.Text = profile.Speeds.JogFeed.ToString("0", CultureInfo.InvariantCulture);
-        FineFeedBox.Text = profile.Speeds.FineJogFeed.ToString("0", CultureInfo.InvariantCulture);
-        NotesBox.Text = profile.Notes;
+        NameBox.Text = _isNew ? "Лист" : _profile.Name;
+        DeleteButton.Visibility = _isNew ? Visibility.Collapsed : Visibility.Visible;
 
         _client.StatusChanged += OnStatusChanged;
         Closed += (_, _) => _client.StatusChanged -= OnStatusChanged;
 
-        RowsCard.Visibility = profile.Kind == ProfileKind.Notebook
-            ? Visibility.Visible
-            : Visibility.Visible; // строки полезны и для A4 (разлиновка), но обязательны только для тетради
-        RefreshView();
-    }
-
-    private void RefreshView()
-    {
-        OriginText.Text = _profile.OriginX is { } ox && _profile.OriginY is { } oy
-            ? $"{ox:0.00}; {oy:0.00}"
-            : "—";
-        EndText.Text = _profile.OriginX is { } x0 && _profile.WidthMm is { } w &&
-                       _profile.OriginY is { } y0 && _profile.HeightMm is { } h
-            ? $"{x0 + w:0.00}; {y0 + h:0.00}"
-            : "—";
-        SizeText.Text = _profile.WidthMm is { } ww && _profile.HeightMm is { } hh
-            ? $"{ww:0.##} × {hh:0.##} мм"
-            : "—";
-
-        AreaHint.Text = _client.IsConnected
-            ? "Станок подключён. Сейчас записано: " + DescribeMachinePosition()
-            : "Станок не подключён — снять координаты нельзя. Можно ввести размеры вручную ниже.";
-
-        RowsCountText.Text = $"Строк: {_rows.Count}";
-        RowsListBox.Text = _rows.Count == 0
-            ? ""
-            : string.Join(Environment.NewLine,
-                _rows.Select((y, i) => $"строка {i + 1}: Y = {y:0.###} мм"));
-        JogHint.Text = _client.IsConnected
-            ? "Двигайте станок кнопками, шаг выбирается слева. Движение возможно только при проверенных " +
-              "направлениях — иначе сначала пройдите мастер направлений на главном экране."
-            : "Станок не подключён: подвести перо нельзя. Подключитесь на главном экране.";
-        UpdateJogButtons();
-
-        RowsHint.Text = _rows.Count >= 2
-            ? $"Шаг строк по отметкам: {_profile.RowPitchMm:0.###} мм"
-            : _rows.Count == 1
-                ? "Для расчёта шага нужно минимум две отметки."
-                : "Отметок пока нет.";
-    }
-
-    private void OnStatusChanged(GrblStatus status)
-    {
-        Dispatcher.BeginInvoke(() =>
+        Refresh();
+        Loaded += (_, _) =>
         {
-            LivePosText.Text = status.X is { } x && status.Y is { } y
-                ? $"X {x:0.00}  ·  Y {y:0.00}  ·  Z {status.Z ?? 0:0.00}"
-                : "—";
-            UpdateJogButtons();
-        });
+            NameBox.Focus();
+            NameBox.SelectAll();
+            OnStatusChanged(_client.Status ?? new GrblStatus());
+        };
     }
 
-    private void UpdateJogButtons()
-    {
-        var ready = _client.IsConnected && _client.Status?.IsReadyForJog == true;
-        var directions = _profile.AxisMapping?.Verified == true;
-        var canJog = ready && directions;
-        BtnXLeft.IsEnabled = canJog;
-        BtnXRight.IsEnabled = canJog;
-        BtnYBack.IsEnabled = canJog;
-        BtnYFwd.IsEnabled = canJog;
-        StepBox.IsEnabled = canJog;
-    }
+    // ---------- состояние станка ----------
 
-    private double JogStep()
+    private void OnStatusChanged(GrblStatus status) => Dispatcher.BeginInvoke(() =>
     {
-        if (StepBox.SelectedItem is ComboBoxItem item && item.Tag is string tag &&
-            double.TryParse(tag, NumberStyles.Float, CultureInfo.InvariantCulture, out var step))
-            return step;
-        return 10;
-    }
+        PositionText.Text = status.X is { } x && status.Y is { } y
+            ? $"Координаты станка: X {x:0.00} · Y {y:0.00} мм" +
+              (status.Z is { } z ? $" · Z {z:0.00}" : "")
+            : "Координаты станка: —";
 
-    private Task JogAxisAsync(char axis, bool positive)
-    {
-        var mapping = _profile.AxisMapping;
-        if (mapping?.Verified != true)
+        var canMove = _client.IsConnected && status.IsReadyForJog;
+        BtnXLeft.IsEnabled = canMove;
+        BtnXRight.IsEnabled = canMove;
+        BtnYForward.IsEnabled = canMove;
+        BtnYBack.IsEnabled = canMove;
+        BtnPen.IsEnabled = _client.IsConnected;
+        StepCombo.IsEnabled = canMove;
+        MoveHint = status.State switch
         {
-            ValidationText.Text = "Направления не проверены: пройдите мастер направлений на главном экране.";
-            return Task.CompletedTask;
-        }
-        var sign = axis == 'X' ? mapping.SignForX(positive) : mapping.SignForY(positive);
-        return _client.JogAsync(axis, JogStep() * sign, _profile.Speeds.JogFeed)
-            .ContinueWith(t =>
+            GrblState.Alarm => "Станок в аварии: движение заблокировано прошивкой.",
+            GrblState.Hold => "Станок на паузе.",
+            _ => canMove ? "Готов к движению." : "Ожидание состояния станка…"
+        };
+        PenHint.Text = MoveHint + (_penDown ? " Перо опущено." : " Перо поднято.");
+    });
+
+    private string MoveHint { get; set; } = "";
+
+    private (double X, double Y)? Position =>
+        _client.Status is { X: { } x, Y: { } y } ? (x, y) : null;
+
+    // ---------- движение ----------
+
+    private double Step => StepCombo.SelectedItem is ComboBoxItem item &&
+                           item.Tag is string tag &&
+                           double.TryParse(tag, NumberStyles.Float, CultureInfo.InvariantCulture, out var step)
+        ? step
+        : 10;
+
+    private async void OnJogLeft(object sender, RoutedEventArgs e) => await MoveAsync('X', wantPositive: false);
+    private async void OnJogRight(object sender, RoutedEventArgs e) => await MoveAsync('X', wantPositive: true);
+    private async void OnJogForward(object sender, RoutedEventArgs e) => await MoveAsync('Y', wantPositive: true);
+    private async void OnJogBack(object sender, RoutedEventArgs e) => await MoveAsync('Y', wantPositive: false);
+
+    /// <summary>
+    /// «→» — вправо по листу, «↑» — вперёд по листу. Куда это по осям станка,
+    /// выясняется один раз на ось вопросом «куда поехала каретка» — без догадок.
+    /// </summary>
+    private async Task MoveAsync(char axis, bool wantPositive)
+    {
+        if (!_client.IsConnected) return;
+        try
+        {
+            if (!_orientationVerified) await AskOrientationAsync(axis);
+
+            var mapping = _profile.AxisMapping;
+            if (mapping?.Verified != true)
             {
-                if (t.IsFaulted) Dispatcher.BeginInvoke(() => ValidationText.Text =
-                    "Ошибка движения: " + t.Exception?.GetBaseException().Message);
-            });
+                ShowHint("Направление не подтверждено — движение отменено.");
+                return;
+            }
+            var sign = axis == 'X' ? mapping.SignForX(wantPositive) : mapping.SignForY(wantPositive);
+            var (ok, error) = await _client.JogAsync(axis, Step * sign, 1000);
+            if (!ok) ShowHint("Станок отклонил движение: " + error);
+        }
+        catch (Exception ex)
+        {
+            ShowHint("Ошибка связи: " + ex.Message);
+        }
     }
 
-    private void OnJogXLeft(object sender, RoutedEventArgs e) => _ = JogAxisAsync('X', false);
-    private void OnJogXRight(object sender, RoutedEventArgs e) => _ = JogAxisAsync('X', true);
-    private void OnJogYForward(object sender, RoutedEventArgs e) => _ = JogAxisAsync('Y', false);
-    private void OnJogYBack(object sender, RoutedEventArgs e) => _ = JogAxisAsync('Y', true);
+    /// <summary>1 мм по оси + один вопрос пользователю. Ответ сохраняется в калибровке.</summary>
+    private async Task AskOrientationAsync(char axis)
+    {
+        var (tested, error) = await _client.JogAsync(axis, 1, 500);
+        if (!tested)
+        {
+            ShowHint("Проверка направления: станок отклонил движение — " + error);
+            return;
+        }
 
-    private async void OnPenUp(object sender, RoutedEventArgs e) => await MovePenAsync(down: false);
-    private async void OnPenDown(object sender, RoutedEventArgs e) => await MovePenAsync(down: true);
+        var question = axis == 'X'
+            ? "Каретка сдвинулась на 1 мм. Куда она поехала?"
+            : "Каретка сдвинулась на 1 мм. Куда она поехала?";
+        var answer = MessageBox.Show(
+            question + "\n\n«Да» — вправо/вперёд по листу.  «Нет» — влево/назад.",
+            "Проверка направления " + axis, MessageBoxButton.YesNo, MessageBoxImage.Question);
+        var positiveIsForward = answer == MessageBoxResult.Yes;
 
-    private async Task MovePenAsync(bool down)
+        var mapping = _profile.AxisMapping ?? new AxisMapping();
+        if (axis == 'X')
+            mapping.XPlusIs = positiveIsForward ? "right" : "left";
+        else
+            mapping.YPlusIs = positiveIsForward ? "back" : "forward";
+
+        var bothKnown = !string.IsNullOrEmpty(mapping.XPlusIs) &&
+                        !string.IsNullOrEmpty(mapping.YPlusIs);
+        mapping.Verified = bothKnown;
+        mapping.VerifiedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+        _profile.AxisMapping = mapping;
+        _orientationVerified = bothKnown;
+
+        if (bothKnown)
+        {
+            _store.Save(_profile);
+            ShowHint("Направления запомнены. Стрелки теперь соответствуют листу.");
+        }
+        else
+        {
+            ShowHint("Осталось проверить вторую ось — нажмите любую стрелку по ней.");
+        }
+    }
+
+    private async void OnPenToggle(object sender, RoutedEventArgs e)
     {
         var pen = _profile.Pen;
         if (!pen.IsConfigured)
         {
-            ValidationText.Text = "Перо не настроено: на главном экране нажмите «Настроить перо…».";
+            ShowHint("Перо не настроено: нажмите «Настроить перо» и укажите высоту Z или команду.");
+            var setup = new PenSetupWindow(_profile, _client) { Owner = this };
+            setup.ShowDialog();
+            ShowHint(_profile.Pen.IsConfigured
+                ? "Перо настроено — нажмите ✎, чтобы опустить."
+                : "Перо всё ещё не настроено.");
+            Refresh();
             return;
         }
-        if (!_client.IsConnected)
-        {
-            ValidationText.Text = "Нет связи со станком.";
-            return;
-        }
-        string command;
-        if (pen.Mode == PenMode.ZAxis)
-            command = "G90 G21 G1 Z" +
-                      (down ? pen.DownZ!.Value : pen.UpZ!.Value)
-                      .ToString("0.###", CultureInfo.InvariantCulture) +
-                      " F" + pen.ZFeed.ToString("0", CultureInfo.InvariantCulture);
-        else
-            command = (down ? pen.DownCommand : pen.UpCommand)!;
+
+        _penDown = !_penDown;
+        var command = pen.Mode == PenSettings.ModeZAxis
+            ? "G90 G21 G1 Z" +
+              (_penDown ? pen.DownZ!.Value : pen.UpZ!.Value)
+              .ToString("0.###", CultureInfo.InvariantCulture) +
+              " F" + pen.ZFeed.ToString("0", CultureInfo.InvariantCulture)
+            : (_penDown ? pen.DownCommand : pen.UpCommand)!;
+
         var (ok, error) = await _client.SendAsync(command);
-        ValidationText.Text = ok ? "" : "Перо не переехало: " + error;
-        RefreshView();
+        if (!ok)
+        {
+            _penDown = !_penDown;
+            ShowHint("Перо не переехало: " + error);
+        }
+        ShowHint(_penDown ? "Перо опущено." : "Перо поднято.");
     }
 
-    private string DescribeMachinePosition()
+    private void OnConfigurePen(object sender, RoutedEventArgs e)
     {
-        // позиция приходит из последнего статуса; если её нет — честно об этом говорим
-        var status = _client.Status;
-        return status?.X is { } x && status.Y is { } y
-            ? $"X = {x:0.00} мм, Y = {y:0.00} мм"
-            : "координаты ещё не получены от станка";
+        var setup = new PenSetupWindow(_profile, _client) { Owner = this };
+        if (setup.ShowDialog() == true)
+        {
+            _store.Save(_profile);
+            Refresh();
+            ShowHint("Настройки пера сохранены.");
+        }
     }
 
-    private (double X, double Y)? CurrentPosition()
+    private void ShowHint(string text)
     {
-        var status = _client.Status;
-        if (status?.X is { } x && status.Y is { } y) return (x, y);
-        return null;
+        MoveHint = text;
+        PenHint.Text = text;
     }
+
+    // ---------- границы листа ----------
 
     private void OnCaptureOrigin(object sender, RoutedEventArgs e)
     {
-        var position = CurrentPosition();
-        if (position is null)
+        if (Position is not { } p)
         {
-            ValidationText.Text = "Нет координат станка. Подключитесь и дождитесь статуса.";
+            ShowHint("Координаты станка ещё не получены.");
             return;
         }
-        _profile.OriginX = Math.Round(position.Value.X, 3);
-        if (_profile.WidthMm is null)
-            _profile.OriginY = Math.Round(position.Value.Y, 3);
-        else
-            _profile.OriginY = Math.Round(position.Value.Y, 3);
-
-        // если конец уже снят — пересчитываем размер
-        ValidationText.Text = "";
-        RefreshView();
+        _profile.OriginX = Math.Round(p.X, 3);
+        _profile.OriginY = Math.Round(p.Y, 3);
+        RecomputeSize();
+        Refresh();
     }
 
     private void OnCaptureEnd(object sender, RoutedEventArgs e)
     {
-        var position = CurrentPosition();
-        if (position is null)
+        if (Position is not { } p)
         {
-            ValidationText.Text = "Нет координат станка. Подключитесь и дождитесь статуса.";
+            ShowHint("Координаты станка ещё не получены.");
             return;
         }
         if (_profile.OriginX is null || _profile.OriginY is null)
         {
-            ValidationText.Text = "Сначала снимите начало области.";
+            _profile.EndX = Math.Round(p.X, 3);
+            _profile.EndY = Math.Round(p.Y, 3);
+            RecomputeSize();
+            Refresh();
+            ShowHint("Сначала лучше снять начало листа: программа посчитает размер сама.");
             return;
         }
-        _profile.WidthMm = Math.Round(Math.Abs(position.Value.X - _profile.OriginX.Value), 3);
-        _profile.HeightMm = Math.Round(Math.Abs(position.Value.Y - _profile.OriginY.Value), 3);
-        _profile.OriginX = Math.Round(Math.Min(_profile.OriginX.Value, position.Value.X), 3);
-        _profile.OriginY = Math.Round(Math.Min(_profile.OriginY.Value, position.Value.Y), 3);
-        ValidationText.Text = "";
-        RefreshView();
+        _profile.EndX = Math.Round(p.X, 3);
+        _profile.EndY = Math.Round(p.Y, 3);
+        RecomputeSize();
+        Refresh();
     }
 
-    private void OnClearArea(object sender, RoutedEventArgs e)
+    private void RecomputeSize()
     {
-        _profile.OriginX = null;
-        _profile.OriginY = null;
-        _profile.WidthMm = ProfileKind.PaperSize(_profile.Kind)?.Width;
-        _profile.HeightMm = ProfileKind.PaperSize(_profile.Kind)?.Height;
-        RefreshView();
-    }
-
-    private void OnAddRow(object sender, RoutedEventArgs e)
-    {
-        var position = CurrentPosition();
-        if (position is null)
+        if (_profile.OriginX is { } x0 && _profile.EndX is { } x1 &&
+            _profile.OriginY is { } y0 && _profile.EndY is { } y1)
         {
-            ValidationText.Text = "Строку нельзя отметить без координат станка: подключитесь.";
-            return;
+            _profile.WidthMm = Math.Round(Math.Abs(x1 - x0), 3);
+            _profile.HeightMm = Math.Round(Math.Abs(y1 - y0), 3);
         }
-        var y = Math.Round(position.Value.Y, 3);
-        if (_rows.Contains(y))
+    }
+
+    private void Refresh()
+    {
+        OriginText.Text = _profile.OriginX is { } ox && _profile.OriginY is { } oy
+            ? $"{ox:0.00} ; {oy:0.00} мм"
+            : "не снято";
+        EndText.Text = _profile.EndX is { } ex && _profile.EndY is { } ey
+            ? $"{ex:0.00} ; {ey:0.00} мм"
+            : "не снято";
+
+        var size = _profile.WidthMm is { } w && _profile.HeightMm is { } h
+            ? $" · лист {w:0.#}×{h:0.#} мм"
+            : "";
+        Title = "Калибровка" + size;
+    }
+
+    // ---------- сохранение ----------
+
+    private void OnSave(object sender, RoutedEventArgs e)
+    {
+        var name = NameBox.Text.Trim();
+        if (name.Length == 0)
         {
-            ValidationText.Text = "Такая отметка уже есть.";
+            ShowHint("Введите название калибровки.");
+            NameBox.Focus();
             return;
         }
-        _rows.Add(y);
-        _rows.Sort();
-        ValidationText.Text = "";
-        _profile.RowLinesMm = new List<double>(_rows);
-        RefreshView();
-    }
-
-    private void OnRemoveRow(object sender, RoutedEventArgs e)
-    {
-        if (_rows.Count == 0) return;
-        _rows.RemoveAt(_rows.Count - 1);
-        _profile.RowLinesMm = new List<double>(_rows);
-        RefreshView();
-    }
-
-    private void OnClearRows(object sender, RoutedEventArgs e)
-    {
-        if (_rows.Count == 0) return;
-        if (MessageBox.Show("Удалить все отметки строк?", "Строки", MessageBoxButton.YesNo,
-                MessageBoxImage.Question) != MessageBoxResult.Yes) return;
-        _rows.Clear();
-        _profile.RowLinesMm.Clear();
-        RefreshView();
-    }
-
-    private void OnRename(object sender, RoutedEventArgs e)
-    {
-        var dialog = new ProfileNameWindow("Переименовать профиль", _profile.Name,
-            new[] { _profile.Kind }) { Owner = this };
-        if (dialog.ShowDialog() != true) return;
-        _profile.Name = dialog.ProfileName;
-        TitleText.Text = "Калибровка · " + _profile.Name;
-    }
-
-    private void OnDelete(object sender, RoutedEventArgs e)
-    {
-        if (MessageBox.Show($"Удалить профиль «{_profile.Name}»? Действие необратимо.",
-                "Удаление", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+        if (_profile.OriginX is null || _profile.OriginY is null ||
+            _profile.EndX is null || _profile.EndY is null)
+        {
+            ShowHint("Снимите начало и конец листа — без границ калибровка бессмысленна.");
             return;
-        new ProfileStore().Delete(_profile);
+        }
+
+        _profile.Name = name;
+        _store.Save(_profile);
         DialogResult = true;
         Close();
     }
 
-    private void OnSave(object sender, RoutedEventArgs e)
+    private void OnDelete(object sender, RoutedEventArgs e)
     {
-        if (double.TryParse(JogFeedBox.Text.Replace(',', '.'), NumberStyles.Float,
-                CultureInfo.InvariantCulture, out var jogFeed) && jogFeed is > 0 and <= 20000)
-            _profile.Speeds.JogFeed = jogFeed;
-        if (double.TryParse(FineFeedBox.Text.Replace(',', '.'), NumberStyles.Float,
-                CultureInfo.InvariantCulture, out var fineFeed) && fineFeed is > 0 and <= 20000)
-            _profile.Speeds.FineJogFeed = fineFeed;
-        _profile.Notes = NotesBox.Text;
-        _profile.RowLinesMm = new List<double>(_rows);
-
-        if (_profile.Kind == ProfileKind.Notebook && _profile.RowLinesMm.Count == 0)
-        {
-            var answer = MessageBox.Show(
-                "У тетрадного листа не отмечено ни одной строки. Сохранить всё равно?",
-                "Калибровка", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (answer != MessageBoxResult.Yes) return;
-        }
-
-        new ProfileStore().Save(_profile);
+        if (MessageBox.Show($"Удалить калибровку «{_profile.Name}»?", "Удаление",
+                MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+            return;
+        _store.Delete(_profile);
         DialogResult = true;
+        Close();
     }
-
-    private void OnCancel(object sender, RoutedEventArgs e) => DialogResult = false;
 }

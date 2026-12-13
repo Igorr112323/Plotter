@@ -6,7 +6,7 @@ namespace GrblPilot.Grbl;
 /// <summary>
 /// Клиент GRBL: подключение, опрос состояния, построчная отправка с подтверждением.
 /// Все движения инициируются только явными вызовами из UI — никакой автоматики
-/// при запуске (кроме read-only опроса: ?, $I, $$, $G).
+/// при запуске (кроме read-only опроса: $I и ?).
 /// </summary>
 public sealed class GrblClient : IDisposable
 {
@@ -23,9 +23,9 @@ public sealed class GrblClient : IDisposable
         => _transportFactory = transportFactory;
 
     public GrblStatus? Status { get; private set; }
-    public GrblSettings Settings { get; } = new();
-    public List<string> FirmwareInfo { get; } = new();
-    public List<string> ModalState { get; } = new();
+
+    /// <summary>Строка версии прошивки из $I, например «1.1f.20170801».</summary>
+    public string? FirmwareVersion { get; private set; }
     public bool IsConnected => _transport?.IsOpen == true;
     public string? PortName => _transport?.PortName;
 
@@ -62,10 +62,8 @@ public sealed class GrblClient : IDisposable
         catch { /* не критично */ }
         await Task.Delay(700, ct);
 
-        // Только read-only опрос. Никаких движений и Home.
+        // Только read-only опрос версии и состояния. Никаких движений и Home.
         await QueryAsync("$I", 3000, ct).ConfigureAwait(false);
-        await QueryAsync("$$", 4000, ct).ConfigureAwait(false);
-        await QueryAsync("$G", 3000, ct).ConfigureAwait(false);
         await QueryAsync("?", 3000, ct).ConfigureAwait(false);
 
         _pollerCts = new CancellationTokenSource();
@@ -177,9 +175,6 @@ public sealed class GrblClient : IDisposable
     public Task<(bool Accepted, string? Error)> HomeAsync(CancellationToken ct = default)
         => SendAsync("$H", 120000, ct);
 
-    public Task<(bool Accepted, string? Error)> ClearModalAsync(CancellationToken ct = default)
-        => SendAsync("G10 L2 P1 X0 Y0 Z0", 4000, ct);
-
     private void OnLine(string line)
     {
         LogLine?.Invoke(line);
@@ -195,30 +190,17 @@ public sealed class GrblClient : IDisposable
             return;
         }
 
-        if (line.StartsWith("Grbl ", StringComparison.OrdinalIgnoreCase))
+        if (line.StartsWith("[VER:", StringComparison.OrdinalIgnoreCase))
         {
-            FirmwareInfo.Add(line);
-            return;
-        }
-
-        if (line.StartsWith("[VER:", StringComparison.OrdinalIgnoreCase) ||
-            line.StartsWith("[OPT:", StringComparison.OrdinalIgnoreCase))
-        {
-            // $I отдаёт «[VER:1.1f.20170801:]» — в интерфейсе нужен чистый текст
-            FirmwareInfo.Add(line.Trim('[', ']'));
-            return;
-        }
-
-        if (line.StartsWith('$'))
-        {
-            Settings.Add(line);
+            // «[VER:1.1f.20170801:]» → «1.1f.20170801»
+            var inner = line.Trim('[', ']');
+            FirmwareVersion = inner.Length > 4 ? inner[4..].TrimEnd(':') : inner;
             return;
         }
 
         if (line.StartsWith('['))
         {
-            ModalState.Add(line);
-            return;
+            return; // [OPT:…] — для программы не нужно
         }
 
         // ok / error / alarm — закрывают ожидание

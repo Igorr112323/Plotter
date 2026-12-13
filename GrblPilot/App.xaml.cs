@@ -10,14 +10,14 @@ public partial class App : Application
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandled;
 
-        // Первый запуск: создаём A4 и тетрадный лист. Никаких движений станка здесь нет.
+        // Папка калибровок нужна всегда; движений станка при старте нет.
         try
         {
-            new Profiles.ProfileStore().EnsureDefaults();
+            _ = new Profiles.ProfileStore();
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Не удалось создать папку профилей: " + ex.Message,
+            MessageBox.Show("Не удалось создать папку калибровок: " + ex.Message,
                 "GrblPilot", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
