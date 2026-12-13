@@ -14,7 +14,6 @@
     <Grid x:Name="RootGrid" Margin="18">
         <Grid.RowDefinitions>
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <Grid Grid.Row="0">
@@ -32,7 +31,17 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    <TextBlock Text="Текст" FontSize="16" FontWeight="SemiBold" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Текст" FontSize="16" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Margin="12,0,0,0" Width="190" Height="42"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Click="Render" Content="Создать" />
+                    </Grid>
                     <Grid Grid.Row="1" Margin="0,12,0,0">
                         <TextBox Name="TextToRender" TextWrapping="Wrap" AcceptsReturn="True" AcceptsTab="True"
                                  VerticalAlignment="Stretch" VerticalContentAlignment="Top"
@@ -71,10 +80,27 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="Предпросмотр" FontSize="16" FontWeight="SemiBold"
-                               VerticalAlignment="Center" />
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Предпросмотр" FontSize="16" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button Name="PreviousPageButton" Width="32" Height="30" Margin="0,0,4,0" Padding="0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="‹"
+                                    ToolTip="Предыдущая страница" Click="PreviousPage" />
+                            <TextBlock Name="PageNumberText" MinWidth="52" Text="— / —"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       TextAlignment="Center" Foreground="{StaticResource MutedBrush}" />
+                            <Button Name="NextPageButton" Width="32" Height="30" Margin="4,0,0,0" Padding="0"
+                                    Style="{StaticResource QuietButtonStyle}" Content="›"
+                                    ToolTip="Следующая страница" Click="NextPage" />
+                        </StackPanel>
+                    </Grid>
                     <Border Grid.Row="1" Margin="0,12,0,0" Padding="18" CornerRadius="14"
                             Background="#F6F7FA" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
                         <ScrollViewer Name="PreviewScrollViewer" PreviewMouseWheel="PreviewMouseWheel"
@@ -124,27 +150,11 @@
                             </Grid>
                         </ScrollViewer>
                     </Border>
-                    <StackPanel Grid.Row="2" Margin="0,10,0,0" Orientation="Horizontal"
-                                HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <Button Name="PreviousPageButton" Width="32" Height="30" Margin="0,0,4,0" Padding="0"
-                                Style="{StaticResource QuietButtonStyle}" Content="‹"
-                                ToolTip="Предыдущая страница" Click="PreviousPage" />
-                        <TextBlock Name="PageNumberText" MinWidth="52" Text="— / —"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   TextAlignment="Center" Foreground="{StaticResource MutedBrush}" />
-                        <Button Name="NextPageButton" Width="32" Height="30" Margin="4,0,0,0" Padding="0"
-                                Style="{StaticResource QuietButtonStyle}" Content="›"
-                                ToolTip="Следующая страница" Click="NextPage" />
-                    </StackPanel>
                 </Grid>
             </Border>
         </Grid>
 
-        <Button Grid.Row="1" Margin="0,12,0,0" Width="220" Height="48"
-                HorizontalAlignment="Center" Style="{StaticResource PrimaryButtonStyle}"
-                Click="Render" Content="Создать" />
-
-        <Grid x:Name="PageSettingsOverlay" Grid.RowSpan="2" Panel.ZIndex="50"
+        <Grid x:Name="PageSettingsOverlay" Grid.Row="0" Panel.ZIndex="50"
               Background="#660D1423" Visibility="Collapsed"
               MouseLeftButtonDown="ClosePageSettings">
             <Border Width="500" MaxHeight="650" Padding="24" CornerRadius="18"
