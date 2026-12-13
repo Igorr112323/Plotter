@@ -27,6 +27,7 @@ public partial class MainWindow : Window
     private DispatcherTimer? _previewTimer;
     private HandwritingEngine.Result? _lastResult;
 
+
     public MainWindow()
     {
         InitializeComponent();
@@ -210,11 +211,10 @@ public partial class MainWindow : Window
             _lastResult = result;
             _strokes = result.Strokes;
 
-            PreviewTitle.Text = text.Trim().Length switch
+            PreviewTitle.Text = result.RemainingText.Length switch
             {
-                0 => "Предпросмотр",
-                _ when result.Pages > 1 => $"Предпросмотр · текст не влез: страниц {result.Pages}, пишется первая",
-                _ => "Предпросмотр"
+                0 => "Лист · весь текст влез",
+                _ => "Лист · остаток перенесётся на следующий"
             };
             PreviewImage.Source = FitPreview(result);
 
@@ -311,8 +311,15 @@ public partial class MainWindow : Window
             return;
         }
 
+        var written = PlainText.Text;
+        var remaining = _lastResult?.RemainingText ?? string.Empty;
+
         if (MessageBox.Show(
-                $"Станок начнёт писать сразу.\n\nСтрок: {_strokes.Count}, команд: {lines.Count}.\n\nНачать?",
+                "Пишется один лист — потом станок остановится."
+                + (remaining.Length > 0
+                    ? "\n\nОстаток текста останется в поле «Текст»: положите следующий лист и нажмите «Писать» ещё раз."
+                    : string.Empty)
+                + "\n\nНачать?",
                 "Письмо", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return;
 
@@ -341,7 +348,25 @@ public partial class MainWindow : Window
             }
 
             if (!_writing.IsCancellationRequested && sent >= lines.Count)
-                Status("Готово: текст написан.");
+            {
+                if (remaining.Length > 0)
+                {
+                    // Пока писали, текст могли править — тогда поле не трогаем.
+                    if (PlainText.Text == written)
+                    {
+                        // Написанное убираем из поля: остаток встанет на следующий лист
+                        // ровно с того символа, где оборвался этот.
+                        PlainText.Text = remaining;
+                        _lastResult = null;
+                        UpdatePreview();
+                    }
+                    Status("Лист написан. В поле «Текст» — остаток для следующего листа.");
+                }
+                else
+                {
+                    Status("Готово: текст написан.");
+                }
+            }
         }
         catch (Exception ex)
         {

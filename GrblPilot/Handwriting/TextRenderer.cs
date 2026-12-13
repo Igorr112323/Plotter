@@ -176,6 +176,7 @@ namespace GrblPilot.Handwriting
         private readonly bool autoGeneratePages;
         private readonly List<Bitmap> renderedText = new List<Bitmap>();
         private readonly List<DrawingGroup> pageDrawings = new List<DrawingGroup>();
+        private readonly List<int> pageConsumedLengths = new List<int>();
         private bool done;
 
         /// <summary>
@@ -191,6 +192,19 @@ namespace GrblPilot.Handwriting
             {
                 Render();
                 return pageDrawings;
+            }
+        }
+
+        /// <summary>Текст после нормализации: по нему считается остаток после листа.</summary>
+        public string NormalizedText => text;
+
+        /// <summary>Сколько символов текста забрала каждая страница.</summary>
+        public IReadOnlyList<int> PageConsumedLengths
+        {
+            get
+            {
+                Render();
+                return pageConsumedLengths;
             }
         }
 
@@ -336,6 +350,7 @@ namespace GrblPilot.Handwriting
                 PageRenderResult page = RenderTextOnSheet(
                     text.Substring(sourcePosition), sourcePosition, font, notebook[sheetNumber]);
                 pageDrawings[sheetNumber].Children.Add(page.Drawing);
+                pageConsumedLengths.Add(page.Consumed);
                 sourcePosition += page.Consumed;
                 sheetNumber++;
 

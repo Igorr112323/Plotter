@@ -26,6 +26,12 @@ public sealed class HandwritingEngine
         public int Pages { get; init; }
         public string? Error { get; init; }
 
+        /// <summary>Текст, который не влез в лист: его печатают на следующем листе.</summary>
+        public string RemainingText { get; init; } = string.Empty;
+
+        /// <summary>Сколько страниц занял весь текст.</summary>
+        public bool FitsOnOneSheet => Pages <= 1 && RemainingText.Length == 0;
+
         /// <summary>Страница движка и её размеры в мм — чтобы перерисовать предпросмотр
         /// под фактический размер панели, не раскладывая текст заново.</summary>
         internal DrawingGroup? Page { get; init; }
@@ -40,8 +46,17 @@ public sealed class HandwritingEngine
         }
     }
 
-    /// <summary>Текст → штрихи и предпросмотр, ровно движком «Рукописи».</summary>
+    /// <summary>
+    /// Текст → штрихи и предпросмотр. Раскладка — ровно движком «Рукописи», но
+    /// всегда на один лист: станок пишет лист, останавливается, а недописанный
+    /// остаток возвращается вызывающей стороне (RemainingText) для следующего листа.
+    /// </summary>
     public Result Build(CalibrationProfile profile, string text, double lineStepMm)
+        => BuildSheet(profile, text, lineStepMm, TopInsetMm);
+
+    /// <summary>Один лист с заданным отступом сверху, мм.</summary>
+    public Result BuildSheet(CalibrationProfile profile, string text, double lineStepMm,
+        double topInsetMm)
     {
         if (text.Trim().Length == 0) return new Result();
 
@@ -54,10 +69,9 @@ public sealed class HandwritingEngine
         var heightMm = profile.HeightMm!.Value;
 
         // Лист — ровно снятый четырёхугольник, полей нет: письмо начинается от
-        // левого верхнего угла. FirstLineHeight в «Рукописи» включает высоту глифа,
-        // поэтому берём её равной высоте шрифта плюс 1 мм запаса на случайный
-        // вертикальный сдвиг строки — верх букв не выходит за край листа.
-        var insetMm = FontSizeMm + 1.0;
+        // левого верхнего угла. FirstLineHeight у движка включает высоту глифа: задаём её так, чтобы
+        // верх букв оказался на topInsetMm ниже верхнего края листа.
+        var firstLineHeightMm = FontSizeMm + Math.Max(0, topInsetMm);
         var sheet = new Sheet
         {
             Width = widthMm / 10.0,
@@ -66,29 +80,45 @@ public sealed class HandwritingEngine
             // Движок случайно сдвигает строку вправо до 4 мм — этот же запас
             // забираем справа, чтобы последняя буква не вышла за край листа.
             RightMargin = RightMarginMm / MmPerUnit,
-            FirstLineHeight = insetMm / MmPerUnit,
+            FirstLineHeight = firstLineHeightMm / MmPerUnit,
             DistBetweenLines = lineStepMm / MmPerUnit,
             LineCount = Math.Max(1,
-                (int)Math.Floor((heightMm - insetMm) / Math.Max(1, lineStepMm)) + 1)
+                (int)Math.Floor((heightMm - firstLineHeightMm) / Math.Max(1, lineStepMm)) + 1)
         };
 
         var renderer = new TextRenderer(text, new List<Sheet> { sheet }, false);
         var pages = renderer.PageDrawings;
-        if (pages.Count == 0) return new Result { Error = "Не удалось разложить текст." };
+        if (pages.Count == 0)
+            return new Result { Error = "Не удалось разложить текст." };
 
-        // Станок пишет один лист: берём первую страницу. Если текст не влез,
-        // в заголовке предпросмотра видно число страниц, а не печать страниц друг на друге.
-        var strokes = Clip(ExtractStrokes(new[] { pages[0] }), widthMm, heightMm);
-        var preview = RenderPreview(pages[0], widthMm, heightMm, 620, 900);
+        // Печатается ровно один лист: страницы друг на друга не накладываются.
+        var drawing = pages[0];
+        var strokes = Clip(ExtractStrokes(new[] { drawing }), widthMm, heightMm);
+        var preview = RenderPreview(drawing, widthMm, heightMm, 620, 900);
+
+        // Остаток текста — с того символа, который не поместился на этот лист.
+        var consumed = renderer.PageConsumedLengths.Count > 0
+            ? renderer.PageConsumedLengths[0]
+            : 0;
+        var normalized = renderer.NormalizedText;
+        var remaining = consumed < normalized.Length
+            ? normalized.Substring(consumed).TrimStart()
+            : string.Empty;
+
+        // Перед остатком убираем висящий дефис переноса, чтобы на следующем листе
+        // слово начиналось целиком, а не с «-хвоста».
+        if (remaining.StartsWith('-') && remaining.Length > 1)
+            remaining = remaining.Substring(1).TrimStart();
 
         return new Result
         {
             Strokes = strokes,
             Preview = preview,
-            Page = pages[0],
+            Page = drawing,
             WidthMm = widthMm,
             HeightMm = heightMm,
-            Pages = pages.Count
+            Pages = 1,
+            RemainingText = remaining
         };
     }
 
@@ -129,6 +159,12 @@ public sealed class HandwritingEngine
 
     /// <summary>Высота шрифта в миллиметрах: у Scribbler 5 мм на строку.</summary>
     private const double FontSizeMm = 5.0;
+
+    /// <summary>
+    /// Отступ сверху, мм. Верхушки букв и «й» выходят за рамку глифа, поэтому
+    /// первая строка начинается не от самого края листа, а с запасом.
+    /// </summary>
+    public const double TopInsetMm = 6.0;
 
     /// <summary>Запас справа под случайный сдвиг строки (leftMarginRandomMm движка).</summary>
     private const double RightMarginMm = 4.0;
