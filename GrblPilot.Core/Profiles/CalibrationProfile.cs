@@ -25,6 +25,25 @@ public sealed class CalibrationProfile
     public double? WidthMm { get; set; }
     public double? HeightMm { get; set; }
 
+    /// <summary>Расстояние между строками при письме, мм. Задаётся вручную.</summary>
+    public double LineStepMm { get; set; } = 8;
+
+    /// <summary>Подача письма, мм/мин.</summary>
+    public double WriteFeedMmPerMin { get; set; } = 1200;
+
+    /// <summary>Команда опускания пера (например M3 S1000). Пусто — перо опущено всегда.</summary>
+    public string? PenDownCommand { get; set; }
+
+    /// <summary>Команда подъёма пера (например M5).</summary>
+    public string? PenUpCommand { get; set; }
+
+    /// <summary>Перо опущено постоянно (нет подъёма между штрихами).</summary>
+    public bool PenAlwaysDown { get; set; }
+
+    /// <summary>Сколько строк помещается на листе при текущем шаге.</summary>
+    public int LineCount =>
+        Math.Max(1, (int)Math.Floor(((HeightMm ?? 0) - 2) / Math.Max(1, LineStepMm)));
+
     /// <summary>Что выяснили про направления стрелок (без этого движение не идёт).</summary>
     public AxisMapping? AxisMapping { get; set; }
 

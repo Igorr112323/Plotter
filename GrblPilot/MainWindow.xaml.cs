@@ -169,4 +169,24 @@ public partial class MainWindow : Window
         LoadProfiles(window.SavedProfileId);
         ShowError(null);
     }
+
+    private void OnWriteClick(object sender, RoutedEventArgs e)
+    {
+        if (!_client.IsConnected)
+        {
+            ShowError("Сначала подключитесь к станку: письмо двигает каретку.");
+            return;
+        }
+
+        var selected = (ProfileCombo.SelectedItem as ProfileItem)?.Profile;
+        if (selected is null || selected.Corners.Count < 4)
+        {
+            ShowError("Сначала откалибруйте лист: нужны четыре угла.");
+            return;
+        }
+
+        var window = new WriteWindow(selected, _client, _store) { Owner = this };
+        window.ShowDialog();
+        LoadProfiles(selected.Id);
+    }
 }

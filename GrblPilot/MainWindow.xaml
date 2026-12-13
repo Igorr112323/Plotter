@@ -32,9 +32,11 @@
                 </StackPanel>
             </Border>
 
-            <!-- Справа: компактный выбор калибровки и кнопка -->
-            <Button DockPanel.Dock="Right" Content="Калибровка" Style="{StaticResource PrimaryButton}"
-                    Height="38" Width="140" Margin="10,0,0,0" Click="OnCalibrateClick" />
+            <!-- Справа: калибровка, письмо и компактный выбор листа -->
+            <Button DockPanel.Dock="Right" Content="Писать" Style="{StaticResource PrimaryButton}"
+                    Height="38" Width="110" Margin="10,0,0,0" Click="OnWriteClick" />
+            <Button DockPanel.Dock="Right" Content="Калибровка" Style="{StaticResource BaseButton}"
+                    Height="38" Width="130" Margin="10,0,0,0" Click="OnCalibrateClick" />
             <ComboBox x:Name="ProfileCombo" DockPanel.Dock="Right" Width="230" Height="38"
                       VerticalContentAlignment="Center" DisplayMemberPath="Title" />
         </DockPanel>

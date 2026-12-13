@@ -29,6 +29,9 @@
 
   <ItemGroup>
     <Resource Include="Assets\app.ico" />
+    <!-- Шрифт Scribbler (MIT, aizenbit): нужен для рукописного текста -->
+    <EmbeddedResource Include="Resources\ScribblerDefaultFont.zip"
+                      LogicalName="GrblPilot.Resources.ScribblerDefaultFont.zip" />
   </ItemGroup>
 
 </Project>
