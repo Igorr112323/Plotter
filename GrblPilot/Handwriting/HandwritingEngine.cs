@@ -45,8 +45,13 @@ public sealed class HandwritingEngine
     {
         if (text.Trim().Length == 0) return new Result();
 
-        var widthMm = profile.WidthMm ?? 210;
-        var heightMm = profile.HeightMm ?? 297;
+        // Размер листа — только из калибровки. Без снятых углов размеров нет,
+        // и подставлять «A4 по паспорту» нельзя: письмо ушло бы мимо листа.
+        if (profile.WidthMm is not > 0 || profile.HeightMm is not > 0)
+            return new Result { Error = "Сначала откалибруйте лист: нет размеров." };
+
+        var widthMm = profile.WidthMm!.Value;
+        var heightMm = profile.HeightMm!.Value;
 
         // Лист — ровно снятый четырёхугольник, полей нет: письмо начинается от
         // левого верхнего угла. FirstLineHeight в «Рукописи» включает высоту глифа,
@@ -58,7 +63,9 @@ public sealed class HandwritingEngine
             Width = widthMm / 10.0,
             Height = heightMm / 10.0,
             LeftMargin = 0.0,
-            RightMargin = 0.0,
+            // Движок случайно сдвигает строку вправо до 4 мм — этот же запас
+            // забираем справа, чтобы последняя буква не вышла за край листа.
+            RightMargin = RightMarginMm / MmPerUnit,
             FirstLineHeight = insetMm / MmPerUnit,
             DistBetweenLines = lineStepMm / MmPerUnit,
             LineCount = Math.Max(1,
@@ -71,7 +78,7 @@ public sealed class HandwritingEngine
 
         // Станок пишет один лист: берём первую страницу. Если текст не влез,
         // в заголовке предпросмотра видно число страниц, а не печать страниц друг на друге.
-        var strokes = Clamp(ExtractStrokes(new[] { pages[0] }), widthMm, heightMm);
+        var strokes = Clip(ExtractStrokes(new[] { pages[0] }), widthMm, heightMm);
         var preview = RenderPreview(pages[0], widthMm, heightMm, 620, 900);
 
         return new Result
@@ -86,29 +93,45 @@ public sealed class HandwritingEngine
     }
 
     /// <summary>
-    /// Жёсткая страховка: ни одна точка не выходит за снятые границы листа.
-    /// Если движок что-то поставил за край, точка прижимается к краю, а не уходит
-    /// за калибровку. Пустые после прижатия штрихи отбрасываются.
+    /// Жёсткая страховка: за снятые границы листа не выходит ни одна точка.
+    /// Штрих не прижимается к краю (иначе по краю листа остался бы след пера),
+    /// а обрезается: части вне листа отбрасываются, штрих делится на куски.
     /// </summary>
-    private static List<PenStroke> Clamp(List<PenStroke> strokes, double widthMm, double heightMm)
+    private static List<PenStroke> Clip(List<PenStroke> strokes, double widthMm, double heightMm)
     {
         var result = new List<PenStroke>(strokes.Count);
         foreach (var stroke in strokes)
         {
-            var clamped = new PenStroke();
+            PenStroke? current = null;
             foreach (var p in stroke.Points)
             {
-                clamped.Points.Add(new StrokePoint(
-                    Math.Clamp(p.X, 0, widthMm),
-                    Math.Clamp(p.Y, 0, heightMm)));
+                if (p.X < 0 || p.Y < 0 || p.X > widthMm || p.Y > heightMm)
+                {
+                    if (current is not null && current.Points.Count > 1) result.Add(current);
+                    current = null;
+                    continue;
+                }
+
+                if (current is null)
+                {
+                    current = new PenStroke();
+                    current.Points.Add(new StrokePoint(p.X, p.Y));
+                    continue;
+                }
+
+                current.Points.Add(new StrokePoint(p.X, p.Y));
             }
-            if (clamped.Points.Count > 0) result.Add(clamped);
+
+            if (current is not null && current.Points.Count > 1) result.Add(current);
         }
         return result;
     }
 
     /// <summary>Высота шрифта в миллиметрах: у Scribbler 5 мм на строку.</summary>
     private const double FontSizeMm = 5.0;
+
+    /// <summary>Запас справа под случайный сдвиг строки (leftMarginRandomMm движка).</summary>
+    private const double RightMarginMm = 4.0;
 
     /// <summary>
     /// Страница движка нарисована в 14.667 px на миллиметр (220×440 px на 1.5×3 см).
