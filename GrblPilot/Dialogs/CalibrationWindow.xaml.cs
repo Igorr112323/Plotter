@@ -92,10 +92,7 @@ public partial class CalibrationWindow : Window
         BtnXLeft.IsEnabled = canJog;
         BtnXRight.IsEnabled = canJog;
         BtnYBack.IsEnabled = canJog;
-        BtnYForward.IsEnabled = canJog;
         BtnYFwd.IsEnabled = canJog;
-        BtnXLeft.IsEnabled = canJog;
-        BtnXRight.IsEnabled = canJog;
         StepBox.IsEnabled = canJog;
     }
 
