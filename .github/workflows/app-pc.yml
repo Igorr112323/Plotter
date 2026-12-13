@@ -57,6 +57,11 @@ jobs:
       - name: Что за установщик и что внутри
         run: python3 tools/recon/pc_exe.py
 
+      - name: innoextract с диагностикой разметки
+        continue-on-error: true
+        timeout-minutes: 25
+        run: bash tools/recon/inno_patch.sh
+
       - name: Разметка Inno Setup вручную (если innoextract не справился)
         continue-on-error: true
         run: python3 tools/recon/inno_probe.py
