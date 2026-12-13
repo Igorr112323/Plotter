@@ -79,7 +79,10 @@ public sealed class HandwritingEngine
         TextRenderer.LeftMarginRandomMm = 0.0;
         ScribblerFont.StrokeOnly = true;
 
-        var lines = Math.Max(1, (int)Math.Floor(capacityMm / Math.Max(1, lineStepMm)) + 1);
+        // Столько строк, чтобы низ последней строки был ещё на листе: иначе движок
+        // разложил бы текст за край, и он бы молча пропал при обрезке.
+        var lines = Math.Max(1,
+            (int)Math.Floor((capacityMm - fontSizeMm) / Math.Max(1, lineStepMm)) + 1);
         var firstLineBottomMm = Math.Min(topInsetMm + fontSizeMm, heightMm);
 
         // Лист — ровно снятый четырёхугольник, полей нет: письмо начинается от
