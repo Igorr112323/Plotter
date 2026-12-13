@@ -1,0 +1,99 @@
+<Window x:Class="GrblPilot.Dialogs.PenSetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Настройка пера" Height="640" Width="620"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock Text="Настройка пера" Style="{StaticResource H1}" />
+            <TextBlock Style="{StaticResource Subtle}" Margin="0,4,0,0"
+                       Text="Программа не знает механику вашего пера, поэтому значения задаёте вы. Положения и команды не выдумываются: пока они не заданы, кнопки пера отключены." />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Тип механизма" Style="{StaticResource H2}" />
+                        <RadioButton x:Name="ModeZ" GroupName="mode" FontSize="13"
+                                     Content="Ось Z — перо поднимается/опускается перемещением по Z"
+                                     Checked="OnModeChanged" />
+                        <RadioButton x:Name="ModeCmd" GroupName="mode" FontSize="13"
+                                     Content="Команда M3/M5 — соленоид или сервопривод"
+                                     Checked="OnModeChanged" />
+                        <TextBlock x:Name="ModeHint" Style="{StaticResource Caption}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" x:Name="ZCard">
+                    <StackPanel>
+                        <TextBlock Text="Положения по Z" Style="{StaticResource H2}" />
+                        <TextBlock Style="{StaticResource Subtle}"
+                                   Text="Поднимите перо кнопками на главном экране, нажмите «Захватить поднятое». Опустите до касания бумаги — «Захватить опущенное». Программа запишет текущую Z станка." />
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Перо поднято, Z мм" Style="{StaticResource Caption}" />
+                                <TextBox x:Name="UpZBox" Height="34" />
+                                <Button Content="Захватить текущее Z" Style="{StaticResource BaseButton}"
+                                        Margin="0,6,0,0" Click="OnCaptureUp" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                <TextBlock Text="Перо опущено, Z мм" Style="{StaticResource Caption}" />
+                                <TextBox x:Name="DownZBox" Height="34" />
+                                <Button Content="Захватить текущее Z" Style="{StaticResource BaseButton}"
+                                        Margin="0,6,0,0" Click="OnCaptureDown" />
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Подача при подъёме/опускании, мм/мин"
+                                   Style="{StaticResource Caption}" Margin="0,12,0,0" />
+                        <TextBox x:Name="ZFeedBox" Height="34" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" x:Name="CmdCard">
+                    <StackPanel>
+                        <TextBlock Text="Команды пера" Style="{StaticResource H2}" />
+                        <TextBlock Style="{StaticResource Subtle}"
+                                   Text="Укажите точные команды, которые понимает ваш станок (например, M3 S1000 и M5, или M3/M5 S0). Программа отправит их как есть." />
+                        <TextBlock Text="Команда «поднять»" Style="{StaticResource Caption}" Margin="0,12,0,0" />
+                        <TextBox x:Name="UpCommandBox" Height="34" />
+                        <TextBlock Text="Команда «опустить»" Style="{StaticResource Caption}" Margin="0,10,0,0" />
+                        <TextBox x:Name="DownCommandBox" Height="34" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Проверка" Style="{StaticResource H2}" />
+                        <TextBlock Style="{StaticResource Subtle}"
+                                   Text="Сохраните и нажмите «Опустить перо» на главном экране. Если перо не касается бумаги или давит слишком сильно — вернитесь и поправьте значения. Реальный ход пера программа не ограничивает: это делает ваш станок по настройкам $102/$132." />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="ValidationText" Style="{StaticResource Caption}"
+                       VerticalAlignment="Center" Foreground="#9B1C1C" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="Отмена" Style="{StaticResource BaseButton}" Margin="0,0,8,0"
+                        Click="OnCancel" />
+                <Button Content="Сохранить" Style="{StaticResource PrimaryButton}" Click="OnSave" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
