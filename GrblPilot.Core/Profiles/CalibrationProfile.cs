@@ -88,7 +88,7 @@ public sealed class AxisMapping
     /// <summary>Куда поехала каретка при команде X+: "right" или "left".</summary>
     public string XPlusIs { get; set; } = "";
 
-    /// <summary>Куда поехала каретка при команде Y+: "back" (от оператора) или "forward".</summary>
+    /// <summary>Куда поехала каретка при команде Y+ по картинке: "forward" (вверх) или "back" (вниз).</summary>
     public string YPlusIs { get; set; } = "";
 
     public bool Verified { get; set; }
@@ -97,6 +97,7 @@ public sealed class AxisMapping
     public int SignForX(bool wantRight) =>
         XPlusIs == "right" ? (wantRight ? 1 : -1) : (wantRight ? -1 : 1);
 
-    public int SignForY(bool wantBack) =>
-        YPlusIs == "back" ? (wantBack ? 1 : -1) : (wantBack ? -1 : 1);
+    /// <summary>Знак оси Y, чтобы каретка поехала вверх (вперёд) или вниз по картинке.</summary>
+    public int SignForY(bool wantForward) =>
+        YPlusIs == "forward" ? (wantForward ? 1 : -1) : (wantForward ? -1 : 1);
 }

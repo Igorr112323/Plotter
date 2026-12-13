@@ -47,6 +47,7 @@ public partial class CalibrationWindow : Window
         Loaded += (_, _) =>
         {
             NameBox.Focus();
+            NameBox.CaretIndex = NameBox.Text.Length;
             NameBox.SelectAll();
             OnStatusChanged(_client.Status ?? new GrblStatus());
         };
@@ -90,18 +91,32 @@ public partial class CalibrationWindow : Window
         ? step
         : 10;
 
-    private async void OnJogLeft(object sender, RoutedEventArgs e) => await MoveAsync('X', wantPositive: false);
-    private async void OnJogRight(object sender, RoutedEventArgs e) => await MoveAsync('X', wantPositive: true);
-    private async void OnJogForward(object sender, RoutedEventArgs e) => await MoveAsync('Y', wantPositive: true);
-    private async void OnJogBack(object sender, RoutedEventArgs e) => await MoveAsync('Y', wantPositive: false);
+    private async void OnJogLeft(object sender, RoutedEventArgs e) =>
+        await MoveScreenAsync(ScreenDirection.Left);
+
+    private async void OnJogRight(object sender, RoutedEventArgs e) =>
+        await MoveScreenAsync(ScreenDirection.Right);
+
+    /// <summary>Куда должна ехать каретка при нажатии стрелки на экране.</summary>
+    private enum ScreenDirection { Left, Right, Up, Down }
+    // Обработчики названы по кнопке, а не по стороне: верхняя стрелка ведёт туда,
+    // куда велел пользователь, без предположений о том, «где плюс».
+    private async void OnJogUp(object sender, RoutedEventArgs e) =>
+        await MoveScreenAsync(ScreenDirection.Up);
+
+    private async void OnJogDown(object sender, RoutedEventArgs e) =>
+        await MoveScreenAsync(ScreenDirection.Down);
 
     /// <summary>
-    /// «→» — вправо по листу, «↑» — вперёд по листу. Куда это по осям станка,
-    /// выясняется один раз на ось вопросом «куда поехала каретка» — без догадок.
+    /// Стрелка на экране означает «каретка едет туда, куда указывает стрелка».
+    /// Первое нажатие по каждой оси проверяет, куда реально едет каретка,
+    /// и программа запоминает знак оси — без догадок и без правки $3.
     /// </summary>
-    private async Task MoveAsync(char axis, bool wantPositive)
+    private async Task MoveScreenAsync(ScreenDirection direction)
     {
         if (!_client.IsConnected) return;
+        var axis = direction is ScreenDirection.Left or ScreenDirection.Right ? 'X' : 'Y';
+
         try
         {
             if (!_orientationVerified) await AskOrientationAsync(axis);
@@ -112,7 +127,12 @@ public partial class CalibrationWindow : Window
                 ShowHint("Направление не подтверждено — движение отменено.");
                 return;
             }
-            var sign = axis == 'X' ? mapping.SignForX(wantPositive) : mapping.SignForY(wantPositive);
+
+            // Знак оси по направлению стрелки. Для Y «вверх» — это «вперёд по листу».
+            int sign = axis == 'X'
+                ? mapping.SignForX(wantRight: direction == ScreenDirection.Right)
+                : mapping.SignForY(wantForward: direction == ScreenDirection.Up);
+
             var (ok, error) = await _client.JogAsync(axis, Step * sign, 1000);
             if (!ok) ShowHint("Станок отклонил движение: " + error);
         }
@@ -122,7 +142,10 @@ public partial class CalibrationWindow : Window
         }
     }
 
-    /// <summary>1 мм по оси + один вопрос пользователю. Ответ сохраняется в калибровке.</summary>
+    /// <summary>
+    /// 1 мм по оси + один вопрос. Пользователь отмечает, куда поехала каретка,
+    /// и это запоминается в калибровке.
+    /// </summary>
     private async Task AskOrientationAsync(char axis)
     {
         var (tested, error) = await _client.JogAsync(axis, 1, 500);
@@ -133,35 +156,30 @@ public partial class CalibrationWindow : Window
         }
 
         var question = axis == 'X'
-            ? "Каретка сдвинулась на 1 мм. Куда она поехала?"
-            : "Каретка сдвинулась на 1 мм. Куда она поехала?";
+            ? "Каретка поехала на 1 мм. В какую сторону она сдвинулась вдоль листа?"
+            : "Каретка поехала на 1 мм. В какую сторону она сдвинулась — вверх или вниз по картинке?";
+        var yes = axis == 'X' ? "Вправо" : "Вверх";
+        var no = axis == 'X' ? "Влево" : "Вниз";
+
         var answer = MessageBox.Show(
-            question + "\n\n«Да» — вправо/вперёд по листу.  «Нет» — влево/назад.",
+            $"{question}\n\n«Да» — {yes}.  «Нет» — {no}.",
             "Проверка направления " + axis, MessageBoxButton.YesNo, MessageBoxImage.Question);
-        var positiveIsForward = answer == MessageBoxResult.Yes;
+        var plusIsPositive = answer == MessageBoxResult.Yes;
 
         var mapping = _profile.AxisMapping ?? new AxisMapping();
         if (axis == 'X')
-            mapping.XPlusIs = positiveIsForward ? "right" : "left";
+            mapping.XPlusIs = plusIsPositive ? "right" : "left";
         else
-            mapping.YPlusIs = positiveIsForward ? "back" : "forward";
+            mapping.YPlusIs = plusIsPositive ? "forward" : "back";
 
-        var bothKnown = !string.IsNullOrEmpty(mapping.XPlusIs) &&
-                        !string.IsNullOrEmpty(mapping.YPlusIs);
-        mapping.Verified = bothKnown;
+        mapping.Verified = mapping.XPlusIs.Length > 0 && mapping.YPlusIs.Length > 0;
         mapping.VerifiedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
         _profile.AxisMapping = mapping;
-        _orientationVerified = bothKnown;
+        _orientationVerified = mapping.Verified;
 
-        if (bothKnown)
-        {
-            _store.Save(_profile);
-            ShowHint("Направления запомнены. Стрелки теперь соответствуют листу.");
-        }
-        else
-        {
-            ShowHint("Осталось проверить вторую ось — нажмите любую стрелку по ней.");
-        }
+        ShowHint(mapping.Verified
+            ? "Направления запомнены: стрелки теперь ведут каретку так, как нарисовано."
+            : "Осталось проверить вторую ось — нажмите любую стрелку по ней.");
     }
 
     private async void OnPenToggle(object sender, RoutedEventArgs e)
