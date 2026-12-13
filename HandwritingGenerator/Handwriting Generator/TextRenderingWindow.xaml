@@ -39,11 +39,12 @@
 
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" MinWidth="390" />
+                <ColumnDefinition Width="*" MinWidth="320" />
+                <ColumnDefinition Width="8" />
                 <ColumnDefinition Width="*" MinWidth="390" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Margin="0,0,12,0" Padding="22" CornerRadius="16"
+            <Border Grid.Column="0" Margin="0,0,4,0" Padding="22" CornerRadius="16"
                     Background="{StaticResource CardBrush}"
                     BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
                 <Grid>
@@ -76,7 +77,11 @@
                 </Grid>
             </Border>
 
-            <Border x:Name="PreviewArea" Grid.Column="1" Margin="12,0,0,0" Padding="22" CornerRadius="16"
+            <GridSplitter Grid.Column="1" Width="8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                          Background="#D6DCE7" ShowsPreview="True" Cursor="SizeWE"
+                          ResizeBehavior="PreviousAndNext" ResizeDirection="Columns" />
+
+            <Border x:Name="PreviewArea" Grid.Column="2" Margin="4,0,0,0" Padding="22" CornerRadius="16"
                     Background="{StaticResource CardBrush}"
                     BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
                 <Border.ContextMenu>
@@ -124,7 +129,7 @@
                                         </Border>
                                         <TextBlock Text="Здесь появится результат" TextAlignment="Center"
                                                    FontWeight="SemiBold" FontSize="14" Foreground="{StaticResource InkBrush}" />
-                                        <TextBlock Text="Можно сразу вводить текст: по умолчанию используется встроенный образец почерка. Свой шрифт можно выбрать в меню предпросмотра."
+                                        <TextBlock Text="Выберите файл шрифта в меню предпросмотра, введите текст и нажмите «Создать»."
                                                    Margin="0,7,0,0" TextAlignment="Center" TextWrapping="Wrap"
                                                    FontSize="12" Foreground="{StaticResource MutedBrush}" />
                                     </StackPanel>

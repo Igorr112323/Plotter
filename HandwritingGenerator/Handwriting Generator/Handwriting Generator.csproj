@@ -165,15 +165,6 @@
   <ItemGroup>
     <Resource Include="Resources\Inkline.ico" />
     <None Include="Resources\Inkline.svg" />
-    <EmbeddedResource Include="Resources\testing\0.jpg">
-      <LogicalName>Handwriting_Generator.Resources.testing.0.jpg</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\testing\1.jpg">
-      <LogicalName>Handwriting_Generator.Resources.testing.1.jpg</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\testing\2.jpg">
-      <LogicalName>Handwriting_Generator.Resources.testing.2.jpg</LogicalName>
-    </EmbeddedResource>
     <Resource Include="ToDoList.txt" />
   </ItemGroup>
   <ItemGroup>
