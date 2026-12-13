@@ -2,610 +2,90 @@
 
 Файлы, наиболее насыщенные логикой движения/связи:
 
-- **6890** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/TabRowKt.java`
-- **5567** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/NavigationDrawerKt.java`
-- **4404** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/SearchBarKt.java`
-- **3714** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/SegmentedButtonKt.java`
-- **3655** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/foundation/text/BasicSecureTextFieldKt.java`
-- **3305** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/ButtonKt.java`
-- **3271** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/ChipKt.java`
-- **2888** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/TooltipKt.java`
-- **2770** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/ExposedDropdownMenuBoxScope.java`
-- **2768** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/IconButtonKt.java`
-- **2540** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/AlertDialogKt.java`
-- **2462** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/NavigationBarKt.java`
-- **2419** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/ComponentsKt.java`
-- **2277** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/TabKt.java`
-- **2222** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/NavigationRailKt.java`
-- **2144** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/SecureTextFieldKt.java`
-- **2025** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/kotlin/collections/ArraysKt___ArraysKt.java`
-- **1816** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/FloatingActionButtonKt.java`
-- **1713** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/writing/TextImportActionsKt.java`
-- **1513** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/SliderDefaults.java`
-- **1458** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/machine/MotionController.java`
-- **1435** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/animation/AnimatedContentKt.java`
-- **1383** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/table/TableOpenSheetKt.java`
-- **1303** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/appcompat/graphics/drawable/DrawableContainerCompat.java`
-- **1283** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/lesson/LessonSheetsKt.java`
-- **1249** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/org/opencv/imgproc/Imgproc.java`
-- **1177** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/fonts/FontManagerScreenKt.java`
-- **1163** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/kotlin/collections/CollectionsKt___CollectionsKt.java`
-- **1161** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/AndroidMenu_androidKt.java`
-- **1102** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/machine/GrblReadGateway.java`
-- **1068** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/DatePickerKt.java`
-- **1064** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/WorkbenchAppKt.java`
-- **991** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/fonts/FontWorkspace.java`
-- **952** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat.java`
-- **943** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/TextFieldDefaults.java`
-- **941** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/resources/assets/localization/en-US.json`
-- **941** совпадений — `apk-res-金干书写-1.0.34-安卓基础包.apk.1/resources/assets/localization/en-US.json`
-- **927** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/DatePickerDialog_androidKt.java`
-- **903** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/EditorSheetsKt.java`
-- **901** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/OutlinedTextFieldDefaults.java`
-- **873** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/WideNavigationRailKt.java`
-- **854** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/resources/assets/localization/android-en-US.json`
-- **854** совпадений — `apk-res-金干书写-1.0.34-安卓基础包.apk.1/resources/assets/localization/android-en-US.json`
-- **829** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/vectordrawable/graphics/drawable/VectorDrawableCompat.java`
-- **821** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/CardKt.java`
-- **809** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/ModalBottomSheetKt.java`
-- **809** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/runtime/Recomposer.java`
-- **807** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/CheckboxKt.java`
-- **775** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/ScaffoldKt.java`
-- **764** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/writing/ChineseJoinPlanner.java`
-- **732** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/SwipeToDismissBoxKt.java`
-- **724** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/DateRangePickerKt.java`
-- **720** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/foundation/layout/FlowLayoutKt.java`
-- **702** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/foundation/text/ClickableTextKt.java`
-- **681** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/WorkbenchState.java`
-- **678** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/EditorScreensKt.java`
-- **663** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/runtime/ComposerImpl.java`
-- **660** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/org/opencv/calib3d/Calib3d.java`
-- **657** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/NoteOperationDemoKt.java`
-- **654** совпадений — `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/core/app/NotificationCompat.java`
+- **2419** совпадений — `com/example/xie/workbench/ComponentsKt.java`
+- **1713** совпадений — `com/example/xie/workbench/writing/TextImportActionsKt.java`
+- **1458** совпадений — `com/example/xie/workbench/machine/MotionController.java`
+- **1375** совпадений — `com/example/xie/workbench/table/TableOpenSheetKt.java`
+- **1283** совпадений — `com/example/xie/workbench/lesson/LessonSheetsKt.java`
+- **1177** совпадений — `com/example/xie/workbench/fonts/FontManagerScreenKt.java`
+- **1102** совпадений — `com/example/xie/workbench/machine/GrblReadGateway.java`
+- **1064** совпадений — `com/example/xie/workbench/WorkbenchAppKt.java`
+- **991** совпадений — `com/example/xie/workbench/fonts/FontWorkspace.java`
+- **903** совпадений — `com/example/xie/workbench/EditorSheetsKt.java`
+- **764** совпадений — `com/example/xie/workbench/writing/ChineseJoinPlanner.java`
+- **681** совпадений — `com/example/xie/workbench/WorkbenchState.java`
+- **678** совпадений — `com/example/xie/workbench/EditorScreensKt.java`
+- **657** совпадений — `com/example/xie/workbench/NoteOperationDemoKt.java`
+- **639** совпадений — `com/example/xie/workbench/machine/MotionPlan.java`
+- **636** совпадений — `com/example/xie/workbench/fondant/FondantSheetsKt.java`
+- **590** совпадений — `com/example/xie/workbench/FontSelectionSheetKt.java`
+- **423** совпадений — `com/example/xie/workbench/fonts/PhotoPanelsKt.java`
+- **411** совпадений — `com/example/xie/workbench/machine/AndroidBluetoothBackend.java`
+- **391** совпадений — `com/example/xie/workbench/machine/MotionUiKt.java`
+- **377** совпадений — `com/example/xie/workbench/machine/UsbMachineScreensKt.java`
+- **373** совпадений — `com/example/xie/workbench/machine/MachineSafety.java`
+- **368** совпадений — `com/example/xie/workbench/machine/MachineConnectionState.java`
+- **351** совпадений — `com/example/xie/workbench/lesson/LessonScanDialogKt.java`
+- **348** совпадений — `com/example/xie/workbench/machine/StrokeDynamics.java`
+- **347** совпадений — `com/example/xie/workbench/writing/ChineseStrokeConnector.java`
+- **346** совпадений — `com/example/xie/workbench/VersionDialogKt.java`
+- **343** совпадений — `com/example/xie/workbench/fondant/FondantEngine.java`
+- **339** совпадений — `com/example/xie/workbench/machine/WritingProfile.java`
+- **329** совпадений — `com/example/xie/workbench/SpeedSettingsScreenKt.java`
+- **324** совпадений — `com/example/xie/workbench/lesson/LessonTableDetector.java`
+- **310** совпадений — `com/example/xie/workbench/fonts/AiGenerationVisualsKt.java`
+- **309** совпадений — `com/example/xie/workbench/fonts/HandwritingStyle.java`
+- **306** совпадений — `com/example/xie/workbench/fonts/PhotoSampler.java`
+- **297** совпадений — `com/example/xie/workbench/DeviceSettingsScreensKt.java`
+- **290** совпадений — `com/example/xie/workbench/MembershipContentKt.java`
+- **274** совпадений — `com/example/xie/workbench/machine/AndroidUsbBackend.java`
+- **270** совпадений — `com/example/xie/workbench/PreviewCoordinatesKt.java`
+- **265** совпадений — `com/example/xie/workbench/fonts/AiCaptureDialogsKt.java`
+- **256** совпадений — `com/example/xie/workbench/MachineScreenKt.java`
+- **240** совпадений — `com/example/xie/workbench/lesson/LessonPreviewKt.java`
+- **227** совпадений — `com/example/xie/workbench/writing/NoteEditorKt.java`
+- **216** совпадений — `com/example/xie/workbench/FeedbackDialogKt.java`
+- **210** совпадений — `com/example/xie/workbench/fonts/ComposableSingletons$FontManagerScreenKt.java`
+- **207** совпадений — `com/example/xie/workbench/TableDemoStepsKt.java`
+- **207** совпадений — `com/example/xie/workbench/localization/LocalizedUiKt.java`
+- **195** совпадений — `com/example/xie/workbench/TemplateManagerDialogKt.java`
+- **191** совпадений — `com/example/xie/workbench/MainScreensKt.java`
+- **189** совпадений — `com/example/xie/workbench/table/TableOpenSheetKt$TableOpenSheet$openPdf$1.java`
+- **187** совпадений — `com/example/xie/workbench/fonts/ComponentComposer.java`
+- **185** совпадений — `com/example/xie/workbench/fondant/FondantPreviewKt.java`
+- **180** совпадений — `com/example/xie/workbench/writing/PathPreviewKt.java`
+- **176** совпадений — `com/example/xie/workbench/writing/FontDeformationSheetKt.java`
+- **173** совпадений — `com/example/xie/workbench/PreviewViewportKt.java`
+- **171** совпадений — `com/example/xie/workbench/AccountScreensKt.java`
+- **162** совпадений — `com/example/xie/workbench/NoteDemoControlsKt.java`
+- **161** совпадений — `com/example/xie/workbench/auth/MembershipState.java`
+- **158** совпадений — `com/example/xie/workbench/SessionLogScreenKt.java`
+- **156** совпадений — `com/example/xie/workbench/fonts/LocalCapturePageKt.java`
+- **150** совпадений — `com/example/xie/workbench/writing/WritingEngine.java`
+- **146** совпадений — `com/example/xie/workbench/writing/CursiveConnector.java`
+- **146** совпадений — `com/example/xie/workbench/writing/GlyphGeometry.java`
+- **145** совпадений — `com/example/xie/workbench/machine/BluetoothPairingRequest$await$paired$1.java`
+- **145** совпадений — `com/example/xie/workbench/lesson/LessonTableHandleKt.java`
+- **143** совпадений — `com/example/xie/C1825R.java`
+- **142** совпадений — `com/example/xie/workbench/fonts/AiGenerationResultsKt.java`
+- **139** совпадений — `com/example/xie/workbench/FontGlyphPreviewKt.java`
+- **134** совпадений — `com/example/xie/workbench/machine/MotionSettings.java`
+- **134** совпадений — `com/example/xie/workbench/writing/UserCursiveProfile.java`
+- **133** совпадений — `com/example/xie/workbench/table/TableOpenSheetKt$TableOpenSheet$3$1.java`
+- **130** совпадений — `com/example/xie/workbench/table/TableOpenSheetKt$TableOpenSheet$choosePdf$1.java`
+- **126** совпадений — `com/example/xie/workbench/TaskScreensKt.java`
+- **125** совпадений — `com/example/xie/workbench/CharacterOperationDemoKt.java`
+- **123** совпадений — `com/example/xie/workbench/TemplateSaveDialogKt.java`
+- **122** совпадений — `com/example/xie/workbench/FondantOperationDemoKt.java`
+- **122** совпадений — `com/example/xie/workbench/fondant/FondantFontPickerKt.java`
+- **121** совпадений — `com/example/xie/workbench/table/TableOpenSheetKt$TableOpenSheet$preview$1.java`
+- **115** совпадений — `com/example/xie/workbench/lesson/LessonPaperScan.java`
+- **114** совпадений — `com/example/xie/workbench/table/TableOpenSheetKt$TableOpenSheet$5$1$1$1.java`
+- **114** совпадений — `com/example/xie/workbench/writing/WritingEffects.java`
 
 ## Фрагменты
 
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/TabRowKt.java`
-
-```
-import androidx.compose.foundation.selection.SelectableGroupKt;
-import androidx.compose.runtime.ComposablesKt;
-import androidx.compose.runtime.internal.ComposableLambda;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.ui.draw.ClipKt;
-@Metadata(d1 = {"\u0000T\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u00
-static final Unit PrimaryScrollableTabRow_cx2KkNY$lambda$2(int i, Modifier modifier, ScrollState scrollState, long j, long j2, float f, Function3 function3, Function2 function2, float f2, Function2 function4, int i2, int
-m2612PrimaryScrollableTabRowcx2KkNY(i, modifier, scrollState, j, j2, f, function3, function2, f2, function4, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
-static final Unit PrimaryScrollableTabRow_qhFBPw4$lambda$8(int i, Modifier modifier, ScrollState scrollState, long j, long j2, float f, Function3 function3, Function2 function2, Function2 function4, int i2, int i3, Compo
-m2613PrimaryScrollableTabRowqhFBPw4(i, modifier, scrollState, j, j2, f, function3, function2, function4, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
-static final Unit ScrollableTabRowImpl_xam5sdo$lambda$5(int i, Modifier modifier, long j, long j2, float f, float f2, ScrollState scrollState, Function3 function3, Function2 function2, Function2 function4, int i2, Compos
-m2616ScrollableTabRowImplxam5sdo(i, modifier, j, j2, f, f2, scrollState, function3, function2, function4, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1));
-static final Unit ScrollableTabRowWithSubcomposeImpl_qhFBPw4$lambda$7(int i, Function3 function3, Modifier modifier, long j, long j2, float f, Function2 function2, Function2 function4, ScrollState scrollState, int i2, in
-m2617ScrollableTabRowWithSubcomposeImplqhFBPw4(i, function3, modifier, j, j2, f, function2, function4, scrollState, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
-static final Unit ScrollableTabRow_sKfQg0A$lambda$11(int i, Modifier modifier, long j, long j2, float f, Function3 function3, Function2 function2, Function2 function4, int i2, int i3, Composer composer, int i4) {
-m2615ScrollableTabRowsKfQg0A(i, modifier, j, j2, f, function3, function2, function4, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
-static final Unit SecondaryScrollableTabRow_cx2KkNY$lambda$3(int i, Modifier modifier, ScrollState scrollState, long j, long j2, float f, Function3 function3, Function2 function2, float f2, Function2 function4, int i2, i
-m2618SecondaryScrollableTabRowcx2KkNY(i, modifier, scrollState, j, j2, f, function3, function2, f2, function4, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
-static final Unit SecondaryScrollableTabRow_qhFBPw4$lambda$9(int i, Modifier modifier, ScrollState scrollState, long j, long j2, float f, Function3 function3, Function2 function2, Function2 function4, int i2, int i3, Com
-m2619SecondaryScrollableTabRowqhFBPw4(i, modifier, scrollState, j, j2, f, function3, function2, function4, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
-ComposableLambda composableLambdaRememberComposableLambda;
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composer3.skipToGroupEnd();
-composableLambdaRememberComposableLambda = function5;
-function9 = composableLambdaRememberComposableLambda;
-function2M1945getLambda$1429684928$material3 = ComposableSingletons$TabRowKt.INSTANCE.m1945getLambda$1429684928$material3();
-composerStartRestartGroup.skipToGroupEnd();
-composer2.skipToGroupEnd();
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1338273762, true, new Function3<TabIndicatorScope, Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabRowKt$Pr
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/NavigationDrawerKt.java`
-
-```
-import androidx.compose.foundation.gestures.AnchoredDraggableKt;
-import androidx.compose.foundation.interaction.MutableInteractionSource;
-import androidx.compose.material3.tokens.NavigationDrawerTokens;
-import androidx.compose.runtime.ComposablesKt;
-import androidx.compose.runtime.MutableFloatState;
-import androidx.compose.runtime.MutableState;
-import androidx.compose.runtime.ProvidableCompositionLocal;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.runtime.saveable.RememberSaveableKt;
-import androidx.compose.runtime.saveable.Saver;
-import androidx.compose.ui.graphics.drawscope.DrawScope;
-import androidx.compose.ui.input.pointer.SuspendingPointerInputFilterKt;
-import org.opencv.imgproc.Imgproc;
-/* JADX INFO: compiled from: NavigationDrawer.kt */
-@Metadata(d1 = {"\u0000\u008c\u0001\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0
-public final class NavigationDrawerKt {
-private static final float DrawerPositionalThreshold = 0.5f;
-private static final float DrawerVelocityThreshold = Dp.m7518constructorimpl(400.0f);
-private static final float MinimumDrawerWidth = Dp.m7518constructorimpl(240.0f);
-private static final float PredictiveBackDrawerMaxScaleXDistanceGrow = Dp.m7518constructorimpl(12.0f);
-private static final float PredictiveBackDrawerMaxScaleXDistanceShrink = Dp.m7518constructorimpl(24.0f);
-private static final float PredictiveBackDrawerMaxScaleYDistance = Dp.m7518constructorimpl(48.0f);
-private static final TweenSpec<Float> AnchoredDraggableDefaultAnimationSpec = new TweenSpec<>(256, 0, null, 6, null);
-static final Unit DismissibleDrawerSheet_Snr_uVM$lambda$46(DrawerState drawerState, Modifier modifier, Shape shape, long j, long j2, float f, WindowInsets windowInsets, Function3 function3, int i, int i2, Composer compos
-m2281DismissibleDrawerSheetSnr_uVM(drawerState, modifier, shape, j, j2, f, windowInsets, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit DismissibleDrawerSheet_afqeVBk$lambda$45(Modifier modifier, Shape shape, long j, long j2, float f, WindowInsets windowInsets, Function3 function3, int i, int i2, Composer composer, int i3) {
-m2282DismissibleDrawerSheetafqeVBk(modifier, shape, j, j2, f, windowInsets, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit DismissibleNavigationDrawer$lambda$39(Function2 function2, Modifier modifier, DrawerState drawerState, boolean z, Function2 function3, int i, int i2, Composer composer, int i3) {
-DismissibleNavigationDrawer(function2, modifier, drawerState, z, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit DrawerPredictiveBackHandler$lambda$62(DrawerState drawerState, Function3 function3, int i, Composer composer, int i2) {
-DrawerPredictiveBackHandler(drawerState, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
-static final float DrawerSheet_cm3T3N0$lambda$51$lambda$50() {
-static final Unit DrawerSheet_cm3T3N0$lambda$53(DrawerPredictiveBackState drawerPredictiveBackState, WindowInsets windowInsets, Modifier modifier, Shape shape, long j, long j2, float f, FloatProducer floatProducer, Funct
-m2283DrawerSheetcm3T3N0(drawerPredictiveBackState, windowInsets, modifier, shape, j, j2, f, floatProducer, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit ModalDrawerSheet_Snr_uVM$lambda$44(DrawerState drawerState, Modifier modifier, Shape shape, long j, long j2, float f, WindowInsets windowInsets, Function3 function3, int i, int i2, Composer composer, in
-m2284ModalDrawerSheetSnr_uVM(drawerState, modifier, shape, j, j2, f, windowInsets, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit ModalDrawerSheet_afqeVBk$lambda$43(Modifier modifier, Shape shape, long j, long j2, float f, WindowInsets windowInsets, Function3 function3, int i, int i2, Composer composer, int i3) {
-m2285ModalDrawerSheetafqeVBk(modifier, shape, j, j2, f, windowInsets, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit ModalNavigationDrawer_FHprtrg$lambda$25(Function2 function2, Modifier modifier, DrawerState drawerState, boolean z, long j, Function2 function3, int i, int i2, Composer composer, int i3) {
-m2286ModalNavigationDrawerFHprtrg(function2, modifier, drawerState, z, j, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/SearchBarKt.java`
-
-```
-import androidx.compose.animation.core.Animatable;
-import androidx.compose.animation.core.AnimatableKt;
-import androidx.compose.foundation.interaction.MutableInteractionSource;
-import androidx.compose.material3.internal.MutableWindowInsets;
-import androidx.compose.runtime.ComposablesKt;
-import androidx.compose.runtime.MutableFloatState;
-import androidx.compose.runtime.MutableState;
-import androidx.compose.runtime.ProvidableCompositionLocal;
-import androidx.compose.runtime.internal.ComposableLambda;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.runtime.saveable.RememberSaveableKt;
-import androidx.compose.runtime.saveable.Saver;
-@Metadata(d1 = {"\u0000\u008e\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0
-private static final float DockedExpandedTableMaxHeightScreenRatio = 0.6666667f;
-private static final float DockedExpandedTableMinHeight = Dp.m7518constructorimpl(240.0f);
-static final Unit DockedSearchBar_eWTbjVg$lambda$29(String str, Function1 function1, Function1 function2, boolean z, Function1 function3, Modifier modifier, boolean z2, Function2 function4, Function2 function5, Function2
-m2420DockedSearchBareWTbjVg(str, function1, function2, z, function3, modifier, z2, function4, function5, function6, shape, searchBarColors, f, f2, mutableInteractionSource, function7, composer, RecomposeScopeImplKt.updat
-static final Unit SearchBarImpl_j1jLAyQ$lambda$39(Animatable animatable, MutableFloatState mutableFloatState, MutableState mutableState, MutableState mutableState2, Modifier modifier, Function2 function2, Shape shape, Se
-m2428SearchBarImplj1jLAyQ(animatable, mutableFloatState, mutableState, mutableState2, modifier, function2, shape, searchBarColors, f, f2, windowInsets, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1),
-static final Unit SearchBarLayout$lambda$49(Animatable animatable, MutableFloatState mutableFloatState, MutableState mutableState, MutableState mutableState2, Modifier modifier, WindowInsets windowInsets, Function2 funct
-SearchBarLayout(animatable, mutableFloatState, mutableState, mutableState2, modifier, windowInsets, function2, function3, function4, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
-static final Unit SearchBar_WuY5d9Q$lambda$28(String str, Function1 function1, Function1 function2, boolean z, Function1 function3, Modifier modifier, boolean z2, Function2 function4, Function2 function5, Function2 funct
-m2425SearchBarWuY5d9Q(str, function1, function2, z, function3, modifier, z2, function4, function5, function6, shape, searchBarColors, f, f2, windowInsets, mutableInteractionSource, function7, composer, RecomposeScopeImpl
-composerStartRestartGroup.skipToGroupEnd();
-BasicEdgeToEdgeDialog_androidKt.BasicEdgeToEdgeDialog((Function0) objRememberedValue2, null, dialogProperties4, false, false, ComposableLambdaKt.rememberComposableLambda(625093617, z2, new Function3<PredictiveBackState, 
-composer5.skipToGroupEnd();
-SearchBarKt.m2424FullScreenSearchBarLayoutEQC0FA8(searchBarState2, predictiveBackState, ComposableLambdaKt.rememberComposableLambda(-2142632188, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.co
-composer6.skipToGroupEnd();
-int currentCompositeKeyHash = ComposablesKt.getCurrentCompositeKeyHash(composer6, 0);
-ComposerKt.sourceInformationMarkerStart(composer6, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-ComposablesKt.invalidApplier();
-composer6.startReusableNode();
-ProvidableCompositionLocal<SoftwareKeyboardController> localSoftwareKeyboardController = CompositionLocalsKt.getLocalSoftwareKeyboardController();
-BasicEdgeToEdgeDialog_androidKt.BasicEdgeToEdgeDialog((Function0) objRememberedValue2, null, dialogProperties5, false, false, ComposableLambdaKt.rememberComposableLambda(625093617, z2, new Function3<PredictiveBackState, 
-SearchBarKt.m2424FullScreenSearchBarLayoutEQC0FA8(searchBarState2, predictiveBackState, ComposableLambdaKt.rememberComposableLambda(-2142632188, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.co
-composer7.skipToGroupEnd();
-int currentCompositeKeyHash = ComposablesKt.getCurrentCompositeKeyHash(composer7, 0);
-ComposerKt.sourceInformationMarkerStart(composer7, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-composer7.startReusableNode();
-BasicEdgeToEdgeDialog_androidKt.BasicEdgeToEdgeDialog((Function0) objRememberedValue2, null, dialogProperties6, false, false, ComposableLambdaKt.rememberComposableLambda(625093617, z2, new Function3<PredictiveBackState, 
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/SegmentedButtonKt.java`
-
-```
-import androidx.compose.foundation.interaction.MutableInteractionSource;
-import androidx.compose.foundation.selection.SelectableGroupKt;
-import androidx.compose.runtime.ComposablesKt;
-import androidx.compose.runtime.MutableIntState;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.ui.layout.Measurable;
-import androidx.compose.ui.layout.Placeable;
-@Metadata(d1 = {"\u0000x\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002
-static final Unit SegmentedButton$lambda$1(MultiChoiceSegmentedButtonRowScope multiChoiceSegmentedButtonRowScope, boolean z, Function1 function1, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmente
-SegmentedButton(multiChoiceSegmentedButtonRowScope, z, (Function1<? super Boolean, Unit>) function1, shape, modifier, z2, segmentedButtonColors, borderStroke, paddingValues, mutableInteractionSource, (Function2<? super C
-static final Unit SegmentedButton$lambda$5(SingleChoiceSegmentedButtonRowScope singleChoiceSegmentedButtonRowScope, boolean z, Function0 function0, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmen
-SegmentedButton(singleChoiceSegmentedButtonRowScope, z, (Function0<Unit>) function0, shape, modifier, z2, segmentedButtonColors, borderStroke, paddingValues, mutableInteractionSource, (Function2<? super Composer, ? super
-static final Unit SegmentedButton$lambda$6(MultiChoiceSegmentedButtonRowScope multiChoiceSegmentedButtonRowScope, boolean z, Function1 function1, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmente
-SegmentedButton(multiChoiceSegmentedButtonRowScope, z, function1, shape, modifier, z2, segmentedButtonColors, borderStroke, mutableInteractionSource, function2, function3, composer, RecomposeScopeImplKt.updateChangedFlag
-static final Unit SegmentedButton$lambda$7(SingleChoiceSegmentedButtonRowScope singleChoiceSegmentedButtonRowScope, boolean z, Function0 function0, Shape shape, Modifier modifier, boolean z2, SegmentedButtonColors segmen
-SegmentedButton(singleChoiceSegmentedButtonRowScope, z, function0, shape, modifier, z2, segmentedButtonColors, borderStroke, mutableInteractionSource, function2, function3, composer, RecomposeScopeImplKt.updateChangedFla
-public static final void SegmentedButton(final MultiChoiceSegmentedButtonRowScope multiChoiceSegmentedButtonRowScope, final boolean z, final Function1<? super Boolean, Unit> function1, final Shape shape, Modifier modifie
-final MutableInteractionSource mutableInteractionSource2;
-MutableInteractionSource mutableInteractionSource3;
-MutableInteractionSource mutableInteractionSource4;
-final Function2<? super Composer, ? super Integer, Unit> function2RememberComposableLambda;
-MutableInteractionSource mutableInteractionSource5;
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(SegmentedButton)N(checked,onCheckedChange,shape,modifier,enabled,colors,border,contentPadding,interactionSource,icon,label)147@7453L25,166@8056L101,149@7484L673:
-if (composerStartRestartGroup.changed(mutableInteractionSource)) {
-mutableInteractionSource3 = null;
-mutableInteractionSource3 = mutableInteractionSource;
-mutableInteractionSource4 = mutableInteractionSource3;
-function2RememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(1181873313, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.SegmentedButtonKt.SegmentedButton.1
-composer3.skipToGroupEnd();
-if (mutableInteractionSource4 == null) {
-objRememberedValue = InteractionSourceKt.MutableInteractionSource();
-mutableInteractionSource5 = (MutableInteractionSource) objRememberedValue;
-mutableInteractionSource5 = mutableInteractionSource4;
-Function2<? super Composer, ? super Integer, Unit> function5 = function2RememberComposableLambda;
-SurfaceKt.m2569Surfaced85dljk(z, function1, SizeKt.m846defaultMinSizeVpY3zN4(interactionZIndex(RowScope.weight$default(multiChoiceSegmentedButtonRowScope, modifier4, 1.0f, false, 2, null), z, interactionCountAsState(muta
-SegmentedButtonKt.SegmentedButtonContent(function2RememberComposableLambda, function3, paddingValues3, composer3, 0);
-mutableInteractionSource2 = mutableInteractionSource4;
-composerStartRestartGroup.skipToGroupEnd();
-mutableInteractionSource4 = mutableInteractionSource;
-function2RememberComposableLambda = function2;
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/foundation/text/BasicSecureTextFieldKt.java`
-
-```
-import androidx.compose.foundation.interaction.MutableInteractionSource;
-import androidx.compose.runtime.ProvidableCompositionLocal;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-@Metadata(d1 = {"\u0000\u0088\u0001\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\
-static final Unit BasicSecureTextField_Jb9bMDk$lambda$0(TextFieldState textFieldState, Modifier modifier, boolean z, InputTransformation inputTransformation, TextStyle textStyle, KeyboardOptions keyboardOptions, Keyboard
-m1133BasicSecureTextFieldJb9bMDk(textFieldState, modifier, z, inputTransformation, textStyle, keyboardOptions, keyboardActionHandler, function2, mutableInteractionSource, brush, textFieldDecorator, i, c, composer, Recomp
-static final Unit BasicSecureTextField_egD4TGM$lambda$0(TextFieldState textFieldState, Modifier modifier, boolean z, boolean z2, InputTransformation inputTransformation, TextStyle textStyle, KeyboardOptions keyboardOptio
-m1134BasicSecureTextFieldegD4TGM(textFieldState, modifier, z, z2, inputTransformation, textStyle, keyboardOptions, keyboardActionHandler, function2, mutableInteractionSource, brush, textFieldDecorator, i, c, composer, Re
-static final Unit BasicSecureTextField_ltb6GB4$lambda$7(TextFieldState textFieldState, Modifier modifier, boolean z, boolean z2, InputTransformation inputTransformation, TextStyle textStyle, KeyboardOptions keyboardOptio
-m1135BasicSecureTextFieldltb6GB4(textFieldState, modifier, z, z2, inputTransformation, textStyle, keyboardOptions, keyboardActionHandler, function2, mutableInteractionSource, brush, textFieldDecorator, i, c, scrollState,
-static final Unit DisableCutCopy$lambda$1(Function2 function2, int i, Composer composer, int i2) {
-DisableCutCopy(function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
-public static final void m1135BasicSecureTextFieldltb6GB4(final TextFieldState textFieldState, Modifier modifier, boolean z, boolean z2, InputTransformation inputTransformation, TextStyle textStyle, KeyboardOptions keybo
-final MutableInteractionSource mutableInteractionSource2;
-MutableInteractionSource mutableInteractionSource3;
-final MutableInteractionSource mutableInteractionSource4;
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(BasicSecureTextField)N(state,modifier,enabled,readOnly,inputTransformation,textStyle,keyboardOptions,onKeyboardAction,onTextLayout,interactionSource,cursorBrush,
-if (composerStartRestartGroup.changed(mutableInteractionSource)) {
-mutableInteractionSource3 = null;
-mutableInteractionSource3 = mutableInteractionSource;
-mutableInteractionSource4 = mutableInteractionSource3;
-composerStartRestartGroup.skipToGroupEnd();
-mutableInteractionSource4 = mutableInteractionSource;
-DisableCutCopy(ComposableLambdaKt.rememberComposableLambda(135148049, true, new Function2() { // from class: androidx.compose.foundation.text.BasicSecureTextFieldKt$$ExternalSyntheticLambda5
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$6(z11, inputTransformation2, secureTextFieldController, textFieldState, modifierThen, z8, z9, textStyle5, keyboardOptions2, keyboardActionHandler4, functi
-mutableInteractionSource2 = mutableInteractionSource4;
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$6(z12, inputTransformation2, secureTextFieldController, textFieldState, modifierThen2, z8, z9, textStyle5, keyboardOptions3, keyboardActionHandler4, funct
-mutableInteractionSource2 = mutableInteractionSource;
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$7(textFieldState, modifier3, z6, z7, inputTransformation3, textStyle3, secureTextField$foundation, keyboardActionHandler2, function3, mutableInteractionSo
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$6(z13, inputTransformation2, secureTextFieldController, textFieldState, modifierThen3, z8, z9, textStyle6, keyboardOptions4, keyboardActionHandler4, funct
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$6(z14, inputTransformation2, secureTextFieldController, textFieldState, modifierThen4, z8, z9, textStyle6, keyboardOptions5, keyboardActionHandler4, funct
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$7(textFieldState, modifier3, z6, z7, inputTransformation3, textStyle3, secureTextField$foundation, keyboardActionHandler2, function3, mutableInteractionSo
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$6(z15, inputTransformation2, secureTextFieldController, textFieldState, modifierThen5, z8, z9, textStyle7, keyboardOptions6, keyboardActionHandler4, funct
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$6(z16, inputTransformation2, secureTextFieldController, textFieldState, modifierThen6, z8, z9, textStyle7, keyboardOptions7, keyboardActionHandler4, funct
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$7(textFieldState, modifier3, z6, z7, inputTransformation3, textStyle3, secureTextField$foundation, keyboardActionHandler2, function3, mutableInteractionSo
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$6(z17, inputTransformation2, secureTextFieldController, textFieldState, modifierThen7, z8, z9, textStyle8, keyboardOptions8, keyboardActionHandler4, funct
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$6(z18, inputTransformation2, secureTextFieldController, textFieldState, modifierThen8, z8, z9, textStyle8, keyboardOptions9, keyboardActionHandler4, funct
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$7(textFieldState, modifier3, z6, z7, inputTransformation3, textStyle3, secureTextField$foundation, keyboardActionHandler2, function3, mutableInteractionSo
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$6(z19, inputTransformation2, secureTextFieldController, textFieldState, modifierThen9, z8, z9, textStyle9, keyboardOptions10, keyboardActionHandler4, func
-return BasicSecureTextFieldKt.BasicSecureTextField_ltb6GB4$lambda$6(z110, inputTransformation2, secureTextFieldController, textFieldState, modifierThen10, z8, z9, textStyle9, keyboardOptions11, keyboardActionHandler4, fu
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/ButtonKt.java`
-
-```
-import androidx.compose.foundation.interaction.MutableInteractionSource;
-import androidx.compose.runtime.ComposablesKt;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-@Metadata(d1 = {"\u0000R\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002
-static final Unit Button$lambda$3(Function0 function0, Modifier modifier, boolean z, Shape shape, ButtonColors buttonColors, ButtonElevation buttonElevation, BorderStroke borderStroke, PaddingValues paddingValues, Mutabl
-Button(function0, modifier, z, shape, buttonColors, buttonElevation, borderStroke, paddingValues, mutableInteractionSource, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit ElevatedButton$lambda$4(Function0 function0, Modifier modifier, boolean z, Shape shape, ButtonColors buttonColors, ButtonElevation buttonElevation, BorderStroke borderStroke, PaddingValues paddingValues
-ElevatedButton(function0, modifier, z, shape, buttonColors, buttonElevation, borderStroke, paddingValues, mutableInteractionSource, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit FilledTonalButton$lambda$5(Function0 function0, Modifier modifier, boolean z, Shape shape, ButtonColors buttonColors, ButtonElevation buttonElevation, BorderStroke borderStroke, PaddingValues paddingVal
-FilledTonalButton(function0, modifier, z, shape, buttonColors, buttonElevation, borderStroke, paddingValues, mutableInteractionSource, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit OutlinedButton$lambda$6(Function0 function0, Modifier modifier, boolean z, Shape shape, ButtonColors buttonColors, ButtonElevation buttonElevation, BorderStroke borderStroke, PaddingValues paddingValues
-OutlinedButton(function0, modifier, z, shape, buttonColors, buttonElevation, borderStroke, paddingValues, mutableInteractionSource, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit TextButton$lambda$7(Function0 function0, Modifier modifier, boolean z, Shape shape, ButtonColors buttonColors, ButtonElevation buttonElevation, BorderStroke borderStroke, PaddingValues paddingValues, Mu
-TextButton(function0, modifier, z, shape, buttonColors, buttonElevation, borderStroke, paddingValues, mutableInteractionSource, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-/* JADX WARN: Multi-variable type inference failed */
-/* JADX WARN: Type inference failed for: r24v4, types: [androidx.compose.foundation.interaction.MutableInteractionSource] */
-/* JADX WARN: Type inference failed for: r9v5, types: [androidx.compose.foundation.interaction.MutableInteractionSource] */
-public static final void Button(final Function0<Unit> function0, Modifier modifier, boolean z, Shape shape, ButtonColors buttonColors, ButtonElevation buttonElevation, BorderStroke borderStroke, PaddingValues paddingValu
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(Button)N(onClick,modifier,enabled,shape,colors,elevation,border,contentPadding,interactionSource,content)129@6472L22,137@6736L590,127@6398L928:Button.kt#uh7d8r")
-if (composerStartRestartGroup.changed(mutableInteractionSource)) {
-obj = mutableInteractionSource;
-composerStartRestartGroup.skipToGroupEnd();
-objRememberedValue2 = InteractionSourceKt.MutableInteractionSource();
-r24 = (MutableInteractionSource) objRememberedValue2;
-SurfaceKt.m2570Surfaceo_FOJdg(function1, SemanticsModifierKt.semantics$default(modifier4, false, (Function1) objRememberedValue, r12, null), z7, shape5, jM1754containerColorvNxB06k$material3, jM1755contentColorvNxB06k$ma
-composer2.skipToGroupEnd();
-ProvideContentColorTextStyleKt.m3005ProvideContentColorTextStyle3JVO9M(j, labelLarge, ComposableLambdaKt.rememberComposableLambda(417635459, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compos
-composer3.skipToGroupEnd();
-int currentCompositeKeyHash = ComposablesKt.getCurrentCompositeKeyHash(composer3, 0);
-ComposerKt.sourceInformationMarkerStart(composer3, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-ComposablesKt.invalidApplier();
-composer3.startReusableNode();
-r9 = mutableInteractionSource;
-SurfaceKt.m2570Surfaceo_FOJdg(function1, SemanticsModifierKt.semantics$default(modifier5, false, (Function1) objRememberedValue, r12, null), z7, shape5, jM1754containerColorvNxB06k$material4, jM1755contentColorvNxB06k$ma
-ProvideContentColorTextStyleKt.m3005ProvideContentColorTextStyle3JVO9M(j, labelLarge, ComposableLambdaKt.rememberComposableLambda(417635459, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compos
-SurfaceKt.m2570Surfaceo_FOJdg(function1, SemanticsModifierKt.semantics$default(modifier6, false, (Function1) objRememberedValue, r12, null), z7, shape5, jM1754containerColorvNxB06k$material5, jM1755contentColorvNxB06k$ma
-ProvideContentColorTextStyleKt.m3005ProvideContentColorTextStyle3JVO9M(j, labelLarge, ComposableLambdaKt.rememberComposableLambda(417635459, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compos
-SurfaceKt.m2570Surfaceo_FOJdg(function1, SemanticsModifierKt.semantics$default(modifier7, false, (Function1) objRememberedValue, r12, null), z7, shape5, jM1754containerColorvNxB06k$material6, jM1755contentColorvNxB06k$ma
-ProvideContentColorTextStyleKt.m3005ProvideContentColorTextStyle3JVO9M(j, labelLarge, ComposableLambdaKt.rememberComposableLambda(417635459, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compos
-SurfaceKt.m2570Surfaceo_FOJdg(function1, SemanticsModifierKt.semantics$default(modifier8, false, (Function1) objRememberedValue, r12, null), z7, shape5, jM1754containerColorvNxB06k$material7, jM1755contentColorvNxB06k$ma
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/ChipKt.java`
-
-```
-import androidx.compose.foundation.interaction.MutableInteractionSource;
-import androidx.compose.runtime.ComposablesKt;
-import androidx.compose.runtime.MutableState;
-import androidx.compose.runtime.internal.ComposableLambda;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-@Metadata(d1 = {"\u0000\u0086\u0001\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\
-static final Unit AssistChip$lambda$0(Function0 function0, Function2 function2, Modifier modifier, boolean z, Function2 function3, Function2 function4, Shape shape, ChipColors chipColors, ChipElevation chipElevation, Bor
-AssistChip((Function0<Unit>) function0, (Function2<? super Composer, ? super Integer, Unit>) function2, modifier, z, (Function2<? super Composer, ? super Integer, Unit>) function3, (Function2<? super Composer, ? super In
-static final Unit AssistChip$lambda$2(Function0 function0, Function2 function2, Modifier modifier, boolean z, Function2 function3, Function2 function4, Shape shape, ChipColors chipColors, ChipElevation chipElevation, Chi
-AssistChip(function0, function2, modifier, z, function3, function4, shape, chipColors, chipElevation, chipBorder, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), RecomposeScopeImplKt.u
-static final Unit Chip_nkUnTEs$lambda$18(Modifier modifier, Function0 function0, boolean z, Function2 function2, TextStyle textStyle, long j, Function2 function3, Function2 function4, Shape shape, ChipColors chipColors, 
-m1826ChipnkUnTEs(modifier, function0, z, function2, textStyle, j, function3, function4, shape, chipColors, chipElevation, borderStroke, f, paddingValues, mutableInteractionSource, composer, RecomposeScopeImplKt.updateCha
-static final Unit ElevatedAssistChip$lambda$3(Function0 function0, Function2 function2, Modifier modifier, boolean z, Function2 function3, Function2 function4, Shape shape, ChipColors chipColors, ChipElevation chipElevat
-ElevatedAssistChip((Function0<Unit>) function0, (Function2<? super Composer, ? super Integer, Unit>) function2, modifier, z, (Function2<? super Composer, ? super Integer, Unit>) function3, (Function2<? super Composer, ? 
-static final Unit ElevatedAssistChip$lambda$5(Function0 function0, Function2 function2, Modifier modifier, boolean z, Function2 function3, Function2 function4, Shape shape, ChipColors chipColors, ChipElevation chipElevat
-ElevatedAssistChip(function0, function2, modifier, z, function3, function4, shape, chipColors, chipElevation, chipBorder, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), RecomposeScope
-static final Unit ElevatedFilterChip$lambda$7(boolean z, Function0 function0, Function2 function2, Modifier modifier, boolean z2, Function2 function3, Function2 function4, Shape shape, SelectableChipColors selectableChip
-ElevatedFilterChip(z, function0, function2, modifier, z2, function3, function4, shape, selectableChipColors, selectableChipElevation, borderStroke, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFl
-static final Unit ElevatedSuggestionChip$lambda$12(Function0 function0, Function2 function2, Modifier modifier, boolean z, Function2 function3, Shape shape, ChipColors chipColors, ChipElevation chipElevation, BorderStrok
-ElevatedSuggestionChip((Function0<Unit>) function0, (Function2<? super Composer, ? super Integer, Unit>) function2, modifier, z, (Function2<? super Composer, ? super Integer, Unit>) function3, shape, chipColors, chipElev
-static final Unit ElevatedSuggestionChip$lambda$14(Function0 function0, Function2 function2, Modifier modifier, boolean z, Function2 function3, Shape shape, ChipColors chipColors, ChipElevation chipElevation, ChipBorder 
-ElevatedSuggestionChip(function0, function2, modifier, z, function3, shape, chipColors, chipElevation, chipBorder, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit FilterChip$lambda$6(boolean z, Function0 function0, Function2 function2, Modifier modifier, boolean z2, Function2 function3, Function2 function4, Shape shape, SelectableChipColors selectableChipColors, 
-FilterChip(z, function0, function2, modifier, z2, function3, function4, shape, selectableChipColors, selectableChipElevation, borderStroke, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFlags(i | 
-static final Unit InputChip$lambda$8(boolean z, Function0 function0, Function2 function2, Modifier modifier, boolean z2, Function2 function3, Function2 function4, Function2 function5, Shape shape, SelectableChipColors se
-InputChip(z, function0, function2, modifier, z2, function3, function4, function5, shape, selectableChipColors, selectableChipElevation, borderStroke, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChanged
-static final Unit SelectableChip_u0RnIRE$lambda$22(boolean z, Modifier modifier, Function0 function0, boolean z2, Function2 function2, TextStyle textStyle, Function2 function3, Function2 function4, Function2 function5, S
-m1828SelectableChipu0RnIRE(z, modifier, function0, z2, function2, textStyle, function3, function4, function5, shape, selectableChipColors, selectableChipElevation, borderStroke, f, paddingValues, mutableInteractionSource
-static final Unit SuggestionChip$lambda$11(Function0 function0, Function2 function2, Modifier modifier, boolean z, Function2 function3, Shape shape, ChipColors chipColors, ChipElevation chipElevation, ChipBorder chipBord
-SuggestionChip(function0, function2, modifier, z, function3, shape, chipColors, chipElevation, chipBorder, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit SuggestionChip$lambda$9(Function0 function0, Function2 function2, Modifier modifier, boolean z, Function2 function3, Shape shape, ChipColors chipColors, ChipElevation chipElevation, BorderStroke borderS
-SuggestionChip((Function0<Unit>) function0, (Function2<? super Composer, ? super Integer, Unit>) function2, modifier, z, (Function2<? super Composer, ? super Integer, Unit>) function3, shape, chipColors, chipElevation, b
-public static final void AssistChip(final Function0<Unit> function0, final Function2<? super Composer, ? super Integer, Unit> function2, Modifier modifier, boolean z, Function2<? super Composer, ? super Integer, Unit> fu
-final MutableInteractionSource mutableInteractionSource2;
-MutableInteractionSource mutableInteractionSource3;
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(AssistChip)N(onClick,label,modifier,enabled,leadingIcon,trailingIcon,shape,colors,elevation,border,interactionSource)151@7455L5,146@7287L542:Chip.kt#uh7d8r");
-if (composerStartRestartGroup.changed(mutableInteractionSource)) {
-mutableInteractionSource3 = null;
-mutableInteractionSource3 = mutableInteractionSource;
-composerStartRestartGroup.skipToGroupEnd();
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/TooltipKt.java`
-
-```
-import androidx.compose.animation.core.MutableTransitionState;
-import androidx.compose.runtime.ComposablesKt;
-import androidx.compose.runtime.MutableState;
-import androidx.compose.runtime.ProvidableCompositionLocal;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.ui.layout.Measurable;
-import androidx.compose.ui.layout.Placeable;
-import androidx.compose.ui.platform.InspectableValueKt;
-@Metadata(d1 = {"\u0000¬\u0001\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(TooltipBox)N(positionProvider,tooltip,state,modifier,focusable,enableUserInput,content)118@5365L302:Tooltip.kt#uh7d8r");
-composerStartRestartGroup.skipToGroupEnd();
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(TooltipBox)N(positionProvider,tooltip,state,modifier,onDismissRequest,focusable,enableUserInput,content)209@9135L302:Tooltip.kt#uh7d8r");
-final MutableState mutableState;
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(TooltipBox)N(positionProvider,tooltip,state,modifier,onDismissRequest,focusable,enableUserInput,hasAction,content)311@13450L64,312@13572L33,313@13622L71,315@1374
-final Transition transitionUpdateTransition = TransitionKt.updateTransition((MutableTransitionState) tooltipState.getTransition(), "tooltip transition", composerStartRestartGroup, MutableTransitionState.$stable | 48, 0);
-objRememberedValue = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
-mutableState = (MutableState) objRememberedValue;
-return TooltipKt.TooltipBox$lambda$4$lambda$3(mutableState);
-BasicTooltipKt.BasicTooltipBox(popupPositionProvider, ComposableLambdaKt.rememberComposableLambda(-527401546, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TooltipKt.TooltipBo
-int currentCompositeKeyHash = ComposablesKt.getCurrentCompositeKeyHash(composer2, 0);
-ComposerKt.sourceInformationMarkerStart(composer2, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-ComposablesKt.invalidApplier();
-composer2.startReusableNode();
-composer2.skipToGroupEnd();
-}, composerStartRestartGroup, 54), tooltipState, modifier4, function5, z9, z10, z11, ComposableLambdaKt.rememberComposableLambda(-23901870, true, new TooltipKt$TooltipBox$wrappedContent$1(mutableState, function2), compos
-final Transition<Boolean> transitionUpdateTransition2 = TransitionKt.updateTransition((MutableTransitionState) tooltipState.getTransition(), "tooltip transition", composerStartRestartGroup, MutableTransitionState.$stable
-BasicTooltipKt.BasicTooltipBox(popupPositionProvider, ComposableLambdaKt.rememberComposableLambda(-527401546, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TooltipKt.TooltipBo
-}, composerStartRestartGroup, 54), tooltipState, modifier5, function6, z9, z10, z11, ComposableLambdaKt.rememberComposableLambda(-23901870, true, new TooltipKt$TooltipBox$wrappedContent$1(mutableState, function2), compos
-final Transition<Boolean> transitionUpdateTransition3 = TransitionKt.updateTransition((MutableTransitionState) tooltipState.getTransition(), "tooltip transition", composerStartRestartGroup, MutableTransitionState.$stable
-BasicTooltipKt.BasicTooltipBox(popupPositionProvider, ComposableLambdaKt.rememberComposableLambda(-527401546, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TooltipKt.TooltipBo
-}, composerStartRestartGroup, 54), tooltipState, modifier6, function7, z9, z10, z11, ComposableLambdaKt.rememberComposableLambda(-23901870, true, new TooltipKt$TooltipBox$wrappedContent$1(mutableState, function2), compos
-final Transition<Boolean> transitionUpdateTransition4 = TransitionKt.updateTransition((MutableTransitionState) tooltipState.getTransition(), "tooltip transition", composerStartRestartGroup, MutableTransitionState.$stable
-BasicTooltipKt.BasicTooltipBox(popupPositionProvider, ComposableLambdaKt.rememberComposableLambda(-527401546, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TooltipKt.TooltipBo
-}, composerStartRestartGroup, 54), tooltipState, modifier7, function8, z9, z10, z11, ComposableLambdaKt.rememberComposableLambda(-23901870, true, new TooltipKt$TooltipBox$wrappedContent$1(mutableState, function2), compos
-final Transition<Boolean> transitionUpdateTransition5 = TransitionKt.updateTransition((MutableTransitionState) tooltipState.getTransition(), "tooltip transition", composerStartRestartGroup, MutableTransitionState.$stable
-BasicTooltipKt.BasicTooltipBox(popupPositionProvider, ComposableLambdaKt.rememberComposableLambda(-527401546, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TooltipKt.TooltipBo
-}, composerStartRestartGroup, 54), tooltipState, modifier8, function9, z9, z10, z11, ComposableLambdaKt.rememberComposableLambda(-23901870, true, new TooltipKt$TooltipBox$wrappedContent$1(mutableState, function2), compos
-final Transition<Boolean> transitionUpdateTransition6 = TransitionKt.updateTransition((MutableTransitionState) tooltipState.getTransition(), "tooltip transition", composerStartRestartGroup, MutableTransitionState.$stable
-BasicTooltipKt.BasicTooltipBox(popupPositionProvider, ComposableLambdaKt.rememberComposableLambda(-527401546, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TooltipKt.TooltipBo
-}, composerStartRestartGroup, 54), tooltipState, modifier9, function10, z9, z10, z11, ComposableLambdaKt.rememberComposableLambda(-23901870, true, new TooltipKt$TooltipBox$wrappedContent$1(mutableState, function2), compo
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/ExposedDropdownMenuBoxScope.java`
-
-```
-import androidx.compose.animation.core.MutableTransitionState;
-import androidx.compose.runtime.MutableState;
-import androidx.compose.runtime.ProvidableCompositionLocal;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.savedstate.serialization.ClassDiscriminatorModeKt;
-@Metadata(d1 = {"\u0000j\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000b\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u00
-public static final int $stable = 0;
-public abstract boolean getAlwaysFocusable$material3();
-final MutableState mutableState;
-final MutableTransitionState mutableTransitionState;
-final MutableState mutableState2;
-objRememberedValue = SnapshotStateKt.mutableStateOf(Unit.INSTANCE, SnapshotStateKt.neverEqualPolicy());
-mutableState = (MutableState) objRememberedValue;
-ProvidableCompositionLocal<Density> localDensity = CompositionLocalsKt.getLocalDensity();
-top = WindowInsets_androidKt.getStatusBars(WindowInsets.INSTANCE, composerStartRestartGroup, 6).getTop(density);
-return ExposedDropdownMenuBoxScope.ExposedDropdownMenu_vNxi1II$lambda$2$lambda$1(mutableState);
-objRememberedValue2 = new MutableTransitionState(false);
-mutableTransitionState = (MutableTransitionState) objRememberedValue2;
-mutableTransitionState.setTargetState$animation_core(Boolean.valueOf(z));
-if (!((Boolean) mutableTransitionState.getCurrentState()).booleanValue() || ((Boolean) mutableTransitionState.getTargetState()).booleanValue()) {
-objRememberedValue3 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(TransformOrigin.m5135boximpl(TransformOrigin.INSTANCE.m5148getCenterSzJe1aQ()), null, 2, null);
-mutableState2 = (MutableState) objRememberedValue3;
-objRememberedValue4 = new ExposedDropdownMenuPositionProvider(density, top, mutableState, 0, new Function2() { // from class: androidx.compose.material3.ExposedDropdownMenuBoxScope$$ExternalSyntheticLambda3
-return ExposedDropdownMenuBoxScope.ExposedDropdownMenu_vNxi1II$lambda$6$lambda$5(mutableState2, (IntRect) obj, (IntRect) obj2);
-AndroidPopup_androidKt.Popup((ExposedDropdownMenuPositionProvider) objRememberedValue4, function1, ExposedDropdownMenu_androidKt.m2082popupPropertiesForAnchorTypeBTG8q0(mo2065getAnchorTypeoYjWRB4$material3(), getAlwaysFo
-composer3.skipToGroupEnd();
-MenuKt.m2246DropdownMenuContentQj0Zi0g(ExposedDropdownMenuBoxScope.this.exposedDropdownSize(modifier4, z6), mutableTransitionState, mutableState2, scrollState4, shape4, j2, f5, f6, borderStroke, function3, composer3, (Mu
-composerStartRestartGroup.skipToGroupEnd();
-ProvidableCompositionLocal<Density> localDensity2 = CompositionLocalsKt.getLocalDensity();
-if (!((Boolean) mutableTransitionState.getCurrentState()).booleanValue()) {
-AndroidPopup_androidKt.Popup((ExposedDropdownMenuPositionProvider) objRememberedValue4, function1, ExposedDropdownMenu_androidKt.m2082popupPropertiesForAnchorTypeBTG8q0(mo2065getAnchorTypeoYjWRB4$material3(), getAlwaysFo
-MenuKt.m2246DropdownMenuContentQj0Zi0g(ExposedDropdownMenuBoxScope.this.exposedDropdownSize(modifier4, z6), mutableTransitionState, mutableState2, scrollState4, shape4, j2, f5, f6, borderStroke, function3, composer3, (Mu
-AndroidPopup_androidKt.Popup((ExposedDropdownMenuPositionProvider) objRememberedValue4, function1, ExposedDropdownMenu_androidKt.m2082popupPropertiesForAnchorTypeBTG8q0(mo2065getAnchorTypeoYjWRB4$material3(), getAlwaysFo
-MenuKt.m2246DropdownMenuContentQj0Zi0g(ExposedDropdownMenuBoxScope.this.exposedDropdownSize(modifier4, z6), mutableTransitionState, mutableState2, scrollState4, shape4, j2, f5, f6, borderStroke, function3, composer3, (Mu
-composer2.skipToGroupEnd();
-ProvidableCompositionLocal<Density> localDensity3 = CompositionLocalsKt.getLocalDensity();
-AndroidPopup_androidKt.Popup((ExposedDropdownMenuPositionProvider) objRememberedValue4, function1, ExposedDropdownMenu_androidKt.m2082popupPropertiesForAnchorTypeBTG8q0(mo2065getAnchorTypeoYjWRB4$material3(), getAlwaysFo
-MenuKt.m2246DropdownMenuContentQj0Zi0g(ExposedDropdownMenuBoxScope.this.exposedDropdownSize(modifier4, z6), mutableTransitionState, mutableState2, scrollState4, shape4, j2, f5, f6, borderStroke, function3, composer3, (Mu
-AndroidPopup_androidKt.Popup((ExposedDropdownMenuPositionProvider) objRememberedValue4, function1, ExposedDropdownMenu_androidKt.m2082popupPropertiesForAnchorTypeBTG8q0(mo2065getAnchorTypeoYjWRB4$material3(), getAlwaysFo
-MenuKt.m2246DropdownMenuContentQj0Zi0g(ExposedDropdownMenuBoxScope.this.exposedDropdownSize(modifier4, z6), mutableTransitionState, mutableState2, scrollState4, shape4, j2, f5, f6, borderStroke, function3, composer3, (Mu
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/IconButtonKt.java`
-
-```
-import androidx.compose.foundation.ClickableKt;
-import androidx.compose.foundation.interaction.MutableInteractionSource;
-import androidx.compose.foundation.selection.ToggleableKt;
-import androidx.compose.runtime.ComposablesKt;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.ui.draw.ClipKt;
-@Metadata(d1 = {"\u0000J\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002
-static final Unit FilledIconButton$lambda$10(Function0 function0, Modifier modifier, boolean z, Shape shape, IconButtonColors iconButtonColors, MutableInteractionSource mutableInteractionSource, Function2 function2, int 
-FilledIconButton(function0, modifier, z, shape, iconButtonColors, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit FilledIconToggleButton$lambda$13(boolean z, Function1 function1, Modifier modifier, boolean z2, Shape shape, IconToggleButtonColors iconToggleButtonColors, MutableInteractionSource mutableInteractionSou
-FilledIconToggleButton(z, function1, modifier, z2, shape, iconToggleButtonColors, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit FilledTonalIconButton$lambda$14(Function0 function0, Modifier modifier, boolean z, Shape shape, IconButtonColors iconButtonColors, MutableInteractionSource mutableInteractionSource, Function2 function2,
-FilledTonalIconButton(function0, modifier, z, shape, iconButtonColors, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit FilledTonalIconToggleButton$lambda$17(boolean z, Function1 function1, Modifier modifier, boolean z2, Shape shape, IconToggleButtonColors iconToggleButtonColors, MutableInteractionSource mutableInteracti
-FilledTonalIconToggleButton(z, function1, modifier, z2, shape, iconToggleButtonColors, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit IconButton$lambda$0(Function0 function0, Modifier modifier, boolean z, IconButtonColors iconButtonColors, MutableInteractionSource mutableInteractionSource, Function2 function2, int i, int i2, Composer 
-IconButton(function0, modifier, z, iconButtonColors, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit IconButton$lambda$1(Function0 function0, Modifier modifier, boolean z, IconButtonColors iconButtonColors, MutableInteractionSource mutableInteractionSource, Shape shape, Function2 function2, int i, int 
-IconButton(function0, modifier, z, iconButtonColors, mutableInteractionSource, shape, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit IconButtonImpl$lambda$4(Modifier modifier, Function0 function0, boolean z, Shape shape, IconButtonColors iconButtonColors, MutableInteractionSource mutableInteractionSource, Function2 function2, int i, 
-IconButtonImpl(modifier, function0, z, shape, iconButtonColors, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
-static final Unit IconToggleButton$lambda$5(boolean z, Function1 function1, Modifier modifier, boolean z2, IconToggleButtonColors iconToggleButtonColors, MutableInteractionSource mutableInteractionSource, Function2 funct
-IconToggleButton(z, function1, modifier, z2, iconToggleButtonColors, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit IconToggleButton$lambda$6(boolean z, Function1 function1, Modifier modifier, boolean z2, IconToggleButtonColors iconToggleButtonColors, MutableInteractionSource mutableInteractionSource, Shape shape, Fu
-IconToggleButton(z, function1, modifier, z2, iconToggleButtonColors, mutableInteractionSource, shape, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit IconToggleButtonImpl$lambda$9(boolean z, Function1 function1, Modifier modifier, boolean z2, IconToggleButtonColors iconToggleButtonColors, MutableInteractionSource mutableInteractionSource, Shape shape
-IconToggleButtonImpl(z, function1, modifier, z2, iconToggleButtonColors, mutableInteractionSource, shape, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit OutlinedIconButton$lambda$18(Function0 function0, Modifier modifier, boolean z, Shape shape, IconButtonColors iconButtonColors, BorderStroke borderStroke, MutableInteractionSource mutableInteractionSour
-OutlinedIconButton(function0, modifier, z, shape, iconButtonColors, borderStroke, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit OutlinedIconToggleButton$lambda$21(boolean z, Function1 function1, Modifier modifier, boolean z2, Shape shape, IconToggleButtonColors iconToggleButtonColors, BorderStroke borderStroke, MutableInteractio
-OutlinedIconToggleButton(z, function1, modifier, z2, shape, iconToggleButtonColors, borderStroke, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit SurfaceIconButton$lambda$24(Function0 function0, Modifier modifier, boolean z, Shape shape, IconButtonColors iconButtonColors, BorderStroke borderStroke, MutableInteractionSource mutableInteractionSourc
-SurfaceIconButton(function0, modifier, z, shape, iconButtonColors, borderStroke, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
-static final Unit SurfaceIconToggleButton$lambda$27(boolean z, Function1 function1, Modifier modifier, boolean z2, Shape shape, IconToggleButtonColors iconToggleButtonColors, BorderStroke borderStroke, MutableInteraction
-SurfaceIconToggleButton(z, function1, modifier, z2, shape, iconToggleButtonColors, borderStroke, mutableInteractionSource, function2, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
-@Deprecated(level = DeprecationLevel.HIDDEN, message = "Use overload with `shape`", replaceWith = @ReplaceWith(expression = "IconButton(onClick, modifier, enabled, colors, interactionSource, shape, content)", imports = {
-public static final /* synthetic */ void IconButton(final Function0 function0, Modifier modifier, boolean z, IconButtonColors iconButtonColors, MutableInteractionSource mutableInteractionSource, final Function2 function2
-MutableInteractionSource mutableInteractionSource2;
-final MutableInteractionSource mutableInteractionSource3;
-MutableInteractionSource mutableInteractionSource4;
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/AlertDialogKt.java`
-
-```
-import androidx.compose.runtime.ComposablesKt;
-import androidx.compose.runtime.ProvidableCompositionLocal;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-@Metadata(d1 = {"\u0000L\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u
-private static final ProvidableCompositionLocal<BasicAlertDialogOverride> LocalBasicAlertDialogOverride = CompositionLocalKt.compositionLocalOf$default(null, new Function0() { // from class: androidx.compose.material3.Al
-composerStartRestartGroup.skipToGroupEnd();
-ProvidableCompositionLocal<BasicAlertDialogOverride> providableCompositionLocal = LocalBasicAlertDialogOverride;
-Object objConsume = composerStartRestartGroup.consume(providableCompositionLocal);
-ProvidableCompositionLocal<BasicAlertDialogOverride> providableCompositionLocal2 = LocalBasicAlertDialogOverride;
-Object objConsume2 = composerStartRestartGroup.consume(providableCompositionLocal2);
-ProvidableCompositionLocal<BasicAlertDialogOverride> providableCompositionLocal3 = LocalBasicAlertDialogOverride;
-Object objConsume3 = composerStartRestartGroup.consume(providableCompositionLocal3);
-ProvidableCompositionLocal<BasicAlertDialogOverride> providableCompositionLocal4 = LocalBasicAlertDialogOverride;
-Object objConsume4 = composerStartRestartGroup.consume(providableCompositionLocal4);
-BasicAlertDialog(function0, modifier, dialogProperties, ComposableLambdaKt.rememberComposableLambda(527420759, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.AlertDialogKt$Aler
-composer2.skipToGroupEnd();
-AlertDialogKt.m1696AlertDialogContent4hvqGtA(ComposableLambdaKt.rememberComposableLambda(1367541877, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.AlertDialogKt$AlertDialogImp
-AlertDialogKt.m1697AlertDialogFlowRowixp7dh8(f4, f5, ComposableLambdaKt.rememberComposableLambda(-459506658, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.AlertDialogKt.AlertD
-composer4.skipToGroupEnd();
-composer3.skipToGroupEnd();
-SurfaceKt.m2567SurfaceT9BRK9s(modifier4, shape, j6, 0L, f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(-652798794, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.Al
-int currentCompositeKeyHash = ComposablesKt.getCurrentCompositeKeyHash(composer2, 0);
-ComposerKt.sourceInformationMarkerStart(composer2, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-ComposablesKt.invalidApplier();
-composer2.startReusableNode();
-CompositionLocalKt.CompositionLocalProvider(providedValueProvides, ComposableLambdaKt.rememberComposableLambda(-1128150638, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.Alert
-int currentCompositeKeyHash2 = ComposablesKt.getCurrentCompositeKeyHash(composer3, 0);
-ComposerKt.sourceInformationMarkerStart(composer3, -692256719, "CC(ReusableComposeNode)P(1,2)355@14017L9:Composables.kt#9igjgp");
-composer3.startReusableNode();
-}, composer2, 54), composer2, ProvidedValue.$stable | 48);
-ProvideContentColorTextStyleKt.m3005ProvideContentColorTextStyle3JVO9M(j8, TypographyKt.getValue(DialogTokens.INSTANCE.getHeadlineFont(), composer2, 6), ComposableLambdaKt.rememberComposableLambda(71284337, true, new Fun
-ProvideContentColorTextStyleKt.m3005ProvideContentColorTextStyle3JVO9M(j9, TypographyKt.getValue(DialogTokens.INSTANCE.getSupportingTextFont(), composer2, 6), ComposableLambdaKt.rememberComposableLambda(705583346, true, 
-int currentCompositeKeyHash2 = ComposablesKt.getCurrentCompositeKeyHash(composer2, 0);
-SurfaceKt.m2567SurfaceT9BRK9s(modifier4, shape, j6, 0L, f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(-652798794, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.Al
-CompositionLocalKt.CompositionLocalProvider(providedValueProvides, ComposableLambdaKt.rememberComposableLambda(-1128150638, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.Alert
-ProvideContentColorTextStyleKt.m3005ProvideContentColorTextStyle3JVO9M(j8, TypographyKt.getValue(DialogTokens.INSTANCE.getHeadlineFont(), composer2, 6), ComposableLambdaKt.rememberComposableLambda(71284337, true, new Fun
-ProvideContentColorTextStyleKt.m3005ProvideContentColorTextStyle3JVO9M(j9, TypographyKt.getValue(DialogTokens.INSTANCE.getSupportingTextFont(), composer2, 6), ComposableLambdaKt.rememberComposableLambda(705583346, true, 
-SurfaceKt.m2567SurfaceT9BRK9s(modifier4, shape, j6, 0L, f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(-652798794, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.Al
-CompositionLocalKt.CompositionLocalProvider(providedValueProvides, ComposableLambdaKt.rememberComposableLambda(-1128150638, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.Alert
-ProvideContentColorTextStyleKt.m3005ProvideContentColorTextStyle3JVO9M(j8, TypographyKt.getValue(DialogTokens.INSTANCE.getHeadlineFont(), composer2, 6), ComposableLambdaKt.rememberComposableLambda(71284337, true, new Fun
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/NavigationBarKt.java`
-
-```
-import androidx.compose.foundation.interaction.MutableInteractionSource;
-import androidx.compose.foundation.selection.SelectableKt;
-import androidx.compose.runtime.ComposablesKt;
-import androidx.compose.runtime.MutableIntState;
-import androidx.compose.runtime.ProvidableCompositionLocal;
-import androidx.compose.runtime.internal.ComposableLambda;
-import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.ui.draw.ClipKt;
-import androidx.compose.ui.layout.Measurable;
-import androidx.compose.ui.layout.Placeable;
-@Metadata(d1 = {"\u0000\u008c\u0001\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\
-private static final ProvidableCompositionLocal<NavigationBarOverride> LocalNavigationBarOverride = CompositionLocalKt.compositionLocalOf$default(null, new Function0() { // from class: androidx.compose.material3.Navigati
-static final Unit NavigationBarItem$lambda$16(RowScope rowScope, boolean z, Function0 function0, Function2 function2, Modifier modifier, boolean z2, Function2 function3, boolean z3, NavigationBarItemColors navigationBarI
-NavigationBarItem(rowScope, z, function0, function2, modifier, z2, function3, z3, navigationBarItemColors, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-ProvidableCompositionLocal<NavigationBarOverride> providableCompositionLocal = LocalNavigationBarOverride;
-Object objConsume = composerStartRestartGroup.consume(providableCompositionLocal);
-composerStartRestartGroup.skipToGroupEnd();
-ProvidableCompositionLocal<NavigationBarOverride> providableCompositionLocal2 = LocalNavigationBarOverride;
-Object objConsume2 = composerStartRestartGroup.consume(providableCompositionLocal2);
-ProvidableCompositionLocal<NavigationBarOverride> providableCompositionLocal3 = LocalNavigationBarOverride;
-Object objConsume3 = composerStartRestartGroup.consume(providableCompositionLocal3);
-ProvidableCompositionLocal<NavigationBarOverride> providableCompositionLocal4 = LocalNavigationBarOverride;
-Object objConsume4 = composerStartRestartGroup.consume(providableCompositionLocal4);
-ProvidableCompositionLocal<NavigationBarOverride> providableCompositionLocal5 = LocalNavigationBarOverride;
-Object objConsume5 = composerStartRestartGroup.consume(providableCompositionLocal5);
-public static final void NavigationBarItem(final RowScope rowScope, final boolean z, final Function0<Unit> function0, final Function2<? super Composer, ? super Integer, Unit> function2, Modifier modifier, boolean z2, Fun
-final MutableInteractionSource mutableInteractionSource2;
-MutableInteractionSource mutableInteractionSource3;
-MutableInteractionSource mutableInteractionSource4;
-ComposableLambda composableLambda;
-final MutableIntState mutableIntState;
-MutableInteractionSource mutableInteractionSource5;
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(NavigationBarItem)N(selected,onClick,icon,modifier,enabled,label,alwaysShowLabel,colors,interactionSource)209@9556L14,211@9612L618,241@10880L33,255@11322L24,243@
-if (composerStartRestartGroup.changed(mutableInteractionSource)) {
-mutableInteractionSource3 = null;
-mutableInteractionSource3 = mutableInteractionSource;
-if (mutableInteractionSource3 == null) {
-objRememberedValue6 = InteractionSourceKt.MutableInteractionSource();
-mutableInteractionSource4 = (MutableInteractionSource) objRememberedValue6;
-mutableInteractionSource4 = mutableInteractionSource3;
-```
-
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/com/example/xie/workbench/ComponentsKt.java`
+### `com/example/xie/workbench/ComponentsKt.java`
 
 ```
 import androidx.compose.foundation.ClickableKt;
@@ -613,24 +93,24 @@ import androidx.compose.foundation.interaction.MutableInteractionSource;
 import androidx.compose.foundation.selection.SelectableGroupKt;
 import androidx.compose.foundation.selection.SelectableKt;
 import androidx.compose.foundation.selection.ToggleableKt;
+import androidx.compose.p000ui.draw.ClipKt;
+import androidx.compose.p000ui.draw.RotateKt;
 import androidx.compose.runtime.ComposablesKt;
 import androidx.compose.runtime.MutableIntState;
 import androidx.compose.runtime.MutableState;
 import androidx.compose.runtime.ProvidableCompositionLocal;
 import androidx.compose.runtime.internal.ComposableLambda;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.ui.draw.ClipKt;
-import androidx.compose.ui.draw.RotateKt;
 import org.opencv.videoio.Videoio;
-@Metadata(d1 = {"\u0000\u0084\u0001\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u001
+@Metadata(m443d1 = {"\u0000\u0084\u0001\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\
 iArr[CreationMode.TABLE.ordinal()] = 3;
 static final Unit StatusBadge$lambda$22(TaskStatus taskStatus, int i, Composer composer, int i2) {
 StatusBadge(taskStatus, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
 composerStartRestartGroup.skipToGroupEnd();
-IconKt.m2157Iconww6aTOc(painterPainterResource, strUiText, SizeKt.m862size3ABfNKs(companion, Dp.m7518constructorimpl(24.0f)), jM7945getBlue0d7_KjU, composerStartRestartGroup, Painter.$stable | ((i3 << 3) & 7168), 0);
-IconKt.m2157Iconww6aTOc(painterPainterResource2, strUiText, SizeKt.m862size3ABfNKs(companion, Dp.m7518constructorimpl(24.0f)), jM7945getBlue0d7_KjU, composerStartRestartGroup, Painter.$stable | ((i3 << 3) & 7168), 0);
-IconKt.m2157Iconww6aTOc(painterPainterResource3, strUiText, SizeKt.m862size3ABfNKs(companion, Dp.m7518constructorimpl(24.0f)), jM7945getBlue0d7_KjU, composerStartRestartGroup, Painter.$stable | ((i3 << 3) & 7168), 0);
-IconKt.m2157Iconww6aTOc(painterPainterResource4, strUiText, SizeKt.m862size3ABfNKs(companion, Dp.m7518constructorimpl(24.0f)), jM7945getBlue0d7_KjU, composerStartRestartGroup, Painter.$stable | ((i3 << 3) & 7168), 0);
+IconKt.m2788Iconww6aTOc(painterPainterResource, strUiText, SizeKt.m1493size3ABfNKs(companion, C1364Dp.m8149constructorimpl(24.0f)), jM8550getBlue0d7_KjU, composerStartRestartGroup, Painter.$stable | ((i3 << 3) & 7168), 0
+IconKt.m2788Iconww6aTOc(painterPainterResource2, strUiText, SizeKt.m1493size3ABfNKs(companion, C1364Dp.m8149constructorimpl(24.0f)), jM8550getBlue0d7_KjU, composerStartRestartGroup, Painter.$stable | ((i3 << 3) & 7168), 
+IconKt.m2788Iconww6aTOc(painterPainterResource3, strUiText, SizeKt.m1493size3ABfNKs(companion, C1364Dp.m8149constructorimpl(24.0f)), jM8550getBlue0d7_KjU, composerStartRestartGroup, Painter.$stable | ((i3 << 3) & 7168), 
+IconKt.m2788Iconww6aTOc(painterPainterResource4, strUiText, SizeKt.m1493size3ABfNKs(companion, C1364Dp.m8149constructorimpl(24.0f)), jM8550getBlue0d7_KjU, composerStartRestartGroup, Painter.$stable | ((i3 << 3) & 7168), 
 int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composerStartRestartGroup, 0));
 ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
 ComposablesKt.invalidApplier();
@@ -639,103 +119,643 @@ int i7 = i3 & Videoio.CAP_OPENNI_ASUS;
 int iHashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composerStartRestartGroup, 0));
 int i8 = i3 & Videoio.CAP_OPENNI_ASUS;
 composer2.skipToGroupEnd();
-SurfaceKt.m2567SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1124RoundedCornerShape0680j_4(Dp.m7518constructorimpl(18.0f)), j3, 0L, 0.0f, 0.0f, BorderStrokeKt.m288BorderStrok
-SurfaceKt.m2567SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1124RoundedCornerShape0680j_4(Dp.m7518constructorimpl(18.0f)), j4, 0L, 0.0f, 0.0f, BorderStrokeKt.m288BorderStrok
-SurfaceKt.m2567SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1124RoundedCornerShape0680j_4(Dp.m7518constructorimpl(18.0f)), j5, 0L, 0.0f, 0.0f, BorderStrokeKt.m288BorderStrok
-SurfaceKt.m2567SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1124RoundedCornerShape0680j_4(Dp.m7518constructorimpl(18.0f)), j6, 0L, 0.0f, 0.0f, BorderStrokeKt.m288BorderStrok
-SurfaceKt.m2567SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1124RoundedCornerShape0680j_4(Dp.m7518constructorimpl(18.0f)), j7, 0L, 0.0f, 0.0f, BorderStrokeKt.m288BorderStrok
-SurfaceKt.m2567SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1124RoundedCornerShape0680j_4(Dp.m7518constructorimpl(18.0f)), j8, 0L, 0.0f, 0.0f, BorderStrokeKt.m288BorderStrok
-SurfaceKt.m2567SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1124RoundedCornerShape0680j_4(Dp.m7518constructorimpl(18.0f)), j9, 0L, 0.0f, 0.0f, BorderStrokeKt.m288BorderStrok
-SurfaceKt.m2567SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1124RoundedCornerShape0680j_4(Dp.m7518constructorimpl(18.0f)), j10, 0L, 0.0f, 0.0f, BorderStrokeKt.m288BorderStro
+SurfaceKt.m3198SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1755RoundedCornerShape0680j_4(C1364Dp.m8149constructorimpl(18.0f)), j3, 0L, 0.0f, 0.0f, BorderStrokeKt.m919Border
+SurfaceKt.m3198SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1755RoundedCornerShape0680j_4(C1364Dp.m8149constructorimpl(18.0f)), j4, 0L, 0.0f, 0.0f, BorderStrokeKt.m919Border
+SurfaceKt.m3198SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1755RoundedCornerShape0680j_4(C1364Dp.m8149constructorimpl(18.0f)), j5, 0L, 0.0f, 0.0f, BorderStrokeKt.m919Border
+SurfaceKt.m3198SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1755RoundedCornerShape0680j_4(C1364Dp.m8149constructorimpl(18.0f)), j6, 0L, 0.0f, 0.0f, BorderStrokeKt.m919Border
+SurfaceKt.m3198SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1755RoundedCornerShape0680j_4(C1364Dp.m8149constructorimpl(18.0f)), j7, 0L, 0.0f, 0.0f, BorderStrokeKt.m919Border
+SurfaceKt.m3198SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1755RoundedCornerShape0680j_4(C1364Dp.m8149constructorimpl(18.0f)), j8, 0L, 0.0f, 0.0f, BorderStrokeKt.m919Border
+SurfaceKt.m3198SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1755RoundedCornerShape0680j_4(C1364Dp.m8149constructorimpl(18.0f)), j9, 0L, 0.0f, 0.0f, BorderStrokeKt.m919Border
+SurfaceKt.m3198SurfaceT9BRK9s(SizeKt.fillMaxWidth$default(companion, 0.0f, 1, null), RoundedCornerShapeKt.m1755RoundedCornerShape0680j_4(C1364Dp.m8149constructorimpl(18.0f)), j10, 0L, 0.0f, 0.0f, BorderStrokeKt.m919Borde
 composer.skipToGroupEnd();
 ```
 
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/TabKt.java`
+### `com/example/xie/workbench/writing/TextImportActionsKt.java`
 
 ```
 import androidx.compose.foundation.interaction.MutableInteractionSource;
-import androidx.compose.foundation.selection.SelectableKt;
 import androidx.compose.runtime.ComposablesKt;
+import androidx.compose.runtime.MutableIntState;
+import androidx.compose.runtime.MutableState;
 import androidx.compose.runtime.ProvidableCompositionLocal;
 import androidx.compose.runtime.internal.ComposableLambda;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.ui.layout.Placeable;
-@Metadata(d1 = {"\u0000p\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u
-private static final float DoubleLineTextBaselineWithIcon = Dp.m7518constructorimpl(6.0f);
-static final Unit LeadingIconTab_wqdebIU$lambda$2(boolean z, Function0 function0, Function2 function2, Function2 function3, Modifier modifier, boolean z2, long j, long j2, MutableInteractionSource mutableInteractionSourc
-m2599LeadingIconTabwqdebIU(z, function0, function2, function3, modifier, z2, j, j2, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit Tab_bogVsAg$lambda$3(boolean z, Function0 function0, Modifier modifier, boolean z2, long j, long j2, MutableInteractionSource mutableInteractionSource, Function3 function3, int i, int i2, Composer compo
-m2600TabbogVsAg(z, function0, modifier, z2, j, j2, mutableInteractionSource, function3, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-static final Unit Tab_wqdebIU$lambda$1(boolean z, Function0 function0, Modifier modifier, boolean z2, Function2 function2, Function2 function3, long j, long j2, MutableInteractionSource mutableInteractionSource, int i, i
-m2601TabwqdebIU(z, function0, modifier, z2, function2, function3, j, j2, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-public static final void m2601TabwqdebIU(final boolean z, final Function0<Unit> function0, Modifier modifier, boolean z2, Function2<? super Composer, ? super Integer, Unit> function2, Function2<? super Composer, ? super 
-final MutableInteractionSource mutableInteractionSource2;
+import kotlin.jdk7.AutoCloseableKt;
+import kotlin.p010io.CloseableKt;
+import org.opencv.videoio.Videoio;
+MutableState mutableState;
+MutableState mutableState2;
+MutableState mutableState3;
+final MutableState mutableState4;
+MutableState mutableState5;
+MutableIntState mutableIntState;
+MutableState mutableState6;
+final MutableState mutableState7;
+final MutableState mutableState8;
+final MutableState mutableState9;
+final MutableState mutableState10;
+final MutableState mutableState11;
+final MutableIntState mutableIntState2;
+ActivityResultContracts.OpenDocument openDocument;
+ActivityResultContracts.OpenDocument openDocument2;
 final ComposableLambda composableLambdaRememberComposableLambda;
-MutableInteractionSource mutableInteractionSource3;
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(Tab)N(selected,onClick,modifier,enabled,text,icon,selectedContentColor:c#ui.graphics.Color,unselectedContentColor:c#ui.graphics.Color,interactionSource)119@5177L
-if (composerStartRestartGroup.changed(mutableInteractionSource)) {
-ProvidableCompositionLocal<Color> localContentColor = ContentColorKt.getLocalContentColor();
-composableLambdaRememberComposableLambda = null;
-mutableInteractionSource3 = null;
-mutableInteractionSource3 = mutableInteractionSource;
-composerStartRestartGroup.skipToGroupEnd();
-composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(-1745256900, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.TabKt$Tab$styledText$1$1
-composer3.skipToGroupEnd();
-m2600TabbogVsAg(z3, function1, BadgeKt.badgeBounds(modifier2), z7, j6, j7, mutableInteractionSource3, ComposableLambdaKt.rememberComposableLambda(-906085472, true, new Function3<ColumnScope, Composer, Integer, Unit>() { 
-TabKt.TabBaselineLayout(composableLambdaRememberComposableLambda, function5, composer3, 0);
-mutableInteractionSource2 = mutableInteractionSource3;
-composer2.skipToGroupEnd();
-mutableInteractionSource2 = mutableInteractionSource;
-return TabKt.Tab_wqdebIU$lambda$1(z, function0, modifier3, z6, function6, function7, j3, j4, mutableInteractionSource2, i, i2, (Composer) obj, ((Integer) obj2).intValue());
-ProvidableCompositionLocal<Color> localContentColor2 = ContentColorKt.getLocalContentColor();
-ProvidableCompositionLocal<Color> localContentColor3 = ContentColorKt.getLocalContentColor();
-m2600TabbogVsAg(z3, function1, BadgeKt.badgeBounds(modifier2), z7, j6, j7, mutableInteractionSource3, ComposableLambdaKt.rememberComposableLambda(-906085472, true, new Function3<ColumnScope, Composer, Integer, Unit>() { 
-ProvidableCompositionLocal<Color> localContentColor4 = ContentColorKt.getLocalContentColor();
-ProvidableCompositionLocal<Color> localContentColor5 = ContentColorKt.getLocalContentColor();
-m2600TabbogVsAg(z3, function1, BadgeKt.badgeBounds(modifier2), z7, j6, j7, mutableInteractionSource3, ComposableLambdaKt.rememberComposableLambda(-906085472, true, new Function3<ColumnScope, Composer, Integer, Unit>() { 
+final ComposableLambda composableLambdaRememberComposableLambda2;
+final ComposableLambda composableLambdaRememberComposableLambda3;
+final MutableState mutableState12;
+final MutableState mutableState13;
+MutableState mutableState14;
+final MutableState mutableState15;
+ProvidableCompositionLocal<Context> localContext = AndroidCompositionLocals_androidKt.getLocalContext();
+objRememberedValue2 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
+mutableState = (MutableState) objRememberedValue2;
+objRememberedValue3 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
+mutableState2 = (MutableState) objRememberedValue3;
+objRememberedValue4 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
+mutableState3 = (MutableState) objRememberedValue4;
+objRememberedValue5 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
 ```
 
-### `apk-金干书写-1.0.34-安卓基础包.apk.1/sources/androidx/compose/material3/NavigationRailKt.java`
+### `com/example/xie/workbench/machine/MotionController.java`
+
+```
+import androidx.compose.runtime.MutableIntState;
+import androidx.compose.runtime.MutableState;
+import com.example.xie.workbench.writing.NotePenColor;
+import kotlin.coroutines.jvm.internal.SuspendFunction;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.internal.MutablePropertyReference1Impl;
+import kotlinx.coroutines.CompletableDeferred;
+import kotlinx.coroutines.NonCancellable;
+import org.opencv.imgcodecs.Imgcodecs;
+import org.opencv.videoio.Videoio;
+@Metadata(m443d1 = {"\u0000Ö\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u00
+private final MutableIntState acknowledged;
+private final MutableState completedJog;
+private final MutableState completedPath;
+/* JADX INFO: renamed from: completedPen$delegate, reason: from kotlin metadata */
+private final MutableState completedPen;
+/* JADX INFO: renamed from: completedPenUp$delegate, reason: from kotlin metadata */
+private final MutableState completedPenUp;
+private final MutableState configuredSafety;
+private final MutableState configuring;
+private final MutableState confirmation;
+private final MutableState history;
+private final MutableState lastWasManual;
+private final MutableState lastWasTrial;
+private final MutableState manualConfirmation;
+private final MutableState manualSession;
+/* JADX INFO: renamed from: penChange$delegate, reason: from kotlin metadata */
+private final MutableState penChange;
+private String pendingManualConnection;
+private MachineFrame pendingManualFrame;
+/* JADX INFO: renamed from: pendingManualRequest$delegate, reason: from kotlin metadata */
+private final MutableState pendingManualRequest;
+private MotionSettings pendingManualSettings;
+private final MutableState resultNotice;
+private final MutableState title;
+private final MutableIntState total;
+static final /* synthetic */ KProperty<Object>[] $$delegatedProperties = {Reflection.mutableProperty1(new MutablePropertyReference1Impl(MotionController.class, "phase", "getPhase()Lcom/example/xie/workbench/machine/Motio
+public static final int $stable = 8;
+@DebugMetadata(m454c = "com.example.xie.workbench.machine.MotionController", m455f = "MotionController.kt", m456i = {0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6
+public final Object invokeSuspend(Object obj) {
+```
+
+### `com/example/xie/workbench/table/TableOpenSheetKt.java`
+
+```
+package com.example.xie.workbench.table;
+import androidx.compose.foundation.interaction.MutableInteractionSource;
+import androidx.compose.p000ui.graphics.drawscope.DrawScope;
+import androidx.compose.p000ui.graphics.drawscope.Stroke;
+import androidx.compose.p000ui.input.pointer.SuspendingPointerInputFilterKt;
+import androidx.compose.runtime.ComposablesKt;
+import androidx.compose.runtime.DisposableEffectResult;
+import androidx.compose.runtime.DisposableEffectScope;
+import androidx.compose.runtime.MutableIntState;
+import androidx.compose.runtime.MutableState;
+import androidx.compose.runtime.ProvidableCompositionLocal;
+import androidx.compose.runtime.internal.ComposableLambdaKt;
+import com.example.xie.workbench.NoteDemoStep;
+/* JADX INFO: compiled from: TableOpenSheet.kt */
+@Metadata(m443d1 = {"\u0000P\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000
+public final class TableOpenSheetKt {
+private static final ProvidableCompositionLocal<Function2<String, String, Unit>> LocalTablePdfRecovery = CompositionLocalKt.staticCompositionLocalOf(new Function0() { // from class: com.example.xie.workbench.table.TableO
+return TableOpenSheetKt.LocalTablePdfRecovery$lambda$1();
+static final Function2 LocalTablePdfRecovery$lambda$1() {
+return new Function2() { // from class: com.example.xie.workbench.table.TableOpenSheetKt$$ExternalSyntheticLambda29
+static final Unit TableOpenSheet$lambda$125(WorkbenchState workbenchState, int i, int i2, int i3, Composer composer, int i4) {
+TableOpenSheet(workbenchState, i, composer, RecomposeScopeImplKt.updateChangedFlags(i2 | 1), i3);
+public static final ProvidableCompositionLocal<Function2<String, String, Unit>> getLocalTablePdfRecovery() {
+return LocalTablePdfRecovery;
+jadx.core.utils.exceptions.JadxRuntimeException: Code variable not set in r24v0 androidx.compose.runtime.MutableState
+at jadx.core.dex.visitors.ModVisitor.replaceStep(ModVisitor.java:111)
+public static final void TableOpenSheet(final com.example.xie.workbench.WorkbenchState r49, int r50, androidx.compose.runtime.Composer r51, final int r52, final int r53) {
+throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.table.TableOpenSheetKt.TableOpenSheet(com.example.xie.workbench.WorkbenchState, int, androidx.compose.runtime.Composer, int, int):
+public static final TablePdfSource TableOpenSheet$lambda$10(MutableState<TablePdfSource> mutableState) {
+return mutableState.getValue();
+public static final Bitmap TableOpenSheet$lambda$13(MutableState<Bitmap> mutableState) {
+public static final int TableOpenSheet$lambda$18(MutableIntState mutableIntState) {
+return mutableIntState.getIntValue();
+public static final boolean TableOpenSheet$lambda$22(MutableState<Boolean> mutableState) {
+return mutableState.getValue().booleanValue();
+public static final void TableOpenSheet$lambda$23(MutableState<Boolean> mutableState, boolean z) {
+mutableState.setValue(Boolean.valueOf(z));
+private static final String TableOpenSheet$lambda$26(MutableState<String> mutableState) {
+public static final String TableOpenSheet$lambda$30(MutableState<String> mutableState) {
+public static final String TableOpenSheet$lambda$34(MutableState<String> mutableState) {
+```
+
+### `com/example/xie/workbench/lesson/LessonSheetsKt.java`
+
+```
+import androidx.compose.animation.core.InfiniteRepeatableSpec;
+import androidx.compose.foundation.interaction.MutableInteractionSource;
+import androidx.compose.foundation.selection.SelectableGroupKt;
+import androidx.compose.foundation.selection.SelectableKt;
+import androidx.compose.runtime.ComposablesKt;
+import androidx.compose.runtime.DisposableEffectResult;
+import androidx.compose.runtime.DisposableEffectScope;
+import androidx.compose.runtime.MutableFloatState;
+import androidx.compose.runtime.MutableIntState;
+import androidx.compose.runtime.MutableState;
+import androidx.compose.runtime.internal.ComposableLambda;
+import androidx.compose.runtime.internal.ComposableLambdaKt;
+import androidx.compose.runtime.saveable.RememberSaveableKt;
+import com.example.xie.workbench.NoteDemoStep;
+import org.opencv.videoio.Videoio;
+@Metadata(m443d1 = {"\u0000J\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010\u0014\n\u0002
+jadx.core.utils.exceptions.JadxRuntimeException: Code variable not set in r23v0 androidx.compose.runtime.MutableState
+at jadx.core.dex.visitors.ModVisitor.replaceStep(ModVisitor.java:111)
+private static final boolean LessonAddSheet$lambda$2(MutableState<Boolean> mutableState) {
+return mutableState.getValue().booleanValue();
+private static final void LessonAddSheet$lambda$3(MutableState<Boolean> mutableState, boolean z) {
+mutableState.setValue(Boolean.valueOf(z));
+private static final String LessonAddSheet$lambda$8(MutableState<String> mutableState) {
+return mutableState.getValue();
+private static final String LessonAddSheet$lambda$13(MutableState<String> mutableState) {
+private static final String LessonAddSheet$lambda$17(MutableState<String> mutableState) {
+private static final String LessonAddSheet$lambda$21(MutableState<String> mutableState) {
+private static final int LessonAddSheet$lambda$25(MutableIntState mutableIntState) {
+return mutableIntState.getIntValue();
+private static final String LessonAddSheet$lambda$29(MutableState<String> mutableState) {
+private static final String LessonAddSheet$lambda$33(MutableState<String> mutableState) {
+private static final String LessonAddSheet$lambda$37(MutableState<String> mutableState) {
+private static final float[] LessonAddSheet$lambda$41(MutableState<float[]> mutableState) {
+private static final boolean LessonAddSheet$lambda$45(MutableState<Boolean> mutableState) {
+private static final void LessonAddSheet$lambda$46(MutableState<Boolean> mutableState, boolean z) {
+private static final boolean LessonAddSheet$lambda$49(MutableState<Boolean> mutableState) {
+private static final void LessonAddSheet$lambda$50(MutableState<Boolean> mutableState, boolean z) {
+private static final String LessonAddSheet$lambda$52(MutableState<String> mutableState) {
+private static final Job LessonAddSheet$lambda$55(MutableState<Job> mutableState) {
+public static final void LessonAddSheet$releaseCapture(Context context, MutableState<String> mutableState, MutableState<float[]> mutableState2, MutableState<Boolean> mutableState3) throws IOException {
+```
+
+### `com/example/xie/workbench/fonts/FontManagerScreenKt.java`
 
 ```
 import androidx.compose.foundation.interaction.MutableInteractionSource;
-import androidx.compose.foundation.selection.SelectableKt;
+import androidx.compose.p000ui.graphics.drawscope.DrawScope;
+import androidx.compose.p000ui.graphics.drawscope.Stroke;
+import androidx.compose.p000ui.input.pointer.SuspendingPointerInputFilterKt;
 import androidx.compose.runtime.ComposablesKt;
+import androidx.compose.runtime.MutableFloatState;
+import androidx.compose.runtime.MutableIntState;
+import androidx.compose.runtime.MutableState;
 import androidx.compose.runtime.ProvidableCompositionLocal;
 import androidx.compose.runtime.internal.ComposableLambda;
 import androidx.compose.runtime.internal.ComposableLambdaKt;
-import androidx.compose.ui.draw.ClipKt;
-import androidx.compose.ui.layout.Measurable;
-import androidx.compose.ui.layout.Placeable;
-@Metadata(d1 = {"\u0000\u008a\u0001\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0
-private static final ProvidableCompositionLocal<NavigationRailOverride> LocalNavigationRailOverride = CompositionLocalKt.compositionLocalOf$default(null, new Function0() { // from class: androidx.compose.material3.Naviga
-static final Unit NavigationRailItem$lambda$11(boolean z, Function0 function0, Function2 function2, Modifier modifier, boolean z2, Function2 function3, boolean z3, NavigationRailItemColors navigationRailItemColors, Mutab
-NavigationRailItem(z, function0, function2, modifier, z2, function3, z3, navigationRailItemColors, mutableInteractionSource, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1), i2);
-ProvidableCompositionLocal<NavigationRailOverride> providableCompositionLocal = LocalNavigationRailOverride;
-Object objConsume = composerStartRestartGroup.consume(providableCompositionLocal);
+import androidx.compose.runtime.saveable.RememberSaveableKt;
+import com.example.xie.workbench.NoteDemoStep;
+import com.example.xie.workbench.writing.PenPoint;
+import com.example.xie.workbench.writing.PenStroke;
+import kotlin.coroutines.jvm.internal.RestrictedSuspendLambda;
+import org.opencv.videoio.Videoio;
+@Metadata(m443d1 = {"\u0000|\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002
 composerStartRestartGroup.skipToGroupEnd();
-ProvidableCompositionLocal<NavigationRailOverride> providableCompositionLocal2 = LocalNavigationRailOverride;
-Object objConsume2 = composerStartRestartGroup.consume(providableCompositionLocal2);
-ProvidableCompositionLocal<NavigationRailOverride> providableCompositionLocal3 = LocalNavigationRailOverride;
-Object objConsume3 = composerStartRestartGroup.consume(providableCompositionLocal3);
-ProvidableCompositionLocal<NavigationRailOverride> providableCompositionLocal4 = LocalNavigationRailOverride;
-Object objConsume4 = composerStartRestartGroup.consume(providableCompositionLocal4);
-ProvidableCompositionLocal<NavigationRailOverride> providableCompositionLocal5 = LocalNavigationRailOverride;
-Object objConsume5 = composerStartRestartGroup.consume(providableCompositionLocal5);
-public static final void NavigationRailItem(final boolean z, final Function0<Unit> function0, final Function2<? super Composer, ? super Integer, Unit> function2, Modifier modifier, boolean z2, Function2<? super Composer,
-final MutableInteractionSource mutableInteractionSource2;
-MutableInteractionSource mutableInteractionSource3;
-ComposableLambda composableLambda;
-MutableInteractionSource mutableInteractionSource4;
-ComposerKt.sourceInformation(composerStartRestartGroup, "C(NavigationRailItem)N(selected,onClick,icon,modifier,enabled,label,alwaysShowLabel,colors,interactionSource)213@9696L14,215@9752L618,245@11016L3249:NavigationRail
-if (composerStartRestartGroup.changed(mutableInteractionSource)) {
-mutableInteractionSource = null;
-if (mutableInteractionSource == null) {
-objRememberedValue4 = InteractionSourceKt.MutableInteractionSource();
-mutableInteractionSource3 = (MutableInteractionSource) objRememberedValue4;
-mutableInteractionSource3 = mutableInteractionSource;
-ComposableLambda composableLambdaRememberComposableLambda = ComposableLambdaKt.rememberComposableLambda(206057749, true, new NavigationRailKt$NavigationRailItem$styledIcon$1(navigationRailItemColors3, z, z9, finiteAnimat
-composableLambda = null;
-ComposableLambda composableLambdaRememberComposableLambda2 = ComposableLambdaKt.rememberComposableLambda(-2056532825, true, new Function2<Composer, Integer, Unit>() { // from class: androidx.compose.material3.NavigationR
-composer3.skipToGroupEnd();
+ProvidableCompositionLocal<Context> localContext = AndroidCompositionLocals_androidKt.getLocalContext();
+ComponentsKt.m8571ScrollPageuFdPcIQ(null, 0.0f, ComposableLambdaKt.rememberComposableLambda(1844258489, true, new Function3() { // from class: com.example.xie.workbench.fonts.FontManagerScreenKt$$ExternalSyntheticLambda1
+ProvidableCompositionLocal<Context> localContext2 = AndroidCompositionLocals_androidKt.getLocalContext();
+ComponentsKt.m8571ScrollPageuFdPcIQ(null, 0.0f, ComposableLambdaKt.rememberComposableLambda(1844258489, true, new Function3() { // from class: com.example.xie.workbench.fonts.FontManagerScreenKt$$ExternalSyntheticLambda1
+composer.skipToGroupEnd();
+ComponentsKt.m8571ScrollPageuFdPcIQ(null, 0.0f, ComposableLambdaKt.rememberComposableLambda(1479138120, true, new Function3() { // from class: com.example.xie.workbench.fonts.FontManagerScreenKt$$ExternalSyntheticLambda4
+int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composerStartRestartGroup, 0));
+ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
+ComposablesKt.invalidApplier();
+composerStartRestartGroup.startReusableNode();
+TabRowKt.m3243PrimaryScrollableTabRowcx2KkNY(workspace.getPage().ordinal(), null, null, 0L, 0L, C1364Dp.m8149constructorimpl(12.0f), null, null, 0.0f, ComposableLambdaKt.rememberComposableLambda(-1435837393, true, new Fu
+str = "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp";
+int iHashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer2, 0));
+composer2.startReusableNode();
+LocalizedUiKt.m8673UiTextIbK3jfQ(str4, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), CloudColors.INSTANCE.m8565getRed0d7_KjU(), 0L, null, null, null, 0L, null, null, 0L, 0, false, 0,
+ButtonKt.TextButton((Function0) objRememberedValue, null, false, null, null, null, null, null, null, ComposableSingletons$FontManagerScreenKt.INSTANCE.m8638getLambda$1046272984$app(), composerStartRestartGroup, 805306368
+LocalizedUiKt.m8673UiTextIbK3jfQ(status, TestTagKt.testTag(PaddingKt.m1448paddingVpY3zN4(Modifier.INSTANCE, C1364Dp.m8149constructorimpl(18.0f), C1364Dp.m8149constructorimpl(4.0f)), "font_manager_status"), CloudColors.IN
+int iHashCode3 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composerStartRestartGroup, 0));
+int iHashCode4 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composerStartRestartGroup, 0));
+int iHashCode5 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer5, 0));
+composer5.startReusableNode();
+```
+
+### `com/example/xie/workbench/machine/GrblReadGateway.java`
+
+```
+import java.io.Closeable;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import org.opencv.imgproc.Imgproc;
+import org.opencv.videoio.Videoio;
+@Metadata(m443d1 = {"\u0000ö\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u00
+public final class GrblReadGateway implements Closeable {
+private volatile Boolean hardLimitsEnabled;
+private final StringBuilder pending;
+private volatile int pendingMotionAcks;
+private final SerialBytes serial;
+private List<Double> stoppedMachinePosition;
+public static final int $stable = 8;
+public final Object invokeSuspend(Object obj) {
+@DebugMetadata(m454c = "com.example.xie.workbench.machine.GrblReadGateway", m455f = "GrblProtocol.kt", m456i = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 
+double D$0;
+/* JADX WARN: Multi-variable type inference failed */
+public GrblReadGateway(SerialBytes serial, DeviceTransport transport, Function0<Long> diagnosticSession, Function2<? super Boolean, ? super String, Unit> function2) {
+Intrinsics.checkNotNullParameter(serial, "serial");
+this.serial = serial;
+this.pending = new StringBuilder();
+public /* synthetic */ GrblReadGateway(SerialBytes serialBytes, DeviceTransport deviceTransport, C21031 c21031, Function2 function2, int i, DefaultConstructorMarker defaultConstructorMarker) {
+this(serialBytes, (i & 2) != 0 ? DeviceTransport.USB : deviceTransport, (i & 4) != 0 ? new Function0() { // from class: com.example.xie.workbench.machine.GrblReadGateway.1
+private final List<Double> machine;
+public final List<Double> component3() {
+public final PausedPosition copy(MotionPlan plan, long generation, List<Double> machine, long observedAt) {
+public PausedPosition(MotionPlan plan, long j, List<Double> machine, long j2) {
+public final List<Double> getMachine() {
+public final boolean getSupportsReliablePause() {
+} catch (Throwable th) {
+int i2 = this.pendingMotionAcks;
+Double doubleOrNull = (str2 == null || (strSubstringAfter$default = StringsKt.substringAfter$default(str2, '=', (String) null, 2, (Object) null)) == null || (string = StringsKt.trim((CharSequence) strSubstringAfter$defau
+if ((requireUnits || !arrayList5.isEmpty()) && !Intrinsics.areEqual(doubleOrNull, 0.0d) && !Intrinsics.areEqual(doubleOrNull, 1.0d)) {
+this.reportInches = Intrinsics.areEqual(doubleOrNull, 1.0d);
+Double doubleOrNull = StringsKt.toDoubleOrNull(StringsKt.substringBefore$default(StringsKt.trim((CharSequence) StringsKt.substringAfter$default((String) CollectionsKt.single((List) arrayList2), '=', (String) null, 2, (Ob
+if (Intrinsics.areEqual(doubleOrNull, 0.0d)) {
+} else if (Intrinsics.areEqual(doubleOrNull, 1.0d)) {
+this.hardLimitsEnabled = bool;
+return GrblStatus.INSTANCE.parse(line, isReportingInches() ? 25.4d : 1.0d, this.assumeMachineIsWork, this.hardLimitsEnabled);
+List<Double> machinePosition = status.getMachinePosition();
+return MotionPlan.INSTANCE.format(((Double) obj).doubleValue());
+```
+
+### `com/example/xie/workbench/WorkbenchAppKt.java`
+
+```
+import androidx.compose.runtime.ComposablesKt;
+import androidx.compose.runtime.DisposableEffectResult;
+import androidx.compose.runtime.DisposableEffectScope;
+import androidx.compose.runtime.MutableState;
+import androidx.compose.runtime.ProvidableCompositionLocal;
+import androidx.compose.runtime.internal.ComposableLambda;
+import androidx.compose.runtime.internal.ComposableLambdaKt;
+import androidx.compose.runtime.saveable.RememberSaveableKt;
+import androidx.compose.runtime.saveable.SaveableStateHolder;
+import androidx.compose.runtime.saveable.SaveableStateHolderKt;
+import com.example.xie.workbench.table.TableOpenSheetKt;
+import org.opencv.videoio.Videoio;
+@Metadata(m443d1 = {"\u00002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\b\n\u
+iArr[Route.TABLE.ordinal()] = 9;
+iArr[Route.TABLE_DEMO.ordinal()] = 31;
+final MutableState mutableState;
+final MutableState mutableState2;
+MutableState mutableState3;
+MutableState mutableState4;
+final MutableState mutableState5;
+MutableState mutableState6;
+final MutableState mutableState7;
+final MutableState mutableState8;
+MutableState mutableState9;
+return SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
+mutableState = (MutableState) RememberSaveableKt.rememberSaveable(objArr, (Function0) objRememberedValue3, composerStartRestartGroup, 48);
+mutableState2 = (MutableState) RememberSaveableKt.rememberSaveable(objArr2, (Function0) objRememberedValue4, composerStartRestartGroup, 48);
+return SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
+mutableState3 = (MutableState) RememberSaveableKt.rememberSaveable(objArr3, (Function0) objRememberedValue5, composerStartRestartGroup, 48);
+strWorkbenchApp$lambda$6 = WorkbenchApp$lambda$6(mutableState);
+if (strWorkbenchApp$lambda$6 == null && (Intrinsics.areEqual(strWorkbenchApp$lambda$6, "tableOpen") || Intrinsics.areEqual(strWorkbenchApp$lambda$6, "tableAppend"))) {
+objRememberedValue7 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(Boolean.valueOf(z5), null, 2, null);
+mutableState4 = (MutableState) objRememberedValue7;
+zChanged3 = composerStartRestartGroup.changed(mutableState4) | composerStartRestartGroup.changedInstance(state) | composerStartRestartGroup.changed(str) | composerStartRestartGroup.changed(mutableState3) | composerStartR
+mutableState5 = mutableState3;
+mutableState6 = mutableState4;
+workbenchAppKt$WorkbenchApp$3$1RememberedValue = new WorkbenchAppKt$WorkbenchApp$3$1(state, str, mutableState6, mutableState5, mutableState2, null);
+mutableState7 = (MutableState) RememberSaveableKt.rememberSaveable(objArr4, (Function0) objRememberedValue8, composerStartRestartGroup, 48);
+mutableState8 = (MutableState) RememberSaveableKt.rememberSaveable(objArr5, (Function0) objRememberedValue9, composerStartRestartGroup, 48);
+if (!WorkbenchApp$lambda$24(mutableState7)) {
+```
+
+### `com/example/xie/workbench/fonts/FontWorkspace.java`
+
+```
+import androidx.compose.runtime.MutableIntState;
+import androidx.compose.runtime.MutableState;
+import com.example.xie.workbench.writing.PenPoint;
+import com.example.xie.workbench.writing.PenStroke;
+import com.tencent.p005mm.opensdk.constants.ConstantsAPI;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.p010io.CloseableKt;
+import kotlinx.coroutines.InterruptibleKt;
+import org.opencv.imgcodecs.Imgcodecs;
+import org.opencv.videoio.Videoio;
+@Metadata(m443d1 = {"\u0000Î\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u00
+private final MutableState activeFormula;
+private final MutableIntState aiCaptureTarget;
+private final MutableState aiEntry;
+private final MutableIntState articlePhotoIndex;
+private final MutableState articlePhotos;
+private Map<Character, ? extends List<PenStroke>> articlePrevious;
+private Map<Character, ? extends List<PenStroke>> articleSaved;
+private final MutableState articleTranscript;
+private Map<Character, ? extends List<PenStroke>> automaticPhotoInk;
+private final MutableState busy;
+private final MutableState candidateSelection;
+private final MutableIntState captureCount;
+private final MutableState captureId;
+private final MutableState capturePaused;
+private final MutableIntState captureTotal;
+private final MutableState captureUrl;
+private final MutableState catalog;
+private final MutableState componentMode;
+private final MutableState componentSamples;
+private final MutableState currentPage;
+private final MutableState downloadPassword;
+private final MutableState downloadQuery;
+private final MutableState downloadSort;
+private final MutableState downloadedPreview;
+private final SnapshotStateMap<String, List<PenStroke>> drafts;
+private final Function0<Boolean> editable;
+private final MutableState editingAi;
+private final MutableState entitlement;
+private final MutableState entitlementError;
+```
+
+### `com/example/xie/workbench/EditorSheetsKt.java`
+
+```
+import androidx.compose.foundation.interaction.MutableInteractionSource;
+import androidx.compose.foundation.selection.ToggleableKt;
+import androidx.compose.runtime.ComposablesKt;
+import androidx.compose.runtime.MutableFloatState;
+import androidx.compose.runtime.MutableState;
+import androidx.compose.runtime.ProvidableCompositionLocal;
+import androidx.compose.runtime.internal.ComposableLambda;
+import androidx.compose.runtime.internal.ComposableLambdaKt;
+import androidx.compose.runtime.saveable.RememberSaveableKt;
+import com.example.xie.workbench.table.TableOpenSheetKt;
+import org.opencv.videoio.Videoio;
+@Metadata(m443d1 = {"\u0000t\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u
+composer2.skipToGroupEnd();
+NoteDemoControlsKt.m8614WorkbenchModalSheetuFdPcIQ(onDismiss, 0.0f, ComposableLambdaKt.rememberComposableLambda(-165894981, true, new Function3() { // from class: com.example.xie.workbench.EditorSheetsKt$$ExternalSynthet
+NoteDemoControlsKt.m8614WorkbenchModalSheetuFdPcIQ(onDismiss, 0.0f, ComposableLambdaKt.rememberComposableLambda(-165894981, true, new Function3() { // from class: com.example.xie.workbench.EditorSheetsKt$$ExternalSynthet
+NoteDemoControlsKt.m8614WorkbenchModalSheetuFdPcIQ(onDismiss, 0.0f, ComposableLambdaKt.rememberComposableLambda(-165894981, true, new Function3() { // from class: com.example.xie.workbench.EditorSheetsKt$$ExternalSynthet
+NoteDemoControlsKt.m8614WorkbenchModalSheetuFdPcIQ(onDismiss, 0.0f, ComposableLambdaKt.rememberComposableLambda(-165894981, true, new Function3() { // from class: com.example.xie.workbench.EditorSheetsKt$$ExternalSynthet
+ProvidableCompositionLocal<NoteDemoStep> localNoteDemo = NoteDemoControlsKt.getLocalNoteDemo();
+NoteDemoStep noteDemoStep = (NoteDemoStep) objConsume;
+ProvidableCompositionLocal<Density> localDensity = CompositionLocalsKt.getLocalDensity();
+ProvidableCompositionLocal<WindowInfo> localWindowInfo = CompositionLocalsKt.getLocalWindowInfo();
+boolean z3 = (noteDemoStep != null ? noteDemoStep.getScene() : null) == NoteDemoScene.INPUT;
+Modifier modifierM1481heightInVpY3zN4$default = (noteDemoStep == null || noteDemoStep.getScene() == NoteDemoScene.CHECK) ? SizeKt.m1481heightInVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null)
+final boolean zContains = CollectionsKt.contains(CollectionsKt.listOf((Object[]) new String[]{"note_advanced_pages_0_173", "grid_spacing"}), noteDemoStep != null ? noteDemoStep.getId() : null);
+ProvidableCompositionLocal<BringIntoViewSpec> localBringIntoViewSpec = BringIntoViewSpec_androidKt.getLocalBringIntoViewSpec();
+int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
+ComposablesKt.invalidApplier();
+composer.startReusableNode();
+int iHashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+IconButtonKt.IconButton(function0, NoteDemoControlsKt.noteDemoTarget(Modifier.INSTANCE, "关闭" + str, composer, 6), false, null, null, null, ComposableLambdaKt.rememberComposableLambda(-1713101501, true, new Function2() { 
+LocalizedUiKt.m8673UiTextIbK3jfQ(str, RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), 0L, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypo
+CompositionLocalKt.CompositionLocalProvider(BringIntoViewSpec_androidKt.getLocalBringIntoViewSpec().provides(bringIntoViewSpec), ComposableLambdaKt.rememberComposableLambda(-214885435, true, new Function2() { // from cla
+}, composer, 54), composer, ProvidedValue.$stable | 48);
+int iHashCode3 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+composer.skipToGroupEnd();
+case "tableOpen":
+TableOpenSheetKt.TableOpenSheet(state, 0, composerStartRestartGroup, i3 & 14, 2);
+case "lessonAppend":
+LessonSheetsKt.LessonAddSheet(state, Intrinsics.areEqual(state.getSheet(), "lessonAppend"), composerStartRestartGroup, i3 & 14, 0);
+```
+
+### `com/example/xie/workbench/writing/ChineseJoinPlanner.java`
+
+```
+import com.tom_roush.fontbox.ttf.OpenTypeScript;
+import org.opencv.imgcodecs.Imgcodecs;
+@Metadata(m443d1 = {"\u0000\u009c\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010 \n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n
+public static final int $stable = 0;
+@Metadata(m443d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\n\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002
+@Metadata(m443d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b#\n\u0002\u0010\u000e\n\u0000\b\u0087\b
+public static final int $stable = 8;
+private final List<PenPoint> incoming;
+private final PenPoint incomingTangent;
+private final PenPoint outgoingTangent;
+/* JADX WARN: Multi-variable type inference failed */
+public static /* synthetic */ Trace copy$default(Trace trace, int i, int i2, int i3, int i4, int i5, int i6, int i7, List list, boolean z, PenPoint penPoint, PenPoint penPoint2, int i8, Object obj) {
+penPoint = trace.outgoingTangent;
+penPoint2 = trace.incomingTangent;
+PenPoint penPoint3 = penPoint;
+PenPoint penPoint4 = penPoint2;
+return trace.copy(i, i2, i12, i4, i11, i9, i10, list2, z2, penPoint3, penPoint4);
+public final PenPoint getOutgoingTangent() {
+public final PenPoint getIncomingTangent() {
+public final List<PenPoint> component8() {
+public final Trace copy(int start, int end, int entry, int exit, int exitPointStart, int entryPointEnd, int incomingStart, List<PenPoint> incoming, boolean rotateContour, PenPoint outgoingTangent, PenPoint incomingTangen
+List<PenPoint> list = this.incoming;
+PenPoint penPoint = this.outgoingTangent;
+int iHashCode3 = (iHashCode2 + (penPoint == null ? 0 : penPoint.hashCode())) * 31;
+PenPoint penPoint2 = this.incomingTangent;
+return iHashCode3 + (penPoint2 != null ? penPoint2.hashCode() : 0);
+public Trace(int i, int i2, int i3, int i4, int i5, int i6, int i7, List<PenPoint> list, boolean z, PenPoint penPoint, PenPoint penPoint2) {
+this.outgoingTangent = penPoint;
+this.incomingTangent = penPoint2;
+public /* synthetic */ Trace(int i, int i2, int i3, int i4, int i5, int i6, int i7, List list, boolean z, PenPoint penPoint, PenPoint penPoint2, int i8, DefaultConstructorMarker defaultConstructorMarker) {
+this(i, i2, i3, i4, (i8 & 16) != 0 ? 0 : i5, (i8 & 32) != 0 ? Integer.MAX_VALUE : i6, (i8 & 64) != 0 ? 0 : i7, (i8 & 128) != 0 ? null : list, (i8 & 256) != 0 ? false : z, (i8 & 512) != 0 ? null : penPoint, (i8 & 1024) !=
+public final List<PenPoint> getIncoming() {
+@Metadata(m443d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\
+private final List<PenPoint> connector;
+private final PenStroke current;
+private final PenStroke previous;
+public static /* synthetic */ Plan copy$default(Plan plan, PenStroke penStroke, PenStroke penStroke2, List list, boolean z, boolean z2, float f, float f2, ChineseCursiveConnectionStyle chineseCursiveConnectionStyle, bool
+penStroke = plan.previous;
+penStroke2 = plan.current;
+return plan.copy(penStroke, penStroke2, list2, z, z5, f3, f4, chineseCursiveConnectionStyle2, z4);
+```
+
+### `com/example/xie/workbench/WorkbenchState.java`
+
+```
+import androidx.compose.runtime.MutableFloatState;
+import androidx.compose.runtime.MutableIntState;
+import androidx.compose.runtime.MutableState;
+import androidx.compose.runtime.snapshots.MutableSnapshot;
+import com.example.xie.workbench.lesson.LessonTableHandleKt;
+import com.example.xie.workbench.machine.UsbBackend;
+import com.example.xie.workbench.machine.UsbPortInfo;
+import com.example.xie.workbench.writing.PenStroke;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.internal.MutablePropertyReference1Impl;
+import org.opencv.imgcodecs.Imgcodecs;
+import org.opencv.videoio.Videoio;
+@Metadata(m443d1 = {"\u0000À\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0007\n\u00
+static final /* synthetic */ KProperty<Object>[] $$delegatedProperties = {Reflection.mutableProperty1(new MutablePropertyReference1Impl(WorkbenchState.class, "confirmStop", "getConfirmStop()Z", 0)), Reflection.mutablePro
+public static final int $stable = 8;
+private final MutableState activeTaskId;
+private final MutableState authentication;
+private final MutableState characterEdit;
+private final MutableState characterMeasureInputs;
+private final MutableState coordinateEdit;
+private final MutableState demoConnected;
+private final MutableIntState demoMachineX;
+private final MutableIntState demoMachineY;
+private final MutableState demoName;
+/* JADX INFO: renamed from: demoPenRaised$delegate, reason: from kotlin metadata */
+private final MutableState demoPenRaised;
+private final MutableState devicesFound;
+private final MutableState editingTaskId;
+private final MutableState fondantImportBusy;
+private final MutableState fondantResult;
+private final MutableIntState fondantRevision;
+private final MutableState fondantSelecting;
+private final MutableState fondantSelectionDragging;
+private final MutableIntState fontCatalogVersion;
+private final MutableState fontFilter;
+private final MutableState fontImportBusy;
+private final MutableState fontLibraryError;
+private final MutableState fontQuery;
+private final MutableState fontWorkspace;
+private final MutableState gridPreviewRequested;
+```
+
+### `com/example/xie/workbench/EditorScreensKt.java`
+
+```
+import androidx.compose.p000ui.draw.ClipKt;
+import androidx.compose.p000ui.draw.DrawModifierKt;
+import androidx.compose.p000ui.graphics.drawscope.ContentDrawScope;
+import androidx.compose.p000ui.graphics.drawscope.DrawScope;
+import androidx.compose.p000ui.graphics.drawscope.Stroke;
+import androidx.compose.runtime.ComposablesKt;
+import androidx.compose.runtime.MutableState;
+import androidx.compose.runtime.ProvidableCompositionLocal;
+import androidx.compose.runtime.internal.ComposableLambda;
+import androidx.compose.runtime.internal.ComposableLambdaKt;
+import com.example.xie.workbench.lesson.LessonTableHandleKt;
+import com.example.xie.workbench.table.TableRotationKt;
+import com.example.xie.workbench.writing.PenPoint;
+import org.opencv.videoio.Videoio;
+@Metadata(m443d1 = {"\u0000f\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u
+iArr[CreationMode.TABLE.ordinal()] = 5;
+NoteDemoStep noteDemoStep;
+final MutableState mutableState;
+InkBounds inkBoundsTableBounds;
+final PenPoint penPointWritingOrigin;
+PenPoint penPoint;
+composer2.skipToGroupEnd();
+ProvidableCompositionLocal<Density> localDensity = CompositionLocalsKt.getLocalDensity();
+ProvidableCompositionLocal<NoteDemoStep> localNoteDemo = NoteDemoControlsKt.getLocalNoteDemo();
+noteDemoStep = (NoteDemoStep) objConsume2;
+if (noteDemoStep != null) {
+id = noteDemoStep.getId();
+objRememberedValue = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(Offset.m5110boximpl(Offset.INSTANCE.m5137getZeroF1C5BW0()), null, 2, null);
+final MutableState mutableState2 = (MutableState) objRememberedValue;
+MutableState mutableStateMutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
+composerStartRestartGroup.updateRememberedValue(mutableStateMutableStateOf$default);
+objRememberedValue2 = mutableStateMutableStateOf$default;
+final MutableState mutableState3 = (MutableState) objRememberedValue2;
+MutableState mutableStateMutableStateOf$default2 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
+composerStartRestartGroup.updateRememberedValue(mutableStateMutableStateOf$default2);
+objRememberedValue3 = mutableStateMutableStateOf$default2;
+mutableState = (MutableState) objRememberedValue3;
+inkBoundsTableBounds = LessonDocumentKt.tableBounds(lessonPagePage);
+inkBoundsTableBounds = null;
+composerStartRestartGroup.updateRememberedValue(inkBoundsTableBounds);
+```
+
+### `com/example/xie/workbench/NoteOperationDemoKt.java`
+
+```
+import androidx.compose.p000ui.draw.ClipKt;
+import androidx.compose.p000ui.graphics.drawscope.DrawScope;
+import androidx.compose.p000ui.graphics.drawscope.Stroke;
+import androidx.compose.p000ui.input.pointer.SuspendingPointerInputFilterKt;
+import androidx.compose.runtime.ComposablesKt;
+import androidx.compose.runtime.DisposableEffectResult;
+import androidx.compose.runtime.DisposableEffectScope;
+import androidx.compose.runtime.MutableIntState;
+import androidx.compose.runtime.MutableState;
+import androidx.compose.runtime.ProvidableCompositionLocal;
+import androidx.compose.runtime.internal.ComposableLambda;
+import androidx.compose.runtime.internal.ComposableLambdaKt;
+import androidx.compose.runtime.saveable.RememberSaveableKt;
+import kotlin.coroutines.jvm.internal.RestrictedSuspendLambda;
+import org.opencv.imgproc.Imgproc;
+import org.opencv.videoio.Videoio;
+@Metadata(m443d1 = {"\u0000V\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0
+iArr2[NoteDemoScene.CABLE.ordinal()] = 9;
+static final Unit NoteDemoPage$lambda$77(WorkbenchState workbenchState, CreationMode creationMode, NoteDemoStep noteDemoStep, int i, Composer composer, int i2) {
+NoteDemoPage(workbenchState, creationMode, noteDemoStep, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
+static final Unit NoteDemoSceneContent$lambda$85(WorkbenchState workbenchState, CreationMode creationMode, NoteDemoStep noteDemoStep, int i, Composer composer, int i2) throws JSONException {
+NoteDemoSceneContent(workbenchState, creationMode, noteDemoStep, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
+static final Unit NoteDemoSceneContent$lambda$88(WorkbenchState workbenchState, CreationMode creationMode, NoteDemoStep noteDemoStep, int i, Composer composer, int i2) throws JSONException {
+static final Unit TableOperationDemo$lambda$10(Function0 function0, int i, Composer composer, int i2) {
+TableOperationDemo(function0, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
+composerStartRestartGroup.skipToGroupEnd();
+List<NoteDemoStep> lessonDemoSteps = LessonDemoStepsKt.getLessonDemoSteps();
+return NoteOperationDemoKt.LessonOperationDemo$lambda$2$lambda$1((NoteDemoStep) obj);
+return NoteOperationDemoKt.LessonOperationDemo$lambda$4$lambda$3((WorkbenchState) obj, (NoteDemoStep) obj2);
+OperationDemo(lessonDemoSteps, creationMode, "lesson_operation_demo", function0, function1, null, (Function2) objRememberedValue2, composerStartRestartGroup, ((i2 << 9) & 7168) | 1597872, 32);
+static final Float LessonOperationDemo$lambda$2$lambda$1(NoteDemoStep it) {
+static final Unit LessonOperationDemo$lambda$4$lambda$3(WorkbenchState OperationDemo, NoteDemoStep it) {
+LessonDemoStepsKt.prepareLessonDemo(OperationDemo, it);
+public static final void TableOperationDemo(Function0<Unit> onFinish, Composer composer, final int i) {
+ComposerKt.sourceInformation(composerStartRestartGroup, "C(TableOperationDemo)N(onFinish)71@2947L8,72@2971L24,69@2831L167:NoteOperationDemo.kt#o00eoc");
+ComposerKt.traceEventStart(-1843719752, i2, -1, "com.example.xie.workbench.TableOperationDemo (NoteOperationDemo.kt:69)");
+List<NoteDemoStep> tableDemoSteps = TableDemoStepsKt.getTableDemoSteps();
+CreationMode creationMode = CreationMode.TABLE;
+return NoteOperationDemoKt.TableOperationDemo$lambda$7$lambda$6((NoteDemoStep) obj);
+return NoteOperationDemoKt.TableOperationDemo$lambda$9$lambda$8((WorkbenchState) obj, (NoteDemoStep) obj2);
+```
+
+### `com/example/xie/workbench/machine/MotionPlan.java`
+
+```
+import com.example.xie.workbench.writing.PenPoint;
+import com.example.xie.workbench.writing.PenStroke;
+import org.opencv.imgcodecs.Imgcodecs;
+@Metadata(m443d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0010\u0006\
+private final List<PenColorStop> colorStops;
+private final double estimatedSeconds;
+private final List<Double> finalWork;
+public static final int $stable = 8;
+private MotionPlan(String str, String str2, String str3, MachineFrame machineFrame, MachineSafety machineSafety, String str4, List<String> list, List<Double> list2, double d, String str5, String str6, boolean z, MachineF
+List<String> listUnmodifiableList = Collections.unmodifiableList(new ArrayList(list));
+Intrinsics.checkNotNullExpressionValue(listUnmodifiableList, "unmodifiableList(...)");
+this.lines = listUnmodifiableList;
+List<Double> listUnmodifiableList2 = Collections.unmodifiableList(new ArrayList(list2));
+Intrinsics.checkNotNullExpressionValue(listUnmodifiableList2, "unmodifiableList(...)");
+this.finalWork = listUnmodifiableList2;
+public final double getEstimatedSeconds() {
+/* synthetic */ MotionPlan(String str, String str2, String str3, MachineFrame machineFrame, MachineSafety machineSafety, String str4, List list, List list2, double d, String str5, String str6, boolean z, MachineFrame mac
+public final List<PenColorStop> getColorStops() {
+return CollectionsKt.contains(CollectionsKt.listOf((Object[]) new MotionRequest.Kind[]{MotionRequest.Kind.JOG, MotionRequest.Kind.PEN_UP, MotionRequest.Kind.PEN_DOWN}), this.localControlKind) && !this.isTrialWrite && Str
+public final List<Double> getFinalWork() {
+List<PenColorStop> list = this.colorStops;
+for (PenColorStop penColorStop : list) {
+arrayList.add(new JSONObject().put("line", penColorStop.getLine()).put("color", penColorStop.getColor().name()).put("work", new JSONArray((Collection) penColorStop.getWork())));
+iArr[MotionRequest.Kind.PEN_UP.ordinal()] = 2;
+iArr[MotionRequest.Kind.PEN_DOWN.ordinal()] = 3;
+/* JADX WARN: Multi-variable type inference failed */
+double d;
+if (Math.abs(((Number) pair.getFirst()).doubleValue() - ((Number) pair.getSecond()).doubleValue()) > 0.01d) {
+List listMutableListOf = CollectionsKt.mutableListOf("G90");
+Ref.DoubleRef doubleRef = new Ref.DoubleRef();
+stopRecovery$move(parent, frame, objectRef, listMutableListOf, doubleRef, CollectionsKt.listOf((Object[]) new Double[]{((List) objectRef.element).get(0), ((List) objectRef.element).get(1), Double.valueOf(parent.getSafety
+double returnLift = parent.getSafety().getReturnLift();
+double penUp = parent.getSafety().getPenUp() + (parent.getSafety().getPenUp() < parent.getSafety().getPenDown() ? -returnLift : returnLift);
+double zFeed = parent.getSafety().getZFeed();
+stopRecovery$move(parent, frame, objectRef, listMutableListOf, doubleRef, CollectionsKt.listOf((Object[]) new Double[]{((List) objectRef.element).get(0), ((List) objectRef.element).get(1), Double.valueOf(penUp)}), zFeed,
+stopRecovery$move(parent, frame, objectRef, listMutableListOf, doubleRef, CollectionsKt.listOf((Object[]) new Double[]{Double.valueOf(parent.getSafety().getWritingOriginX()), Double.valueOf(parent.getSafety().getWritingO
+stopRecovery$move(parent, frame, objectRef, listMutableListOf, doubleRef, CollectionsKt.listOf((Object[]) new Double[]{((List) objectRef.element).get(0), ((List) objectRef.element).get(1), Double.valueOf(parent.getSafety
+return new MotionPlan(StringsKt.replace$default(string, "-", "", false, 4, (Object) null), "停止后抬笔".concat(parent.getSafety().getReturnHome() ? "回起点" : ""), "MobileStop", frame, parent.getSafety(), parent.getConnectionKey
+private static final void stopRecovery$move(MotionPlan motionPlan, MachineFrame machineFrame, Ref.ObjectRef<List<Double>> objectRef, List<String> list, Ref.DoubleRef doubleRef, List<Double> list2, double d, boolean z) {
+double d2;
 ```
