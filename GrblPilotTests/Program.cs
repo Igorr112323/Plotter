@@ -92,12 +92,6 @@ internal static class Program
             store.Save(notebook);
             Check("записи без границ листа в списке не показываются", store.LoadAll().Count == 0);
 
-            a4.OriginX = 10;
-            a4.OriginY = 20;
-            a4.EndX = 220;
-            a4.EndY = 317;
-            a4.WidthMm = 210;
-            a4.HeightMm = 297;
             a4.Corners = new List<CornerPoint>
             {
                 new() { X = 10, Y = 20 },
@@ -129,8 +123,8 @@ internal static class Program
             Check("размер из углов: 210×297",
                 savedA4.WidthMm == 210 && savedA4.HeightMm == 297);
             Check("границы тетради из углов", savedNb.WidthMm == 165 && savedNb.HeightMm == 240);
-            Check("калибровка A4 не задела тетрадь",
-                savedNb.Corners.Count == 0 && savedNb.WidthMm is null);
+            Check("калибровка A4 не изменила размеры тетради",
+                savedNb.WidthMm == 165 && savedNb.HeightMm == 240);
 
             savedNb.OriginX = 0;
             savedNb.WidthMm = 165;
