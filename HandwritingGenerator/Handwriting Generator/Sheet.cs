@@ -93,15 +93,18 @@ namespace Handwriting_Generator
 
         public static Sheet A4Sheet()
         {
+            // A4 report layout (GOST 7.32): 30 mm left, 10 mm right,
+            // 20 mm top and bottom. FirstLineHeight includes the 5 mm glyph height,
+            // so its effective first-line cursor is exactly 20 mm from the top.
             Sheet sheet = new Sheet()
             {
                 Width = 21.0,
                 Height = 29.7,
-                LeftMargin = 1.0,
+                LeftMargin = 3.0,
                 RightMargin = 1.0,
-                FirstLineHeight = 1.5,
-                DistBetweenLines = 0.8,
-                LineCount = 36,
+                FirstLineHeight = 2.5,
+                DistBetweenLines = 1.0,
+                LineCount = 26,
             };
             return sheet;
         }

@@ -34,7 +34,7 @@ namespace Handwriting_Generator
             // the application assembly, so startup no longer builds a bitmap font.
             selectedFont = null;
             UpdatePreview();
-            PresetsComboBox.SelectedIndex = 0;
+            PresetsComboBox.SelectedIndex = 2;
         }
 
         private void SelectPreset(object sender, RoutedEventArgs e)
@@ -52,6 +52,11 @@ namespace Handwriting_Generator
                     sheet = Sheet.A4Sheet();
                     break;
             }
+
+            bool isA4 = PresetsComboBox.SelectedIndex == 2;
+            InvertCheckBox.IsEnabled = !isA4;
+            if (isA4)
+                InvertCheckBox.IsChecked = false;
 
             WidthTextBox.Text = sheet.Width.ToString("G4", CultureInfo.InvariantCulture);
             HeightTextBox.Text = sheet.Height.ToString("G4", CultureInfo.InvariantCulture);
@@ -102,6 +107,14 @@ namespace Handwriting_Generator
             inverted.LineCount = defined.LineCount;
 
             List<Sheet> sheetTemplates = new List<Sheet>();
+            if (PresetsComboBox.SelectedIndex == 2)
+            {
+                // GOST A4 reports use the same binding margin on every page rather
+                // than alternating left/right margins like a bound notebook.
+                sheetTemplates.Add(defined.Copy());
+                return sheetTemplates;
+            }
+
             if (InvertCheckBox.IsChecked == true)
             {
                 sheetTemplates.Add(inverted.Copy());
