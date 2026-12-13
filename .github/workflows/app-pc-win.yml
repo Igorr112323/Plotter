@@ -50,6 +50,7 @@ jobs:
 
       - name: Установить тихо и собрать файлы
         shell: pwsh
+        timeout-minutes: 40
         run: .\tools\recon\win_extract.ps1
 
       - name: Декомпилировать .NET (если есть)
