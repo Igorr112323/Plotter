@@ -37,22 +37,41 @@ jobs:
 
       - name: Распаковать
         run: |
-          set -euo pipefail
-          mkdir -p work/app
-          case "$(file -b work/1.zip)" in
-            *Zip*) unzip -q -o work/1.zip -d work/app ;;
-            *RAR*) command -v unrar >/dev/null && unrar x -o+ work/1.zip work/app/ ;;
-            *) 7z x -y -owork/app work/1.zip ;;
-          esac
-          # некоторые сборщики кладут zip внутрь zip
+          mkdir -p work/app Reports
+          exec > >(tee Reports/00-unpack.log) 2>&1
+          echo "== что скачали =="
+          ls -la work
+          md5sum work/1.zip
+          file work/1.zip
+          echo "== первые байты =="
+          xxd -l 64 work/1.zip
+          echo "== zipinfo =="
+          unzip -l work/1.zip 2>&1 | head -20 || true
+
+          ok=0
+          if unzip -q -o work/1.zip -d work/app; then ok=1; fi
+          if [ "$ok" -eq 0 ]; then
+            echo "== unzip не справился, пробуем 7z =="
+            if 7z x -y -owork/app work/1.zip; then ok=1; fi
+          fi
+          if [ "$ok" -eq 0 ]; then
+            echo "== пробуем bsdtar / unar =="
+            if bsdtar -xf work/1.zip -C work/app; then ok=1; fi
+          fi
+          echo "распаковка успешна: $ok"
+
+          # вложенные архивы (иногда сборщик кладёт zip внутрь zip)
           find work/app -maxdepth 3 -name '*.zip' -print0 | while IFS= read -r -d '' z; do
-            d="${z%.zip}_unpacked"
-            unzip -q -o "$z" -d "$d" || true
+            unzip -q -o "$z" -d "${z%.zip}_unpacked" || true
           done
+          echo "== размер =="
           du -sh work/app
+          echo "== верхний уровень =="
           find work/app -maxdepth 2 | head -100
+          exit 0
 
       - name: Инвентаризация файлов
+        continue-on-error: true
         run: |
           set -euo pipefail
           mkdir -p Reports
@@ -88,6 +107,7 @@ jobs:
           } > Reports/01-inventory.md
 
       - name: Определить технологию исполняемых файлов
+        continue-on-error: true
         run: |
           set -euo pipefail
           {
@@ -107,6 +127,7 @@ jobs:
           } > Reports/02-binaries.md
 
       - name: Найти признаки лицензирования и управления станком
+        continue-on-error: true
         run: |
           set -euo pipefail
           mkdir -p work/strings
@@ -137,6 +158,7 @@ jobs:
           } > Reports/03-strings.md
 
       - name: Декомпилировать .NET сборки
+        continue-on-error: true
         run: |
           set -euo pipefail
           mkdir -p work/dotnet work/decompiled
@@ -146,7 +168,7 @@ jobs:
               count=$((count+1))
               cp "$f" "work/dotnet/$(basename "$f")"
             fi
-          done < <(find work/app -type f -iname '*.dll' -o -type f -iname '*.exe' -size -60M)
+          done < <(find work/app -type f \( -iname '*.dll' -o -iname '*.exe' \) -size -60M)
           echo "Найдено .NET сборок: $count"
           if [ "$count" -gt 0 ]; then
             dotnet tool install -g ilspycmd || true
@@ -161,6 +183,7 @@ jobs:
           du -sh work/decompiled || true
 
       - name: Распаковать Electron / asar / Python
+        continue-on-error: true
         run: |
           set -euo pipefail
           mkdir -p work/unpacked
@@ -233,6 +256,7 @@ jobs:
           } > Reports/05-repo-context.md
 
       - name: Опубликовать отчёты в ветку
+        if: always()
         run: |
           set -euo pipefail
           du -sh work/strings work/decompiled work/unpacked 2>/dev/null || true
@@ -241,6 +265,7 @@ jobs:
           git add Reports
           git commit -m "Отчёт по разбору архива пишущей машинки" || echo "нечего коммитить"
           git push || echo "push не потребовался"
+          du -sh work 2>/dev/null || true
 
       - name: Сохранить декомпилированное как артефакт
         if: always()
