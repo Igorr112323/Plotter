@@ -76,8 +76,9 @@ public partial class CalibrationWindow : Window
 
     private async void OnJogLeft(object sender, RoutedEventArgs e) => await MoveAsync('X', -1);
     private async void OnJogRight(object sender, RoutedEventArgs e) => await MoveAsync('X', 1);
-    private async void OnJogUp(object sender, RoutedEventArgs e) => await MoveAsync('Y', 1);
-    private async void OnJogDown(object sender, RoutedEventArgs e) => await MoveAsync('Y', -1);
+    // Верхняя и нижняя стрелки поменяны местами по просьбе пользователя.
+    private async void OnJogUp(object sender, RoutedEventArgs e) => await MoveAsync('Y', -1);
+    private async void OnJogDown(object sender, RoutedEventArgs e) => await MoveAsync('Y', 1);
 
     /// <summary>Стрелка означает ровно то, что нарисовано: «↑» — плюс по Y, «→» — плюс по X.</summary>
     private async Task MoveAsync(char axis, int direction)
