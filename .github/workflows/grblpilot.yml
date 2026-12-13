@@ -57,12 +57,31 @@ jobs:
           fi
 
       - name: Сборка exe
+        continue-on-error: true
         shell: pwsh
         run: |
           dotnet publish GrblPilot/GrblPilot.csproj -c Release -r win-x64 `
             --self-contained true -p:PublishSingleFile=true `
-            -p:IncludeNativeLibrariesForSelfExtract=true -o dist
-          Get-ChildItem dist | Select-Object Name, Length
+            -p:IncludeNativeLibrariesForSelfExtract=true -o dist *>&1 |
+            Tee-Object -FilePath publish.log
+          if (Test-Path dist) { Get-ChildItem dist | Select-Object Name, Length }
+
+      - name: Диагностика сборки (аннотации в check run)
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path publish.log) {
+            $lines = Get-Content publish.log
+            $bad = $lines | Select-String -Pattern 'error|Error|ошибка' -SimpleMatch:$false
+            $show = if ($bad) { $bad | Select-Object -First 40 } else { $lines | Select-Object -Last 40 }
+            foreach ($l in $show) {
+              $t = $l.ToString().Replace('%','%25').Replace("`r",'')
+              if ($t.Length -gt 300) { $t = $t.Substring(0,300) }
+              Write-Output "::error::$t"
+            }
+          } else {
+            Write-Output "::error::publish.log отсутствует — сборка не запускалась"
+          }
 
       - name: Проверка запуска (запуск и корректный выход)
         shell: pwsh
