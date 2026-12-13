@@ -343,3 +343,348 @@ Formats:
 + echo '=== окружение готово ==='
 === окружение готово ===
 + exit 0
++ . /etc/os-release
+++ PRETTY_NAME='Ubuntu 26.04.1 LTS'
+++ NAME=Ubuntu
+++ VERSION_ID=26.04
+++ VERSION='26.04.1 LTS (Resolute Raccoon)'
+++ VERSION_CODENAME=resolute
+++ ID=ubuntu
+++ ID_LIKE=debian
+++ HOME_URL=https://www.ubuntu.com/
+++ SUPPORT_URL=https://help.ubuntu.com/
+++ BUG_REPORT_URL=https://bugs.launchpad.net/ubuntu/
+++ PRIVACY_POLICY_URL=https://www.ubuntu.com/legal/terms-and-policies/privacy-policy
+++ UBUNTU_CODENAME=resolute
+++ LOGO=ubuntu-logo
++ echo 'Ubuntu 26.04.1 LTS'
+Ubuntu 26.04.1 LTS
++ sudo apt-get update -qq
++ for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq python3-pip openjdk-17-jre-headless unrar-free unrar
++ sudo apt-get install -y -qq p7zip-full
++ for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq python3-pip openjdk-17-jre-headless unrar-free unrar
++ sudo apt-get install -y -qq p7zip-rar
+E: Unable to locate package p7zip-rar
++ echo 'пакет недоступен: p7zip-rar'
+пакет недоступен: p7zip-rar
++ for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq python3-pip openjdk-17-jre-headless unrar-free unrar
++ sudo apt-get install -y -qq binutils
++ for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq python3-pip openjdk-17-jre-headless unrar-free unrar
++ sudo apt-get install -y -qq innoextract
+Selecting previously unselected package libboost-filesystem1.90.0:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214387 files and directories currently installed.)
+Preparing to unpack .../libboost-filesystem1.90.0_1.90.0-6ubuntu1_amd64v3.deb ...
+Unpacking libboost-filesystem1.90.0:amd64 (1.90.0-6ubuntu1) ...
+Selecting previously unselected package libboost-iostreams1.90.0:amd64.
+Preparing to unpack .../libboost-iostreams1.90.0_1.90.0-6ubuntu1_amd64v3.deb ...
+Unpacking libboost-iostreams1.90.0:amd64 (1.90.0-6ubuntu1) ...
+Selecting previously unselected package libboost-program-options1.90.0:amd64.
+Preparing to unpack .../libboost-program-options1.90.0_1.90.0-6ubuntu1_amd64v3.deb ...
+Unpacking libboost-program-options1.90.0:amd64 (1.90.0-6ubuntu1) ...
+Selecting previously unselected package innoextract.
+Preparing to unpack .../innoextract_1.9-3_amd64v3.deb ...
+Unpacking innoextract (1.9-3) ...
+Setting up libboost-program-options1.90.0:amd64 (1.90.0-6ubuntu1) ...
+Setting up libboost-filesystem1.90.0:amd64 (1.90.0-6ubuntu1) ...
+Setting up libboost-iostreams1.90.0:amd64 (1.90.0-6ubuntu1) ...
+Setting up innoextract (1.9-3) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq python3-pip openjdk-17-jre-headless unrar-free unrar
++ sudo apt-get install -y -qq cabextract
+Selecting previously unselected package cabextract.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214408 files and directories currently installed.)
+Preparing to unpack .../cabextract_1.11-2build1_amd64v3.deb ...
+Unpacking cabextract (1.11-2build1) ...
+Setting up cabextract (1.11-2build1) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Not building database; man-db/auto-update is not 'true'.
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq python3-pip openjdk-17-jre-headless unrar-free unrar
++ sudo apt-get install -y -qq jq
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214428 files and directories currently installed.)
+Preparing to unpack .../jq_1.8.1-4ubuntu2.2_amd64v3.deb ...
+Unpacking jq (1.8.1-4ubuntu2.2) over (1.8.1-4ubuntu2) ...
+Preparing to unpack .../libjq1_1.8.1-4ubuntu2.2_amd64v3.deb ...
+Unpacking libjq1:amd64 (1.8.1-4ubuntu2.2) over (1.8.1-4ubuntu2) ...
+Setting up libjq1:amd64 (1.8.1-4ubuntu2.2) ...
+Setting up jq (1.8.1-4ubuntu2.2) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq python3-pip openjdk-17-jre-headless unrar-free unrar
++ sudo apt-get install -y -qq python3-pip
++ for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq python3-pip openjdk-17-jre-headless unrar-free unrar
++ sudo apt-get install -y -qq openjdk-17-jre-headless
+Selecting previously unselected package ca-certificates-java.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214428 files and directories currently installed.)
+Preparing to unpack .../ca-certificates-java_20260311ubuntu0.26.04.2_all.deb ...
+Unpacking ca-certificates-java (20260311ubuntu0.26.04.2) ...
+Selecting previously unselected package libpcsclite1:amd64.
+Preparing to unpack .../libpcsclite1_2.4.1-1_amd64v3.deb ...
+Unpacking libpcsclite1:amd64 (2.4.1-1) ...
+Selecting previously unselected package openjdk-17-jre-headless:amd64.
+Preparing to unpack .../openjdk-17-jre-headless_17.0.21.1+2-1~26.04.1_amd64v3.deb ...
+Unpacking openjdk-17-jre-headless:amd64 (17.0.21.1+2-1~26.04.1) ...
+Setting up libpcsclite1:amd64 (2.4.1-1) ...
+Setting up ca-certificates-java (20260311ubuntu0.26.04.2) ...
+Adding debian:ACCVRAIZ1.pem
+Adding debian:AC_RAIZ_FNMT-RCM.pem
+Adding debian:AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem
+Adding debian:ANF_Secure_Server_Root_CA.pem
+Adding debian:Actalis_Authentication_Root_CA.pem
+Adding debian:Amazon_Root_CA_1.pem
+Adding debian:Amazon_Root_CA_2.pem
+Adding debian:Amazon_Root_CA_3.pem
+Adding debian:Amazon_Root_CA_4.pem
+Adding debian:Atos_TrustedRoot_Root_CA_ECC_TLS_2021.pem
+Adding debian:Atos_TrustedRoot_Root_CA_RSA_TLS_2021.pem
+Adding debian:Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem
+Adding debian:BJCA_Global_Root_CA1.pem
+Adding debian:BJCA_Global_Root_CA2.pem
+Adding debian:Buypass_Class_2_Root_CA.pem
+Adding debian:Buypass_Class_3_Root_CA.pem
+Adding debian:CA_Disig_Root_R2.pem
+Adding debian:CFCA_EV_ROOT.pem
+Adding debian:COMODO_ECC_Certification_Authority.pem
+Adding debian:COMODO_RSA_Certification_Authority.pem
+Adding debian:Certainly_Root_E1.pem
+Adding debian:Certainly_Root_R1.pem
+Adding debian:Certigna_Root_CA.pem
+Adding debian:Certum_EC-384_CA.pem
+Adding debian:Certum_Trusted_Network_CA.pem
+Adding debian:Certum_Trusted_Network_CA_2.pem
+Adding debian:Certum_Trusted_Root_CA.pem
+Adding debian:D-TRUST_BR_Root_CA_1_2020.pem
+Adding debian:D-TRUST_BR_Root_CA_2_2023.pem
+Adding debian:D-TRUST_EV_Root_CA_1_2020.pem
+Adding debian:D-TRUST_EV_Root_CA_2_2023.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_2009.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_EV_2009.pem
+Adding debian:DigiCert_Assured_ID_Root_G2.pem
+Adding debian:DigiCert_Assured_ID_Root_G3.pem
+Adding debian:DigiCert_Global_Root_G2.pem
+Adding debian:DigiCert_Global_Root_G3.pem
+Adding debian:DigiCert_TLS_ECC_P384_Root_G5.pem
+Adding debian:DigiCert_TLS_RSA4096_Root_G5.pem
+Adding debian:DigiCert_Trusted_Root_G4.pem
+Adding debian:GDCA_TrustAUTH_R5_ROOT.pem
+Adding debian:GTS_Root_R1.pem
+Adding debian:GTS_Root_R3.pem
+Adding debian:GTS_Root_R4.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R4.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R5.pem
+Adding debian:GlobalSign_Root_CA_-_R3.pem
+Adding debian:GlobalSign_Root_CA_-_R6.pem
+Adding debian:GlobalSign_Root_E46.pem
+Adding debian:GlobalSign_Root_R46.pem
+Adding debian:Go_Daddy_Root_Certificate_Authority_-_G2.pem
+Adding debian:HARICA_TLS_ECC_Root_CA_2021.pem
+Adding debian:HARICA_TLS_RSA_Root_CA_2021.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem
+Adding debian:HiPKI_Root_CA_-_G1.pem
+Adding debian:Hongkong_Post_Root_CA_3.pem
+Adding debian:ISRG_Root_X1.pem
+Adding debian:ISRG_Root_X2.pem
+Adding debian:IdenTrust_Commercial_Root_CA_1.pem
+Adding debian:IdenTrust_Public_Sector_Root_CA_1.pem
+Adding debian:Izenpe.com.pem
+Adding debian:Microsec_e-Szigno_Root_CA_2009.pem
+Adding debian:Microsoft_ECC_Root_Certificate_Authority_2017.pem
+Adding debian:Microsoft_RSA_Root_Certificate_Authority_2017.pem
+Adding debian:NAVER_Global_Root_Certification_Authority.pem
+Adding debian:NetLock_Arany_=Class_Gold=_Főtanúsítvány.pem
+Adding debian:OISTE_Server_Root_ECC_G1.pem
+Adding debian:OISTE_Server_Root_RSA_G1.pem
+Adding debian:OISTE_WISeKey_Global_Root_GB_CA.pem
+Adding debian:OISTE_WISeKey_Global_Root_GC_CA.pem
+Adding debian:QuoVadis_Root_CA_1_G3.pem
+Adding debian:QuoVadis_Root_CA_2_G3.pem
+Adding debian:QuoVadis_Root_CA_3_G3.pem
+Adding debian:SECOM_TLS_ECC_Root_CA_2024.pem
+Adding debian:SECOM_TLS_RSA_Root_CA_2024.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_ECC.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_RSA_R2.pem
+Adding debian:SSL.com_Root_Certification_Authority_ECC.pem
+Adding debian:SSL.com_Root_Certification_Authority_RSA.pem
+Adding debian:SSL.com_TLS_ECC_Root_CA_2022.pem
+Adding debian:SSL.com_TLS_RSA_Root_CA_2022.pem
+Adding debian:SZAFIR_ROOT_CA2.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_E46.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_R46.pem
+Adding debian:SecureSign_Root_CA14.pem
+Adding debian:SecureSign_Root_CA15.pem
+Adding debian:Security_Communication_ECC_RootCA1.pem
+Adding debian:Security_Communication_RootCA2.pem
+Adding debian:Starfield_Root_Certificate_Authority_-_G2.pem
+Adding debian:Starfield_Services_Root_Certificate_Authority_-_G2.pem
+Adding debian:SwissSign_RSA_TLS_Root_CA_2022_-_1.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_2.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_3.pem
+Adding debian:TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem
+Adding debian:TWCA_CYBER_Root_CA.pem
+Adding debian:TWCA_Global_Root_CA.pem
+Adding debian:TWCA_Root_Certification_Authority.pem
+Adding debian:Telekom_Security_TLS_ECC_Root_2020.pem
+Adding debian:Telekom_Security_TLS_RSA_Root_2023.pem
+Adding debian:Telia_EC_TLS_Root_CA_v3.pem
+Adding debian:Telia_RSA_TLS_Root_CA_v3.pem
+Adding debian:Telia_Root_CA_v2.pem
+Adding debian:TrustAsia_Global_Root_CA_G3.pem
+Adding debian:TrustAsia_Global_Root_CA_G4.pem
+Adding debian:TrustAsia_TLS_ECC_Root_CA.pem
+Adding debian:TrustAsia_TLS_RSA_Root_CA.pem
+Adding debian:TunTrust_Root_CA.pem
+Adding debian:UCA_Extended_Validation_Root.pem
+Adding debian:UCA_Global_G2_Root.pem
+Adding debian:USERTrust_ECC_Certification_Authority.pem
+Adding debian:USERTrust_RSA_Certification_Authority.pem
+Adding debian:certSIGN_Root_CA_G2.pem
+Adding debian:e-Szigno_Root_CA_2017.pem
+Adding debian:e-Szigno_TLS_Root_CA_2023.pem
+Adding debian:emSign_ECC_Root_CA_-_C3.pem
+Adding debian:emSign_Root_CA_-_C1.pem
+Adding debian:emSign_Root_CA_-_G1.pem
+Adding debian:vTrus_ECC_Root_CA.pem
+Adding debian:vTrus_Root_CA.pem
+done.
+Setting up openjdk-17-jre-headless:amd64 (17.0.21.1+2-1~26.04.1) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+Processing triggers for ca-certificates-java (20260311ubuntu0.26.04.2) ...
+done.
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq python3-pip openjdk-17-jre-headless unrar-free unrar
++ sudo apt-get install -y -qq unrar-free
+Selecting previously unselected package unrar-free.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214761 files and directories currently installed.)
+Preparing to unpack .../unrar-free_1%3a0.3.3-1build1_amd64v3.deb ...
+Unpacking unrar-free (1:0.3.3-1build1) ...
+Setting up unrar-free (1:0.3.3-1build1) ...
+update-alternatives: using /usr/bin/unrar-free to provide /usr/bin/unrar (unrar) in auto mode
+Processing triggers for man-db (2.13.1-1build1) ...
+Not building database; man-db/auto-update is not 'true'.
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ for pkg in p7zip-full p7zip-rar binutils innoextract cabextract jq python3-pip openjdk-17-jre-headless unrar-free unrar
++ sudo apt-get install -y -qq unrar
+Selecting previously unselected package unrar.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214771 files and directories currently installed.)
+Preparing to unpack .../unrar_1%3a7.2.4-1_amd64v3.deb ...
+Unpacking unrar (1:7.2.4-1) ...
+Setting up unrar (1:7.2.4-1) ...
+update-alternatives: using /usr/bin/unrar-nonfree to provide /usr/bin/unrar (unrar) in auto mode
+Processing triggers for man-db (2.13.1-1build1) ...
+Not building database; man-db/auto-update is not 'true'.
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ which 7z 7za innoextract cabextract unrar java strings
+/usr/bin/7z
+/usr/bin/7za
+/usr/bin/innoextract
+/usr/bin/cabextract
+/usr/bin/unrar
+/usr/bin/java
+/usr/bin/strings
++ 7z i
++ head -20
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+
+Libs:
+ 0 : 26.00 : /usr/lib/7zip/7z.so
+ 1 : 26.00 : /usr/lib/7zip/Codecs/Rar.so
+
+Formats:
+ 0 C...F..........c.a.m+.. w...0  7z       7z            7 z BC AF ' 1C
+ 0  ......................  APFS     apfs img      offset=32 N X S B 00
+ 0  ......................  APM      apm           E R
+ 0  ......................  Ar       ar a deb udeb lib ! < a r c h > 0A
+ 0  ......................  Arj      arj           ` EA
+ 0  K.....O.....X.........  Base64   b64           
+ 0  ......O...............  COFF     obj           
+ 0  ...F..................  Cab      cab           M S C F 00 00 00 00
+ 0  ......................  Chm      chm chi chq chw I T S F 03 00 00 00 ` 00 00 00
+ 0  ......................  Compound msi msp msm doc xls ppt aaf D0 CF 11 E0 A1 B1 1A E1
++ pip install --quiet --break-system-packages pyinstxtractor-ng
++ curl -sSL --max-time 300 -o /tmp/cfr.jar https://github.com/leibnitz27/cfr/releases/download/0.152/cfr-0.152.jar
++ ls -la /tmp/cfr.jar
+-rw-r--r-- 1 runner runner 2162315 Dec 13 13:36 /tmp/cfr.jar
++ echo '=== окружение готово ==='
+=== окружение готово ===
++ exit 0
