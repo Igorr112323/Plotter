@@ -231,8 +231,9 @@ internal static class Program
         Check("есть команда движения", lines.Any(l => l.StartsWith("G1 ")));
         Check("начало письма — верхний левый угол",
             lines.Contains("G0 X10.000 Y20.000"));
-        Check("центр листа — середина снятых углов",
-            lines.Any(l => l == "G1 X110.000 Y168.500"));
+        // Лист 210×297 от угла (10;20): точка (100;100) от угла = (110;120) на станке.
+        Check("точка листа переводится в координаты станка",
+            lines.Contains("G1 X110.000 Y120.000"));
         Check("подача в программе", lines.Any(l => l.StartsWith("F")));
 
         var (withPen, _) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
