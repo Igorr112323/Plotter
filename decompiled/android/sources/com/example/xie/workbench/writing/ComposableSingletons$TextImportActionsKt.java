@@ -25,13 +25,13 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: TextImportActions.kt */
+/* JADX INFO: compiled from: TextImportActions.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposableSingletons$TextImportActionsKt {
     public static final ComposableSingletons$TextImportActionsKt INSTANCE = new ComposableSingletons$TextImportActionsKt();
 
-    /* renamed from: lambda$-449450496, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-449450496, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2124lambda$449450496 = ComposableLambdaKt.composableLambdaInstance(-449450496, false, new Function3() { // from class: com.example.xie.workbench.writing.ComposableSingletons$TextImportActionsKt$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -51,7 +51,7 @@ public final class ComposableSingletons$TextImportActionsKt {
         }
     });
 
-    /* renamed from: lambda$-1692099543, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-1692099543, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2123lambda$1692099543 = ComposableLambdaKt.composableLambdaInstance(-1692099543, false, new Function3() { // from class: com.example.xie.workbench.writing.ComposableSingletons$TextImportActionsKt$$ExternalSyntheticLambda3
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -83,7 +83,7 @@ public final class ComposableSingletons$TextImportActionsKt {
         }
     });
 
-    /* renamed from: lambda$-1404597098, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-1404597098, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2122lambda$1404597098 = ComposableLambdaKt.composableLambdaInstance(-1404597098, false, new Function2() { // from class: com.example.xie.workbench.writing.ComposableSingletons$TextImportActionsKt$$ExternalSyntheticLambda8
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -91,17 +91,17 @@ public final class ComposableSingletons$TextImportActionsKt {
         }
     });
 
-    /* renamed from: getLambda$-1404597098$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-1404597098$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8681getLambda$1404597098$app() {
         return f2122lambda$1404597098;
     }
 
-    /* renamed from: getLambda$-1692099543$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-1692099543$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8682getLambda$1692099543$app() {
         return f2123lambda$1692099543;
     }
 
-    /* renamed from: getLambda$-449450496$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-449450496$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8683getLambda$449450496$app() {
         return f2124lambda$449450496;
     }
@@ -175,11 +175,11 @@ public final class ComposableSingletons$TextImportActionsKt {
             }
             ComposerKt.sourceInformationMarkerStart(composer, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
             Modifier.Companion companion = Modifier.INSTANCE;
-            MeasurePolicy rowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), Alignment.INSTANCE.getTop(), composer, 0);
+            MeasurePolicy measurePolicyRowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), Alignment.INSTANCE.getTop(), composer, 0);
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+            int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap = composer.getCurrentCompositionLocalMap();
-            Modifier materializeModifier = ComposedModifierKt.materializeModifier(composer, companion);
+            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composer, companion);
             Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -191,12 +191,12 @@ public final class ComposableSingletons$TextImportActionsKt {
             } else {
                 composer.useNode();
             }
-            Composer m4636constructorimpl = Updater.m4636constructorimpl(composer);
-            Updater.m4644setimpl(m4636constructorimpl, rowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl, materializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl = Updater.m4636constructorimpl(composer);
+            Updater.m4644setimpl(composerM4636constructorimpl, measurePolicyRowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -1098462140, "C73@4440L12,73@4479L10:TextImportActions.kt#ccbhr6");
@@ -226,11 +226,11 @@ public final class ComposableSingletons$TextImportActionsKt {
             }
             ComposerKt.sourceInformationMarkerStart(composer, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
             Modifier.Companion companion = Modifier.INSTANCE;
-            MeasurePolicy rowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), Alignment.INSTANCE.getTop(), composer, 0);
+            MeasurePolicy measurePolicyRowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), Alignment.INSTANCE.getTop(), composer, 0);
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+            int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap = composer.getCurrentCompositionLocalMap();
-            Modifier materializeModifier = ComposedModifierKt.materializeModifier(composer, companion);
+            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composer, companion);
             Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -242,12 +242,12 @@ public final class ComposableSingletons$TextImportActionsKt {
             } else {
                 composer.useNode();
             }
-            Composer m4636constructorimpl = Updater.m4636constructorimpl(composer);
-            Updater.m4644setimpl(m4636constructorimpl, rowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl, materializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl = Updater.m4636constructorimpl(composer);
+            Updater.m4644setimpl(composerM4636constructorimpl, measurePolicyRowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, 218377325, "C74@4769L12,74@4808L10:TextImportActions.kt#ccbhr6");
@@ -277,11 +277,11 @@ public final class ComposableSingletons$TextImportActionsKt {
             }
             ComposerKt.sourceInformationMarkerStart(composer, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
             Modifier.Companion companion = Modifier.INSTANCE;
-            MeasurePolicy rowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), Alignment.INSTANCE.getTop(), composer, 0);
+            MeasurePolicy measurePolicyRowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), Alignment.INSTANCE.getTop(), composer, 0);
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+            int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap = composer.getCurrentCompositionLocalMap();
-            Modifier materializeModifier = ComposedModifierKt.materializeModifier(composer, companion);
+            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composer, companion);
             Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -293,12 +293,12 @@ public final class ComposableSingletons$TextImportActionsKt {
             } else {
                 composer.useNode();
             }
-            Composer m4636constructorimpl = Updater.m4636constructorimpl(composer);
-            Updater.m4644setimpl(m4636constructorimpl, rowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl, materializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl = Updater.m4636constructorimpl(composer);
+            Updater.m4644setimpl(composerM4636constructorimpl, measurePolicyRowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -196949492, "C75@5078L12,75@5117L10:TextImportActions.kt#ccbhr6");

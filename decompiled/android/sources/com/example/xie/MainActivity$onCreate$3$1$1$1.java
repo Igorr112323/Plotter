@@ -5,9 +5,9 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 
-/* compiled from: MainActivity.kt */
+/* JADX INFO: compiled from: MainActivity.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class MainActivity$onCreate$3$1$1$1 extends FunctionReferenceImpl implements Function0<Unit> {
     MainActivity$onCreate$3$1$1$1(Object obj) {
         super(0, obj, MainActivity.class, "requestBackground", "requestBackground()V", 0);
@@ -19,7 +19,7 @@ final /* synthetic */ class MainActivity$onCreate$3$1$1$1 extends FunctionRefere
         return Unit.INSTANCE;
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final void invoke2() {
         ((MainActivity) this.receiver).requestBackground();
     }

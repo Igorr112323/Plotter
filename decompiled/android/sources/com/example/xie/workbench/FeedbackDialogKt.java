@@ -42,7 +42,7 @@ import androidx.compose.p000ui.text.input.ImeAction;
 import androidx.compose.p000ui.text.input.PlatformImeOptions;
 import androidx.compose.p000ui.text.input.VisualTransformation;
 import androidx.compose.p000ui.text.intl.LocaleList;
-import androidx.compose.p000ui.unit.C0747Dp;
+import androidx.compose.p000ui.unit.C1364Dp;
 import androidx.compose.p000ui.window.AndroidDialog_androidKt;
 import androidx.compose.p000ui.window.DialogProperties;
 import androidx.compose.runtime.Applier;
@@ -76,12 +76,12 @@ import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import org.bouncycastle.pqc.crypto.crystals.kyber.KyberEngine;
 
-/* compiled from: FeedbackDialog.kt */
+/* JADX INFO: compiled from: FeedbackDialog.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000&\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0007\n\u0002\u0010\u000b\u001aS\u0010\u0000\u001a\u00020\u00012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00010\u00032(\u0010\u0004\u001a$\b\u0001\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u0006\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00010\u0007\u0012\u0006\u0012\u0004\u0018\u00010\b0\u00052\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00010\u0003H\u0001¢\u0006\u0002\u0010\n¨\u0006\u000b²\u0006\n\u0010\f\u001a\u00020\u0006X\u008a\u008e\u0002²\u0006\n\u0010\r\u001a\u00020\u0006X\u008a\u008e\u0002²\u0006\f\u0010\u000e\u001a\u0004\u0018\u00010\u0006X\u008a\u008e\u0002²\u0006\n\u0010\u000f\u001a\u00020\u0010X\u008a\u008e\u0002"}, m444d2 = {"FeedbackDialog", "", "onDismiss", "Lkotlin/Function0;", "submit", "Lkotlin/Function3;", "", "Lkotlin/coroutines/Continuation;", "", "onSubmitted", "(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "app", "description", "contact", "message", "busy", ""}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class FeedbackDialogKt {
-    static final Unit FeedbackDialog$lambda$39(Function0 function0, Function3 function3, Function0 function02, int i, Composer composer, int i2) {
-        FeedbackDialog(function0, function3, function02, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
+    static final Unit FeedbackDialog$lambda$39(Function0 function0, Function3 function3, Function0 function1, int i, Composer composer, int i2) {
+        FeedbackDialog(function0, function3, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
         return Unit.INSTANCE;
     }
 
@@ -90,175 +90,165 @@ public final class FeedbackDialogKt {
         final Function0<Unit> function0;
         final int i3;
         Composer composer2;
-        final Function0<Unit> function02;
+        final Function0<Unit> function1;
         Object obj;
         final MutableState mutableState;
         final MutableState mutableState2;
-        String str;
         final MutableState mutableState3;
         boolean z;
-        boolean z2;
         final FocusManager focusManager;
         Intrinsics.checkNotNullParameter(onDismiss, "onDismiss");
         Intrinsics.checkNotNullParameter(submit, "submit");
         Intrinsics.checkNotNullParameter(onSubmitted, "onSubmitted");
-        Composer startRestartGroup = composer.startRestartGroup(1627097666);
-        ComposerKt.sourceInformation(startRestartGroup, "C(FeedbackDialog)N(onDismiss,submit,onSubmitted)33@1550L22,33@1533L39,34@1609L22,34@1592L39,35@1651L42,36@1710L34,37@1759L24,38@1816L7,39@1849L14,40@1885L17,41@1916L791,61@2745L22,63@2865L2789,60@2712L2942:FeedbackDialog.kt#o00eoc");
+        Composer composerStartRestartGroup = composer.startRestartGroup(1627097666);
+        ComposerKt.sourceInformation(composerStartRestartGroup, "C(FeedbackDialog)N(onDismiss,submit,onSubmitted)33@1550L22,33@1533L39,34@1609L22,34@1592L39,35@1651L42,36@1710L34,37@1759L24,38@1816L7,39@1849L14,40@1885L17,41@1916L791,61@2745L22,63@2865L2789,60@2712L2942:FeedbackDialog.kt#o00eoc");
         if ((i & 6) == 0) {
-            i2 = (startRestartGroup.changedInstance(onDismiss) ? 4 : 2) | i;
+            i2 = (composerStartRestartGroup.changedInstance(onDismiss) ? 4 : 2) | i;
         } else {
             i2 = i;
         }
         if ((i & 48) == 0) {
-            i2 |= startRestartGroup.changedInstance(submit) ? 32 : 16;
+            i2 |= composerStartRestartGroup.changedInstance(submit) ? 32 : 16;
         }
         if ((i & KyberEngine.KyberPolyBytes) == 0) {
-            i2 |= startRestartGroup.changedInstance(onSubmitted) ? 256 : 128;
+            i2 |= composerStartRestartGroup.changedInstance(onSubmitted) ? 256 : 128;
         }
-        if (!startRestartGroup.shouldExecute((i2 & 147) != 146, i2 & 1)) {
+        if (!composerStartRestartGroup.shouldExecute((i2 & 147) != 146, i2 & 1)) {
             function0 = onSubmitted;
             i3 = i;
-            composer2 = startRestartGroup;
-            function02 = onDismiss;
+            composer2 = composerStartRestartGroup;
+            function1 = onDismiss;
             composer2.skipToGroupEnd();
         } else {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1627097666, i2, -1, "com.example.xie.workbench.FeedbackDialog (FeedbackDialog.kt:32)");
             }
             Object[] objArr = new Object[0];
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 272766424, "CC(remember):FeedbackDialog.kt#9igjgp");
-            Object rememberedValue = startRestartGroup.rememberedValue();
-            if (rememberedValue == Composer.INSTANCE.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda7
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 272766424, "CC(remember):FeedbackDialog.kt#9igjgp");
+            Object objRememberedValue = composerStartRestartGroup.rememberedValue();
+            if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue = new Function0() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda7
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        MutableState mutableStateOf$default;
-                        mutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default("", null, 2, null);
-                        return mutableStateOf$default;
+                        return SnapshotStateKt__SnapshotStateKt.mutableStateOf$default("", null, 2, null);
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue);
             }
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            MutableState mutableState4 = (MutableState) RememberSaveableKt.rememberSaveable(objArr, (Function0) rememberedValue, startRestartGroup, 48);
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            MutableState mutableState4 = (MutableState) RememberSaveableKt.rememberSaveable(objArr, (Function0) objRememberedValue, composerStartRestartGroup, 48);
             Object[] objArr2 = new Object[0];
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 272768312, "CC(remember):FeedbackDialog.kt#9igjgp");
-            Object rememberedValue2 = startRestartGroup.rememberedValue();
-            if (rememberedValue2 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda8
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 272768312, "CC(remember):FeedbackDialog.kt#9igjgp");
+            Object objRememberedValue2 = composerStartRestartGroup.rememberedValue();
+            if (objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue2 = new Function0() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda8
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        MutableState mutableStateOf$default;
-                        mutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default("", null, 2, null);
-                        return mutableStateOf$default;
+                        return SnapshotStateKt__SnapshotStateKt.mutableStateOf$default("", null, 2, null);
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue2);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue2);
             }
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            MutableState mutableState5 = (MutableState) RememberSaveableKt.rememberSaveable(objArr2, (Function0) rememberedValue2, startRestartGroup, 48);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 272769676, "CC(remember):FeedbackDialog.kt#9igjgp");
-            Object rememberedValue3 = startRestartGroup.rememberedValue();
-            if (rememberedValue3 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue3 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
-                startRestartGroup.updateRememberedValue(rememberedValue3);
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            MutableState mutableState5 = (MutableState) RememberSaveableKt.rememberSaveable(objArr2, (Function0) objRememberedValue2, composerStartRestartGroup, 48);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 272769676, "CC(remember):FeedbackDialog.kt#9igjgp");
+            Object objRememberedValue3 = composerStartRestartGroup.rememberedValue();
+            if (objRememberedValue3 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue3 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(null, null, 2, null);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue3);
             }
-            MutableState mutableState6 = (MutableState) rememberedValue3;
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 272771556, "CC(remember):FeedbackDialog.kt#9igjgp");
-            Object rememberedValue4 = startRestartGroup.rememberedValue();
-            if (rememberedValue4 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue4 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
-                startRestartGroup.updateRememberedValue(rememberedValue4);
+            MutableState mutableState6 = (MutableState) objRememberedValue3;
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 272771556, "CC(remember):FeedbackDialog.kt#9igjgp");
+            Object objRememberedValue4 = composerStartRestartGroup.rememberedValue();
+            if (objRememberedValue4 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue4 = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue4);
             }
-            final MutableState mutableState7 = (MutableState) rememberedValue4;
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 773894976, "CC(rememberCoroutineScope)N(getContext)600@27430L68:Effects.kt#9igjgp");
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 683736516, "CC(remember):Effects.kt#9igjgp");
-            Object rememberedValue5 = startRestartGroup.rememberedValue();
-            if (rememberedValue5 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue5 = EffectsKt.createCompositionCoroutineScope(EmptyCoroutineContext.INSTANCE, startRestartGroup);
-                startRestartGroup.updateRememberedValue(rememberedValue5);
+            final MutableState mutableState7 = (MutableState) objRememberedValue4;
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 773894976, "CC(rememberCoroutineScope)N(getContext)600@27430L68:Effects.kt#9igjgp");
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 683736516, "CC(remember):Effects.kt#9igjgp");
+            Object objRememberedValue5 = composerStartRestartGroup.rememberedValue();
+            if (objRememberedValue5 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue5 = EffectsKt.createCompositionCoroutineScope(EmptyCoroutineContext.INSTANCE, composerStartRestartGroup);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue5);
             }
-            final CoroutineScope coroutineScope = (CoroutineScope) rememberedValue5;
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
+            final CoroutineScope coroutineScope = (CoroutineScope) objRememberedValue5;
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             ProvidableCompositionLocal<FocusManager> localFocusManager = CompositionLocalsKt.getLocalFocusManager();
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 2023513938, "CC(<get-current>):CompositionLocal.kt#9igjgp");
-            Object consume = startRestartGroup.consume(localFocusManager);
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            final FocusManager focusManager2 = (FocusManager) consume;
-            final String uiText = LocalizedUiKt.uiText("反馈内容", startRestartGroup, 6);
-            final String uiText2 = LocalizedUiKt.uiText("选填联系方式：", startRestartGroup, 6);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 272778905, "CC(remember):FeedbackDialog.kt#9igjgp");
-            boolean changed = ((i2 & 896) == 256) | startRestartGroup.changed(mutableState4) | startRestartGroup.changedInstance(focusManager2) | startRestartGroup.changedInstance(coroutineScope) | startRestartGroup.changedInstance(submit) | startRestartGroup.changed(mutableState5);
-            Object rememberedValue6 = startRestartGroup.rememberedValue();
-            if (changed || rememberedValue6 == Composer.INSTANCE.getEmpty()) {
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 2023513938, "CC(<get-current>):CompositionLocal.kt#9igjgp");
+            Object objConsume = composerStartRestartGroup.consume(localFocusManager);
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            final FocusManager focusManager2 = (FocusManager) objConsume;
+            final String strUiText = LocalizedUiKt.uiText("反馈内容", composerStartRestartGroup, 6);
+            final String strUiText2 = LocalizedUiKt.uiText("选填联系方式：", composerStartRestartGroup, 6);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 272778905, "CC(remember):FeedbackDialog.kt#9igjgp");
+            boolean zChanged = ((i2 & 896) == 256) | composerStartRestartGroup.changed(mutableState4) | composerStartRestartGroup.changedInstance(focusManager2) | composerStartRestartGroup.changedInstance(coroutineScope) | composerStartRestartGroup.changedInstance(submit) | composerStartRestartGroup.changed(mutableState5);
+            Object objRememberedValue6 = composerStartRestartGroup.rememberedValue();
+            if (zChanged || objRememberedValue6 == Composer.INSTANCE.getEmpty()) {
                 mutableState = mutableState4;
                 mutableState2 = mutableState5;
-                str = "CC(remember):FeedbackDialog.kt#9igjgp";
                 mutableState3 = mutableState6;
-                z = false;
-                z2 = true;
+                z = true;
                 obj = new Function0() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda9
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return FeedbackDialogKt.FeedbackDialog$lambda$15$lambda$14(FocusManager.this, coroutineScope, mutableState7, mutableState, mutableState3, submit, onSubmitted, mutableState2);
+                        return FeedbackDialogKt.FeedbackDialog$lambda$15$lambda$14(focusManager2, coroutineScope, mutableState7, mutableState, mutableState3, submit, onSubmitted, mutableState2);
                     }
                 };
                 focusManager = focusManager2;
                 function0 = onSubmitted;
-                startRestartGroup.updateRememberedValue(obj);
+                composerStartRestartGroup.updateRememberedValue(obj);
             } else {
                 focusManager = focusManager2;
                 mutableState2 = mutableState5;
                 mutableState3 = mutableState6;
-                obj = rememberedValue6;
-                z2 = true;
+                obj = objRememberedValue6;
+                z = true;
                 mutableState = mutableState4;
-                str = "CC(remember):FeedbackDialog.kt#9igjgp";
                 function0 = onSubmitted;
-                z = false;
             }
-            final Function0 function03 = (Function0) obj;
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 272804664, str);
-            boolean z3 = (i2 & 14) == 4 ? z2 : z;
-            Object rememberedValue7 = startRestartGroup.rememberedValue();
-            if (z3 || rememberedValue7 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue7 = new Function0() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda10
+            final Function0 function2 = (Function0) obj;
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 272804664, "CC(remember):FeedbackDialog.kt#9igjgp");
+            boolean z2 = (i2 & 14) == 4 ? z : false;
+            Object objRememberedValue7 = composerStartRestartGroup.rememberedValue();
+            if (z2 || objRememberedValue7 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue7 = new Function0() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda10
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return FeedbackDialogKt.FeedbackDialog$lambda$17$lambda$16(Function0.this, mutableState7);
+                        return FeedbackDialogKt.FeedbackDialog$lambda$17$lambda$16(onDismiss, mutableState7);
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue7);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue7);
             }
-            Function0 function04 = (Function0) rememberedValue7;
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
+            Function0 function3 = (Function0) objRememberedValue7;
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             DialogProperties dialogProperties = new DialogProperties(!FeedbackDialog$lambda$12(mutableState7), !FeedbackDialog$lambda$12(mutableState7), false, 4, (DefaultConstructorMarker) null);
             final MutableState mutableState8 = mutableState;
             final MutableState mutableState9 = mutableState3;
             final MutableState mutableState10 = mutableState2;
-            composer2 = startRestartGroup;
+            composer2 = composerStartRestartGroup;
             i3 = i;
-            function02 = onDismiss;
-            AndroidDialog_androidKt.Dialog(function04, dialogProperties, ComposableLambdaKt.rememberComposableLambda(-1595733159, z2, new Function2() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda11
+            function1 = onDismiss;
+            AndroidDialog_androidKt.Dialog(function3, dialogProperties, ComposableLambdaKt.rememberComposableLambda(-1595733159, z, new Function2() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda11
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj2, Object obj3) {
-                    return FeedbackDialogKt.FeedbackDialog$lambda$38(uiText, mutableState8, mutableState7, mutableState9, uiText2, focusManager, mutableState10, onDismiss, function03, (Composer) obj2, ((Integer) obj3).intValue());
+                    return FeedbackDialogKt.FeedbackDialog$lambda$38(strUiText, mutableState8, mutableState7, mutableState9, strUiText2, focusManager, mutableState10, onDismiss, function2, (Composer) obj2, ((Integer) obj3).intValue());
                 }
             }, composer2, 54), composer2, KyberEngine.KyberPolyBytes, 0);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
         }
-        ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda12
+        ScopeUpdateScope scopeUpdateScopeEndRestartGroup = composer2.endRestartGroup();
+        if (scopeUpdateScopeEndRestartGroup != null) {
+            scopeUpdateScopeEndRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda12
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj2, Object obj3) {
-                    return FeedbackDialogKt.FeedbackDialog$lambda$39(Function0.this, submit, function0, i3, (Composer) obj2, ((Integer) obj3).intValue());
+                    return FeedbackDialogKt.FeedbackDialog$lambda$39(function1, submit, function0, i3, (Composer) obj2, ((Integer) obj3).intValue());
                 }
             });
         }
@@ -308,7 +298,7 @@ public final class FeedbackDialogKt {
         return Unit.INSTANCE;
     }
 
-    static final Unit FeedbackDialog$lambda$38(final String str, final MutableState mutableState, final MutableState mutableState2, final MutableState mutableState3, final String str2, final FocusManager focusManager, final MutableState mutableState4, final Function0 function0, final Function0 function02, Composer composer, int i) {
+    static final Unit FeedbackDialog$lambda$38(final String str, final MutableState mutableState, final MutableState mutableState2, final MutableState mutableState3, final String str2, final FocusManager focusManager, final MutableState mutableState4, final Function0 function0, final Function0 function1, Composer composer, int i) {
         ComposerKt.sourceInformation(composer, "C64@2917L2731,64@2875L2773:FeedbackDialog.kt#o00eoc");
         if (!composer.shouldExecute((i & 3) != 2, i & 1)) {
             composer.skipToGroupEnd();
@@ -319,7 +309,7 @@ public final class FeedbackDialogKt {
             BoxWithConstraintsKt.BoxWithConstraints(WindowInsetsPadding_androidKt.imePadding(Modifier.INSTANCE), null, false, ComposableLambdaKt.rememberComposableLambda(1922542255, true, new Function3() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda0
                 @Override // kotlin.jvm.functions.Function3
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
-                    return FeedbackDialogKt.FeedbackDialog$lambda$38$lambda$37(str, mutableState, mutableState2, mutableState3, str2, focusManager, mutableState4, function0, function02, (BoxWithConstraintsScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
+                    return FeedbackDialogKt.FeedbackDialog$lambda$38$lambda$37(str, mutableState, mutableState2, mutableState3, str2, focusManager, mutableState4, function0, function1, (BoxWithConstraintsScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
             }, composer, 54), composer, 3072, 6);
             if (ComposerKt.isTraceInProgress()) {
@@ -329,7 +319,7 @@ public final class FeedbackDialogKt {
         return Unit.INSTANCE;
     }
 
-    static final Unit FeedbackDialog$lambda$38$lambda$37(final String str, final MutableState mutableState, final MutableState mutableState2, final MutableState mutableState3, final String str2, final FocusManager focusManager, final MutableState mutableState4, final Function0 function0, final Function0 function02, BoxWithConstraintsScope BoxWithConstraints, Composer composer, int i) {
+    static final Unit FeedbackDialog$lambda$38$lambda$37(final String str, final MutableState mutableState, final MutableState mutableState2, final MutableState mutableState3, final String str2, final FocusManager focusManager, final MutableState mutableState4, final Function0 function0, final Function0 function1, BoxWithConstraintsScope BoxWithConstraints, Composer composer, int i) {
         int i2;
         Intrinsics.checkNotNullParameter(BoxWithConstraints, "$this$BoxWithConstraints");
         ComposerKt.sourceInformation(composer, "C67@3113L2525,66@2964L2674:FeedbackDialog.kt#o00eoc");
@@ -344,11 +334,11 @@ public final class FeedbackDialogKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1922542255, i2, -1, "com.example.xie.workbench.FeedbackDialog.<anonymous>.<anonymous> (FeedbackDialog.kt:65)");
             }
-            final boolean z = C0747Dp.m8148compareTo0680j_4(BoxWithConstraints.mo1342getMaxHeightD9Ej5fM(), C0747Dp.m8149constructorimpl(320.0f)) < 0;
-            SurfaceKt.m3198SurfaceT9BRK9s(TestTagKt.testTag(SizeKt.fillMaxWidth$default(SizeKt.m1500widthInVpY3zN4$default(Modifier.INSTANCE, 0.0f, C0747Dp.m8149constructorimpl(560.0f), 1, null), 0.0f, 1, null), "problem_feedback_dialog"), RoundedCornerShapeKt.m1755RoundedCornerShape0680j_4(C0747Dp.m8149constructorimpl(28.0f)), CloudColors.INSTANCE.m8567getSurface0d7_KjU(), 0L, 0.0f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(-130616502, true, new Function2() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda6
+            final boolean z = C1364Dp.m8148compareTo0680j_4(BoxWithConstraints.mo1342getMaxHeightD9Ej5fM(), C1364Dp.m8149constructorimpl(320.0f)) < 0;
+            SurfaceKt.m3198SurfaceT9BRK9s(TestTagKt.testTag(SizeKt.fillMaxWidth$default(SizeKt.m1500widthInVpY3zN4$default(Modifier.INSTANCE, 0.0f, C1364Dp.m8149constructorimpl(560.0f), 1, null), 0.0f, 1, null), "problem_feedback_dialog"), RoundedCornerShapeKt.m1755RoundedCornerShape0680j_4(C1364Dp.m8149constructorimpl(28.0f)), CloudColors.INSTANCE.m8567getSurface0d7_KjU(), 0L, 0.0f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(-130616502, true, new Function2() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda6
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return FeedbackDialogKt.FeedbackDialog$lambda$38$lambda$37$lambda$36(z, str, mutableState, mutableState2, mutableState3, str2, focusManager, mutableState4, function0, function02, (Composer) obj, ((Integer) obj2).intValue());
+                    return FeedbackDialogKt.FeedbackDialog$lambda$38$lambda$37$lambda$36(z, str, mutableState, mutableState2, mutableState3, str2, focusManager, mutableState4, function0, function1, (Composer) obj, ((Integer) obj2).intValue());
                 }
             }, composer, 54), composer, 12583302, 120);
             if (ComposerKt.isTraceInProgress()) {
@@ -358,13 +348,11 @@ public final class FeedbackDialogKt {
         return Unit.INSTANCE;
     }
 
-    static final Unit FeedbackDialog$lambda$38$lambda$37$lambda$36(boolean z, final String str, final MutableState mutableState, final MutableState mutableState2, MutableState mutableState3, final String str2, final FocusManager focusManager, final MutableState mutableState4, Function0 function0, Function0 function02, Composer composer, int i) {
-        Modifier.Companion companion;
+    static final Unit FeedbackDialog$lambda$38$lambda$37$lambda$36(boolean z, final String str, final MutableState mutableState, final MutableState mutableState2, MutableState mutableState3, final String str2, final FocusManager focusManager, final MutableState mutableState4, Function0 function0, Function0 function1, Composer composer, int i) {
+        Modifier.Companion companionVerticalScroll$default;
         int i2;
-        Modifier verticalScroll$default;
+        Modifier modifierVerticalScroll$default;
         final MutableState mutableState5;
-        String str3;
-        String str4;
         ComposerKt.sourceInformation(composer, "C68@3127L2501:FeedbackDialog.kt#o00eoc");
         if (composer.shouldExecute((i & 3) != 2, i & 1)) {
             if (ComposerKt.isTraceInProgress()) {
@@ -373,21 +361,21 @@ public final class FeedbackDialogKt {
             if (z) {
                 composer.startReplaceGroup(-968405457);
                 ComposerKt.sourceInformation(composer, "68@3170L21");
-                companion = ScrollKt.verticalScroll$default(Modifier.INSTANCE, ScrollKt.rememberScrollState(0, composer, 0, 1), false, null, false, 14, null);
+                companionVerticalScroll$default = ScrollKt.verticalScroll$default(Modifier.INSTANCE, ScrollKt.rememberScrollState(0, composer, 0, 1), false, null, false, 14, null);
                 composer.endReplaceGroup();
             } else {
                 composer.startReplaceGroup(-968404142);
                 composer.endReplaceGroup();
-                companion = Modifier.INSTANCE;
+                companionVerticalScroll$default = Modifier.INSTANCE;
             }
-            Modifier m1447padding3ABfNKs = PaddingKt.m1447padding3ABfNKs(companion, z ? C0747Dp.m8149constructorimpl(16.0f) : C0747Dp.m8149constructorimpl(24.0f));
-            Arrangement.HorizontalOrVertical m1317spacedBy0680j_4 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C0747Dp.m8149constructorimpl(16.0f));
+            Modifier modifierM1447padding3ABfNKs = PaddingKt.m1447padding3ABfNKs(companionVerticalScroll$default, z ? C1364Dp.m8149constructorimpl(16.0f) : C1364Dp.m8149constructorimpl(24.0f));
+            Arrangement.HorizontalOrVertical horizontalOrVerticalM1317spacedBy0680j_4 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C1364Dp.m8149constructorimpl(16.0f));
             ComposerKt.sourceInformationMarkerStart(composer, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
-            MeasurePolicy columnMeasurePolicy = ColumnKt.columnMeasurePolicy(m1317spacedBy0680j_4, Alignment.INSTANCE.getStart(), composer, 6);
+            MeasurePolicy measurePolicyColumnMeasurePolicy = ColumnKt.columnMeasurePolicy(horizontalOrVerticalM1317spacedBy0680j_4, Alignment.INSTANCE.getStart(), composer, 6);
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+            int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap = composer.getCurrentCompositionLocalMap();
-            Modifier materializeModifier = ComposedModifierKt.materializeModifier(composer, m1447padding3ABfNKs);
+            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composer, modifierM1447padding3ABfNKs);
             Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -399,12 +387,12 @@ public final class FeedbackDialogKt {
             } else {
                 composer.useNode();
             }
-            Composer m4636constructorimpl = Updater.m4636constructorimpl(composer);
-            Updater.m4644setimpl(m4636constructorimpl, columnMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl, materializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl = Updater.m4636constructorimpl(composer);
+            Updater.m4644setimpl(composerM4636constructorimpl, measurePolicyColumnMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, 162560641, "C70@3360L10,70@3328L57,71@3402L1607,86@5026L588:FeedbackDialog.kt#o00eoc");
@@ -412,22 +400,22 @@ public final class FeedbackDialogKt {
             if (z) {
                 composer.startReplaceGroup(-1657323428);
                 composer.endReplaceGroup();
-                verticalScroll$default = Modifier.INSTANCE;
+                modifierVerticalScroll$default = Modifier.INSTANCE;
                 i2 = 1;
             } else {
                 composer.startReplaceGroup(-1657321959);
                 ComposerKt.sourceInformation(composer, "71@3480L21");
                 i2 = 1;
-                verticalScroll$default = ScrollKt.verticalScroll$default(columnScopeInstance.weight(Modifier.INSTANCE, 1.0f, false), ScrollKt.rememberScrollState(0, composer, 0, 1), false, null, false, 14, null);
+                modifierVerticalScroll$default = ScrollKt.verticalScroll$default(columnScopeInstance.weight(Modifier.INSTANCE, 1.0f, false), ScrollKt.rememberScrollState(0, composer, 0, 1), false, null, false, 14, null);
                 composer.endReplaceGroup();
             }
-            Arrangement.HorizontalOrVertical m1317spacedBy0680j_42 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C0747Dp.m8149constructorimpl(14.0f));
+            Arrangement.HorizontalOrVertical horizontalOrVerticalM1317spacedBy0680j_5 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C1364Dp.m8149constructorimpl(14.0f));
             ComposerKt.sourceInformationMarkerStart(composer, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
-            MeasurePolicy columnMeasurePolicy2 = ColumnKt.columnMeasurePolicy(m1317spacedBy0680j_42, Alignment.INSTANCE.getStart(), composer, 6);
+            MeasurePolicy measurePolicyColumnMeasurePolicy2 = ColumnKt.columnMeasurePolicy(horizontalOrVerticalM1317spacedBy0680j_5, Alignment.INSTANCE.getStart(), composer, 6);
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+            int iHashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap2 = composer.getCurrentCompositionLocalMap();
-            Modifier materializeModifier2 = ComposedModifierKt.materializeModifier(composer, verticalScroll$default);
+            Modifier modifierMaterializeModifier2 = ComposedModifierKt.materializeModifier(composer, modifierVerticalScroll$default);
             Function0<ComposeUiNode> constructor2 = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -439,60 +427,60 @@ public final class FeedbackDialogKt {
             } else {
                 composer.useNode();
             }
-            Composer m4636constructorimpl2 = Updater.m4636constructorimpl(composer);
-            Updater.m4644setimpl(m4636constructorimpl2, columnMeasurePolicy2, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl2, Integer.valueOf(hashCode2), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl2, materializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl2 = Updater.m4636constructorimpl(composer);
+            Updater.m4644setimpl(composerM4636constructorimpl2, measurePolicyColumnMeasurePolicy2, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl2, Integer.valueOf(iHashCode2), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl2, modifierMaterializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance2 = ColumnScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -904806084, "C73@3809L39,72@3604L104,72@3574L593,78@4188L622:FeedbackDialog.kt#o00eoc");
-            String FeedbackDialog$lambda$2 = FeedbackDialog$lambda$2(mutableState);
-            Modifier m1480heightInVpY3zN4 = SizeKt.m1480heightInVpY3zN4(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, i2, null), C0747Dp.m8149constructorimpl(168.0f), C0747Dp.m8149constructorimpl(280.0f));
+            String strFeedbackDialog$lambda$2 = FeedbackDialog$lambda$2(mutableState);
+            Modifier modifierM1480heightInVpY3zN4 = SizeKt.m1480heightInVpY3zN4(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, i2, null), C1364Dp.m8149constructorimpl(168.0f), C1364Dp.m8149constructorimpl(280.0f));
             ComposerKt.sourceInformationMarkerStart(composer, 109366181, "CC(remember):FeedbackDialog.kt#9igjgp");
-            boolean changed = composer.changed(str);
-            Object rememberedValue = composer.rememberedValue();
-            if (changed || rememberedValue == Composer.INSTANCE.getEmpty()) {
-                rememberedValue = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda13
+            boolean zChanged = composer.changed(str);
+            Object objRememberedValue = composer.rememberedValue();
+            if (zChanged || objRememberedValue == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda13
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
                         return FeedbackDialogKt.m134xc483d778(str, (SemanticsPropertyReceiver) obj);
                     }
                 };
-                composer.updateRememberedValue(rememberedValue);
+                composer.updateRememberedValue(objRememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            Modifier testTag = TestTagKt.testTag(SemanticsModifierKt.semantics$default(m1480heightInVpY3zN4, false, (Function1) rememberedValue, i2, null), "feedback_description");
+            Modifier modifierTestTag = TestTagKt.testTag(SemanticsModifierKt.semantics$default(modifierM1480heightInVpY3zN4, false, (Function1) objRememberedValue, i2, null), "feedback_description");
             boolean z2 = !FeedbackDialog$lambda$12(mutableState2);
-            boolean areEqual = Intrinsics.areEqual(FeedbackDialog$lambda$9(mutableState3), "请填写反馈内容");
+            boolean zAreEqual = Intrinsics.areEqual(FeedbackDialog$lambda$9(mutableState3), "请填写反馈内容");
             KeyboardOptions keyboardOptions = new KeyboardOptions(0, (Boolean) null, 0, ImeAction.INSTANCE.m7778getDefaulteUduSuo(), (PlatformImeOptions) null, (Boolean) null, (LocaleList) null, 119, (DefaultConstructorMarker) null);
             ComposerKt.sourceInformationMarkerStart(composer, 109359686, "CC(remember):FeedbackDialog.kt#9igjgp");
-            boolean changed2 = composer.changed(mutableState);
-            Object rememberedValue2 = composer.rememberedValue();
-            if (changed2 || rememberedValue2 == Composer.INSTANCE.getEmpty()) {
+            boolean zChanged2 = composer.changed(mutableState);
+            Object objRememberedValue2 = composer.rememberedValue();
+            if (zChanged2 || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
                 mutableState5 = mutableState3;
-                rememberedValue2 = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda14
+                objRememberedValue2 = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda14
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
-                        return FeedbackDialogKt.m135x250fe6e6(MutableState.this, mutableState5, (String) obj);
+                        return FeedbackDialogKt.m135x250fe6e6(mutableState, mutableState5, (String) obj);
                     }
                 };
-                composer.updateRememberedValue(rememberedValue2);
+                composer.updateRememberedValue(objRememberedValue2);
             } else {
                 mutableState5 = mutableState3;
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
             final MutableState mutableState6 = mutableState5;
-            OutlinedTextFieldKt.OutlinedTextField(FeedbackDialog$lambda$2, (Function1<? super String, Unit>) rememberedValue2, testTag, z2, false, (TextStyle) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) ComposableSingletons$FeedbackDialogKt.INSTANCE.m8589getLambda$1345398459$app(), (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, areEqual, (VisualTransformation) null, keyboardOptions, (KeyboardActions) null, false, 8, 5, (MutableInteractionSource) null, (Shape) null, (TextFieldColors) null, composer, 12582912, 906166272, 0, 7561072);
-            Arrangement.HorizontalOrVertical m1317spacedBy0680j_43 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C0747Dp.m8149constructorimpl(8.0f));
+            OutlinedTextFieldKt.OutlinedTextField(strFeedbackDialog$lambda$2, (Function1<? super String, Unit>) objRememberedValue2, modifierTestTag, z2, false, (TextStyle) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) ComposableSingletons$FeedbackDialogKt.INSTANCE.m8589getLambda$1345398459$app(), (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, zAreEqual, (VisualTransformation) null, keyboardOptions, (KeyboardActions) null, false, 8, 5, (MutableInteractionSource) null, (Shape) null, (TextFieldColors) null, composer, 12582912, 906166272, 0, 7561072);
+            Arrangement.HorizontalOrVertical horizontalOrVerticalM1317spacedBy0680j_6 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C1364Dp.m8149constructorimpl(8.0f));
             ComposerKt.sourceInformationMarkerStart(composer, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
-            Modifier.Companion companion2 = Modifier.INSTANCE;
-            MeasurePolicy columnMeasurePolicy3 = ColumnKt.columnMeasurePolicy(m1317spacedBy0680j_43, Alignment.INSTANCE.getStart(), composer, 6);
+            Modifier.Companion companion = Modifier.INSTANCE;
+            MeasurePolicy measurePolicyColumnMeasurePolicy3 = ColumnKt.columnMeasurePolicy(horizontalOrVerticalM1317spacedBy0680j_6, Alignment.INSTANCE.getStart(), composer, 6);
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode3 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+            int iHashCode3 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap3 = composer.getCurrentCompositionLocalMap();
-            Modifier materializeModifier3 = ComposedModifierKt.materializeModifier(composer, companion2);
+            Modifier modifierMaterializeModifier3 = ComposedModifierKt.materializeModifier(composer, companion);
             Function0<ComposeUiNode> constructor3 = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -504,62 +492,62 @@ public final class FeedbackDialogKt {
             } else {
                 composer.useNode();
             }
-            Composer m4636constructorimpl3 = Updater.m4636constructorimpl(composer);
-            Updater.m4644setimpl(m4636constructorimpl3, columnMeasurePolicy3, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl3, currentCompositionLocalMap3, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl3, Integer.valueOf(hashCode3), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl3, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl3, materializeModifier3, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl3 = Updater.m4636constructorimpl(composer);
+            Updater.m4644setimpl(composerM4636constructorimpl3, measurePolicyColumnMeasurePolicy3, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl3, currentCompositionLocalMap3, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl3, Integer.valueOf(iHashCode3), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl3, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl3, modifierMaterializeModifier3, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance3 = ColumnScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -1812933260, "C79@4304L10,79@4269L57,81@4546L35,82@4766L20,80@4377L96,80@4351L437:FeedbackDialog.kt#o00eoc");
             LocalizedUiKt.m8673UiTextIbK3jfQ("选填联系方式：", null, 0L, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer, MaterialTheme.$stable).getBodyMedium(), false, composer, 6, 0, 196606);
-            String FeedbackDialog$lambda$6 = FeedbackDialog$lambda$6(mutableState4);
-            Modifier fillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
+            String strFeedbackDialog$lambda$6 = FeedbackDialog$lambda$6(mutableState4);
+            Modifier modifierFillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
             ComposerKt.sourceInformationMarkerStart(composer, 1188452651, "CC(remember):FeedbackDialog.kt#9igjgp");
-            boolean changed3 = composer.changed(str2);
-            Object rememberedValue3 = composer.rememberedValue();
-            if (changed3 || rememberedValue3 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue3 = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda1
+            boolean zChanged3 = composer.changed(str2);
+            Object objRememberedValue3 = composer.rememberedValue();
+            if (zChanged3 || objRememberedValue3 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue3 = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda1
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
                         return FeedbackDialogKt.m136x29b286c9(str2, (SemanticsPropertyReceiver) obj);
                     }
                 };
-                composer.updateRememberedValue(rememberedValue3);
+                composer.updateRememberedValue(objRememberedValue3);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            Modifier testTag2 = TestTagKt.testTag(SemanticsModifierKt.semantics$default(fillMaxWidth$default, false, (Function1) rememberedValue3, 1, null), "feedback_contact");
+            Modifier modifierTestTag2 = TestTagKt.testTag(SemanticsModifierKt.semantics$default(modifierFillMaxWidth$default, false, (Function1) objRememberedValue3, 1, null), "feedback_contact");
             boolean z3 = !FeedbackDialog$lambda$12(mutableState2);
             KeyboardOptions keyboardOptions2 = new KeyboardOptions(0, (Boolean) null, 0, ImeAction.INSTANCE.m7779getDoneeUduSuo(), (PlatformImeOptions) null, (Boolean) null, (LocaleList) null, 119, (DefaultConstructorMarker) null);
             ComposerKt.sourceInformationMarkerStart(composer, 1188459676, "CC(remember):FeedbackDialog.kt#9igjgp");
-            boolean changedInstance = composer.changedInstance(focusManager);
-            Object rememberedValue4 = composer.rememberedValue();
-            if (changedInstance || rememberedValue4 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue4 = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda2
+            boolean zChangedInstance = composer.changedInstance(focusManager);
+            Object objRememberedValue4 = composer.rememberedValue();
+            if (zChangedInstance || objRememberedValue4 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue4 = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda2
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
-                        return FeedbackDialogKt.m137x537bec4d(FocusManager.this, (KeyboardActionScope) obj);
+                        return FeedbackDialogKt.m137x537bec4d(focusManager, (KeyboardActionScope) obj);
                     }
                 };
-                composer.updateRememberedValue(rememberedValue4);
+                composer.updateRememberedValue(objRememberedValue4);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            KeyboardActions keyboardActions = new KeyboardActions((Function1) rememberedValue4, null, null, null, null, null, 62, null);
+            KeyboardActions keyboardActions = new KeyboardActions((Function1) objRememberedValue4, null, null, null, null, null, 62, null);
             ComposerKt.sourceInformationMarkerStart(composer, 1188447304, "CC(remember):FeedbackDialog.kt#9igjgp");
-            boolean changed4 = composer.changed(mutableState4);
-            Object rememberedValue5 = composer.rememberedValue();
-            if (changed4 || rememberedValue5 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue5 = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda3
+            boolean zChanged4 = composer.changed(mutableState4);
+            Object objRememberedValue5 = composer.rememberedValue();
+            if (zChanged4 || objRememberedValue5 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue5 = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda3
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
-                        return FeedbackDialogKt.m138x7d4551d1(MutableState.this, mutableState6, (String) obj);
+                        return FeedbackDialogKt.m138x7d4551d1(mutableState4, mutableState6, (String) obj);
                     }
                 };
-                composer.updateRememberedValue(rememberedValue5);
+                composer.updateRememberedValue(objRememberedValue5);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            OutlinedTextFieldKt.OutlinedTextField(FeedbackDialog$lambda$6, (Function1<? super String, Unit>) rememberedValue5, testTag2, z3, false, (TextStyle) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, false, (VisualTransformation) null, keyboardOptions2, keyboardActions, true, 0, 0, (MutableInteractionSource) null, (Shape) null, (TextFieldColors) null, composer, 0, 12779520, 0, 8159216);
+            OutlinedTextFieldKt.OutlinedTextField(strFeedbackDialog$lambda$6, (Function1<? super String, Unit>) objRememberedValue5, modifierTestTag2, z3, false, (TextStyle) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, false, (VisualTransformation) null, keyboardOptions2, keyboardActions, true, 0, 0, (MutableInteractionSource) null, (Shape) null, (TextFieldColors) null, composer, 0, 12779520, 0, 8159216);
             Composer composer2 = composer;
             ComposerKt.sourceInformationMarkerEnd(composer2);
             ComposerKt.sourceInformationMarkerEnd(composer2);
@@ -567,31 +555,27 @@ public final class FeedbackDialogKt {
             ComposerKt.sourceInformationMarkerEnd(composer2);
             ComposerKt.sourceInformationMarkerEnd(composer2);
             ComposerKt.sourceInformationMarkerEnd(composer2);
-            String FeedbackDialog$lambda$9 = FeedbackDialog$lambda$9(mutableState3);
-            if (FeedbackDialog$lambda$9 == null) {
+            String strFeedbackDialog$lambda$9 = FeedbackDialog$lambda$9(mutableState3);
+            if (strFeedbackDialog$lambda$9 == null) {
                 composer2.startReplaceGroup(-903589460);
                 composer2.endReplaceGroup();
-                str3 = "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp";
-                str4 = "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh";
             } else {
                 composer2.startReplaceGroup(-903589459);
                 ComposerKt.sourceInformation(composer2, "*84@4899L36,84@4968L10,84@4846L143");
-                Modifier testTag3 = TestTagKt.testTag(Modifier.INSTANCE, "feedback_error");
+                Modifier modifierTestTag3 = TestTagKt.testTag(Modifier.INSTANCE, "feedback_error");
                 ComposerKt.sourceInformationMarkerStart(composer2, 1556214560, "CC(remember):FeedbackDialog.kt#9igjgp");
-                Object rememberedValue6 = composer2.rememberedValue();
-                if (rememberedValue6 == Composer.INSTANCE.getEmpty()) {
-                    rememberedValue6 = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda4
+                Object objRememberedValue6 = composer2.rememberedValue();
+                if (objRememberedValue6 == Composer.INSTANCE.getEmpty()) {
+                    objRememberedValue6 = new Function1() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda4
                         @Override // kotlin.jvm.functions.Function1
                         public final Object invoke(Object obj) {
                             return FeedbackDialogKt.m139xa10d1804((SemanticsPropertyReceiver) obj);
                         }
                     };
-                    composer2.updateRememberedValue(rememberedValue6);
+                    composer2.updateRememberedValue(objRememberedValue6);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer2);
-                str3 = "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp";
-                str4 = "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh";
-                LocalizedUiKt.m8673UiTextIbK3jfQ(FeedbackDialog$lambda$9, SemanticsModifierKt.semantics$default(testTag3, false, (Function1) rememberedValue6, 1, null), CloudColors.INSTANCE.m8565getRed0d7_KjU(), 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer2, MaterialTheme.$stable).getBodySmall(), false, composer, KyberEngine.KyberPolyBytes, 0, 196600);
+                LocalizedUiKt.m8673UiTextIbK3jfQ(strFeedbackDialog$lambda$9, SemanticsModifierKt.semantics$default(modifierTestTag3, false, (Function1) objRememberedValue6, 1, null), CloudColors.INSTANCE.m8565getRed0d7_KjU(), 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composer2, MaterialTheme.$stable).getBodySmall(), false, composer, KyberEngine.KyberPolyBytes, 0, 196600);
                 composer2 = composer;
                 Unit unit = Unit.INSTANCE;
                 composer2.endReplaceGroup();
@@ -603,17 +587,17 @@ public final class FeedbackDialogKt {
             ComposerKt.sourceInformationMarkerEnd(composer2);
             ComposerKt.sourceInformationMarkerEnd(composer2);
             ComposerKt.sourceInformationMarkerEnd(composer2);
-            Modifier fillMaxWidth$default2 = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
-            Arrangement.Horizontal m1318spacedByD5KLDUw = Arrangement.INSTANCE.m1318spacedByD5KLDUw(C0747Dp.m8149constructorimpl(8.0f), Alignment.INSTANCE.getEnd());
+            Modifier modifierFillMaxWidth$default2 = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
+            Arrangement.Horizontal horizontalM1318spacedByD5KLDUw = Arrangement.INSTANCE.m1318spacedByD5KLDUw(C1364Dp.m8149constructorimpl(8.0f), Alignment.INSTANCE.getEnd());
             Alignment.Vertical centerVertically = Alignment.INSTANCE.getCenterVertically();
             ComposerKt.sourceInformationMarkerStart(composer2, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
-            MeasurePolicy rowMeasurePolicy = RowKt.rowMeasurePolicy(m1318spacedByD5KLDUw, centerVertically, composer2, 54);
-            ComposerKt.sourceInformationMarkerStart(composer2, -1159599143, str4);
-            int hashCode4 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer2, 0));
+            MeasurePolicy measurePolicyRowMeasurePolicy = RowKt.rowMeasurePolicy(horizontalM1318spacedByD5KLDUw, centerVertically, composer2, 54);
+            ComposerKt.sourceInformationMarkerStart(composer2, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
+            int iHashCode4 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer2, 0));
             CompositionLocalMap currentCompositionLocalMap4 = composer2.getCurrentCompositionLocalMap();
-            Modifier materializeModifier4 = ComposedModifierKt.materializeModifier(composer2, fillMaxWidth$default2);
+            Modifier modifierMaterializeModifier4 = ComposedModifierKt.materializeModifier(composer2, modifierFillMaxWidth$default2);
             Function0<ComposeUiNode> constructor4 = ComposeUiNode.INSTANCE.getConstructor();
-            ComposerKt.sourceInformationMarkerStart(composer2, -553112988, str3);
+            ComposerKt.sourceInformationMarkerStart(composer2, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer2.getApplier() instanceof Applier)) {
                 ComposablesKt.invalidApplier();
             }
@@ -623,20 +607,20 @@ public final class FeedbackDialogKt {
             } else {
                 composer2.useNode();
             }
-            Composer m4636constructorimpl4 = Updater.m4636constructorimpl(composer2);
-            Updater.m4644setimpl(m4636constructorimpl4, rowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl4, currentCompositionLocalMap4, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl4, Integer.valueOf(hashCode4), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl4, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl4, materializeModifier4, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl4 = Updater.m4636constructorimpl(composer2);
+            Updater.m4644setimpl(composerM4636constructorimpl4, measurePolicyRowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl4, currentCompositionLocalMap4, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl4, Integer.valueOf(iHashCode4), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl4, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl4, modifierMaterializeModifier4, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer2, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer2, 723143000, "C87@5185L103,88@5392L204,88@5309L287:FeedbackDialog.kt#o00eoc");
-            ButtonKt.TextButton(function0, TestTagKt.testTag(SizeKt.m1481heightInVpY3zN4$default(Modifier.INSTANCE, C0747Dp.m8149constructorimpl(48.0f), 0.0f, 2, null), "cancel_feedback"), !FeedbackDialog$lambda$12(mutableState2), null, null, null, null, null, null, ComposableSingletons$FeedbackDialogKt.INSTANCE.m8590getLambda$277719981$app(), composer2, 805306416, 504);
-            ButtonKt.Button(function02, TestTagKt.testTag(SizeKt.m1481heightInVpY3zN4$default(Modifier.INSTANCE, C0747Dp.m8149constructorimpl(48.0f), 0.0f, 2, null), "submit_feedback"), !FeedbackDialog$lambda$12(mutableState2), null, null, null, null, null, null, ComposableLambdaKt.rememberComposableLambda(-1173001792, true, new Function3() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda5
+            ButtonKt.TextButton(function0, TestTagKt.testTag(SizeKt.m1481heightInVpY3zN4$default(Modifier.INSTANCE, C1364Dp.m8149constructorimpl(48.0f), 0.0f, 2, null), "cancel_feedback"), !FeedbackDialog$lambda$12(mutableState2), null, null, null, null, null, null, ComposableSingletons$FeedbackDialogKt.INSTANCE.m8590getLambda$277719981$app(), composer2, 805306416, 504);
+            ButtonKt.Button(function1, TestTagKt.testTag(SizeKt.m1481heightInVpY3zN4$default(Modifier.INSTANCE, C1364Dp.m8149constructorimpl(48.0f), 0.0f, 2, null), "submit_feedback"), !FeedbackDialog$lambda$12(mutableState2), null, null, null, null, null, null, ComposableLambdaKt.rememberComposableLambda(-1173001792, true, new Function3() { // from class: com.example.xie.workbench.FeedbackDialogKt$$ExternalSyntheticLambda5
                 @Override // kotlin.jvm.functions.Function3
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
-                    return FeedbackDialogKt.m140x226c5ab2(MutableState.this, (RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
+                    return FeedbackDialogKt.m140x226c5ab2(mutableState2, (RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
             }, composer2, 54), composer2, 805306416, 504);
             ComposerKt.sourceInformationMarkerEnd(composer);
@@ -660,7 +644,7 @@ public final class FeedbackDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$21$lambda$20 */
+    /* JADX INFO: renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$21$lambda$20 */
     static final Unit m135x250fe6e6(MutableState mutableState, MutableState mutableState2, String it) {
         String str;
         Intrinsics.checkNotNullParameter(it, "it");
@@ -674,14 +658,14 @@ public final class FeedbackDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$19$lambda$18 */
+    /* JADX INFO: renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$19$lambda$18 */
     static final Unit m134xc483d778(String str, SemanticsPropertyReceiver semantics) {
         Intrinsics.checkNotNullParameter(semantics, "$this$semantics");
         SemanticsPropertiesKt.setContentDescription(semantics, str);
         return Unit.INSTANCE;
     }
 
-    /* renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$28$lambda$27$lambda$26 */
+    /* JADX INFO: renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$28$lambda$27$lambda$26 */
     static final Unit m138x7d4551d1(MutableState mutableState, MutableState mutableState2, String it) {
         String str;
         Intrinsics.checkNotNullParameter(it, "it");
@@ -695,28 +679,28 @@ public final class FeedbackDialogKt {
         return Unit.INSTANCE;
     }
 
-    /* renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$28$lambda$23$lambda$22 */
+    /* JADX INFO: renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$28$lambda$23$lambda$22 */
     static final Unit m136x29b286c9(String str, SemanticsPropertyReceiver semantics) {
         Intrinsics.checkNotNullParameter(semantics, "$this$semantics");
         SemanticsPropertiesKt.setContentDescription(semantics, str);
         return Unit.INSTANCE;
     }
 
-    /* renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$28$lambda$25$lambda$24 */
+    /* JADX INFO: renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$28$lambda$25$lambda$24 */
     static final Unit m137x537bec4d(FocusManager focusManager, KeyboardActionScope KeyboardActions) {
         Intrinsics.checkNotNullParameter(KeyboardActions, "$this$KeyboardActions");
         FocusManager.clearFocus$default(focusManager, false, 1, null);
         return Unit.INSTANCE;
     }
 
-    /* renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$31$lambda$30$lambda$29 */
+    /* JADX INFO: renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$32$lambda$31$lambda$30$lambda$29 */
     static final Unit m139xa10d1804(SemanticsPropertyReceiver semantics) {
         Intrinsics.checkNotNullParameter(semantics, "$this$semantics");
         SemanticsPropertiesKt.m7386setLiveRegionhR3wRGc(semantics, LiveRegionMode.INSTANCE.m7360getPolite0phEisY());
         return Unit.INSTANCE;
     }
 
-    /* renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$34$lambda$33 */
+    /* JADX INFO: renamed from: FeedbackDialog$lambda$38$lambda$37$lambda$36$lambda$35$lambda$34$lambda$33 */
     static final Unit m140x226c5ab2(MutableState mutableState, RowScope Button, Composer composer, int i) {
         Intrinsics.checkNotNullParameter(Button, "$this$Button");
         ComposerKt.sourceInformation(composer, "C90@5546L28:FeedbackDialog.kt#o00eoc");
@@ -727,8 +711,8 @@ public final class FeedbackDialogKt {
             if (FeedbackDialog$lambda$12(mutableState)) {
                 composer.startReplaceGroup(-1042428541);
                 ComposerKt.sourceInformation(composer, "89@5427L64,89@5492L28");
-                ProgressIndicatorKt.m2996CircularProgressIndicator4lLiAd8(SizeKt.m1493size3ABfNKs(Modifier.INSTANCE, C0747Dp.m8149constructorimpl(16.0f)), 0L, C0747Dp.m8149constructorimpl(2.0f), 0L, 0, 0.0f, composer, 390, 58);
-                SpacerKt.Spacer(SizeKt.m1498width3ABfNKs(Modifier.INSTANCE, C0747Dp.m8149constructorimpl(8.0f)), composer, 6);
+                ProgressIndicatorKt.m2996CircularProgressIndicator4lLiAd8(SizeKt.m1493size3ABfNKs(Modifier.INSTANCE, C1364Dp.m8149constructorimpl(16.0f)), 0L, C1364Dp.m8149constructorimpl(2.0f), 0L, 0, 0.0f, composer, 390, 58);
+                SpacerKt.Spacer(SizeKt.m1498width3ABfNKs(Modifier.INSTANCE, C1364Dp.m8149constructorimpl(8.0f)), composer, 6);
             } else {
                 composer.startReplaceGroup(-1047815070);
             }

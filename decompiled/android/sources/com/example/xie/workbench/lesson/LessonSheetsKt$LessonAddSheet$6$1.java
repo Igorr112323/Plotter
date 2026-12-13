@@ -3,6 +3,7 @@ package com.example.xie.workbench.lesson;
 import android.content.Context;
 import androidx.compose.runtime.MutableState;
 import com.example.xie.workbench.WorkbenchState;
+import java.io.IOException;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
@@ -11,9 +12,9 @@ import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.Job;
 
-/* compiled from: LessonSheets.kt */
+/* JADX INFO: compiled from: LessonSheets.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class LessonSheetsKt$LessonAddSheet$6$1 extends FunctionReferenceImpl implements Function0<Unit> {
     final /* synthetic */ MutableState<String> $captureName$delegate;
     final /* synthetic */ Context $context;
@@ -39,13 +40,13 @@ final /* synthetic */ class LessonSheetsKt$LessonAddSheet$6$1 extends FunctionRe
     }
 
     @Override // kotlin.jvm.functions.Function0
-    public /* bridge */ /* synthetic */ Unit invoke() {
+    public /* bridge */ /* synthetic */ Unit invoke() throws IOException {
         invoke2();
         return Unit.INSTANCE;
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
-    public final void invoke2() {
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+    public final void invoke2() throws IOException {
         LessonSheetsKt.LessonAddSheet$dismiss(this.$context, this.$rememberImportSheet, this.$state, this.$job$delegate, this.$captureName$delegate, this.$scanCorners$delegate, this.$editingScan$delegate, this.$pendingCaptureName$delegate);
     }
 }

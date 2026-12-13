@@ -8,9 +8,9 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: LoginScreen.kt */
+/* JADX INFO: compiled from: LoginScreen.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class LoginScreenKt$LoginScreen$1$1$1$12$1$1 extends FunctionReferenceImpl implements Function0<Unit> {
     final /* synthetic */ AuthenticationState $auth;
     final /* synthetic */ SoftwareKeyboardController $keyboard;
@@ -32,7 +32,7 @@ final /* synthetic */ class LoginScreenKt$LoginScreen$1$1$1$12$1$1 extends Funct
         return Unit.INSTANCE;
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final void invoke2() {
         LoginScreenKt.LoginScreen$trial(this.$keyboard, this.$login, this.$auth, this.$state);
     }

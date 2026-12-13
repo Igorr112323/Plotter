@@ -9,9 +9,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: EditorSheets.kt */
+/* JADX INFO: compiled from: EditorSheets.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class EditorSheetsKt$ParameterSheet$2$14$1 extends FunctionReferenceImpl implements Function2<String, String, Unit> {
     final /* synthetic */ MutableState<Map<String, String>> $entries$delegate;
     final /* synthetic */ CreationMode $mode;
@@ -31,7 +31,7 @@ final /* synthetic */ class EditorSheetsKt$ParameterSheet$2$14$1 extends Functio
         return Unit.INSTANCE;
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final void invoke2(String p0, String p1) {
         Intrinsics.checkNotNullParameter(p0, "p0");
         Intrinsics.checkNotNullParameter(p1, "p1");

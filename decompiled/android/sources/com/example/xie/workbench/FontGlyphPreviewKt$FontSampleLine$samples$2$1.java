@@ -21,10 +21,10 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 import org.opencv.imgproc.Imgproc;
 
-/* compiled from: FontGlyphPreview.kt */
+/* JADX INFO: compiled from: FontGlyphPreview.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u0016\u0012\u0012\u0012\u0010\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00040\u0003\u0018\u00010\u00030\u0002H\n"}, m444d2 = {"<anonymous>", "", "Landroidx/compose/runtime/ProduceStateScope;", "", "Lcom/example/xie/workbench/writing/PenStroke;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.FontGlyphPreviewKt$FontSampleLine$samples$2$1", m455f = "FontGlyphPreview.kt", m456i = {0}, m457l = {Imgproc.COLOR_YUV2BGRA_NV12}, m458m = "invokeSuspend", m459n = {"$this$produceState"}, m460s = {"L$0"})
-/* loaded from: classes2.dex */
 final class FontGlyphPreviewKt$FontSampleLine$samples$2$1 extends SuspendLambda implements Function2<ProduceStateScope<List<? extends List<? extends PenStroke>>>, Continuation<? super Unit>, Object> {
     final /* synthetic */ GfontData $data;
     final /* synthetic */ String $text;
@@ -46,7 +46,7 @@ final class FontGlyphPreviewKt$FontSampleLine$samples$2$1 extends SuspendLambda 
         return fontGlyphPreviewKt$FontSampleLine$samples$2$1;
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(ProduceStateScope<List<List<PenStroke>>> produceStateScope, Continuation<? super Unit> continuation) {
         return ((FontGlyphPreviewKt$FontSampleLine$samples$2$1) create(produceStateScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
@@ -56,17 +56,17 @@ final class FontGlyphPreviewKt$FontSampleLine$samples$2$1 extends SuspendLambda 
         return invoke2((ProduceStateScope<List<List<PenStroke>>>) produceStateScope, continuation);
     }
 
-    /* compiled from: FontGlyphPreview.kt */
+    /* JADX INFO: renamed from: com.example.xie.workbench.FontGlyphPreviewKt$FontSampleLine$samples$2$1$1 */
+    /* JADX INFO: compiled from: FontGlyphPreview.kt */
     @Metadata(m443d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00020\u00010\u0001*\u00020\u0003H\n"}, m444d2 = {"<anonymous>", "", "Lcom/example/xie/workbench/writing/PenStroke;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     @DebugMetadata(m454c = "com.example.xie.workbench.FontGlyphPreviewKt$FontSampleLine$samples$2$1$1", m455f = "FontGlyphPreview.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-    /* renamed from: com.example.xie.workbench.FontGlyphPreviewKt$FontSampleLine$samples$2$1$1 */
-    static final class C11781 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super List<? extends List<? extends PenStroke>>>, Object> {
+    static final class C18771 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super List<? extends List<? extends PenStroke>>>, Object> {
         final /* synthetic */ GfontData $data;
         final /* synthetic */ String $text;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C11781(String str, GfontData gfontData, Continuation<? super C11781> continuation) {
+        C18771(String str, GfontData gfontData, Continuation<? super C18771> continuation) {
             super(2, continuation);
             this.$text = str;
             this.$data = gfontData;
@@ -74,7 +74,7 @@ final class FontGlyphPreviewKt$FontSampleLine$samples$2$1 extends SuspendLambda 
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            return new C11781(this.$text, this.$data, continuation);
+            return new C18771(this.$text, this.$data, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
@@ -82,9 +82,9 @@ final class FontGlyphPreviewKt$FontSampleLine$samples$2$1 extends SuspendLambda 
             return invoke2(coroutineScope, (Continuation<? super List<? extends List<PenStroke>>>) continuation);
         }
 
-        /* renamed from: invoke, reason: avoid collision after fix types in other method */
+        /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
         public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super List<? extends List<PenStroke>>> continuation) {
-            return ((C11781) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C18771) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -98,7 +98,7 @@ final class FontGlyphPreviewKt$FontSampleLine$samples$2$1 extends SuspendLambda 
             GfontData gfontData = this.$data;
             ArrayList arrayList = new ArrayList(str.length());
             for (int i = 0; i < str.length(); i++) {
-                arrayList.add(GlyphGeometry.build$default(GlyphGeometry.INSTANCE, gfontData.getGlyphs().get(Boxing.boxChar(str.charAt(i))), 0.0f, 1.0f, 1.0f, gfontData.getSourceSize(), gfontData.getNative(), null, null, 192, null));
+                arrayList.add(GlyphGeometry.INSTANCE.build(gfontData.getGlyphs().get(Boxing.boxChar(str.charAt(i))), 0.0f, 1.0f, 1.0f, gfontData.getSourceSize(), (192 & 32) != 0 ? true : gfontData.getNative(), (192 & 64) != 0 ? null : null, (192 & 128) != 0 ? null : null));
             }
             return arrayList;
         }
@@ -114,7 +114,7 @@ final class FontGlyphPreviewKt$FontSampleLine$samples$2$1 extends SuspendLambda 
             this.L$0 = SpillingKt.nullOutSpilledVariable(produceStateScope);
             this.L$1 = produceStateScope;
             this.label = 1;
-            obj = BuildersKt.withContext(Dispatchers.getDefault(), new C11781(this.$text, this.$data, null), this);
+            obj = BuildersKt.withContext(Dispatchers.getDefault(), new C18771(this.$text, this.$data, null), this);
             if (obj == coroutine_suspended) {
                 return coroutine_suspended;
             }

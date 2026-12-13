@@ -11,13 +11,13 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: CustomerSupportScreen.kt */
+/* JADX INFO: compiled from: CustomerSupportScreen.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposableSingletons$CustomerSupportScreenKt {
     public static final ComposableSingletons$CustomerSupportScreenKt INSTANCE = new ComposableSingletons$CustomerSupportScreenKt();
 
-    /* renamed from: lambda$-2006236610, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-2006236610, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2039lambda$2006236610 = ComposableLambdaKt.composableLambdaInstance(-2006236610, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$CustomerSupportScreenKt$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -31,7 +31,7 @@ public final class ComposableSingletons$CustomerSupportScreenKt {
         }
     });
 
-    /* renamed from: getLambda$-2006236610$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-2006236610$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8574getLambda$2006236610$app() {
         return f2039lambda$2006236610;
     }

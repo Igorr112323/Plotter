@@ -2,7 +2,6 @@ package com.example.xie.workbench.fonts;
 
 import androidx.core.app.NotificationCompat;
 import androidx.core.text.util.LocalePreferences;
-import com.example.xie.workbench.fonts.HandwritingStyle;
 import com.example.xie.workbench.writing.FontWorkCancellationKt;
 import com.example.xie.workbench.writing.GfontData;
 import com.example.xie.workbench.writing.GlyphGeometry;
@@ -13,6 +12,7 @@ import com.example.xie.workbench.writing.PenStroke;
 import com.google.android.gms.common.Scopes;
 import com.tom_roush.pdfbox.contentstream.operator.OperatorName;
 import com.tom_roush.pdfbox.pdmodel.common.PDPageLabelRange;
+import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
 import java.util.ArrayList;
@@ -37,6 +37,7 @@ import kotlin.collections.MapsKt;
 import kotlin.comparisons.ComparisonsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.StringCompanionObject;
 import kotlin.ranges.IntRange;
@@ -44,9 +45,9 @@ import kotlin.ranges.RangesKt;
 import kotlin.text.CharsKt;
 import kotlin.text.StringsKt;
 
-/* compiled from: HandwritingStyle.kt */
+/* JADX INFO: compiled from: HandwritingStyle.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u008a\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\f\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u001c\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\bÁ\u0002\u0018\u00002\u00020\u0001:\u00045678B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0002J\u0016\u0010\b\u001a\u00020\t2\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\t0\u000bH\u0002J\u0018\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u000fH\u0002J\u0016\u0010\u0011\u001a\u0004\u0018\u00010\u00122\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014J:\u0010\u0016\u001a\u00020\u00172\u0018\u0010\u0018\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u00192\u0018\u0010\u001a\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0019J*\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u00150\u00142\f\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00150\u00142\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0006\u001a\u00020\u0007J\u001c\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00150\u00142\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014H\u0002J\u001e\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00150\u00142\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010\u0006\u001a\u00020\u0007H\u0002J\u001e\u0010!\u001a\u00020\u000f2\u0006\u0010\u001f\u001a\u00020 2\f\u0010\"\u001a\b\u0012\u0004\u0012\u00020\u00070#H\u0002J&\u0010$\u001a\b\u0012\u0004\u0012\u00020\u00150\u00142\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010!\u001a\u00020\u000fH\u0002Jl\u0010%\u001a\b\u0012\u0004\u0012\u00020&0\u00142\u0018\u0010\u0018\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u00192\f\u0010'\u001a\b\u0012\u0004\u0012\u00020(0\u00142\u0006\u0010)\u001a\u00020(2\u0012\u0010*\u001a\u000e\u0012\u0004\u0012\u00020(\u0012\u0004\u0012\u00020 0+2\u001a\b\u0002\u0010,\u001a\u0014\u0012\u0004\u0012\u00020.\u0012\u0004\u0012\u00020.\u0012\u0004\u0012\u00020/0-JT\u00100\u001a\u0002012\u0006\u00102\u001a\u00020&2\u0006\u0010)\u001a\u00020(2\u0018\u0010\u0018\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u00192\u0006\u0010\u001f\u001a\u00020 2\u001a\b\u0002\u0010,\u001a\u0014\u0012\u0004\u0012\u00020.\u0012\u0004\u0012\u00020.\u0012\u0004\u0012\u00020/0-J \u00103\u001a\u00020(2\u0018\u00104\u001a\u0014\u0012\u0004\u0012\u00020\u0007\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0019¨\u00069"}, m444d2 = {"Lcom/example/xie/workbench/fonts/HandwritingStyle;", "", "<init>", "()V", LocalePreferences.CalendarType.CHINESE, "", OperatorName.CURVE_TO, "", "median", "", "values", "", "distance", "", PDPageLabelRange.STYLE_LETTERS_LOWER, "Lcom/example/xie/workbench/writing/PenPoint;", OperatorName.CLOSE_FILL_NON_ZERO_AND_STROKE, "metrics", "Lcom/example/xie/workbench/fonts/HandwritingStyle$Metrics;", "strokes", "", "Lcom/example/xie/workbench/writing/PenStroke;", Scopes.PROFILE, "Lcom/example/xie/workbench/fonts/HandwritingStyle$Profile;", "samples", "", "references", "apply", "source", "fit", "raw", "data", "Lcom/example/xie/workbench/writing/GfontData;", "offset", "probes", "", "converted", "rank", "Lcom/example/xie/workbench/fonts/HandwritingStyle$Match;", "names", "", "characters", "load", "Lkotlin/Function1;", NotificationCompat.CATEGORY_PROGRESS, "Lkotlin/Function2;", "", "", "generate", "Lcom/example/xie/workbench/fonts/HandwritingStyle$Result;", "match", "signature", "glyphs", "Metrics", "Profile", "Match", "Result", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class HandwritingStyle {
     public static final int $stable = 0;
     public static final HandwritingStyle INSTANCE = new HandwritingStyle();
@@ -55,7 +56,7 @@ public final class HandwritingStyle {
         return 13312 <= c && c < 40960;
     }
 
-    /* compiled from: HandwritingStyle.kt */
+    /* JADX INFO: compiled from: HandwritingStyle.kt */
     @Metadata(m443d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0006\n\u0002\b \n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001BS\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\b\u0010\f\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\r\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u000e\u0010\u000fJ\t\u0010\u001e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001f\u001a\u00020\u0003HÆ\u0003J\t\u0010 \u001a\u00020\u0003HÆ\u0003J\t\u0010!\u001a\u00020\u0003HÆ\u0003J\t\u0010\"\u001a\u00020\u0003HÆ\u0003J\t\u0010#\u001a\u00020\tHÆ\u0003J\t\u0010$\u001a\u00020\u000bHÆ\u0003J\u0010\u0010%\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u001bJ\u0010\u0010&\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\u001bJl\u0010'\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u000b2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u0003HÆ\u0001¢\u0006\u0002\u0010(J\u0013\u0010)\u001a\u00020\t2\b\u0010*\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010+\u001a\u00020,HÖ\u0001J\t\u0010-\u001a\u00020.HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0011R\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0011R\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0011R\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0011R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\n\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0015\u0010\f\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u001c\u001a\u0004\b\u001a\u0010\u001bR\u0015\u0010\r\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\u001c\u001a\u0004\b\u001d\u0010\u001b¨\u0006/"}, m444d2 = {"Lcom/example/xie/workbench/fonts/HandwritingStyle$Metrics;", "", "cx", "", "cy", "width", "height", "slant", "hasSlant", "", "length", "", "hb", "vb", "<init>", "(FFFFFZDLjava/lang/Float;Ljava/lang/Float;)V", "getCx", "()F", "getCy", "getWidth", "getHeight", "getSlant", "getHasSlant", "()Z", "getLength", "()D", "getHb", "()Ljava/lang/Float;", "Ljava/lang/Float;", "getVb", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "copy", "(FFFFFZDLjava/lang/Float;Ljava/lang/Float;)Lcom/example/xie/workbench/fonts/HandwritingStyle$Metrics;", "equals", "other", "hashCode", "", "toString", "", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* data */ class Metrics {
         public static final int $stable = 0;
@@ -105,47 +106,47 @@ public final class HandwritingStyle {
             return metrics.copy(f, f2, f9, f10, f8, z2, d2, f6, f7);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final float getCx() {
             return this.cx;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final float getCy() {
             return this.cy;
         }
 
-        /* renamed from: component3, reason: from getter */
+        /* JADX INFO: renamed from: component3, reason: from getter */
         public final float getWidth() {
             return this.width;
         }
 
-        /* renamed from: component4, reason: from getter */
+        /* JADX INFO: renamed from: component4, reason: from getter */
         public final float getHeight() {
             return this.height;
         }
 
-        /* renamed from: component5, reason: from getter */
+        /* JADX INFO: renamed from: component5, reason: from getter */
         public final float getSlant() {
             return this.slant;
         }
 
-        /* renamed from: component6, reason: from getter */
+        /* JADX INFO: renamed from: component6, reason: from getter */
         public final boolean getHasSlant() {
             return this.hasSlant;
         }
 
-        /* renamed from: component7, reason: from getter */
+        /* JADX INFO: renamed from: component7, reason: from getter */
         public final double getLength() {
             return this.length;
         }
 
-        /* renamed from: component8, reason: from getter */
+        /* JADX INFO: renamed from: component8, reason: from getter */
         public final Float getHb() {
             return this.hb;
         }
 
-        /* renamed from: component9, reason: from getter */
+        /* JADX INFO: renamed from: component9, reason: from getter */
         public final Float getVb() {
             return this.vb;
         }
@@ -166,11 +167,11 @@ public final class HandwritingStyle {
         }
 
         public int hashCode() {
-            int hashCode = ((((((((((((Float.hashCode(this.cx) * 31) + Float.hashCode(this.cy)) * 31) + Float.hashCode(this.width)) * 31) + Float.hashCode(this.height)) * 31) + Float.hashCode(this.slant)) * 31) + Boolean.hashCode(this.hasSlant)) * 31) + Double.hashCode(this.length)) * 31;
+            int iHashCode = ((((((((((((Float.hashCode(this.cx) * 31) + Float.hashCode(this.cy)) * 31) + Float.hashCode(this.width)) * 31) + Float.hashCode(this.height)) * 31) + Float.hashCode(this.slant)) * 31) + Boolean.hashCode(this.hasSlant)) * 31) + Double.hashCode(this.length)) * 31;
             Float f = this.hb;
-            int hashCode2 = (hashCode + (f == null ? 0 : f.hashCode())) * 31;
+            int iHashCode2 = (iHashCode + (f == null ? 0 : f.hashCode())) * 31;
             Float f2 = this.vb;
-            return hashCode2 + (f2 != null ? f2.hashCode() : 0);
+            return iHashCode2 + (f2 != null ? f2.hashCode() : 0);
         }
 
         public String toString() {
@@ -229,7 +230,7 @@ public final class HandwritingStyle {
     private HandwritingStyle() {
     }
 
-    /* compiled from: HandwritingStyle.kt */
+    /* JADX INFO: compiled from: HandwritingStyle.kt */
     @Metadata(m443d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u001c\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0087\b\u0018\u00002\u00020\u0001BW\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0005\u0012\b\b\u0002\u0010\b\u001a\u00020\u0005\u0012\b\b\u0002\u0010\t\u001a\u00020\u0005\u0012\b\b\u0002\u0010\n\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u000b\u001a\u00020\u0005¢\u0006\u0004\b\f\u0010\rJ\t\u0010\u0018\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001b\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001c\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001d\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001e\u001a\u00020\u0005HÆ\u0003J\t\u0010\u001f\u001a\u00020\u0005HÆ\u0003JY\u0010 \u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u00052\b\b\u0002\u0010\b\u001a\u00020\u00052\b\b\u0002\u0010\t\u001a\u00020\u00052\b\b\u0002\u0010\n\u001a\u00020\u00052\b\b\u0002\u0010\u000b\u001a\u00020\u0005HÆ\u0001J\u0013\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010$\u001a\u00020\u0003HÖ\u0001J\t\u0010%\u001a\u00020&HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0011R\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0011R\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0011R\u0011\u0010\t\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0011R\u0011\u0010\n\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0011R\u0011\u0010\u000b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0011¨\u0006'"}, m444d2 = {"Lcom/example/xie/workbench/fonts/HandwritingStyle$Profile;", "", "pairs", "", "sx", "", "sy", "dx", "dy", "slant", "hb", "vb", "<init>", "(IFFFFFFF)V", "getPairs", "()I", "getSx", "()F", "getSy", "getDx", "getDy", "getSlant", "getHb", "getVb", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "copy", "equals", "", "other", "hashCode", "toString", "", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* data */ class Profile {
         public static final int $stable = 0;
@@ -278,42 +279,42 @@ public final class HandwritingStyle {
             return profile.copy(i, f, f2, f3, f10, f11, f8, f9);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final int getPairs() {
             return this.pairs;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final float getSx() {
             return this.sx;
         }
 
-        /* renamed from: component3, reason: from getter */
+        /* JADX INFO: renamed from: component3, reason: from getter */
         public final float getSy() {
             return this.sy;
         }
 
-        /* renamed from: component4, reason: from getter */
+        /* JADX INFO: renamed from: component4, reason: from getter */
         public final float getDx() {
             return this.dx;
         }
 
-        /* renamed from: component5, reason: from getter */
+        /* JADX INFO: renamed from: component5, reason: from getter */
         public final float getDy() {
             return this.dy;
         }
 
-        /* renamed from: component6, reason: from getter */
+        /* JADX INFO: renamed from: component6, reason: from getter */
         public final float getSlant() {
             return this.slant;
         }
 
-        /* renamed from: component7, reason: from getter */
+        /* JADX INFO: renamed from: component7, reason: from getter */
         public final float getHb() {
             return this.hb;
         }
 
-        /* renamed from: component8, reason: from getter */
+        /* JADX INFO: renamed from: component8, reason: from getter */
         public final float getVb() {
             return this.vb;
         }
@@ -352,69 +353,8 @@ public final class HandwritingStyle {
             this.vb = f7;
         }
 
-        /*  JADX ERROR: NullPointerException in pass: InitCodeVariables
-            java.lang.NullPointerException
-            */
-        public /* synthetic */ Profile(int r2, float r3, float r4, float r5, float r6, float r7, float r8, float r9, int r10, kotlin.jvm.internal.DefaultConstructorMarker r11) {
-            /*
-                r1 = this;
-                r11 = r10 & 1
-                if (r11 == 0) goto L5
-                r2 = 0
-            L5:
-                r11 = r10 & 2
-                r0 = 1065353216(0x3f800000, float:1.0)
-                if (r11 == 0) goto Lc
-                r3 = r0
-            Lc:
-                r11 = r10 & 4
-                if (r11 == 0) goto L11
-                r4 = r0
-            L11:
-                r11 = r10 & 8
-                r0 = 0
-                if (r11 == 0) goto L17
-                r5 = r0
-            L17:
-                r11 = r10 & 16
-                if (r11 == 0) goto L1c
-                r6 = r0
-            L1c:
-                r11 = r10 & 32
-                if (r11 == 0) goto L21
-                r7 = r0
-            L21:
-                r11 = r10 & 64
-                if (r11 == 0) goto L26
-                r8 = r0
-            L26:
-                r10 = r10 & 128(0x80, float:1.8E-43)
-                if (r10 == 0) goto L34
-                r11 = r0
-                r9 = r7
-                r10 = r8
-                r7 = r5
-                r8 = r6
-                r5 = r3
-                r6 = r4
-                r3 = r1
-                r4 = r2
-                goto L3d
-            L34:
-                r11 = r9
-                r10 = r8
-                r8 = r6
-                r9 = r7
-                r6 = r4
-                r7 = r5
-                r4 = r2
-                r5 = r3
-                r3 = r1
-            L3d:
-                r3.<init>(r4, r5, r6, r7, r8, r9, r10, r11)
-                return
-            */
-            throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.fonts.HandwritingStyle.Profile.<init>(int, float, float, float, float, float, float, float, int, kotlin.jvm.internal.DefaultConstructorMarker):void");
+        public /* synthetic */ Profile(int i, float f, float f2, float f3, float f4, float f5, float f6, float f7, int i2, DefaultConstructorMarker defaultConstructorMarker) {
+            this((i2 & 1) != 0 ? 0 : i, (i2 & 2) != 0 ? 1.0f : f, (i2 & 4) != 0 ? 1.0f : f2, (i2 & 8) != 0 ? 0.0f : f3, (i2 & 16) != 0 ? 0.0f : f4, (i2 & 32) != 0 ? 0.0f : f5, (i2 & 64) != 0 ? 0.0f : f6, (i2 & 128) != 0 ? 0.0f : f7);
         }
 
         public final float getDx() {
@@ -450,7 +390,7 @@ public final class HandwritingStyle {
         }
     }
 
-    /* compiled from: HandwritingStyle.kt */
+    /* JADX INFO: compiled from: HandwritingStyle.kt */
     @Metadata(m443d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u0003¢\u0006\u0004\b\u000b\u0010\fJ\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0007HÆ\u0003J\t\u0010\u0019\u001a\u00020\tHÆ\u0003J\t\u0010\u001a\u001a\u00020\u0003HÆ\u0003J;\u0010\u001b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\u001c\u001a\u00020\u001d2\b\u0010\u001e\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001f\u001a\u00020 HÖ\u0001J\t\u0010!\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\n\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u000e¨\u0006\""}, m444d2 = {"Lcom/example/xie/workbench/fonts/HandwritingStyle$Match;", "", "name", "", "score", "", "offset", "Lcom/example/xie/workbench/writing/PenPoint;", Scopes.PROFILE, "Lcom/example/xie/workbench/fonts/HandwritingStyle$Profile;", "signature", "<init>", "(Ljava/lang/String;DLcom/example/xie/workbench/writing/PenPoint;Lcom/example/xie/workbench/fonts/HandwritingStyle$Profile;Ljava/lang/String;)V", "getName", "()Ljava/lang/String;", "getScore", "()D", "getOffset", "()Lcom/example/xie/workbench/writing/PenPoint;", "getProfile", "()Lcom/example/xie/workbench/fonts/HandwritingStyle$Profile;", "getSignature", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "", "other", "hashCode", "", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* data */ class Match {
         public static final int $stable = 0;
@@ -481,27 +421,27 @@ public final class HandwritingStyle {
             return match.copy(str, d, penPoint2, profile, str3);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final String getName() {
             return this.name;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final double getScore() {
             return this.score;
         }
 
-        /* renamed from: component3, reason: from getter */
+        /* JADX INFO: renamed from: component3, reason: from getter */
         public final PenPoint getOffset() {
             return this.offset;
         }
 
-        /* renamed from: component4, reason: from getter */
+        /* JADX INFO: renamed from: component4, reason: from getter */
         public final Profile getProfile() {
             return this.profile;
         }
 
-        /* renamed from: component5, reason: from getter */
+        /* JADX INFO: renamed from: component5, reason: from getter */
         public final String getSignature() {
             return this.signature;
         }
@@ -566,7 +506,7 @@ public final class HandwritingStyle {
         }
     }
 
-    /* compiled from: HandwritingStyle.kt */
+    /* JADX INFO: compiled from: HandwritingStyle.kt */
     @Metadata(m443d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010$\n\u0002\u0010\f\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B1\u0012\u0018\u0010\u0002\u001a\u0014\u0012\u0004\u0012\u00020\u0004\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00060\u00050\u0003\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\b¢\u0006\u0004\b\n\u0010\u000bJ\u001b\u0010\u0011\u001a\u0014\u0012\u0004\u0012\u00020\u0004\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00060\u00050\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\bHÆ\u0003J\t\u0010\u0013\u001a\u00020\bHÆ\u0003J9\u0010\u0014\u001a\u00020\u00002\u001a\b\u0002\u0010\u0002\u001a\u0014\u0012\u0004\u0012\u00020\u0004\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00060\u00050\u00032\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\bHÆ\u0001J\u0013\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001J\t\u0010\u001a\u001a\u00020\bHÖ\u0001R#\u0010\u0002\u001a\u0014\u0012\u0004\u0012\u00020\u0004\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00060\u00050\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000f¨\u0006\u001b"}, m444d2 = {"Lcom/example/xie/workbench/fonts/HandwritingStyle$Result;", "", "glyphs", "", "", "", "Lcom/example/xie/workbench/writing/PenStroke;", "missing", "", "source", "<init>", "(Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)V", "getGlyphs", "()Ljava/util/Map;", "getMissing", "()Ljava/lang/String;", "getSource", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* data */ class Result {
         public static final int $stable = 8;
@@ -592,12 +532,12 @@ public final class HandwritingStyle {
             return this.glyphs;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final String getMissing() {
             return this.missing;
         }
 
-        /* renamed from: component3, reason: from getter */
+        /* JADX INFO: renamed from: component3, reason: from getter */
         public final String getSource() {
             return this.source;
         }
@@ -657,19 +597,14 @@ public final class HandwritingStyle {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final Metrics metrics(List<PenStroke> strokes) {
-        Metrics metrics;
         Iterator<PenStroke> it;
         ArrayList arrayList;
         float f;
         float f2;
-        float f3;
-        float f4;
-        double d;
         double x;
         double x2;
         float x3;
         float x4;
-        float f5;
         Intrinsics.checkNotNullParameter(strokes, "strokes");
         ArrayList arrayList2 = new ArrayList();
         Iterator<T> it2 = strokes.iterator();
@@ -677,7 +612,7 @@ public final class HandwritingStyle {
             CollectionsKt.addAll(arrayList2, ((PenStroke) it2.next()).getPoints());
         }
         ArrayList arrayList3 = arrayList2;
-        Metrics metrics2 = null;
+        Metrics metrics = null;
         int i = 2;
         if (arrayList3.size() < 2) {
             return null;
@@ -719,9 +654,9 @@ public final class HandwritingStyle {
         ArrayList arrayList6 = new ArrayList();
         ArrayList arrayList7 = new ArrayList();
         Iterator<PenStroke> it7 = strokes.iterator();
-        double d2 = 0.0d;
+        double d = 0.0d;
         while (true) {
-            metrics = metrics2;
+            metrics = metrics;
             if (!it7.hasNext()) {
                 break;
             }
@@ -733,54 +668,45 @@ public final class HandwritingStyle {
                     int i3 = i2 - 1;
                     dArr[i2] = dArr[i3] + distance(points.get(i3), points.get(i2));
                 }
-                double last = ArraysKt.last(dArr);
-                d2 += last;
-                if (last >= 0.08d) {
+                double dLast = ArraysKt.last(dArr);
+                d += dLast;
+                if (dLast >= 0.08d) {
                     f2 = x5;
-                    int coerceIn = RangesKt.coerceIn((int) Math.ceil(last / 0.03d), 2, 64);
+                    int iCoerceIn = RangesKt.coerceIn((int) Math.ceil(dLast / 0.03d), 2, 64);
                     int i4 = 1;
-                    List mutableListOf = CollectionsKt.mutableListOf(CollectionsKt.first((List) points));
+                    List listMutableListOf = CollectionsKt.mutableListOf(CollectionsKt.first((List) points));
                     it = it7;
                     arrayList = arrayList5;
-                    if (1 <= coerceIn) {
+                    if (1 <= iCoerceIn) {
                         int i5 = 1;
                         while (true) {
-                            double d3 = (i4 * last) / coerceIn;
+                            double d2 = (((double) i4) * dLast) / ((double) iCoerceIn);
                             int i6 = i5;
-                            while (i6 < CollectionsKt.getLastIndex(points) && dArr[i6] < d3) {
+                            while (i6 < CollectionsKt.getLastIndex(points) && dArr[i6] < d2) {
                                 i6++;
                             }
-                            double d4 = dArr[i6];
+                            double d3 = dArr[i6];
                             int i7 = i6 - 1;
-                            double d5 = dArr[i7];
-                            double d6 = d4 - d5;
-                            if (d6 <= 1.0E-10d) {
-                                f3 = x6;
-                                f5 = 1.0f;
-                                f4 = y;
-                            } else {
-                                double d7 = d3 - d5;
-                                f3 = x6;
-                                f4 = y;
-                                f5 = (float) (d7 / d6);
-                            }
+                            double d4 = dArr[i7];
+                            double d5 = d3 - d4;
+                            float f3 = d5 <= 1.0E-10d ? 1.0f : (float) ((d2 - d4) / d5);
                             f = y2;
-                            mutableListOf.add(new PenPoint(points.get(i7).getX() + ((points.get(i6).getX() - points.get(i7).getX()) * f5), points.get(i7).getY() + ((points.get(i6).getY() - points.get(i7).getY()) * f5)));
-                            if (i4 == coerceIn) {
+                            listMutableListOf.add(new PenPoint(points.get(i7).getX() + ((points.get(i6).getX() - points.get(i7).getX()) * f3), points.get(i7).getY() + ((points.get(i6).getY() - points.get(i7).getY()) * f3)));
+                            if (i4 == iCoerceIn) {
                                 break;
                             }
                             i4++;
-                            x6 = f3;
+                            x6 = x6;
                             y2 = f;
-                            y = f4;
+                            y = y;
                             i5 = i6;
                         }
                     } else {
                         f = y2;
-                        f3 = x6;
-                        f4 = y;
+                        x6 = x6;
+                        y = y;
                     }
-                    for (Pair pair : CollectionsKt.zipWithNext(mutableListOf)) {
+                    for (Pair pair : CollectionsKt.zipWithNext(listMutableListOf)) {
                         PenPoint penPoint = (PenPoint) pair.component1();
                         PenPoint penPoint2 = (PenPoint) pair.component2();
                         float x7 = penPoint2.getX() - penPoint.getX();
@@ -791,40 +717,38 @@ public final class HandwritingStyle {
                     }
                     PenPoint penPoint3 = (PenPoint) CollectionsKt.first((List) points);
                     PenPoint penPoint4 = (PenPoint) CollectionsKt.last((List) points);
-                    double distance = distance(penPoint3, penPoint4);
-                    if (distance >= 0.12d && last <= 1.08d * distance) {
+                    double dDistance = distance(penPoint3, penPoint4);
+                    if (dDistance >= 0.12d && dLast <= 1.08d * dDistance) {
                         boolean z = Math.abs(penPoint4.getX() - penPoint3.getX()) > Math.abs(penPoint4.getY() - penPoint3.getY()) * 3.0f;
                         boolean z2 = Math.abs(penPoint4.getY() - penPoint3.getY()) > Math.abs(penPoint4.getX() - penPoint3.getX()) * 3.0f;
                         if (z || z2) {
-                            int lastIndex = CollectionsKt.getLastIndex(mutableListOf);
+                            int lastIndex = CollectionsKt.getLastIndex(listMutableListOf);
                             int i8 = 1;
-                            double d8 = 0.0d;
-                            double d9 = 0.0d;
+                            double d6 = 0.0d;
+                            double d7 = 0.0d;
                             while (i8 < lastIndex) {
                                 PenPoint penPoint5 = penPoint3;
                                 PenPoint penPoint6 = penPoint4;
-                                double lastIndex2 = i8 / CollectionsKt.getLastIndex(mutableListOf);
-                                double d10 = 4.0d * lastIndex2 * (1.0d - lastIndex2);
+                                double lastIndex2 = ((double) i8) / ((double) CollectionsKt.getLastIndex(listMutableListOf));
+                                double d8 = 4.0d * lastIndex2 * (1.0d - lastIndex2);
                                 if (z) {
-                                    d = lastIndex2;
-                                    x = ((PenPoint) mutableListOf.get(i8)).getY();
+                                    x = ((PenPoint) listMutableListOf.get(i8)).getY();
                                     x2 = penPoint5.getY();
                                     x3 = penPoint6.getY();
                                     x4 = penPoint5.getY();
                                 } else {
-                                    d = lastIndex2;
-                                    x = ((PenPoint) mutableListOf.get(i8)).getX();
+                                    x = ((PenPoint) listMutableListOf.get(i8)).getX();
                                     x2 = penPoint5.getX();
                                     x3 = penPoint6.getX();
                                     x4 = penPoint5.getX();
                                 }
-                                d9 += ((x - (x2 + ((x3 - x4) * d))) * d10) / distance;
-                                d8 += d10 * d10;
+                                d7 += ((x - (x2 + (((double) (x3 - x4)) * lastIndex2))) * d8) / dDistance;
+                                d6 += d8 * d8;
                                 i8++;
                                 penPoint3 = penPoint5;
                                 penPoint4 = penPoint6;
                             }
-                            (z ? arrayList6 : arrayList7).add(Float.valueOf(RangesKt.coerceIn(d8 < 1.0E-8d ? 0.0f : (float) (d9 / d8), -0.08f, 0.08f)));
+                            (z ? arrayList6 : arrayList7).add(Float.valueOf(RangesKt.coerceIn(d6 < 1.0E-8d ? 0.0f : (float) (d7 / d6), -0.08f, 0.08f)));
                         }
                     }
                 } else {
@@ -832,30 +756,27 @@ public final class HandwritingStyle {
                     arrayList = arrayList5;
                     f = y2;
                     f2 = x5;
-                    f3 = x6;
-                    f4 = y;
+                    x6 = x6;
+                    y = y;
                 }
                 x5 = f2;
-                metrics2 = metrics;
-                x6 = f3;
+                x6 = x6;
                 arrayList5 = arrayList;
                 it7 = it;
                 y2 = f;
-                y = f4;
+                y = y;
                 i = 2;
-            } else {
-                metrics2 = metrics;
             }
         }
         ArrayList arrayList8 = arrayList5;
-        float f6 = y2;
-        float f7 = x5;
-        float f8 = x6;
-        float f9 = y;
-        if (d2 < 0.005d) {
+        float f4 = y2;
+        float f5 = x5;
+        float f6 = x6;
+        float f7 = y;
+        if (d < 0.005d) {
             return metrics;
         }
-        return new Metrics((f7 + f8) * 0.5f, (f9 + f6) * 0.5f, Math.max(0.001f, f8 - f7), Math.max(0.001f, f6 - f9), median(arrayList8), arrayList8.size() >= 2, d2, arrayList6.isEmpty() ? metrics : Float.valueOf(median(arrayList6)), arrayList7.isEmpty() ? metrics : Float.valueOf(median(arrayList7)));
+        return new Metrics((f5 + f6) * 0.5f, (f7 + f4) * 0.5f, Math.max(0.001f, f6 - f5), Math.max(0.001f, f4 - f7), median(arrayList8), arrayList8.size() >= 2, d, arrayList6.isEmpty() ? metrics : Float.valueOf(median(arrayList6)), arrayList7.isEmpty() ? metrics : Float.valueOf(median(arrayList7)));
     }
 
     private static final float profile$bend(List<Pair<Metrics, Metrics>> list, boolean z) {
@@ -867,9 +788,9 @@ public final class HandwritingStyle {
             Metrics metrics2 = (Metrics) pair.component2();
             Float hb = z ? metrics.getHb() : metrics.getVb();
             Float hb2 = z ? metrics2.getHb() : metrics2.getVb();
-            Float valueOf = (hb == null || hb2 == null) ? null : Float.valueOf(hb.floatValue() - hb2.floatValue());
-            if (valueOf != null) {
-                arrayList.add(valueOf);
+            Float fValueOf = (hb == null || hb2 == null) ? null : Float.valueOf(hb.floatValue() - hb2.floatValue());
+            if (fValueOf != null) {
+                arrayList.add(fValueOf);
             }
         }
         ArrayList arrayList2 = arrayList;
@@ -880,7 +801,7 @@ public final class HandwritingStyle {
     }
 
     public final List<PenStroke> apply(List<PenStroke> source, Profile profile, char c) {
-        List<PenPoint> build;
+        List<PenPoint> listBuild;
         Intrinsics.checkNotNullParameter(source, "source");
         Intrinsics.checkNotNullParameter(profile, "profile");
         Metrics metrics = metrics(source);
@@ -893,29 +814,29 @@ public final class HandwritingStyle {
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
         for (PenStroke penStroke : list) {
             if (!z) {
-                build = penStroke.getPoints();
+                listBuild = penStroke.getPoints();
             } else {
-                List createListBuilder = CollectionsKt.createListBuilder();
-                createListBuilder.add(CollectionsKt.first((List) penStroke.getPoints()));
+                List listCreateListBuilder = CollectionsKt.createListBuilder();
+                listCreateListBuilder.add(CollectionsKt.first((List) penStroke.getPoints()));
                 for (Pair pair : CollectionsKt.zipWithNext(penStroke.getPoints())) {
                     PenPoint penPoint = (PenPoint) pair.component1();
                     PenPoint penPoint2 = (PenPoint) pair.component2();
-                    int coerceIn = RangesKt.coerceIn((int) Math.ceil(INSTANCE.distance(penPoint, penPoint2) / 0.025d), i, 64);
-                    if (i <= coerceIn) {
+                    int iCoerceIn = RangesKt.coerceIn((int) Math.ceil(INSTANCE.distance(penPoint, penPoint2) / 0.025d), i, 64);
+                    if (i <= iCoerceIn) {
                         int i2 = i;
                         while (true) {
-                            float f = i2 / coerceIn;
-                            createListBuilder.add(new PenPoint(penPoint.getX() + ((penPoint2.getX() - penPoint.getX()) * f), penPoint.getY() + ((penPoint2.getY() - penPoint.getY()) * f)));
-                            if (i2 != coerceIn) {
+                            float f = i2 / iCoerceIn;
+                            listCreateListBuilder.add(new PenPoint(penPoint.getX() + ((penPoint2.getX() - penPoint.getX()) * f), penPoint.getY() + ((penPoint2.getY() - penPoint.getY()) * f)));
+                            if (i2 != iCoerceIn) {
                                 i2++;
                             }
                         }
                     }
                     i = 1;
                 }
-                build = CollectionsKt.build(createListBuilder);
+                listBuild = CollectionsKt.build(listCreateListBuilder);
             }
-            List<PenPoint> list2 = build;
+            List<PenPoint> list2 = listBuild;
             ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(list2, 10));
             for (PenPoint penPoint3 : list2) {
                 float x = penPoint3.getX() - metrics.getCx();
@@ -930,23 +851,23 @@ public final class HandwritingStyle {
     }
 
     private final List<PenStroke> fit(List<PenStroke> strokes) {
-        InkBounds bounds = GlyphGeometryKt.bounds(strokes);
-        if (bounds == null) {
+        InkBounds inkBoundsBounds = GlyphGeometryKt.bounds(strokes);
+        if (inkBoundsBounds == null) {
             return strokes;
         }
-        float right = bounds.getRight() - bounds.getLeft();
-        float bottom = bounds.getBottom() - bounds.getTop();
-        final float min = Math.min(1.0f, Math.min(0.98f / Math.max(0.001f, right), 0.98f / Math.max(0.001f, bottom)));
-        final float left = (bounds.getLeft() + bounds.getRight()) * 0.5f;
-        final float top = (bounds.getTop() + bounds.getBottom()) * 0.5f;
-        float f = right * min * 0.5f;
-        final float coerceIn = RangesKt.coerceIn(left, f + 0.01f, 0.99f - f);
-        float f2 = bottom * min * 0.5f;
-        final float coerceIn2 = RangesKt.coerceIn(top, 0.01f + f2, 0.99f - f2);
+        float right = inkBoundsBounds.getRight() - inkBoundsBounds.getLeft();
+        float bottom = inkBoundsBounds.getBottom() - inkBoundsBounds.getTop();
+        final float fMin = Math.min(1.0f, Math.min(0.98f / Math.max(0.001f, right), 0.98f / Math.max(0.001f, bottom)));
+        final float left = (inkBoundsBounds.getLeft() + inkBoundsBounds.getRight()) * 0.5f;
+        final float top = (inkBoundsBounds.getTop() + inkBoundsBounds.getBottom()) * 0.5f;
+        float f = right * fMin * 0.5f;
+        final float fCoerceIn = RangesKt.coerceIn(left, f + 0.01f, 0.99f - f);
+        float f2 = bottom * fMin * 0.5f;
+        final float fCoerceIn2 = RangesKt.coerceIn(top, 0.01f + f2, 0.99f - f2);
         return GlyphGeometryKt.transform(strokes, new Function1() { // from class: com.example.xie.workbench.fonts.HandwritingStyle$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return HandwritingStyle.fit$lambda$21(left, min, coerceIn, top, coerceIn2, (PenPoint) obj);
+                return HandwritingStyle.fit$lambda$21(left, fMin, fCoerceIn, top, fCoerceIn2, (PenPoint) obj);
             }
         });
     }
@@ -957,16 +878,16 @@ public final class HandwritingStyle {
     }
 
     private final List<PenStroke> raw(GfontData data, char c) {
-        return GlyphGeometry.build$default(GlyphGeometry.INSTANCE, data.getGlyphs().get(Character.valueOf(c)), 0.0f, 1.0f, 1.0f, data.getSourceSize(), false, null, null, 192, null);
+        return GlyphGeometry.INSTANCE.build(data.getGlyphs().get(Character.valueOf(c)), 0.0f, 1.0f, 1.0f, data.getSourceSize(), (192 & 32) != 0, (192 & 64) != 0 ? null : null, (192 & 128) != 0 ? null : null);
     }
 
     private final PenPoint offset(GfontData data, Set<Character> probes) {
         ArrayList arrayList = new ArrayList();
         Iterator<T> it = probes.iterator();
         while (it.hasNext()) {
-            InkBounds bounds = GlyphGeometryKt.bounds(INSTANCE.raw(data, ((Character) it.next()).charValue()));
-            if (bounds != null) {
-                arrayList.add(bounds);
+            InkBounds inkBoundsBounds = GlyphGeometryKt.bounds(INSTANCE.raw(data, ((Character) it.next()).charValue()));
+            if (inkBoundsBounds != null) {
+                arrayList.add(inkBoundsBounds);
             }
         }
         ArrayList<InkBounds> arrayList2 = arrayList;
@@ -974,19 +895,19 @@ public final class HandwritingStyle {
         for (InkBounds inkBounds : arrayList2) {
             arrayList3.add(Float.valueOf((inkBounds.getLeft() + inkBounds.getRight()) * 0.5f));
         }
-        float median = 0.5f - median(arrayList3);
+        float fMedian = 0.5f - median(arrayList3);
         ArrayList arrayList4 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList2, 10));
         for (InkBounds inkBounds2 : arrayList2) {
             arrayList4.add(Float.valueOf((inkBounds2.getTop() + inkBounds2.getBottom()) * 0.5f));
         }
-        return new PenPoint(median, 0.52f - median(arrayList4));
+        return new PenPoint(fMedian, 0.52f - median(arrayList4));
     }
 
     private final List<PenStroke> converted(GfontData data, char c, final PenPoint offset) {
         return fit(GlyphGeometryKt.transform(raw(data, c), new Function1() { // from class: com.example.xie.workbench.fonts.HandwritingStyle$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return HandwritingStyle.converted$lambda$25(PenPoint.this, (PenPoint) obj);
+                return HandwritingStyle.converted$lambda$25(offset, (PenPoint) obj);
             }
         }));
     }
@@ -996,32 +917,30 @@ public final class HandwritingStyle {
         return new PenPoint(it.getX() + penPoint.getX(), it.getY() + penPoint.getY());
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static /* synthetic */ List rank$default(HandwritingStyle handwritingStyle, Map map, List list, String str, Function1 function1, Function2 function2, int i, Object obj) {
         if ((i & 16) != 0) {
             function2 = new Function2() { // from class: com.example.xie.workbench.fonts.HandwritingStyle$$ExternalSyntheticLambda0
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj2, Object obj3) {
-                    Unit unit;
                     ((Integer) obj2).intValue();
                     ((Integer) obj3).intValue();
-                    unit = Unit.INSTANCE;
-                    return unit;
+                    return Unit.INSTANCE;
                 }
             };
         }
         return handwritingStyle.rank(map, list, str, function1, function2);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static /* synthetic */ Result generate$default(HandwritingStyle handwritingStyle, Match match, String str, Map map, GfontData gfontData, Function2 function2, int i, Object obj) {
         if ((i & 16) != 0) {
             function2 = new Function2() { // from class: com.example.xie.workbench.fonts.HandwritingStyle$$ExternalSyntheticLambda4
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj2, Object obj3) {
-                    Unit unit;
                     ((Integer) obj2).intValue();
                     ((Integer) obj3).intValue();
-                    unit = Unit.INSTANCE;
-                    return unit;
+                    return Unit.INSTANCE;
                 }
             };
         }
@@ -1031,27 +950,27 @@ public final class HandwritingStyle {
     public final String signature(Map<Character, ? extends List<PenStroke>> glyphs) {
         Intrinsics.checkNotNullParameter(glyphs, "glyphs");
         MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-        ByteBuffer allocate = ByteBuffer.allocate(4);
+        ByteBuffer byteBufferAllocate = ByteBuffer.allocate(4);
         for (Map.Entry entry : MapsKt.toSortedMap(glyphs).entrySet()) {
             Character ch = (Character) entry.getKey();
             List<PenStroke> list = (List) entry.getValue();
             FontWorkCancellationKt.checkFontWorkCancellation();
             Intrinsics.checkNotNull(ch);
-            signature$number(allocate, messageDigest, ch.charValue());
-            signature$number(allocate, messageDigest, list.size());
+            signature$number(byteBufferAllocate, messageDigest, ch.charValue());
+            signature$number(byteBufferAllocate, messageDigest, list.size());
             Intrinsics.checkNotNull(list);
             for (PenStroke penStroke : list) {
                 FontWorkCancellationKt.checkFontWorkCancellation();
-                signature$number(allocate, messageDigest, penStroke.getPoints().size());
+                signature$number(byteBufferAllocate, messageDigest, penStroke.getPoints().size());
                 for (PenPoint penPoint : penStroke.getPoints()) {
-                    signature$number(allocate, messageDigest, (int) Math.rint(penPoint.getX() * 100000.0d));
-                    signature$number(allocate, messageDigest, (int) Math.rint(penPoint.getY() * 100000.0d));
+                    signature$number(byteBufferAllocate, messageDigest, (int) Math.rint(((double) penPoint.getX()) * 100000.0d));
+                    signature$number(byteBufferAllocate, messageDigest, (int) Math.rint(((double) penPoint.getY()) * 100000.0d));
                 }
             }
         }
-        byte[] digest = messageDigest.digest();
-        Intrinsics.checkNotNullExpressionValue(digest, "digest(...)");
-        return ArraysKt.joinToString$default(digest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.example.xie.workbench.fonts.HandwritingStyle$$ExternalSyntheticLambda3
+        byte[] bArrDigest = messageDigest.digest();
+        Intrinsics.checkNotNullExpressionValue(bArrDigest, "digest(...)");
+        return ArraysKt.joinToString$default(bArrDigest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.example.xie.workbench.fonts.HandwritingStyle$$ExternalSyntheticLambda3
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return HandwritingStyle.signature$lambda$47(((Byte) obj).byteValue());
@@ -1066,9 +985,9 @@ public final class HandwritingStyle {
     }
 
     static final CharSequence signature$lambda$47(byte b) {
-        String format = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(b)}, 1));
-        Intrinsics.checkNotNullExpressionValue(format, "format(...)");
-        return format;
+        String str = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(b)}, 1));
+        Intrinsics.checkNotNullExpressionValue(str, "format(...)");
+        return str;
     }
 
     private final float median(Iterable<Float> values) {
@@ -1078,15 +997,15 @@ public final class HandwritingStyle {
                 arrayList.add(f);
             }
         }
-        List sorted = CollectionsKt.sorted(arrayList);
-        if (sorted.isEmpty()) {
+        List listSorted = CollectionsKt.sorted(arrayList);
+        if (listSorted.isEmpty()) {
             return 0.0f;
         }
-        return sorted.size() % 2 == 0 ? (((Number) sorted.get((sorted.size() / 2) - 1)).floatValue() + ((Number) sorted.get(sorted.size() / 2)).floatValue()) * 0.5f : ((Number) sorted.get(sorted.size() / 2)).floatValue();
+        return listSorted.size() % 2 == 0 ? (((Number) listSorted.get((listSorted.size() / 2) - 1)).floatValue() + ((Number) listSorted.get(listSorted.size() / 2)).floatValue()) * 0.5f : ((Number) listSorted.get(listSorted.size() / 2)).floatValue();
     }
 
     public final Profile profile(Map<Character, ? extends List<PenStroke>> samples, Map<Character, ? extends List<PenStroke>> references) {
-        float coerceIn;
+        float fCoerceIn;
         Metrics metrics;
         List<PenStroke> list;
         Metrics metrics2;
@@ -1094,14 +1013,14 @@ public final class HandwritingStyle {
         Intrinsics.checkNotNullParameter(references, "references");
         ArrayList arrayList = new ArrayList();
         for (Map.Entry<Character, ? extends List<PenStroke>> entry : samples.entrySet()) {
-            char charValue = entry.getKey().charValue();
+            char cCharValue = entry.getKey().charValue();
             List<PenStroke> value = entry.getValue();
             HandwritingStyle handwritingStyle = INSTANCE;
             Pair pair = null;
-            if (handwritingStyle.chinese(charValue) && (metrics = handwritingStyle.metrics(value)) != null && (list = references.get(Character.valueOf(charValue))) != null && (metrics2 = handwritingStyle.metrics(list)) != null) {
-                Pair m451to = TuplesKt.m451to(metrics, metrics2);
+            if (handwritingStyle.chinese(cCharValue) && (metrics = handwritingStyle.metrics(value)) != null && (list = references.get(Character.valueOf(cCharValue))) != null && (metrics2 = handwritingStyle.metrics(list)) != null) {
+                Pair pairM451to = TuplesKt.m451to(metrics, metrics2);
                 if (metrics.getWidth() >= 0.12f && metrics.getHeight() >= 0.12f && metrics2.getWidth() >= 0.12f && metrics2.getHeight() >= 0.12f && metrics.getWidth() <= 0.97f && metrics.getHeight() <= 0.97f) {
-                    pair = m451to;
+                    pair = pairM451to;
                 }
             }
             if (pair != null) {
@@ -1117,12 +1036,12 @@ public final class HandwritingStyle {
         for (Pair pair2 : arrayList3) {
             arrayList4.add(Float.valueOf(((Metrics) pair2.component1()).getWidth() / ((Metrics) pair2.component2()).getWidth()));
         }
-        float coerceIn2 = RangesKt.coerceIn(median(arrayList4), 0.45f, 1.35f);
+        float fCoerceIn2 = RangesKt.coerceIn(median(arrayList4), 0.45f, 1.35f);
         ArrayList arrayList5 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList3, 10));
         for (Pair pair3 : arrayList3) {
             arrayList5.add(Float.valueOf(((Metrics) pair3.component1()).getHeight() / ((Metrics) pair3.component2()).getHeight()));
         }
-        float coerceIn3 = RangesKt.coerceIn(median(arrayList5), 0.45f, 1.35f);
+        float fCoerceIn3 = RangesKt.coerceIn(median(arrayList5), 0.45f, 1.35f);
         ArrayList arrayList6 = new ArrayList();
         for (Object obj : arrayList3) {
             Pair pair4 = (Pair) obj;
@@ -1136,26 +1055,26 @@ public final class HandwritingStyle {
         for (Pair pair5 : arrayList3) {
             arrayList8.add(Float.valueOf(((Metrics) pair5.getFirst()).getCx() - ((Metrics) pair5.getSecond()).getCx()));
         }
-        float coerceIn4 = RangesKt.coerceIn(median(arrayList8), -0.08f, 0.08f);
+        float fCoerceIn4 = RangesKt.coerceIn(median(arrayList8), -0.08f, 0.08f);
         ArrayList arrayList9 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList3, 10));
         for (Pair pair6 : arrayList3) {
             arrayList9.add(Float.valueOf(((Metrics) pair6.getFirst()).getCy() - ((Metrics) pair6.getSecond()).getCy()));
         }
-        float coerceIn5 = RangesKt.coerceIn(median(arrayList9), -0.08f, 0.08f);
+        float fCoerceIn5 = RangesKt.coerceIn(median(arrayList9), -0.08f, 0.08f);
         if (arrayList7.size() < 4) {
-            coerceIn = 0.0f;
+            fCoerceIn = 0.0f;
         } else {
             ArrayList<Pair> arrayList10 = arrayList7;
             ArrayList arrayList11 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList10, 10));
             for (Pair pair7 : arrayList10) {
-                arrayList11.add(Float.valueOf(((Metrics) pair7.getFirst()).getSlant() - ((((Metrics) pair7.getSecond()).getSlant() * coerceIn2) / coerceIn3)));
+                arrayList11.add(Float.valueOf(((Metrics) pair7.getFirst()).getSlant() - ((((Metrics) pair7.getSecond()).getSlant() * fCoerceIn2) / fCoerceIn3)));
             }
-            coerceIn = RangesKt.coerceIn(median(arrayList11), -0.18f, 0.18f);
+            fCoerceIn = RangesKt.coerceIn(median(arrayList11), -0.18f, 0.18f);
         }
-        return new Profile(size, coerceIn2, coerceIn3, coerceIn4, coerceIn5, coerceIn, profile$bend(arrayList2, true), profile$bend(arrayList2, false));
+        return new Profile(size, fCoerceIn2, fCoerceIn3, fCoerceIn4, fCoerceIn5, fCoerceIn, profile$bend(arrayList2, true), profile$bend(arrayList2, false));
     }
 
-    public final List<Match> rank(Map<Character, ? extends List<PenStroke>> samples, List<String> names, String characters, Function1<? super String, GfontData> load, Function2<? super Integer, ? super Integer, Unit> progress) {
+    public final List<Match> rank(Map<Character, ? extends List<PenStroke>> samples, List<String> names, String characters, Function1<? super String, GfontData> load, Function2<? super Integer, ? super Integer, Unit> progress) throws Exception {
         HandwritingStyle handwritingStyle;
         List list;
         int i;
@@ -1187,9 +1106,9 @@ public final class HandwritingStyle {
         }
         int i2 = 10;
         if (list3.size() > 24) {
-            IntRange until = RangesKt.until(0, 24);
-            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(until, 10));
-            Iterator<Integer> it2 = until.iterator();
+            IntRange intRangeUntil = RangesKt.until(0, 24);
+            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(intRangeUntil, 10));
+            Iterator<Integer> it2 = intRangeUntil.iterator();
             while (it2.hasNext()) {
                 arrayList.add((Pair) list3.get((((IntIterator) it2).nextInt() * (list3.size() - 1)) / 23));
             }
@@ -1198,7 +1117,7 @@ public final class HandwritingStyle {
         if (list3.size() < 6) {
             throw new IllegalArgumentException("至少需要6个可靠的同类文字样本".toString());
         }
-        int max = Math.max(6, (int) Math.ceil(list3.size() * 0.7d));
+        int iMax = Math.max(6, (int) Math.ceil(((double) list3.size()) * 0.7d));
         Set<Character> set = StringsKt.toSet(characters);
         ArrayList arrayList2 = new ArrayList();
         int i3 = 0;
@@ -1206,14 +1125,14 @@ public final class HandwritingStyle {
             int i4 = i3 + 1;
             FontWorkCancellationKt.checkFontWorkCancellation();
             try {
-                GfontData invoke = load2.invoke(str);
+                GfontData gfontDataInvoke = load2.invoke(str);
                 List list4 = list3;
                 ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(list4, i2));
                 Iterator it3 = list4.iterator();
                 while (it3.hasNext()) {
                     arrayList3.add((Character) ((Pair) it3.next()).getFirst());
                 }
-                PenPoint offset = handwritingStyle2.offset(invoke, CollectionsKt.toSet(arrayList3));
+                PenPoint penPointOffset = handwritingStyle2.offset(gfontDataInvoke, CollectionsKt.toSet(arrayList3));
                 ArrayList arrayList4 = new ArrayList();
                 Iterator it4 = list4.iterator();
                 while (it4.hasNext()) {
@@ -1221,24 +1140,24 @@ public final class HandwritingStyle {
                     HandwritingStyle handwritingStyle4 = INSTANCE;
                     Intrinsics.checkNotNull(ch);
                     List list5 = list3;
-                    List<PenStroke> converted = handwritingStyle4.converted(invoke, ch.charValue(), offset);
-                    if (converted.isEmpty()) {
-                        converted = null;
+                    List<PenStroke> listConverted = handwritingStyle4.converted(gfontDataInvoke, ch.charValue(), penPointOffset);
+                    if (listConverted.isEmpty()) {
+                        listConverted = null;
                     }
-                    Pair m451to = converted != null ? TuplesKt.m451to(ch, converted) : null;
-                    if (m451to != null) {
-                        arrayList4.add(m451to);
+                    Pair pairM451to = listConverted != null ? TuplesKt.m451to(ch, listConverted) : null;
+                    if (pairM451to != null) {
+                        arrayList4.add(pairM451to);
                     }
                     list3 = list5;
                 }
                 list = list3;
                 Map<Character, ? extends List<PenStroke>> map = MapsKt.toMap(arrayList4);
                 Iterator it5 = list.iterator();
-                double d = 0.0d;
+                double dAbs = 0.0d;
                 int i5 = 0;
                 while (it5.hasNext()) {
                     Pair pair = (Pair) it5.next();
-                    GfontData gfontData = invoke;
+                    GfontData gfontData = gfontDataInvoke;
                     Character ch2 = (Character) pair.component1();
                     List<PenStroke> list6 = (List) pair.component2();
                     FontWorkCancellationKt.checkFontWorkCancellation();
@@ -1250,18 +1169,18 @@ public final class HandwritingStyle {
                         it = it5;
                         Metrics metrics2 = INSTANCE.metrics(list2);
                         if (metrics2 != null) {
-                            d += (Math.abs(metrics.getWidth() - metrics2.getWidth()) * 3.0d) + (Math.abs(metrics.getHeight() - metrics2.getHeight()) * 2.0d) + Math.abs(metrics.getCx() - metrics2.getCx()) + Math.abs(metrics.getCy() - metrics2.getCy()) + (Math.abs(Math.log(((metrics.getLength() / Math.sqrt(Math.max(0.01f, metrics.getWidth() * metrics.getHeight()))) + 0.05d) / ((metrics2.getLength() / Math.sqrt(Math.max(0.01f, metrics2.getWidth() * metrics2.getHeight()))) + 0.05d))) * 0.6d);
+                            dAbs += (((double) Math.abs(metrics.getWidth() - metrics2.getWidth())) * 3.0d) + (((double) Math.abs(metrics.getHeight() - metrics2.getHeight())) * 2.0d) + ((double) Math.abs(metrics.getCx() - metrics2.getCx())) + ((double) Math.abs(metrics.getCy() - metrics2.getCy())) + (Math.abs(Math.log(((metrics.getLength() / Math.sqrt(Math.max(0.01f, metrics.getWidth() * metrics.getHeight()))) + 0.05d) / ((metrics2.getLength() / Math.sqrt(Math.max(0.01f, metrics2.getWidth() * metrics2.getHeight()))) + 0.05d))) * 0.6d);
                             i5++;
                         }
                     }
                     handwritingStyle2 = this;
-                    invoke = gfontData;
+                    gfontDataInvoke = gfontData;
                     it5 = it;
                 }
-                GfontData gfontData2 = invoke;
-                if (i5 >= max) {
-                    double d2 = i5;
-                    double size = (d / d2) + ((1.0d - (d2 / list.size())) * 1.5d);
+                GfontData gfontData2 = gfontDataInvoke;
+                if (i5 >= iMax) {
+                    double d = i5;
+                    double size = (dAbs / d) + ((1.0d - (d / ((double) list.size()))) * 1.5d);
                     if (!set.isEmpty()) {
                         Set<Character> set2 = set;
                         if ((set2 instanceof Collection) && set2.isEmpty()) {
@@ -1275,10 +1194,10 @@ public final class HandwritingStyle {
                                 }
                             }
                         }
-                        size += (1.0d - (i / set.size())) * 0.25d;
+                        size += (1.0d - (((double) i) / ((double) set.size()))) * 0.25d;
                     }
                     handwritingStyle = this;
-                    arrayList2.add(new Match(str, size, offset, handwritingStyle.profile(MapsKt.toMap(list4), map), handwritingStyle.signature(map)));
+                    arrayList2.add(new Match(str, size, penPointOffset, handwritingStyle.profile(MapsKt.toMap(list4), map), handwritingStyle.signature(map)));
                 } else {
                     handwritingStyle = this;
                 }
@@ -1298,7 +1217,7 @@ public final class HandwritingStyle {
             load2 = load;
         }
         if (arrayList2.isEmpty()) {
-            throw new IllegalArgumentException(("候选字库未达到至少 " + max + " 个同字样本的匹配要求").toString());
+            throw new IllegalArgumentException(("候选字库未达到至少 " + iMax + " 个同字样本的匹配要求").toString());
         }
         final Comparator comparator = new Comparator() { // from class: com.example.xie.workbench.fonts.HandwritingStyle$rank$$inlined$compareBy$1
             /* JADX WARN: Multi-variable type inference failed */
@@ -1312,13 +1231,13 @@ public final class HandwritingStyle {
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
             public final int compare(T t, T t2) {
-                int compare = comparator.compare(t, t2);
-                return compare != 0 ? compare : case_insensitive_order.compare(((HandwritingStyle.Match) t).getName(), ((HandwritingStyle.Match) t2).getName());
+                int iCompare = comparator.compare(t, t2);
+                return iCompare != 0 ? iCompare : case_insensitive_order.compare(((HandwritingStyle.Match) t).getName(), ((HandwritingStyle.Match) t2).getName());
             }
         });
     }
 
-    public final Result generate(Match match, String characters, Map<Character, ? extends List<PenStroke>> samples, GfontData data, Function2<? super Integer, ? super Integer, Unit> progress) {
+    public final Result generate(Match match, String characters, Map<Character, ? extends List<PenStroke>> samples, GfontData data, Function2<? super Integer, ? super Integer, Unit> progress) throws IOException {
         Intrinsics.checkNotNullParameter(match, "match");
         Intrinsics.checkNotNullParameter(characters, "characters");
         Intrinsics.checkNotNullParameter(samples, "samples");
@@ -1329,40 +1248,40 @@ public final class HandwritingStyle {
         int length = str.length();
         int i = 0;
         for (int i2 = 0; i2 < length; i2++) {
-            char charAt = str.charAt(i2);
-            if (!CharsKt.isWhitespace(charAt) && !Character.isISOControl(charAt) && !CharsKt.isSurrogate(charAt)) {
-                sb.append(charAt);
+            char cCharAt = str.charAt(i2);
+            if (!CharsKt.isWhitespace(cCharAt) && !Character.isISOControl(cCharAt) && !CharsKt.isSurrogate(cCharAt)) {
+                sb.append(cCharAt);
             }
         }
-        List distinct = CollectionsKt.distinct(StringsKt.toList(sb.toString()));
+        List listDistinct = CollectionsKt.distinct(StringsKt.toList(sb.toString()));
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         StringBuilder sb2 = new StringBuilder();
-        Iterator it = distinct.iterator();
+        Iterator it = listDistinct.iterator();
         while (it.hasNext()) {
             int i3 = i + 1;
-            char charValue = ((Character) it.next()).charValue();
+            char cCharValue = ((Character) it.next()).charValue();
             FontWorkCancellationKt.checkFontWorkCancellation();
-            List<PenStroke> list = samples.get(Character.valueOf(charValue));
-            if (list == null) {
-                List<PenStroke> converted = converted(data, charValue, match.getOffset());
-                if (converted.isEmpty()) {
-                    converted = null;
+            List<PenStroke> listApply = samples.get(Character.valueOf(cCharValue));
+            if (listApply == null) {
+                List<PenStroke> listConverted = converted(data, cCharValue, match.getOffset());
+                if (listConverted.isEmpty()) {
+                    listConverted = null;
                 }
-                list = converted != null ? INSTANCE.apply(converted, match.getProfile(), charValue) : null;
+                listApply = listConverted != null ? INSTANCE.apply(listConverted, match.getProfile(), cCharValue) : null;
             }
-            if (list == null) {
-                sb2.append(charValue);
+            if (listApply == null) {
+                sb2.append(cCharValue);
             } else {
-                linkedHashMap.put(Character.valueOf(charValue), list);
+                linkedHashMap.put(Character.valueOf(cCharValue), listApply);
             }
-            if (i % 25 == 0 || i == CollectionsKt.getLastIndex(distinct)) {
-                progress.invoke(Integer.valueOf(i3), Integer.valueOf(distinct.size()));
+            if (i % 25 == 0 || i == CollectionsKt.getLastIndex(listDistinct)) {
+                progress.invoke(Integer.valueOf(i3), Integer.valueOf(listDistinct.size()));
             }
             i = i3;
         }
-        Map plus = MapsKt.plus(linkedHashMap, samples);
-        String sb3 = sb2.toString();
-        Intrinsics.checkNotNullExpressionValue(sb3, "toString(...)");
-        return new Result(plus, sb3, match.getName());
+        Map mapPlus = MapsKt.plus(linkedHashMap, samples);
+        String string = sb2.toString();
+        Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
+        return new Result(mapPlus, string, match.getName());
     }
 }

@@ -14,9 +14,9 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 
-/* compiled from: StrokeDynamics.kt */
+/* JADX INFO: compiled from: StrokeDynamics.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010 \n\u0002\b\u0004\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0005J2\u0010\u0007\u001a\u00020\b2\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\b0\n2\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\b0\n2\u0006\u0010\f\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\b¨\u0006\u000e"}, m444d2 = {"Lcom/example/xie/workbench/machine/WritingMotion;", "", "<init>", "()V", "prepare", "Lcom/example/xie/workbench/writing/PenStroke;", "stroke", "limitFeed", "", "previous", "", "next", "requested", "zFeed", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class WritingMotion {
     public static final int $stable = 0;
     public static final WritingMotion INSTANCE = new WritingMotion();
@@ -25,7 +25,16 @@ public final class WritingMotion {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v24 */
+    /* JADX WARN: Type inference failed for: r4v25 */
     /* JADX WARN: Type inference failed for: r4v4 */
+    /* JADX WARN: Type inference failed for: r4v8, types: [int] */
+    /* JADX WARN: Type inference failed for: r5v17 */
+    /* JADX WARN: Type inference failed for: r5v18 */
+    /* JADX WARN: Type inference failed for: r5v4 */
+    /* JADX WARN: Type inference failed for: r5v5 */
+    /* JADX WARN: Type inference failed for: r5v6 */
+    /* JADX WARN: Type inference failed for: r5v7 */
     public final PenStroke prepare(PenStroke stroke) {
         Intrinsics.checkNotNullParameter(stroke, "stroke");
         List<PenPoint> points = stroke.getPoints();
@@ -56,20 +65,20 @@ public final class WritingMotion {
         int i3 = 1;
         while (i3 < lastIndex) {
             int i4 = i3 - 1;
-            double x = ((PenPoint) arrayList2.get(i3)).getX() - ((PenPoint) arrayList2.get(i4)).getX();
-            double y = ((PenPoint) arrayList2.get(i3)).getY() - ((PenPoint) arrayList2.get(i4)).getY();
+            double x = ((double) ((PenPoint) arrayList2.get(i3)).getX()) - ((double) ((PenPoint) arrayList2.get(i4)).getX());
+            double y = ((double) ((PenPoint) arrayList2.get(i3)).getY()) - ((double) ((PenPoint) arrayList2.get(i4)).getY());
             int i5 = i3 + 1;
             boolean z2 = z;
             int i6 = lastIndex;
-            double x2 = ((PenPoint) arrayList2.get(i5)).getX() - ((PenPoint) arrayList2.get(i3)).getX();
-            double y2 = ((PenPoint) arrayList2.get(i5)).getY() - ((PenPoint) arrayList2.get(i3)).getY();
+            double x2 = ((double) ((PenPoint) arrayList2.get(i5)).getX()) - ((double) ((PenPoint) arrayList2.get(i3)).getX());
+            double y2 = ((double) ((PenPoint) arrayList2.get(i5)).getY()) - ((double) ((PenPoint) arrayList2.get(i3)).getY());
             if ((x * x2) + (y * y2) <= Math.sqrt(((x * x) + (y * y)) * ((x2 * x2) + (y2 * y2))) * 0.5d) {
                 zArr[i3] = z2;
             }
             i = 0;
-            double prepare$d2 = prepare$d2((PenPoint) arrayList2.get(0), (PenPoint) arrayList2.get(i3));
-            if (prepare$d2 > d) {
-                d = prepare$d2;
+            double dPrepare$d2 = prepare$d2((PenPoint) arrayList2.get(0), (PenPoint) arrayList2.get(i3));
+            if (dPrepare$d2 > d) {
+                d = dPrepare$d2;
                 i2 = i3;
             }
             z = z2;
@@ -86,35 +95,37 @@ public final class WritingMotion {
         int lastIndex2 = CollectionsKt.getLastIndex(arrayList2);
         ?? r4 = z3;
         if (r4 <= lastIndex2) {
-            int i7 = i;
-            int i8 = r4;
+            ?? r5 = i;
+            ?? r6 = r4;
             while (true) {
-                if (zArr[i8]) {
-                    prepare$simplify(arrayList2, zArr, i7, i8);
-                    i7 = i8;
+                ?? r7 = r5;
+                if (zArr[r6]) {
+                    prepare$simplify(arrayList2, zArr, r5 == true ? 1 : 0, r6);
+                    r7 = r6;
                 }
-                if (i8 == lastIndex2) {
+                if (r6 == lastIndex2) {
                     break;
                 }
-                i8++;
+                r6++;
+                r5 = r7;
             }
         }
         ArrayList arrayList3 = new ArrayList();
         for (Object obj : arrayList2) {
-            int i9 = i + 1;
+            int i7 = i + 1;
             if (i < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
             if (zArr[i]) {
                 arrayList3.add(obj);
             }
-            i = i9;
+            i = i7;
         }
         return PenStroke.copy$default(stroke, arrayList3, null, null, 0, 14, null);
     }
 
     private static final double prepare$d2(PenPoint penPoint, PenPoint penPoint2) {
-        return Math.pow(penPoint2.getX() - penPoint.getX(), 2.0d) + Math.pow(penPoint2.getY() - penPoint.getY(), 2.0d);
+        return Math.pow(((double) penPoint2.getX()) - ((double) penPoint.getX()), 2.0d) + Math.pow(((double) penPoint2.getY()) - ((double) penPoint.getY()), 2.0d);
     }
 
     private static final void prepare$simplify(List<PenPoint> list, boolean[] zArr, int i, int i2) {
@@ -124,40 +135,40 @@ public final class WritingMotion {
         arrayDeque.add(TuplesKt.m451to(Integer.valueOf(i), Integer.valueOf(i2)));
         while (!arrayDeque.isEmpty()) {
             Pair pair = (Pair) arrayDeque.removeLast();
-            int intValue = ((Number) pair.component1()).intValue();
-            int intValue2 = ((Number) pair.component2()).intValue();
-            double x = list.get(intValue2).getX() - list.get(intValue).getX();
-            double y = list.get(intValue2).getY() - list.get(intValue).getY();
+            int iIntValue = ((Number) pair.component1()).intValue();
+            int iIntValue2 = ((Number) pair.component2()).intValue();
+            double x = ((double) list.get(iIntValue2).getX()) - ((double) list.get(iIntValue).getX());
+            double y = ((double) list.get(iIntValue2).getY()) - ((double) list.get(iIntValue).getY());
             double d = (x * x) + (y * y);
-            int i5 = intValue + 1;
+            int i5 = iIntValue + 1;
             double d2 = 4.0E-4d;
             int i6 = -1;
             double d3 = 0.0d;
             while (true) {
-                if (i5 >= intValue2) {
-                    i3 = intValue2;
-                    i4 = intValue;
+                if (i5 >= iIntValue2) {
+                    i3 = iIntValue2;
+                    i4 = iIntValue;
                     i5 = i6;
                     break;
                 }
-                i3 = intValue2;
+                i3 = iIntValue2;
                 double d4 = x;
-                double x2 = list.get(i5).getX() - list.get(intValue).getX();
-                i4 = intValue;
-                double y2 = list.get(i5).getY() - list.get(intValue).getY();
+                double x2 = ((double) list.get(i5).getX()) - ((double) list.get(iIntValue).getX());
+                i4 = iIntValue;
+                double y2 = ((double) list.get(i5).getY()) - ((double) list.get(iIntValue).getY());
                 double d5 = d > 0.0d ? ((x2 * d4) + (y2 * y)) / d : 0.0d;
                 if (d5 < d3 || d5 > 1.0d) {
                     break;
                 }
-                double coerceIn = RangesKt.coerceIn(d5, 0.0d, 1.0d);
-                double pow = Math.pow(x2 - (coerceIn * d4), 2.0d) + Math.pow(y2 - (coerceIn * y), 2.0d);
-                if (pow > d2) {
+                double dCoerceIn = RangesKt.coerceIn(d5, 0.0d, 1.0d);
+                double dPow = Math.pow(x2 - (dCoerceIn * d4), 2.0d) + Math.pow(y2 - (dCoerceIn * y), 2.0d);
+                if (dPow > d2) {
                     i6 = i5;
-                    d2 = pow;
+                    d2 = dPow;
                 }
                 i5++;
-                intValue = i4;
-                intValue2 = i3;
+                iIntValue = i4;
+                iIntValue2 = i3;
                 x = d4;
                 d3 = d5;
             }
@@ -185,24 +196,24 @@ public final class WritingMotion {
         Iterator it3 = arrayList2.iterator();
         double d2 = 0.0d;
         while (it3.hasNext()) {
-            double doubleValue = ((Number) it3.next()).doubleValue();
-            d2 += doubleValue * doubleValue;
+            double dDoubleValue = ((Number) it3.next()).doubleValue();
+            d2 += dDoubleValue * dDoubleValue;
         }
-        double sqrt = Math.sqrt(d2);
-        if (sqrt < 1.0E-7d) {
+        double dSqrt = Math.sqrt(d2);
+        if (dSqrt < 1.0E-7d) {
             return 0.0d;
         }
-        double d3 = (float) requested;
+        double dMin = (float) requested;
         if (Math.abs(((Number) arrayList2.get(2)).doubleValue()) > 0.0d) {
-            d3 = Math.min(d3, (zFeed * sqrt) / Math.abs(((Number) arrayList2.get(2)).doubleValue()));
+            dMin = Math.min(dMin, (zFeed * dSqrt) / Math.abs(((Number) arrayList2.get(2)).doubleValue()));
         }
-        double floor = Math.floor(d3 * 1000.0d) / 1000.0d;
+        double dFloor = Math.floor(dMin * 1000.0d) / 1000.0d;
         while (true) {
-            d = (float) floor;
-            if (d <= 0.0d || Double.parseDouble(MotionPlan.INSTANCE.format(d)) <= d3) {
+            d = (float) dFloor;
+            if (d <= 0.0d || Double.parseDouble(MotionPlan.INSTANCE.format(d)) <= dMin) {
                 break;
             }
-            floor = Math.min(floor - 0.001d, d3 - Math.max(0.001d, Math.abs(d3) * 1.0E-6d));
+            dFloor = Math.min(dFloor - 0.001d, dMin - Math.max(0.001d, Math.abs(dMin) * 1.0E-6d));
         }
         if (d <= 0.0d || Double.parseDouble(MotionPlan.INSTANCE.format(d)) <= 0.0d) {
             throw new IllegalArgumentException("当前笔画速度低于指令精度，请调整书写或抬落笔速度".toString());

@@ -5,9 +5,9 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 
-/* compiled from: AiGenerationResults.kt */
+/* JADX INFO: compiled from: AiGenerationResults.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class AiGenerationResultsKt$AiGenerationResults$4$1 extends FunctionReferenceImpl implements Function0<Unit> {
     AiGenerationResultsKt$AiGenerationResults$4$1(Object obj) {
         super(0, obj, FontWorkspace.class, "closeGenerationResults", "closeGenerationResults()V", 0);
@@ -19,7 +19,7 @@ final /* synthetic */ class AiGenerationResultsKt$AiGenerationResults$4$1 extend
         return Unit.INSTANCE;
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final void invoke2() {
         ((FontWorkspace) this.receiver).closeGenerationResults();
     }

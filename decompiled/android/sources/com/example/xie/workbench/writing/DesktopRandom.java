@@ -2,9 +2,9 @@ package com.example.xie.workbench.writing;
 
 import kotlin.Metadata;
 
-/* compiled from: DesktopRandom.kt */
+/* JADX INFO: compiled from: DesktopRandom.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0015\n\u0002\b\u0003\n\u0002\u0010\u0006\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0003\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\n\u001a\u00020\u000bJ\u000e\u0010\b\u001a\u00020\u00032\u0006\u0010\f\u001a\u00020\u0003J\u0016\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00032\u0006\u0010\u0010\u001a\u00020\u0003R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0003X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0003X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0011"}, m444d2 = {"Lcom/example/xie/workbench/writing/DesktopRandom;", "", "seed", "", "<init>", "(I)V", "samples", "", "next", "nextPartner", "nextDouble", "", "max", "percent", "", "first", "second", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class DesktopRandom {
     public static final int $stable = 8;
     private int next;
@@ -14,10 +14,10 @@ public final class DesktopRandom {
     public DesktopRandom(int i) {
         int[] iArr = new int[56];
         this.samples = iArr;
-        int abs = 161803398 - (i == Integer.MIN_VALUE ? Integer.MAX_VALUE : Math.abs(i));
-        iArr[55] = abs;
+        int iAbs = 161803398 - (i == Integer.MIN_VALUE ? Integer.MAX_VALUE : Math.abs(i));
+        iArr[55] = iAbs;
         int i2 = 1;
-        int i3 = abs;
+        int i3 = iAbs;
         int i4 = 1;
         while (i2 < 55) {
             this.samples[(i2 * 21) % 55] = i4;
@@ -66,15 +66,16 @@ public final class DesktopRandom {
             i4 += Integer.MAX_VALUE;
         }
         iArr[i2] = i4;
-        return i4 * 4.656612875245797E-10d;
+        return ((double) i4) * 4.656612875245797E-10d;
     }
 
     public final int next(int max) {
-        return (int) (nextDouble() * max);
+        return (int) (nextDouble() * ((double) max));
     }
 
     public final float percent(int first, int second) {
-        int min = Math.min(first, second);
-        return min == Math.max(first, second) ? min : min + (((float) nextDouble()) * (r4 - min));
+        int iMin = Math.min(first, second);
+        int iMax = Math.max(first, second);
+        return iMin == iMax ? iMin : iMin + (((float) nextDouble()) * (iMax - iMin));
     }
 }

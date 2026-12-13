@@ -13,10 +13,10 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: WorkbenchState.kt */
+/* JADX INFO: compiled from: WorkbenchState.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\n"}, m444d2 = {"<anonymous>", "Lkotlin/Result;", "Lcom/example/xie/workbench/writing/WritingEngine;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.WorkbenchState$initializeWritingEngine$1$loaded$1", m455f = "WorkbenchState.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class WorkbenchState$initializeWritingEngine$1$loaded$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Result<? extends WritingEngine>>, Object> {
     final /* synthetic */ Function0<WritingEngine> $loadEngine;
     private /* synthetic */ Object L$0;
@@ -40,14 +40,14 @@ final class WorkbenchState$initializeWritingEngine$1$loaded$1 extends SuspendLam
         return invoke2(coroutineScope, (Continuation<? super Result<WritingEngine>>) continuation);
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Result<WritingEngine>> continuation) {
         return ((WorkbenchState$initializeWritingEngine$1$loaded$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object m8696constructorimpl;
+        Object objM8696constructorimpl;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -56,11 +56,11 @@ final class WorkbenchState$initializeWritingEngine$1$loaded$1 extends SuspendLam
         Function0<WritingEngine> function0 = this.$loadEngine;
         try {
             Result.Companion companion = Result.INSTANCE;
-            m8696constructorimpl = Result.m8696constructorimpl(function0.invoke());
+            objM8696constructorimpl = Result.m8696constructorimpl(function0.invoke());
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+            objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m8695boximpl(m8696constructorimpl);
+        return Result.m8695boximpl(objM8696constructorimpl);
     }
 }

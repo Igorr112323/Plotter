@@ -1,15 +1,14 @@
 package com.example.xie.workbench.machine;
 
-import com.example.xie.workbench.machine.MotionPlan;
 import kotlin.Metadata;
 import kotlin.Pair;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: MotionPlan.kt */
+/* JADX INFO: compiled from: MotionPlan.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class MotionPlan$Companion$build$17$1 extends FunctionReferenceImpl implements Function2<Double, Double, Pair<? extends Double, ? extends Double>> {
     final /* synthetic */ MachineSafety $safety;
     final /* synthetic */ Function2<Double, Double, Pair<Double, Double>> $transform;
@@ -28,8 +27,6 @@ final /* synthetic */ class MotionPlan$Companion$build$17$1 extends FunctionRefe
     }
 
     public final Pair<Double, Double> invoke(double d, double d2) {
-        Pair<Double, Double> build$target;
-        build$target = MotionPlan.Companion.build$target(this.$transform, this.$safety, d, d2);
-        return build$target;
+        return MotionPlan.Companion.build$target(this.$transform, this.$safety, d, d2);
     }
 }

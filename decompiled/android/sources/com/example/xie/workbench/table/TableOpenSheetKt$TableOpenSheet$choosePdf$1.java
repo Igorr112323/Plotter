@@ -18,10 +18,10 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import org.opencv.imgproc.Imgproc;
 
-/* compiled from: TableOpenSheet.kt */
+/* JADX INFO: compiled from: TableOpenSheet.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.table.TableOpenSheetKt$TableOpenSheet$choosePdf$1", m455f = "TableOpenSheet.kt", m456i = {}, m457l = {Imgproc.COLOR_BGR2YUV_YVYU}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class TableOpenSheetKt$TableOpenSheet$choosePdf$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<Boolean> $busy$delegate;
     final /* synthetic */ MutableState<String> $checkpoint$delegate;
@@ -71,19 +71,22 @@ final class TableOpenSheetKt$TableOpenSheet$choosePdf$1 extends SuspendLambda im
         int i = this.label;
         try {
             try {
-            } catch (CancellationException e) {
-                throw e;
-            } catch (RuntimeException unused) {
-                TableOpenSheetKt.TableOpenSheet$lambda$23(this.$picking$delegate, false);
-                TableOpenSheetKt.TableOpenSheet$syncRecovery(this.$sheet, this.$picking$delegate, this.$selectedUri$delegate, this.$pendingUri$delegate, this.$rememberRecovery$delegate, this.$checkpoint$delegate);
-                TableOpenSheetKt.TableOpenSheet$showError(this.$state, this.$status$delegate, "无法打开文件选择器，请重试");
-            }
-            if (i == 0) {
-                ResultKt.throwOnFailure(obj);
-                mutableState = this.$checkpoint$delegate;
-                AuthenticationState authentication = this.$state.getAuthentication();
-                if (authentication == null) {
-                    str = null;
+                if (i == 0) {
+                    ResultKt.throwOnFailure(obj);
+                    mutableState = this.$checkpoint$delegate;
+                    AuthenticationState authentication = this.$state.getAuthentication();
+                    if (authentication != null) {
+                        this.L$0 = mutableState;
+                        this.label = 1;
+                        Object objSavePdfPickerSession$app = authentication.savePdfPickerSession$app(this);
+                        if (objSavePdfPickerSession$app == coroutine_suspended) {
+                            return coroutine_suspended;
+                        }
+                        mutableState2 = mutableState;
+                        obj = objSavePdfPickerSession$app;
+                    } else {
+                        str = null;
+                    }
                     mutableState.setValue(str);
                     TableOpenSheetKt.TableOpenSheet$lambda$23(this.$picking$delegate, true);
                     TableOpenSheetKt.TableOpenSheet$syncRecovery(this.$sheet, this.$picking$delegate, this.$selectedUri$delegate, this.$pendingUri$delegate, this.$rememberRecovery$delegate, this.$checkpoint$delegate);
@@ -92,29 +95,26 @@ final class TableOpenSheetKt$TableOpenSheet$choosePdf$1 extends SuspendLambda im
                     TableOpenSheetKt.TableOpenSheet$lambda$69(this.$busy$delegate, false);
                     return Unit.INSTANCE;
                 }
-                this.L$0 = mutableState;
-                this.label = 1;
-                Object savePdfPickerSession$app = authentication.savePdfPickerSession$app(this);
-                if (savePdfPickerSession$app == coroutine_suspended) {
-                    return coroutine_suspended;
-                }
-                mutableState2 = mutableState;
-                obj = savePdfPickerSession$app;
-            } else {
                 if (i != 1) {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
                 mutableState2 = (MutableState) this.L$0;
                 ResultKt.throwOnFailure(obj);
+                MutableState<String> mutableState3 = mutableState2;
+                str = (String) obj;
+                mutableState = mutableState3;
+                mutableState.setValue(str);
+                TableOpenSheetKt.TableOpenSheet$lambda$23(this.$picking$delegate, true);
+                TableOpenSheetKt.TableOpenSheet$syncRecovery(this.$sheet, this.$picking$delegate, this.$selectedUri$delegate, this.$pendingUri$delegate, this.$rememberRecovery$delegate, this.$checkpoint$delegate);
+                this.$state.getSessionLog().record("表格导入", "打开PDF文件选择器");
+                this.$picker.launch(new String[]{"application/pdf"});
+            } catch (CancellationException e) {
+                throw e;
+            } catch (RuntimeException unused) {
+                TableOpenSheetKt.TableOpenSheet$lambda$23(this.$picking$delegate, false);
+                TableOpenSheetKt.TableOpenSheet$syncRecovery(this.$sheet, this.$picking$delegate, this.$selectedUri$delegate, this.$pendingUri$delegate, this.$rememberRecovery$delegate, this.$checkpoint$delegate);
+                TableOpenSheetKt.TableOpenSheet$showError(this.$state, this.$status$delegate, "无法打开文件选择器，请重试");
             }
-            MutableState<String> mutableState3 = mutableState2;
-            str = (String) obj;
-            mutableState = mutableState3;
-            mutableState.setValue(str);
-            TableOpenSheetKt.TableOpenSheet$lambda$23(this.$picking$delegate, true);
-            TableOpenSheetKt.TableOpenSheet$syncRecovery(this.$sheet, this.$picking$delegate, this.$selectedUri$delegate, this.$pendingUri$delegate, this.$rememberRecovery$delegate, this.$checkpoint$delegate);
-            this.$state.getSessionLog().record("表格导入", "打开PDF文件选择器");
-            this.$picker.launch(new String[]{"application/pdf"});
             TableOpenSheetKt.TableOpenSheet$lambda$69(this.$busy$delegate, false);
             return Unit.INSTANCE;
         } catch (Throwable th) {

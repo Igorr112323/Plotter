@@ -5,6 +5,7 @@ import android.net.Uri;
 import androidx.activity.compose.ManagedActivityResultLauncher;
 import androidx.compose.runtime.MutableState;
 import com.example.xie.workbench.NoteDemoStep;
+import java.io.IOException;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
@@ -12,9 +13,9 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: LessonSheets.kt */
+/* JADX INFO: compiled from: LessonSheets.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class LessonSheetsKt$LessonAddSheet$8$3$2$1 extends FunctionReferenceImpl implements Function0<Unit> {
     final /* synthetic */ ManagedActivityResultLauncher<Uri, Boolean> $camera;
     final /* synthetic */ Context $context;
@@ -44,13 +45,13 @@ final /* synthetic */ class LessonSheetsKt$LessonAddSheet$8$3$2$1 extends Functi
     }
 
     @Override // kotlin.jvm.functions.Function0
-    public /* bridge */ /* synthetic */ Unit invoke() {
+    public /* bridge */ /* synthetic */ Unit invoke() throws IOException {
         invoke2();
         return Unit.INSTANCE;
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
-    public final void invoke2() {
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
+    public final void invoke2() throws IOException {
         LessonSheetsKt.LessonAddSheet$takePhoto(this.$demo, this.$idle, this.$validSize, this.$context, this.$camera, this.$pendingCaptureName$delegate, this.$status$delegate, this.$rememberImportSheet, this.$pickingFile$delegate, this.$uri$delegate);
     }
 }

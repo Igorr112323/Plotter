@@ -5,9 +5,9 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: GrblProtocol.kt */
+/* JADX INFO: compiled from: GrblProtocol.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class GrblReadGateway$reconcileBufferedCompletion$replies$1 extends FunctionReferenceImpl implements Function0<Boolean> {
     final /* synthetic */ MotionPlan $active;
     final /* synthetic */ long $generation;
@@ -24,8 +24,6 @@ final /* synthetic */ class GrblReadGateway$reconcileBufferedCompletion$replies$
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // kotlin.jvm.functions.Function0
     public final Boolean invoke() {
-        boolean reconcileBufferedCompletion$current$154;
-        reconcileBufferedCompletion$current$154 = GrblReadGateway.reconcileBufferedCompletion$current$154(this.this$0, this.$active, this.$generation);
-        return Boolean.valueOf(reconcileBufferedCompletion$current$154);
+        return Boolean.valueOf(GrblReadGateway.reconcileBufferedCompletion$current$154(this.this$0, this.$active, this.$generation));
     }
 }

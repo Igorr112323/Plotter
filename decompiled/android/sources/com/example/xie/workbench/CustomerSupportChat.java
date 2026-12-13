@@ -14,17 +14,17 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import org.bouncycastle.i18n.TextBundle;
 
-/* compiled from: CustomerSupportChat.kt */
+/* JADX INFO: compiled from: CustomerSupportChat.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0001\u0018\u00002\u00020\u0001:\u0001)B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u001b\u0010\u001c\u001a\u00020\u001d2\f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00130\u0012H\u0000¢\u0006\u0002\b\u001fJ*\u0010 \u001a\u00020\u00052\u0006\u0010!\u001a\u00020\u00052\u0006\u0010\"\u001a\u00020\u00052\u0012\u0010#\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050$J2\u0010%\u001a\u00020\u001d2\b\b\u0002\u0010&\u001a\u00020\u00052\n\b\u0002\u0010'\u001a\u0004\u0018\u00010\u00132\u0014\b\u0002\u0010(\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050$R+\u0010\u0006\u001a\u00020\u00052\u0006\u0010\u0004\u001a\u00020\u00058F@FX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\u000b\u0010\f\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\nR\u0017\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R7\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00130\u00122\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00130\u00128F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\u0019\u0010\f\u001a\u0004\b\u0015\u0010\u0016\"\u0004\b\u0017\u0010\u0018R\u0017\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00130\u00128F¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u0016¨\u0006*"}, m444d2 = {"Lcom/example/xie/workbench/CustomerSupportChat;", "", "<init>", "()V", "<set-?>", "", "draft", "getDraft", "()Ljava/lang/String;", "setDraft", "(Ljava/lang/String;)V", "draft$delegate", "Landroidx/compose/runtime/MutableState;", "exchanges", "Landroidx/compose/runtime/snapshots/SnapshotStateList;", "Lcom/example/xie/workbench/CustomerSupportChat$Exchange;", "getExchanges", "()Landroidx/compose/runtime/snapshots/SnapshotStateList;", "", "Lcom/example/xie/workbench/CustomerSupportArticle;", "articles", "getArticles", "()Ljava/util/List;", "setArticles", "(Ljava/util/List;)V", "articles$delegate", "suggestions", "getSuggestions", "applyArticles", "", "value", "applyArticles$app", "localize", TextBundle.TEXT_ENTRY, "language", "fallback", "Lkotlin/Function1;", "send", "question", "article", "translate", "Exchange", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class CustomerSupportChat {
     public static final int $stable = 0;
 
-    /* renamed from: draft$delegate, reason: from kotlin metadata */
+    /* JADX INFO: renamed from: draft$delegate, reason: from kotlin metadata */
     private final MutableState draft = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default("", null, 2, null);
     private final SnapshotStateList<Exchange> exchanges = SnapshotStateKt.mutableStateListOf();
 
-    /* renamed from: articles$delegate, reason: from kotlin metadata */
+    /* JADX INFO: renamed from: articles$delegate, reason: from kotlin metadata */
     private final MutableState articles = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(CustomerSupportKnowledge.INSTANCE.getArticles(), null, 2, null);
 
     static final String send$lambda$1(String it) {
@@ -32,7 +32,7 @@ public final class CustomerSupportChat {
         return it;
     }
 
-    /* compiled from: CustomerSupportChat.kt */
+    /* JADX INFO: compiled from: CustomerSupportChat.kt */
     @Metadata(m443d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\u0004\b\t\u0010\nJ*\u0010\u0010\u001a\u00020\u00032\u0006\u0010\u0011\u001a\u00020\u00032\u0006\u0010\u0012\u001a\u00020\u00032\u0012\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u0014J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0006HÆ\u0003J\u000b\u0010\u0018\u001a\u0004\u0018\u00010\bHÂ\u0003J3\u0010\u0019\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\bHÆ\u0001J\u0013\u0010\u001a\u001a\u00020\u00062\b\u0010\u001b\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001c\u001a\u00020\u001dHÖ\u0001J\t\u0010\u001e\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001f"}, m444d2 = {"Lcom/example/xie/workbench/CustomerSupportChat$Exchange;", "", "question", "", "answer", "localizeQuestion", "", "sourceArticle", "Lcom/example/xie/workbench/CustomerSupportArticle;", "<init>", "(Ljava/lang/String;Ljava/lang/String;ZLcom/example/xie/workbench/CustomerSupportArticle;)V", "getQuestion", "()Ljava/lang/String;", "getAnswer", "getLocalizeQuestion", "()Z", "localize", TextBundle.TEXT_ENTRY, "language", "fallback", "Lkotlin/Function1;", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* data */ class Exchange {
         public static final int $stable = 8;
@@ -41,7 +41,7 @@ public final class CustomerSupportChat {
         private final String question;
         private final CustomerSupportArticle sourceArticle;
 
-        /* renamed from: component4, reason: from getter */
+        /* JADX INFO: renamed from: component4, reason: from getter */
         private final CustomerSupportArticle getSourceArticle() {
             return this.sourceArticle;
         }
@@ -62,17 +62,17 @@ public final class CustomerSupportChat {
             return exchange.copy(str, str2, z, customerSupportArticle);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final String getQuestion() {
             return this.question;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final String getAnswer() {
             return this.answer;
         }
 
-        /* renamed from: component3, reason: from getter */
+        /* JADX INFO: renamed from: component3, reason: from getter */
         public final boolean getLocalizeQuestion() {
             return this.localizeQuestion;
         }
@@ -95,9 +95,9 @@ public final class CustomerSupportChat {
         }
 
         public int hashCode() {
-            int hashCode = ((((this.question.hashCode() * 31) + this.answer.hashCode()) * 31) + Boolean.hashCode(this.localizeQuestion)) * 31;
+            int iHashCode = ((((this.question.hashCode() * 31) + this.answer.hashCode()) * 31) + Boolean.hashCode(this.localizeQuestion)) * 31;
             CustomerSupportArticle customerSupportArticle = this.sourceArticle;
-            return hashCode + (customerSupportArticle == null ? 0 : customerSupportArticle.hashCode());
+            return iHashCode + (customerSupportArticle == null ? 0 : customerSupportArticle.hashCode());
         }
 
         public String toString() {
@@ -130,12 +130,12 @@ public final class CustomerSupportChat {
         }
 
         public final String localize(String text, String language, Function1<? super String, String> fallback) {
-            String localize;
+            String strLocalize;
             Intrinsics.checkNotNullParameter(text, "text");
             Intrinsics.checkNotNullParameter(language, "language");
             Intrinsics.checkNotNullParameter(fallback, "fallback");
             CustomerSupportArticle customerSupportArticle = this.sourceArticle;
-            return (customerSupportArticle == null || (localize = customerSupportArticle.localize(text, language, fallback)) == null) ? fallback.invoke(text) : localize;
+            return (customerSupportArticle == null || (strLocalize = customerSupportArticle.localize(text, language, fallback)) == null) ? fallback.invoke(text) : strLocalize;
         }
     }
 
@@ -210,18 +210,18 @@ public final class CustomerSupportChat {
 
     public final void send(String question, CustomerSupportArticle article, Function1<? super String, String> translate) {
         CustomerSupportArticle customerSupportArticle;
-        String str;
+        String answer;
         Intrinsics.checkNotNullParameter(question, "question");
         Intrinsics.checkNotNullParameter(translate, "translate");
-        String obj = StringsKt.trim((CharSequence) question).toString();
-        if (obj.length() != 0 && question.length() <= 1000) {
-            String normalize = CustomerSupportKnowledge.INSTANCE.normalize(obj);
+        String string = StringsKt.trim((CharSequence) question).toString();
+        if (string.length() != 0 && question.length() <= 1000) {
+            String strNormalize = CustomerSupportKnowledge.INSTANCE.normalize(string);
             if (article == null) {
                 List<CustomerSupportArticle> articles = getArticles();
                 ArrayList arrayList = new ArrayList();
-                for (Object obj2 : articles) {
-                    if (((CustomerSupportArticle) obj2).matches(normalize, translate)) {
-                        arrayList.add(obj2);
+                for (Object obj : articles) {
+                    if (((CustomerSupportArticle) obj).matches(strNormalize, translate)) {
+                        arrayList.add(obj);
                     }
                 }
                 customerSupportArticle = (CustomerSupportArticle) CollectionsKt.singleOrNull((List) arrayList);
@@ -229,10 +229,10 @@ public final class CustomerSupportChat {
                 customerSupportArticle = article;
             }
             SnapshotStateList<Exchange> snapshotStateList = this.exchanges;
-            if (customerSupportArticle == null || (str = customerSupportArticle.getAnswer()) == null) {
-                str = CustomerSupportKnowledge.FALLBACK;
+            if (customerSupportArticle == null || (answer = customerSupportArticle.getAnswer()) == null) {
+                answer = CustomerSupportKnowledge.FALLBACK;
             }
-            snapshotStateList.add(new Exchange(obj, str, article != null, customerSupportArticle));
+            snapshotStateList.add(new Exchange(string, answer, article != null, customerSupportArticle));
             if (this.exchanges.size() > 100) {
                 this.exchanges.remove(0);
             }

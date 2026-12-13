@@ -3,7 +3,7 @@ package com.example.xie.workbench;
 import android.content.Context;
 import android.graphics.Typeface;
 import androidx.core.content.res.ResourcesCompat;
-import com.example.xie.C1129R;
+import com.example.xie.C1825R;
 import com.example.xie.workbench.writing.GfontData;
 import com.google.mlkit.common.sdkinternal.OptionalModuleUtils;
 import java.io.File;
@@ -23,9 +23,9 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.p010io.CloseableKt;
 
-/* compiled from: OpenFonts.kt */
+/* JADX INFO: compiled from: OpenFonts.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\bÇ\u0002\u0018\u00002\u00020\u0001:\u0001)B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\tJ\u0010\u0010\u0018\u001a\u00020\u000f2\u0006\u0010\u0019\u001a\u00020\u000eH\u0002J\u000e\u0010#\u001a\u00020\u00122\u0006\u0010$\u001a\u00020\u0005J\u000e\u0010%\u001a\u00020\u00122\u0006\u0010&\u001a\u00020\u0005J\u000e\u0010'\u001a\u00020(2\u0006\u0010#\u001a\u00020\u0012J\u000e\u0010\n\u001a\u00020\f2\u0006\u0010&\u001a\u00020\u0005R\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082.¢\u0006\u0002\n\u0000R\u001a\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\f0\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\r\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u000f0\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\u001a\u001a\u00020\u000f8F¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u0011\u0010\u001d\u001a\u00020\u000f8F¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001cR\u0011\u0010\u001f\u001a\u00020\u000f8F¢\u0006\u0006\u001a\u0004\b \u0010\u001cR\u0011\u0010!\u001a\u00020\u000f8F¢\u0006\u0006\u001a\u0004\b\"\u0010\u001c¨\u0006*"}, m444d2 = {"Lcom/example/xie/workbench/OpenFonts;", "", "<init>", "()V", "WRITING_NAME", "", "SANS_NAME", "MONO_NAME", "context", "Landroid/content/Context;", "data", "", "Lcom/example/xie/workbench/writing/GfontData;", "typefaces", "", "Landroid/graphics/Typeface;", "faces", "", "Lcom/example/xie/workbench/OpenFonts$Face;", "getFaces", "()Ljava/util/List;", "initialize", "", "application", "typeface", "resource", "ui", "getUi", "()Landroid/graphics/Typeface;", "uiBold", "getUiBold", "mono", "getMono", "writing", "getWriting", OptionalModuleUtils.FACE, "id", "faceByName", "name", "file", "Ljava/io/File;", "Face", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class OpenFonts {
     private static Context context;
     public static final OpenFonts INSTANCE = new OpenFonts();
@@ -34,13 +34,13 @@ public final class OpenFonts {
     public static final String WRITING_NAME = "霞鹜文楷";
     public static final String SANS_NAME = "Noto Sans SC";
     public static final String MONO_NAME = "金干等宽";
-    private static final List<Face> faces = CollectionsKt.listOf((Object[]) new Face[]{new Face("lxgw_wenkai", WRITING_NAME, C1129R.font.lxgw_wenkai_regular, "res/font/lxgw_wenkai_regular.ttf", "39ad71264b588165b469e35e6afb162a378dacd1f95348160240ba9038ac3009"), new Face("noto_sans_sc", SANS_NAME, C1129R.font.noto_sans_sc_regular, "res/font/noto_sans_sc_regular.ttf", "0620230ff4a8c3b49de4a89542d5ad09a0702f9cadcf667780d071296fe57802"), new Face("jingan_ui_mono", MONO_NAME, C1129R.font.jingan_ui_mono_regular, "res/font/jingan_ui_mono_regular.ttf", "28ef77965799f7557471e571dbf1d097d80c9f5f2befd72fceb0238f7ebb6633")});
+    private static final List<Face> faces = CollectionsKt.listOf((Object[]) new Face[]{new Face("lxgw_wenkai", WRITING_NAME, C1825R.font.lxgw_wenkai_regular, "res/font/lxgw_wenkai_regular.ttf", "39ad71264b588165b469e35e6afb162a378dacd1f95348160240ba9038ac3009"), new Face("noto_sans_sc", SANS_NAME, C1825R.font.noto_sans_sc_regular, "res/font/noto_sans_sc_regular.ttf", "0620230ff4a8c3b49de4a89542d5ad09a0702f9cadcf667780d071296fe57802"), new Face("jingan_ui_mono", MONO_NAME, C1825R.font.jingan_ui_mono_regular, "res/font/jingan_ui_mono_regular.ttf", "28ef77965799f7557471e571dbf1d097d80c9f5f2befd72fceb0238f7ebb6633")});
     public static final int $stable = 8;
 
     private OpenFonts() {
     }
 
-    /* compiled from: OpenFonts.kt */
+    /* JADX INFO: compiled from: OpenFonts.kt */
     @Metadata(m443d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0012\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0087\b\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\u0003¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J;\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001b\u001a\u00020\u0006HÖ\u0001J\t\u0010\u001c\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\fR\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\f¨\u0006\u001d"}, m444d2 = {"Lcom/example/xie/workbench/OpenFonts$Face;", "", "id", "", "name", "resource", "", "asset", "sha256", "<init>", "(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V", "getId", "()Ljava/lang/String;", "getName", "getResource", "()I", "getAsset", "getSha256", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "", "other", "hashCode", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* data */ class Face {
         public static final int $stable = 0;
@@ -71,27 +71,27 @@ public final class OpenFonts {
             return face.copy(str, str2, i3, str3, str5);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final String getId() {
             return this.id;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final String getName() {
             return this.name;
         }
 
-        /* renamed from: component3, reason: from getter */
+        /* JADX INFO: renamed from: component3, reason: from getter */
         public final int getResource() {
             return this.resource;
         }
 
-        /* renamed from: component4, reason: from getter */
+        /* JADX INFO: renamed from: component4, reason: from getter */
         public final String getAsset() {
             return this.asset;
         }
 
-        /* renamed from: component5, reason: from getter */
+        /* JADX INFO: renamed from: component5, reason: from getter */
         public final String getSha256() {
             return this.sha256;
         }
@@ -170,39 +170,39 @@ public final class OpenFonts {
     }
 
     private final synchronized Typeface typeface(int resource) {
-        Typeface typeface;
+        Typeface font;
         Map<Integer, Typeface> map = typefaces;
-        Integer valueOf = Integer.valueOf(resource);
-        typeface = map.get(valueOf);
-        if (typeface == null) {
+        Integer numValueOf = Integer.valueOf(resource);
+        font = map.get(numValueOf);
+        if (font == null) {
             Context context2 = context;
             if (context2 == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("context");
                 context2 = null;
             }
-            typeface = ResourcesCompat.getFont(context2, resource);
-            if (typeface == null) {
+            font = ResourcesCompat.getFont(context2, resource);
+            if (font == null) {
                 throw new IllegalArgumentException("随附开源字体无法加载".toString());
             }
-            map.put(valueOf, typeface);
+            map.put(numValueOf, font);
         }
-        return typeface;
+        return font;
     }
 
     public final Typeface getUi() {
-        return typeface(C1129R.font.noto_sans_sc_regular);
+        return typeface(C1825R.font.noto_sans_sc_regular);
     }
 
     public final Typeface getUiBold() {
-        return typeface(C1129R.font.noto_sans_sc_bold);
+        return typeface(C1825R.font.noto_sans_sc_bold);
     }
 
     public final Typeface getMono() {
-        return typeface(C1129R.font.jingan_ui_mono_regular);
+        return typeface(C1825R.font.jingan_ui_mono_regular);
     }
 
     public final Typeface getWriting() {
-        return typeface(C1129R.font.lxgw_wenkai_regular);
+        return typeface(C1825R.font.lxgw_wenkai_regular);
     }
 
     public final Face face(String id) {
@@ -240,7 +240,7 @@ public final class OpenFonts {
         if (file2.isFile()) {
             return file2;
         }
-        File createTempFile = File.createTempFile("font-", ".tmp", file);
+        File fileCreateTempFile = File.createTempFile("font-", ".tmp", file);
         try {
             MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
             Context context3 = context;
@@ -248,29 +248,35 @@ public final class OpenFonts {
                 Intrinsics.throwUninitializedPropertyAccessException("context");
                 context3 = null;
             }
-            FileOutputStream openRawResource = context3.getResources().openRawResource(face.getResource());
+            InputStream inputStreamOpenRawResource = context3.getResources().openRawResource(face.getResource());
             try {
-                InputStream inputStream = openRawResource;
-                Intrinsics.checkNotNull(createTempFile);
-                openRawResource = new FileOutputStream(createTempFile);
+                InputStream inputStream = inputStreamOpenRawResource;
+                Intrinsics.checkNotNull(fileCreateTempFile);
+                FileOutputStream fileOutputStream = new FileOutputStream(fileCreateTempFile);
                 try {
-                    FileOutputStream fileOutputStream = openRawResource;
+                    FileOutputStream fileOutputStream2 = fileOutputStream;
                     byte[] bArr = new byte[65536];
                     while (true) {
-                        int read = inputStream.read(bArr);
-                        if (read < 0) {
+                        int i = inputStream.read(bArr);
+                        if (i < 0) {
                             break;
                         }
-                        messageDigest.update(bArr, 0, read);
-                        fileOutputStream.write(bArr, 0, read);
+                        messageDigest.update(bArr, 0, i);
+                        fileOutputStream2.write(bArr, 0, i);
+                        try {
+                            throw th;
+                        } catch (Throwable th) {
+                            CloseableKt.closeFinally(inputStreamOpenRawResource, th);
+                            throw th;
+                        }
                     }
                     Unit unit = Unit.INSTANCE;
-                    CloseableKt.closeFinally(openRawResource, null);
+                    CloseableKt.closeFinally(fileOutputStream, null);
                     Unit unit2 = Unit.INSTANCE;
-                    CloseableKt.closeFinally(openRawResource, null);
-                    byte[] digest = messageDigest.digest();
-                    Intrinsics.checkNotNullExpressionValue(digest, "digest(...)");
-                    if (!Intrinsics.areEqual(ArraysKt.joinToString$default(digest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.example.xie.workbench.OpenFonts$$ExternalSyntheticLambda0
+                    CloseableKt.closeFinally(inputStreamOpenRawResource, null);
+                    byte[] bArrDigest = messageDigest.digest();
+                    Intrinsics.checkNotNullExpressionValue(bArrDigest, "digest(...)");
+                    if (!Intrinsics.areEqual(ArraysKt.joinToString$default(bArrDigest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.example.xie.workbench.OpenFonts$$ExternalSyntheticLambda0
                         @Override // kotlin.jvm.functions.Function1
                         public final Object invoke(Object obj) {
                             return OpenFonts.file$lambda$7(((Byte) obj).byteValue());
@@ -278,36 +284,45 @@ public final class OpenFonts {
                     }, 30, (Object) null), face.getSha256())) {
                         throw new IllegalStateException("随附开源字体校验失败".toString());
                     }
-                    if (createTempFile.renameTo(file2)) {
-                        return file2;
+                    if (!fileCreateTempFile.renameTo(file2)) {
+                        throw new IllegalStateException("随附开源字体无法准备".toString());
                     }
-                    throw new IllegalStateException("随附开源字体无法准备".toString());
-                } finally {
+                    fileCreateTempFile.delete();
+                    return file2;
+                } catch (Throwable th2) {
+                    try {
+                        throw th2;
+                    } catch (Throwable th3) {
+                        CloseableKt.closeFinally(fileOutputStream, th2);
+                        throw th3;
+                    }
                 }
-            } finally {
+            } catch (Throwable th4) {
+                throw th4;
             }
-        } finally {
-            createTempFile.delete();
+        } catch (Throwable th5) {
+            fileCreateTempFile.delete();
+            throw th5;
         }
     }
 
     static final CharSequence file$lambda$7(byte b) {
-        String format = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(b)}, 1));
-        Intrinsics.checkNotNullExpressionValue(format, "format(...)");
-        return format;
+        String str = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(b)}, 1));
+        Intrinsics.checkNotNullExpressionValue(str, "format(...)");
+        return str;
     }
 
     public final synchronized GfontData data(String name) {
-        GfontData gfontData;
+        GfontData gfontDataData;
         Intrinsics.checkNotNullParameter(name, "name");
         Map<String, GfontData> map = data;
-        gfontData = map.get(name);
-        if (gfontData == null) {
+        gfontDataData = map.get(name);
+        if (gfontDataData == null) {
             OpenFonts openFonts = INSTANCE;
-            Face faceByName = openFonts.faceByName(name);
-            gfontData = new AndroidTypefaceFont(name, openFonts.file(faceByName), 0, faceByName.getSha256(), 256).data();
-            map.put(name, gfontData);
+            Face faceFaceByName = openFonts.faceByName(name);
+            gfontDataData = new AndroidTypefaceFont(name, openFonts.file(faceFaceByName), 0, faceFaceByName.getSha256(), 256).data();
+            map.put(name, gfontDataData);
         }
-        return gfontData;
+        return gfontDataData;
     }
 }

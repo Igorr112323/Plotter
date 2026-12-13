@@ -24,22 +24,22 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* compiled from: PhotoPanels.kt */
+/* JADX INFO: compiled from: PhotoPanels.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final class PhotoPanelsKt$PhotoReviewPanel$3$1$1 implements PointerInputEventHandler {
     final /* synthetic */ State<PhotoSample> $current$delegate;
     final /* synthetic */ boolean $enabled;
     final /* synthetic */ MutableIntState $index$delegate;
     final /* synthetic */ MutableState<List<PenPoint>> $live$delegate;
 
-    /* renamed from: $w */
-    final /* synthetic */ FontWorkspace f304$w;
+    /* JADX INFO: renamed from: $w */
+    final /* synthetic */ FontWorkspace f306$w;
 
     PhotoPanelsKt$PhotoReviewPanel$3$1$1(boolean z, MutableState<List<PenPoint>> mutableState, FontWorkspace fontWorkspace, MutableIntState mutableIntState, State<PhotoSample> state) {
         this.$enabled = z;
         this.$live$delegate = mutableState;
-        this.f304$w = fontWorkspace;
+        this.f306$w = fontWorkspace;
         this.$index$delegate = mutableIntState;
         this.$current$delegate = state;
     }
@@ -53,34 +53,34 @@ final class PhotoPanelsKt$PhotoReviewPanel$3$1$1 implements PointerInputEventHan
         Function1 function1 = new Function1() { // from class: com.example.xie.workbench.fonts.PhotoPanelsKt$PhotoReviewPanel$3$1$1$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return PhotoPanelsKt$PhotoReviewPanel$3$1$1.invoke$lambda$0(PointerInputScope.this, mutableState, (Offset) obj);
+                return PhotoPanelsKt$PhotoReviewPanel$3$1$1.invoke$lambda$0(pointerInputScope, mutableState, (Offset) obj);
             }
         };
-        final FontWorkspace fontWorkspace = this.f304$w;
+        final FontWorkspace fontWorkspace = this.f306$w;
         final MutableState<List<PenPoint>> mutableState2 = this.$live$delegate;
         final MutableIntState mutableIntState = this.$index$delegate;
         final State<PhotoSample> state = this.$current$delegate;
         Function0 function0 = new Function0() { // from class: com.example.xie.workbench.fonts.PhotoPanelsKt$PhotoReviewPanel$3$1$1$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return PhotoPanelsKt$PhotoReviewPanel$3$1$1.invoke$lambda$1(FontWorkspace.this, mutableState2, mutableIntState, state);
+                return PhotoPanelsKt$PhotoReviewPanel$3$1$1.invoke$lambda$1(fontWorkspace, mutableState2, mutableIntState, state);
             }
         };
         final MutableState<List<PenPoint>> mutableState3 = this.$live$delegate;
-        Function0 function02 = new Function0() { // from class: com.example.xie.workbench.fonts.PhotoPanelsKt$PhotoReviewPanel$3$1$1$$ExternalSyntheticLambda2
+        Function0 function2 = new Function0() { // from class: com.example.xie.workbench.fonts.PhotoPanelsKt$PhotoReviewPanel$3$1$1$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return PhotoPanelsKt$PhotoReviewPanel$3$1$1.invoke$lambda$2(MutableState.this);
+                return PhotoPanelsKt$PhotoReviewPanel$3$1$1.invoke$lambda$2(mutableState3);
             }
         };
         final MutableState<List<PenPoint>> mutableState4 = this.$live$delegate;
-        Object detectDragGestures = DragGestureDetectorKt.detectDragGestures(pointerInputScope, function1, function0, function02, new Function2() { // from class: com.example.xie.workbench.fonts.PhotoPanelsKt$PhotoReviewPanel$3$1$1$$ExternalSyntheticLambda3
+        Object objDetectDragGestures = DragGestureDetectorKt.detectDragGestures(pointerInputScope, function1, function0, function2, new Function2() { // from class: com.example.xie.workbench.fonts.PhotoPanelsKt$PhotoReviewPanel$3$1$1$$ExternalSyntheticLambda3
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return PhotoPanelsKt$PhotoReviewPanel$3$1$1.invoke$lambda$3(PointerInputScope.this, mutableState4, (PointerInputChange) obj, (Offset) obj2);
+                return PhotoPanelsKt$PhotoReviewPanel$3$1$1.invoke$lambda$3(pointerInputScope, mutableState4, (PointerInputChange) obj, (Offset) obj2);
             }
         }, continuation);
-        return detectDragGestures == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? detectDragGestures : Unit.INSTANCE;
+        return objDetectDragGestures == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objDetectDragGestures : Unit.INSTANCE;
     }
 
     static final Unit invoke$lambda$0(PointerInputScope pointerInputScope, MutableState mutableState, Offset offset) {
@@ -89,19 +89,8 @@ final class PhotoPanelsKt$PhotoReviewPanel$3$1$1 implements PointerInputEventHan
     }
 
     static final Unit invoke$lambda$1(FontWorkspace fontWorkspace, MutableState mutableState, MutableIntState mutableIntState, State state) {
-        List PhotoReviewPanel$lambda$67;
-        int PhotoReviewPanel$lambda$51;
-        PhotoSample PhotoReviewPanel$lambda$65;
-        PhotoSample PhotoReviewPanel$lambda$652;
-        List PhotoReviewPanel$lambda$672;
-        PhotoReviewPanel$lambda$67 = PhotoPanelsKt.PhotoReviewPanel$lambda$67(mutableState);
-        if (PhotoReviewPanel$lambda$67.size() > 1) {
-            PhotoReviewPanel$lambda$51 = PhotoPanelsKt.PhotoReviewPanel$lambda$51(mutableIntState);
-            PhotoReviewPanel$lambda$65 = PhotoPanelsKt.PhotoReviewPanel$lambda$65(state);
-            PhotoReviewPanel$lambda$652 = PhotoPanelsKt.PhotoReviewPanel$lambda$65(state);
-            List<PenStroke> strokes = PhotoReviewPanel$lambda$652.getStrokes();
-            PhotoReviewPanel$lambda$672 = PhotoPanelsKt.PhotoReviewPanel$lambda$67(mutableState);
-            fontWorkspace.updatePhoto$app(PhotoReviewPanel$lambda$51, PhotoSample.copy$default(PhotoReviewPanel$lambda$65, (char) 0, CollectionsKt.plus((Collection<? extends PenStroke>) strokes, new PenStroke(PhotoReviewPanel$lambda$672, null, null, 0, 14, null)), 0.0f, null, false, false, (char) 0, 93, null));
+        if (PhotoPanelsKt.PhotoReviewPanel$lambda$67(mutableState).size() > 1) {
+            fontWorkspace.updatePhoto$app(PhotoPanelsKt.PhotoReviewPanel$lambda$51(mutableIntState), PhotoSample.copy$default(PhotoPanelsKt.PhotoReviewPanel$lambda$65(state), (char) 0, CollectionsKt.plus((Collection<? extends PenStroke>) PhotoPanelsKt.PhotoReviewPanel$lambda$65(state).getStrokes(), new PenStroke(PhotoPanelsKt.PhotoReviewPanel$lambda$67(mutableState), null, null, 0, 14, null)), 0.0f, null, false, false, (char) 0, 93, null));
         }
         mutableState.setValue(CollectionsKt.emptyList());
         return Unit.INSTANCE;
@@ -113,11 +102,9 @@ final class PhotoPanelsKt$PhotoReviewPanel$3$1$1 implements PointerInputEventHan
     }
 
     static final Unit invoke$lambda$3(PointerInputScope pointerInputScope, MutableState mutableState, PointerInputChange change, Offset offset) {
-        List PhotoReviewPanel$lambda$67;
         Intrinsics.checkNotNullParameter(change, "change");
         change.consume();
-        PhotoReviewPanel$lambda$67 = PhotoPanelsKt.PhotoReviewPanel$lambda$67(mutableState);
-        mutableState.setValue(CollectionsKt.plus((Collection<? extends PenPoint>) PhotoReviewPanel$lambda$67, new PenPoint(RangesKt.coerceIn(Float.intBitsToFloat((int) (change.getPosition() >> 32)) / ((int) (pointerInputScope.getBoundsSize() >> 32)), 0.0f, 1.0f), RangesKt.coerceIn(Float.intBitsToFloat((int) (change.getPosition() & BodyPartID.bodyIdMax)) / ((int) (pointerInputScope.getBoundsSize() & BodyPartID.bodyIdMax)), 0.0f, 1.0f))));
+        mutableState.setValue(CollectionsKt.plus((Collection<? extends PenPoint>) PhotoPanelsKt.PhotoReviewPanel$lambda$67(mutableState), new PenPoint(RangesKt.coerceIn(Float.intBitsToFloat((int) (change.getPosition() >> 32)) / ((int) (pointerInputScope.getBoundsSize() >> 32)), 0.0f, 1.0f), RangesKt.coerceIn(Float.intBitsToFloat((int) (change.getPosition() & BodyPartID.bodyIdMax)) / ((int) (pointerInputScope.getBoundsSize() & BodyPartID.bodyIdMax)), 0.0f, 1.0f))));
         return Unit.INSTANCE;
     }
 }

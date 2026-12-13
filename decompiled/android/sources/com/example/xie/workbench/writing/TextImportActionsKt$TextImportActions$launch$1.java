@@ -24,10 +24,10 @@ import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
 
-/* compiled from: TextImportActions.kt */
+/* JADX INFO: compiled from: TextImportActions.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.writing.TextImportActionsKt$TextImportActions$launch$1", m455f = "TextImportActions.kt", m456i = {0}, m457l = {43}, m458m = "invokeSuspend", m459n = {"$this$launch"}, m460s = {"L$0"})
-/* loaded from: classes2.dex */
 final class TextImportActionsKt$TextImportActions$launch$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<Boolean> $chemistry$delegate;
     final /* synthetic */ Context $context;
@@ -47,7 +47,7 @@ final class TextImportActionsKt$TextImportActions$launch$1 extends SuspendLambda
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    TextImportActionsKt$TextImportActions$launch$1(MutableState<String> mutableState, boolean z, Context context, Uri uri, CoroutineScope coroutineScope, MutableState<FormulaImportKind> mutableState2, Function1<? super String, Unit> function1, Function1<? super NoteFormulaMode, Unit> function12, MutableState<Boolean> mutableState3, MutableState<TextImportResult> mutableState4, MutableIntState mutableIntState, MutableState<List<String>> mutableState5, MutableState<Job> mutableState6, Continuation<? super TextImportActionsKt$TextImportActions$launch$1> continuation) {
+    TextImportActionsKt$TextImportActions$launch$1(MutableState<String> mutableState, boolean z, Context context, Uri uri, CoroutineScope coroutineScope, MutableState<FormulaImportKind> mutableState2, Function1<? super String, Unit> function1, Function1<? super NoteFormulaMode, Unit> function2, MutableState<Boolean> mutableState3, MutableState<TextImportResult> mutableState4, MutableIntState mutableIntState, MutableState<List<String>> mutableState5, MutableState<Job> mutableState6, Continuation<? super TextImportActionsKt$TextImportActions$launch$1> continuation) {
         super(2, continuation);
         this.$status$delegate = mutableState;
         this.$ocr = z;
@@ -56,7 +56,7 @@ final class TextImportActionsKt$TextImportActions$launch$1 extends SuspendLambda
         this.$scope = coroutineScope;
         this.$formula$delegate = mutableState2;
         this.$onImported = function1;
-        this.$onMode = function12;
+        this.$onMode = function2;
         this.$chemistry$delegate = mutableState3;
         this.$review$delegate = mutableState4;
         this.$reviewIndex$delegate = mutableIntState;
@@ -78,8 +78,6 @@ final class TextImportActionsKt$TextImportActions$launch$1 extends SuspendLambda
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        TextImportResult textImportResult;
-        FormulaImportKind TextImportActions$lambda$1;
         String str;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -101,50 +99,49 @@ final class TextImportActionsKt$TextImportActions$launch$1 extends SuspendLambda
                     }
                     ResultKt.throwOnFailure(obj);
                 }
-                textImportResult = (TextImportResult) obj;
+                TextImportResult textImportResult = (TextImportResult) obj;
                 CoroutineScopeKt.ensureActive(coroutineScope);
+                if (textImportResult.getText().length() <= 20000) {
+                    if (TextImportActionsKt.TextImportActions$lambda$1(this.$formula$delegate) == FormulaImportKind.MATH) {
+                        TextImportActionsKt.TextImportActions$applyImport(this.$onImported, this.$onMode, this.$chemistry$delegate, this.$formula$delegate, textImportResult.getText());
+                        MutableState<String> mutableState = this.$status$delegate;
+                        if (textImportResult.getReviews().isEmpty()) {
+                            str = "已导入";
+                        } else {
+                            str = "已导入，" + textImportResult.getReviews().size() + " 项保留原文";
+                        }
+                        mutableState.setValue(str);
+                    } else if (textImportResult.getReviews().isEmpty()) {
+                        TextImportActionsKt.TextImportActions$applyImport(this.$onImported, this.$onMode, this.$chemistry$delegate, this.$formula$delegate, textImportResult.getText());
+                        this.$status$delegate.setValue("已导入，请校对内容");
+                    } else {
+                        this.$review$delegate.setValue(textImportResult);
+                        this.$reviewIndex$delegate.setIntValue(0);
+                        MutableState<List<String>> mutableState2 = this.$corrections$delegate;
+                        List<FormulaReview> reviews = textImportResult.getReviews();
+                        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(reviews, 10));
+                        Iterator<T> it = reviews.iterator();
+                        while (it.hasNext()) {
+                            arrayList.add(((FormulaReview) it.next()).getRecognized());
+                        }
+                        mutableState2.setValue(arrayList);
+                        this.$status$delegate.setValue("请校对公式");
+                    }
+                    this.$job$delegate.setValue(null);
+                    return Unit.INSTANCE;
+                }
+                throw new IllegalArgumentException("内容超过20000字，请拆分导入".toString());
             } catch (CancellationException e) {
                 this.$status$delegate.setValue("已取消");
                 throw e;
             } catch (Exception e2) {
-                MutableState<String> mutableState = this.$status$delegate;
+                MutableState<String> mutableState3 = this.$status$delegate;
                 String message = e2.getMessage();
                 if (message == null) {
                     message = "导入失败，请检查文件";
                 }
-                mutableState.setValue(message);
+                mutableState3.setValue(message);
             }
-            if (textImportResult.getText().length() <= 20000) {
-                TextImportActions$lambda$1 = TextImportActionsKt.TextImportActions$lambda$1(this.$formula$delegate);
-                if (TextImportActions$lambda$1 == FormulaImportKind.MATH) {
-                    TextImportActionsKt.TextImportActions$applyImport(this.$onImported, this.$onMode, this.$chemistry$delegate, this.$formula$delegate, textImportResult.getText());
-                    MutableState<String> mutableState2 = this.$status$delegate;
-                    if (textImportResult.getReviews().isEmpty()) {
-                        str = "已导入";
-                    } else {
-                        str = "已导入，" + textImportResult.getReviews().size() + " 项保留原文";
-                    }
-                    mutableState2.setValue(str);
-                } else if (textImportResult.getReviews().isEmpty()) {
-                    TextImportActionsKt.TextImportActions$applyImport(this.$onImported, this.$onMode, this.$chemistry$delegate, this.$formula$delegate, textImportResult.getText());
-                    this.$status$delegate.setValue("已导入，请校对内容");
-                } else {
-                    this.$review$delegate.setValue(textImportResult);
-                    this.$reviewIndex$delegate.setIntValue(0);
-                    MutableState<List<String>> mutableState3 = this.$corrections$delegate;
-                    List<FormulaReview> reviews = textImportResult.getReviews();
-                    ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(reviews, 10));
-                    Iterator<T> it = reviews.iterator();
-                    while (it.hasNext()) {
-                        arrayList.add(((FormulaReview) it.next()).getRecognized());
-                    }
-                    mutableState3.setValue(arrayList);
-                    this.$status$delegate.setValue("请校对公式");
-                }
-                this.$job$delegate.setValue(null);
-                return Unit.INSTANCE;
-            }
-            throw new IllegalArgumentException("内容超过20000字，请拆分导入".toString());
         } catch (Throwable th) {
             this.$job$delegate.setValue(null);
             throw th;

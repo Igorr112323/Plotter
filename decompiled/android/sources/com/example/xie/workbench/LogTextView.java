@@ -12,9 +12,9 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
 
-/* compiled from: LogTextView.kt */
+/* JADX INFO: compiled from: LogTextView.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\b\u0001\u0018\u00002\u00020\u0001:\u0001\u0011B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0016\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\b2\u0006\u0010\u0010\u001a\u00020\fR\u001a\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0012"}, m444d2 = {"Lcom/example/xie/workbench/LogTextView;", "Landroid/widget/EditText;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "positions", "", "Lcom/example/xie/workbench/SessionLogChannel;", "Lcom/example/xie/workbench/LogTextView$Viewport;", "channel", "snapshot", "Lcom/example/xie/workbench/SessionLogSnapshot;", "show", "", "nextChannel", "next", PDViewportDictionary.TYPE, "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class LogTextView extends EditText {
     public static final int $stable = 8;
     private SessionLogChannel channel;
@@ -22,7 +22,7 @@ public final class LogTextView extends EditText {
     private SessionLogSnapshot snapshot;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: LogTextView.kt */
+    /* JADX INFO: compiled from: LogTextView.kt */
     @Metadata(m443d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0013\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B7\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\b¢\u0006\u0004\b\n\u0010\u000bJ\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\bHÆ\u0003J\t\u0010\u0019\u001a\u00020\bHÆ\u0003JE\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\bHÆ\u0001J\u0013\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001e\u001a\u00020\u0003HÖ\u0001J\t\u0010\u001f\u001a\u00020 HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\rR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\rR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0012¨\u0006!"}, m444d2 = {"Lcom/example/xie/workbench/LogTextView$Viewport;", "", "start", "", "end", "x", OperatorName.CURVE_TO_REPLICATE_FINAL_POINT, "removedCharacters", "", "generation", "<init>", "(IIIIJJ)V", "getStart", "()I", "getEnd", "getX", "getY", "getRemovedCharacters", "()J", "getGeneration", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "equals", "", "other", "hashCode", "toString", "", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     static final /* data */ class Viewport {
         private final int end;
@@ -56,32 +56,32 @@ public final class LogTextView extends EditText {
             return viewport.copy(i, i2, i3, i4, j4, j3);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final int getStart() {
             return this.start;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final int getEnd() {
             return this.end;
         }
 
-        /* renamed from: component3, reason: from getter */
+        /* JADX INFO: renamed from: component3, reason: from getter */
         public final int getX() {
             return this.x;
         }
 
-        /* renamed from: component4, reason: from getter */
+        /* JADX INFO: renamed from: component4, reason: from getter */
         public final int getY() {
             return this.y;
         }
 
-        /* renamed from: component5, reason: from getter */
+        /* JADX INFO: renamed from: component5, reason: from getter */
         public final long getRemovedCharacters() {
             return this.removedCharacters;
         }
 
-        /* renamed from: component6, reason: from getter */
+        /* JADX INFO: renamed from: component6, reason: from getter */
         public final long getGeneration() {
             return this.generation;
         }
@@ -164,7 +164,7 @@ public final class LogTextView extends EditText {
     }
 
     public final void show(SessionLogChannel nextChannel, SessionLogSnapshot next) {
-        int i;
+        int iCoerceIn;
         SessionLogChannel sessionLogChannel;
         Intrinsics.checkNotNullParameter(nextChannel, "nextChannel");
         Intrinsics.checkNotNullParameter(next, "next");
@@ -185,26 +185,28 @@ public final class LogTextView extends EditText {
                 z = false;
             }
             if (z3) {
-                i = 0;
+                iCoerceIn = 0;
             } else {
-                i = (int) RangesKt.coerceIn(next.getRemovedCharacters() - (viewport != null ? viewport.getRemovedCharacters() : 0L), 0L, SieveCacheKt.NodeLinkMask);
+                iCoerceIn = (int) RangesKt.coerceIn(next.getRemovedCharacters() - (viewport != null ? viewport.getRemovedCharacters() : 0L), 0L, SieveCacheKt.NodeLinkMask);
             }
             String text = next.getText();
             setTypeface(nextChannel == SessionLogChannel.OPERATIONS ? OpenFonts.INSTANCE.getUi() : OpenFonts.INSTANCE.getMono());
             if (z2 || z3 || !StringsKt.startsWith$default(text, getText().toString(), false, 2, (Object) null)) {
                 setText(text);
             } else {
-                String substring = text.substring(length());
-                Intrinsics.checkNotNullExpressionValue(substring, "substring(...)");
-                append(substring);
+                String strSubstring = text.substring(length());
+                Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
+                append(strSubstring);
             }
             if (z4) {
                 Intrinsics.checkNotNull(viewport);
-                setSelection(RangesKt.coerceAtMost(Math.max(0, viewport.getStart() - i), length()), RangesKt.coerceAtMost(Math.max(0, viewport.getEnd() - i), length()));
+                setSelection(RangesKt.coerceAtMost(Math.max(0, viewport.getStart() - iCoerceIn), length()), RangesKt.coerceAtMost(Math.max(0, viewport.getEnd() - iCoerceIn), length()));
                 post(new Runnable() { // from class: com.example.xie.workbench.LogTextView$$ExternalSyntheticLambda0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        LogTextView.this.scrollTo(r1.getX(), viewport.getY());
+                        LogTextView logTextView = this.f$0;
+                        LogTextView.Viewport viewport2 = viewport;
+                        logTextView.scrollTo(viewport2.getX(), viewport2.getY());
                     }
                 });
             } else if (z && text.length() > 0) {
@@ -213,7 +215,7 @@ public final class LogTextView extends EditText {
                 post(new Runnable() { // from class: com.example.xie.workbench.LogTextView$$ExternalSyntheticLambda1
                     @Override // java.lang.Runnable
                     public final void run() {
-                        LogTextView.show$lambda$2(LogTextView.this, x);
+                        LogTextView.show$lambda$2(this.f$0, x);
                     }
                 });
             } else if (z3) {

@@ -9,13 +9,13 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 
-/* compiled from: NoteBackground.kt */
+/* JADX INFO: compiled from: NoteBackground.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposableSingletons$NoteBackgroundKt {
     public static final ComposableSingletons$NoteBackgroundKt INSTANCE = new ComposableSingletons$NoteBackgroundKt();
 
-    /* renamed from: lambda$-521582482, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-521582482, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2121lambda$521582482 = ComposableLambdaKt.composableLambdaInstance(-521582482, false, new Function2() { // from class: com.example.xie.workbench.writing.ComposableSingletons$NoteBackgroundKt$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -23,7 +23,7 @@ public final class ComposableSingletons$NoteBackgroundKt {
         }
     });
 
-    /* renamed from: getLambda$-521582482$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-521582482$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8679getLambda$521582482$app() {
         return f2121lambda$521582482;
     }

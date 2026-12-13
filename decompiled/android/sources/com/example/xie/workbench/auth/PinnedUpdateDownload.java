@@ -10,7 +10,9 @@ import java.io.InputStream;
 import java.net.URI;
 import java.net.URL;
 import java.net.URLConnection;
+import java.security.KeyManagementException;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Arrays;
 import javax.net.ssl.HttpsURLConnection;
@@ -25,9 +27,9 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.p010io.CloseableKt;
 import kotlin.text.StringsKt;
 
-/* compiled from: AndroidUpdateInstaller.kt */
+/* JADX INFO: compiled from: AndroidUpdateInstaller.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\b\u0001\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0004\b\u0007\u0010\bJ:\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u000b2\u0012\u0010\u0011\u001a\u000e\u0012\u0004\u0012\u00020\u0013\u0012\u0004\u0012\u00020\u00060\u0012R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0014"}, m444d2 = {"Lcom/example/xie/workbench/auth/PinnedUpdateDownload;", "", Scopes.PROFILE, "Lcom/example/xie/workbench/auth/ServerProfile;", "check", "Lkotlin/Function0;", "", "<init>", "(Lcom/example/xie/workbench/auth/ServerProfile;Lkotlin/jvm/functions/Function0;)V", "download", ImagesContract.URL, "", "target", "Ljava/io/File;", "bytes", "", "hash", NotificationCompat.CATEGORY_PROGRESS, "Lkotlin/Function1;", "", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class PinnedUpdateDownload {
     public static final int $stable = 0;
     private final Function0<Unit> check;
@@ -44,14 +46,12 @@ public final class PinnedUpdateDownload {
         this(serverProfile, (i & 2) != 0 ? new Function0() { // from class: com.example.xie.workbench.auth.PinnedUpdateDownload$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                Unit unit;
-                unit = Unit.INSTANCE;
-                return unit;
+                return Unit.INSTANCE;
             }
         } : function0);
     }
 
-    public final void download(String url, File target, long bytes, String hash, Function1<? super Integer, Unit> progress) {
+    public final void download(String url, File target, long bytes, String hash, Function1<? super Integer, Unit> progress) throws NoSuchAlgorithmException, IOException, KeyManagementException {
         Intrinsics.checkNotNullParameter(url, "url");
         Intrinsics.checkNotNullParameter(target, "target");
         Intrinsics.checkNotNullParameter(hash, "hash");
@@ -64,9 +64,9 @@ public final class PinnedUpdateDownload {
         if (!Intrinsics.areEqual(uri.getScheme(), "https") || !Intrinsics.areEqual(uri.getHost(), uri2.getHost()) || download$port(uri) != download$port(uri2) || uri.getRawUserInfo() != null || uri.getRawQuery() != null || uri.getRawFragment() != null) {
             throw new IllegalArgumentException("Failed requirement.".toString());
         }
-        URLConnection openConnection = new URL(url).openConnection();
-        Intrinsics.checkNotNull(openConnection, "null cannot be cast to non-null type javax.net.ssl.HttpsURLConnection");
-        HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
+        URLConnection uRLConnectionOpenConnection = new URL(url).openConnection();
+        Intrinsics.checkNotNull(uRLConnectionOpenConnection, "null cannot be cast to non-null type javax.net.ssl.HttpsURLConnection");
+        HttpsURLConnection httpsURLConnection = (HttpsURLConnection) uRLConnectionOpenConnection;
         SSLContext sSLContext = SSLContext.getInstance("TLS");
         int i = 0;
         sSLContext.init(null, new PinnedServerTrust[]{new PinnedServerTrust(this.profile.getTlsCertificateSha256())}, new SecureRandom());
@@ -86,51 +86,65 @@ public final class PinnedUpdateDownload {
             }
             MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
             byte[] bArr = new byte[131072];
-            FileOutputStream inputStream = httpsURLConnection.getInputStream();
+            InputStream inputStream = httpsURLConnection.getInputStream();
             try {
                 InputStream inputStream2 = inputStream;
-                inputStream = new FileOutputStream(target);
+                FileOutputStream fileOutputStream = new FileOutputStream(target);
                 try {
-                    FileOutputStream fileOutputStream = inputStream;
+                    FileOutputStream fileOutputStream2 = fileOutputStream;
                     while (true) {
                         this.check.invoke();
-                        int read = inputStream2.read(bArr);
-                        if (read < 0) {
+                        int i2 = inputStream2.read(bArr);
+                        if (i2 < 0) {
                             long j2 = j;
-                            fileOutputStream.getFD().sync();
+                            fileOutputStream2.getFD().sync();
                             Unit unit = Unit.INSTANCE;
-                            CloseableKt.closeFinally(inputStream, null);
+                            CloseableKt.closeFinally(fileOutputStream, null);
                             Unit unit2 = Unit.INSTANCE;
                             CloseableKt.closeFinally(inputStream, null);
                             if (j2 == bytes) {
-                                byte[] digest = messageDigest.digest();
-                                Intrinsics.checkNotNullExpressionValue(digest, "digest(...)");
-                                if (StringsKt.equals(ArraysKt.joinToString$default(digest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.example.xie.workbench.auth.PinnedUpdateDownload$$ExternalSyntheticLambda0
+                                byte[] bArrDigest = messageDigest.digest();
+                                Intrinsics.checkNotNullExpressionValue(bArrDigest, "digest(...)");
+                                if (StringsKt.equals(ArraysKt.joinToString$default(bArrDigest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.example.xie.workbench.auth.PinnedUpdateDownload$$ExternalSyntheticLambda0
                                     @Override // kotlin.jvm.functions.Function1
                                     public final Object invoke(Object obj) {
                                         return PinnedUpdateDownload.download$lambda$5(((Byte) obj).byteValue());
                                     }
                                 }, 30, (Object) null), hash, true)) {
+                                    httpsURLConnection.disconnect();
                                     return;
                                 }
                             }
                             throw new IllegalArgumentException("更新文件校验失败，请重试".toString());
                         }
-                        j += read;
+                        j += (long) i2;
                         if (j > bytes) {
                             throw new IllegalArgumentException("Failed requirement.".toString());
                         }
-                        fileOutputStream.write(bArr, i, read);
-                        messageDigest.update(bArr, i, read);
+                        fileOutputStream2.write(bArr, i, i2);
+                        messageDigest.update(bArr, i, i2);
                         progress.invoke(Integer.valueOf((int) ((100 * j) / bytes)));
                         i = 0;
                     }
-                } finally {
+                } catch (Throwable th) {
+                    try {
+                        throw th;
+                    } catch (Throwable th2) {
+                        CloseableKt.closeFinally(fileOutputStream, th);
+                        throw th2;
+                    }
                 }
-            } finally {
+            } catch (Throwable th3) {
+                try {
+                    throw th3;
+                } catch (Throwable th4) {
+                    CloseableKt.closeFinally(inputStream, th3);
+                    throw th4;
+                }
             }
-        } finally {
+        } catch (Throwable th5) {
             httpsURLConnection.disconnect();
+            throw th5;
         }
     }
 
@@ -142,8 +156,8 @@ public final class PinnedUpdateDownload {
     }
 
     static final CharSequence download$lambda$5(byte b) {
-        String format = String.format("%02X", Arrays.copyOf(new Object[]{Byte.valueOf(b)}, 1));
-        Intrinsics.checkNotNullExpressionValue(format, "format(...)");
-        return format;
+        String str = String.format("%02X", Arrays.copyOf(new Object[]{Byte.valueOf(b)}, 1));
+        Intrinsics.checkNotNullExpressionValue(str, "format(...)");
+        return str;
     }
 }

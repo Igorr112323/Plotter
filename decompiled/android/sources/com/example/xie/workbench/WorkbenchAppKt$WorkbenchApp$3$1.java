@@ -12,10 +12,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: WorkbenchApp.kt */
+/* JADX INFO: compiled from: WorkbenchApp.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.WorkbenchAppKt$WorkbenchApp$3$1", m455f = "WorkbenchApp.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class WorkbenchAppKt$WorkbenchApp$3$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ String $restoredTableSheet;
     final /* synthetic */ MutableState<Boolean> $restoringTable$delegate;
@@ -46,24 +46,18 @@ final class WorkbenchAppKt$WorkbenchApp$3$1 extends SuspendLambda implements Fun
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        boolean WorkbenchApp$lambda$19;
-        boolean WorkbenchApp$lambda$14;
-        String WorkbenchApp$lambda$10;
         AuthenticationState authentication;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label == 0) {
             ResultKt.throwOnFailure(obj);
-            WorkbenchApp$lambda$19 = WorkbenchAppKt.WorkbenchApp$lambda$19(this.$restoringTable$delegate);
-            if (WorkbenchApp$lambda$19 && (!this.$state.getHasLocalStore() || this.$state.getStorageReady())) {
+            if (WorkbenchAppKt.WorkbenchApp$lambda$19(this.$restoringTable$delegate) && (!this.$state.getHasLocalStore() || this.$state.getStorageReady())) {
                 if (this.$state.getRoute() == Route.LOGIN && this.$restoredTableSheet != null) {
-                    WorkbenchState workbenchState = this.$state;
-                    WorkbenchApp$lambda$14 = WorkbenchAppKt.WorkbenchApp$lambda$14(this.$tableImportTrial$delegate);
-                    workbenchState.restoreTrialMode$app(WorkbenchApp$lambda$14);
+                    this.$state.restoreTrialMode$app(WorkbenchAppKt.WorkbenchApp$lambda$14(this.$tableImportTrial$delegate));
                     this.$state.openEditor(CreationMode.TABLE);
                     this.$state.setSheet(this.$restoredTableSheet);
-                    WorkbenchApp$lambda$10 = WorkbenchAppKt.WorkbenchApp$lambda$10(this.$tableImportSession$delegate);
-                    if (WorkbenchApp$lambda$10 != null && (authentication = this.$state.getAuthentication()) != null) {
-                        authentication.restorePdfPickerSession$app(WorkbenchApp$lambda$10);
+                    String strWorkbenchApp$lambda$10 = WorkbenchAppKt.WorkbenchApp$lambda$10(this.$tableImportSession$delegate);
+                    if (strWorkbenchApp$lambda$10 != null && (authentication = this.$state.getAuthentication()) != null) {
+                        authentication.restorePdfPickerSession$app(strWorkbenchApp$lambda$10);
                     }
                     this.$state.getSessionLog().record("表格导入", "已恢复打开PDF页面");
                 }

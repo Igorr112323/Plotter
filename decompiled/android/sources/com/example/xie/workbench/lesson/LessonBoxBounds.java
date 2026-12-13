@@ -6,13 +6,13 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 
-/* compiled from: LessonTextBoxHandles.kt */
+/* JADX INFO: compiled from: LessonTextBoxHandles.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0081\b\u0018\u0000 #2\u00020\u0001:\u0001#B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003¢\u0006\u0004\b\u0007\u0010\bJ&\u0010\u000e\u001a\u00020\u00002\u0006\u0010\u000f\u001a\u00020\u00032\u0006\u0010\u0010\u001a\u00020\u00032\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014J\u000e\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0016J\t\u0010\u0018\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001b\u001a\u00020\u0003HÆ\u0003J1\u0010\u001c\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\u001d\u001a\u00020\u00142\b\u0010\u001e\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001f\u001a\u00020 HÖ\u0001J\t\u0010!\u001a\u00020\"HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\nR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\n¨\u0006$"}, m444d2 = {"Lcom/example/xie/workbench/lesson/LessonBoxBounds;", "", "x", "", OperatorName.CURVE_TO_REPLICATE_FINAL_POINT, "width", "height", "<init>", "(FFFF)V", "getX", "()F", "getY", "getWidth", "getHeight", "drag", "dx", "dy", "page", "Lcom/example/xie/workbench/lesson/LessonPage;", "resize", "", "apply", "Lcom/example/xie/workbench/lesson/LessonElement;", "element", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "", "toString", "", "Companion", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final /* data */ class LessonBoxBounds {
     public static final int $stable = 0;
 
-    /* renamed from: Companion, reason: from kotlin metadata */
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
     private final float height;
     private final float width;
@@ -35,22 +35,22 @@ public final /* data */ class LessonBoxBounds {
         return lessonBoxBounds.copy(f, f2, f3, f4);
     }
 
-    /* renamed from: component1, reason: from getter */
+    /* JADX INFO: renamed from: component1, reason: from getter */
     public final float getX() {
         return this.x;
     }
 
-    /* renamed from: component2, reason: from getter */
+    /* JADX INFO: renamed from: component2, reason: from getter */
     public final float getY() {
         return this.y;
     }
 
-    /* renamed from: component3, reason: from getter */
+    /* JADX INFO: renamed from: component3, reason: from getter */
     public final float getWidth() {
         return this.width;
     }
 
-    /* renamed from: component4, reason: from getter */
+    /* JADX INFO: renamed from: component4, reason: from getter */
     public final float getHeight() {
         return this.height;
     }
@@ -106,16 +106,16 @@ public final /* data */ class LessonBoxBounds {
         if (Math.abs(dx) <= Float.MAX_VALUE && Math.abs(dy) <= Float.MAX_VALUE) {
             if (resize) {
                 float f = this.width;
-                float coerceIn = RangesKt.coerceIn(dx + f, Math.min(5.0f, f), page.getWidth() - this.x);
+                float fCoerceIn = RangesKt.coerceIn(dx + f, Math.min(5.0f, f), page.getWidth() - this.x);
                 float f2 = this.height;
-                return copy$default(this, 0.0f, 0.0f, coerceIn, RangesKt.coerceIn(dy + f2, Math.min(5.0f, f2), page.getHeight() - this.y), 3, null);
+                return copy$default(this, 0.0f, 0.0f, fCoerceIn, RangesKt.coerceIn(dy + f2, Math.min(5.0f, f2), page.getHeight() - this.y), 3, null);
             }
             return copy$default(this, RangesKt.coerceIn(this.x + dx, 0.0f, page.getWidth() - this.width), RangesKt.coerceIn(this.y + dy, 0.0f, page.getHeight() - this.height), 0.0f, 0.0f, 12, null);
         }
         return this;
     }
 
-    /* compiled from: LessonTextBoxHandles.kt */
+    /* JADX INFO: compiled from: LessonTextBoxHandles.kt */
     @Metadata(m443d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, m444d2 = {"Lcom/example/xie/workbench/lesson/LessonBoxBounds$Companion;", "", "<init>", "()V", "of", "Lcom/example/xie/workbench/lesson/LessonBoxBounds;", "element", "Lcom/example/xie/workbench/lesson/LessonElement;", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -125,7 +125,7 @@ public final /* data */ class LessonBoxBounds {
         private Companion() {
         }
 
-        /* renamed from: of */
+        /* JADX INFO: renamed from: of */
         public final LessonBoxBounds m288of(LessonElement element) {
             Intrinsics.checkNotNullParameter(element, "element");
             return new LessonBoxBounds(element.getX(), element.getY(), element.getWidth(), element.getHeight());

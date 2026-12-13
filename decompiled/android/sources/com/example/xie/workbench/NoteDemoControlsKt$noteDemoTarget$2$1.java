@@ -9,10 +9,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: NoteDemoControls.kt */
+/* JADX INFO: compiled from: NoteDemoControls.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.NoteDemoControlsKt$noteDemoTarget$2$1", m455f = "NoteDemoControls.kt", m456i = {}, m457l = {41, 42, 43}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class NoteDemoControlsKt$noteDemoTarget$2$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ String $id;
     final /* synthetic */ BringIntoViewRequester $requester;
@@ -37,21 +37,10 @@ final class NoteDemoControlsKt$noteDemoTarget$2$1 extends SuspendLambda implemen
         return ((NoteDemoControlsKt$noteDemoTarget$2$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0065, code lost:
+    /* JADX WARN: Code duplicated, block: B:20:0x0059  */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0065, code lost:
     
         if (androidx.compose.foundation.relocation.BringIntoViewRequester.bringIntoView$default(r7.$requester, null, r7, 1, null) == r0) goto L22;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0067, code lost:
-    
-        return r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0056, code lost:
-    
-        if (kotlinx.coroutines.DelayKt.delay(100, r7) == r0) goto L22;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0048, code lost:
-    
-        if (androidx.compose.runtime.MonotonicFrameClockKt.withFrameNanos(new com.example.xie.workbench.NoteDemoControlsKt$noteDemoTarget$2$1$$ExternalSyntheticLambda0(), r7) == r0) goto L22;
      */
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     /*

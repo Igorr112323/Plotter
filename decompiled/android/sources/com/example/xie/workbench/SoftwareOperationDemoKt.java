@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composer;
 import androidx.compose.runtime.ComposerKt;
 import androidx.compose.runtime.RecomposeScopeImplKt;
 import androidx.compose.runtime.ScopeUpdateScope;
-import com.example.xie.C1129R;
+import com.example.xie.C1825R;
 import com.tom_roush.pdfbox.pdmodel.documentinterchange.taggedpdf.PDLayoutAttributeObject;
 import java.util.List;
 import kotlin.Metadata;
@@ -15,13 +15,13 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: SoftwareOperationDemo.kt */
+/* JADX INFO: compiled from: SoftwareOperationDemo.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u001c\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a\u001b\u0010\u0005\u001a\u00020\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00060\bH\u0001¢\u0006\u0002\u0010\t\"\u001a\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0003\u0010\u0004¨\u0006\n"}, m444d2 = {"softwareDemoSteps", "", "Lcom/example/xie/workbench/NoteDemoStep;", "getSoftwareDemoSteps", "()Ljava/util/List;", "SoftwareOperationDemo", "", "onFinish", "Lkotlin/Function0;", "(Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)V", "app"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class SoftwareOperationDemoKt {
-    private static final List<NoteDemoStep> softwareDemoSteps = CollectionsKt.listOf((Object[]) new NoteDemoStep[]{new NoteDemoStep(Route.SOFTWARE_DEMO.getTitle(), "设置书写完成后的提示和回程动作。", "software_overview", NoteDemoScene.SOFTWARE_SETTINGS, C1129R.raw.software_demo_voice_overview, CollectionsKt.listOf(NoteOperationDemoKt.SettingsDemoOverview), null, 64, null), new NoteDemoStep("打开软件设置", "在「设置」页面点「软件设置」。", "software_open", NoteDemoScene.SETTINGS, C1129R.raw.software_demo_voice_open, CollectionsKt.listOf((Object[]) new String[]{"软件设置", "设置"}), null, 64, null), new NoteDemoStep("写完弹出提示", "开启后，写完会显示完成消息。", "software_prompt", NoteDemoScene.SOFTWARE_SETTINGS, C1129R.raw.software_demo_voice_prompt, CollectionsKt.listOf("写完弹出提示"), null, 64, null), new NoteDemoStep("写完提示音", "开启后，写完会播放提示音。", "software_sound", NoteDemoScene.SOFTWARE_SETTINGS, C1129R.raw.software_demo_voice_sound, CollectionsKt.listOf("写完提示音"), null, 64, null), new NoteDemoStep("写完不自动回起点", "开启后，写完会停在原处。\n此时不能调整回程抬笔高度。", "software_return", NoteDemoScene.SOFTWARE_SETTINGS, C1129R.raw.software_demo_voice_return, CollectionsKt.listOf((Object[]) new String[]{"写完不自动回起点", DeviceSettingsScreensKt.ReturnLiftLabel}), null, 64, null), new NoteDemoStep("设置回程抬笔高度", "关闭上方开关后可调整。\n选 0，正常抬笔回起点。\n选 1，回程多抬高 1 毫米。", "software_lift", NoteDemoScene.SOFTWARE_SETTINGS, C1129R.raw.software_demo_voice_lift, CollectionsKt.listOf((Object[]) new String[]{"写完不自动回起点", DeviceSettingsScreensKt.ReturnLiftLabel}), null, 64, null), new NoteDemoStep("保存或取消", "点「保存」应用设置。\n点「取消」放弃修改。", "software_save", NoteDemoScene.SOFTWARE_SETTINGS, C1129R.raw.software_demo_voice_save, CollectionsKt.listOf((Object[]) new String[]{"取消", "保存"}), null, 64, null), CollectionsKt.last((List) NoteDemoStepsKt.getNoteDemoSteps())});
+    private static final List<NoteDemoStep> softwareDemoSteps = CollectionsKt.listOf((Object[]) new NoteDemoStep[]{new NoteDemoStep(Route.SOFTWARE_DEMO.getTitle(), "设置书写完成后的提示和回程动作。", "software_overview", NoteDemoScene.SOFTWARE_SETTINGS, C1825R.raw.software_demo_voice_overview, CollectionsKt.listOf(NoteOperationDemoKt.SettingsDemoOverview), null, 64, null), new NoteDemoStep("打开软件设置", "在「设置」页面点「软件设置」。", "software_open", NoteDemoScene.SETTINGS, C1825R.raw.software_demo_voice_open, CollectionsKt.listOf((Object[]) new String[]{"软件设置", "设置"}), null, 64, null), new NoteDemoStep("写完弹出提示", "开启后，写完会显示完成消息。", "software_prompt", NoteDemoScene.SOFTWARE_SETTINGS, C1825R.raw.software_demo_voice_prompt, CollectionsKt.listOf("写完弹出提示"), null, 64, null), new NoteDemoStep("写完提示音", "开启后，写完会播放提示音。", "software_sound", NoteDemoScene.SOFTWARE_SETTINGS, C1825R.raw.software_demo_voice_sound, CollectionsKt.listOf("写完提示音"), null, 64, null), new NoteDemoStep("写完不自动回起点", "开启后，写完会停在原处。\n此时不能调整回程抬笔高度。", "software_return", NoteDemoScene.SOFTWARE_SETTINGS, C1825R.raw.software_demo_voice_return, CollectionsKt.listOf((Object[]) new String[]{"写完不自动回起点", DeviceSettingsScreensKt.ReturnLiftLabel}), null, 64, null), new NoteDemoStep("设置回程抬笔高度", "关闭上方开关后可调整。\n选 0，正常抬笔回起点。\n选 1，回程多抬高 1 毫米。", "software_lift", NoteDemoScene.SOFTWARE_SETTINGS, C1825R.raw.software_demo_voice_lift, CollectionsKt.listOf((Object[]) new String[]{"写完不自动回起点", DeviceSettingsScreensKt.ReturnLiftLabel}), null, 64, null), new NoteDemoStep("保存或取消", "点「保存」应用设置。\n点「取消」放弃修改。", "software_save", NoteDemoScene.SOFTWARE_SETTINGS, C1825R.raw.software_demo_voice_save, CollectionsKt.listOf((Object[]) new String[]{"取消", "保存"}), null, 64, null), CollectionsKt.last((List) NoteDemoStepsKt.getNoteDemoSteps())});
 
-    /* compiled from: SoftwareOperationDemo.kt */
+    /* JADX INFO: compiled from: SoftwareOperationDemo.kt */
     @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
@@ -53,59 +53,59 @@ public final class SoftwareOperationDemoKt {
         int i2;
         final Function0<Unit> function0;
         Intrinsics.checkNotNullParameter(onFinish, "onFinish");
-        Composer startRestartGroup = composer.startRestartGroup(1144792674);
-        ComposerKt.sourceInformation(startRestartGroup, "C(SoftwareOperationDemo)N(onFinish)50@1796L8,50@1806L786,50@1697L895:SoftwareOperationDemo.kt#o00eoc");
+        Composer composerStartRestartGroup = composer.startRestartGroup(1144792674);
+        ComposerKt.sourceInformation(composerStartRestartGroup, "C(SoftwareOperationDemo)N(onFinish)50@1796L8,50@1806L786,50@1697L895:SoftwareOperationDemo.kt#o00eoc");
         if ((i & 6) == 0) {
-            i2 = (startRestartGroup.changedInstance(onFinish) ? 4 : 2) | i;
+            i2 = (composerStartRestartGroup.changedInstance(onFinish) ? 4 : 2) | i;
         } else {
             i2 = i;
         }
-        if (startRestartGroup.shouldExecute((i2 & 3) != 2, i2 & 1)) {
+        if (composerStartRestartGroup.shouldExecute((i2 & 3) != 2, i2 & 1)) {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1144792674, i2, -1, "com.example.xie.workbench.SoftwareOperationDemo (SoftwareOperationDemo.kt:48)");
             }
             final CreationMode creationMode = CreationMode.NOTE;
             List<NoteDemoStep> list = softwareDemoSteps;
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 634138570, "CC(remember):SoftwareOperationDemo.kt#9igjgp");
-            Object rememberedValue = startRestartGroup.rememberedValue();
-            if (rememberedValue == Composer.INSTANCE.getEmpty()) {
-                rememberedValue = new Function1() { // from class: com.example.xie.workbench.SoftwareOperationDemoKt$$ExternalSyntheticLambda0
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 634138570, "CC(remember):SoftwareOperationDemo.kt#9igjgp");
+            Object objRememberedValue = composerStartRestartGroup.rememberedValue();
+            if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue = new Function1() { // from class: com.example.xie.workbench.SoftwareOperationDemoKt$$ExternalSyntheticLambda0
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
                         return SoftwareOperationDemoKt.SoftwareOperationDemo$lambda$1$lambda$0((NoteDemoStep) obj);
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue);
             }
-            Function1 function1 = (Function1) rememberedValue;
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 634139668, "CC(remember):SoftwareOperationDemo.kt#9igjgp");
-            Object rememberedValue2 = startRestartGroup.rememberedValue();
-            if (rememberedValue2 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue2 = new Function2() { // from class: com.example.xie.workbench.SoftwareOperationDemoKt$$ExternalSyntheticLambda1
+            Function1 function1 = (Function1) objRememberedValue;
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 634139668, "CC(remember):SoftwareOperationDemo.kt#9igjgp");
+            Object objRememberedValue2 = composerStartRestartGroup.rememberedValue();
+            if (objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue2 = new Function2() { // from class: com.example.xie.workbench.SoftwareOperationDemoKt$$ExternalSyntheticLambda1
                     @Override // kotlin.jvm.functions.Function2
                     public final Object invoke(Object obj, Object obj2) {
-                        return SoftwareOperationDemoKt.SoftwareOperationDemo$lambda$4$lambda$3(CreationMode.this, (WorkbenchState) obj, (NoteDemoStep) obj2);
+                        return SoftwareOperationDemoKt.SoftwareOperationDemo$lambda$4$lambda$3(creationMode, (WorkbenchState) obj, (NoteDemoStep) obj2);
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue2);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue2);
             }
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
             function0 = onFinish;
-            NoteOperationDemoKt.OperationDemo(list, creationMode, "software_operation_demo", function0, function1, null, (Function2) rememberedValue2, startRestartGroup, ((i2 << 9) & 7168) | 1597872, 32);
+            NoteOperationDemoKt.OperationDemo(list, creationMode, "software_operation_demo", function0, function1, null, (Function2) objRememberedValue2, composerStartRestartGroup, ((i2 << 9) & 7168) | 1597872, 32);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
         } else {
             function0 = onFinish;
-            startRestartGroup.skipToGroupEnd();
+            composerStartRestartGroup.skipToGroupEnd();
         }
-        ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.SoftwareOperationDemoKt$$ExternalSyntheticLambda2
+        ScopeUpdateScope scopeUpdateScopeEndRestartGroup = composerStartRestartGroup.endRestartGroup();
+        if (scopeUpdateScopeEndRestartGroup != null) {
+            scopeUpdateScopeEndRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.SoftwareOperationDemoKt$$ExternalSyntheticLambda2
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return SoftwareOperationDemoKt.SoftwareOperationDemo$lambda$5(Function0.this, i, (Composer) obj, ((Integer) obj2).intValue());
+                    return SoftwareOperationDemoKt.SoftwareOperationDemo$lambda$5(function0, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
             });
         }
@@ -125,7 +125,7 @@ public final class SoftwareOperationDemoKt {
             OperationDemo.editSoftwareSettings(new Function1() { // from class: com.example.xie.workbench.SoftwareOperationDemoKt$$ExternalSyntheticLambda3
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
-                    return SoftwareOperationDemoKt.SoftwareOperationDemo$lambda$4$lambda$3$lambda$2(NoteDemoStep.this, (SoftwarePreferences) obj);
+                    return SoftwareOperationDemoKt.SoftwareOperationDemo$lambda$4$lambda$3$lambda$2(step, (SoftwarePreferences) obj);
                 }
             });
         } else if (i == 2) {

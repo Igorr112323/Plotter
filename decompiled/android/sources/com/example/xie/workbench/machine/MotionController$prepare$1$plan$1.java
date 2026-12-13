@@ -13,10 +13,10 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: MotionController.kt */
+/* JADX INFO: compiled from: MotionController.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "Lcom/example/xie/workbench/machine/MotionPlan;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.machine.MotionController$prepare$1$plan$1", m455f = "MotionController.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class MotionController$prepare$1$plan$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super MotionPlan>, Object> {
     final /* synthetic */ MachineSafety $configured;
     final /* synthetic */ String $connection;
@@ -56,17 +56,16 @@ final class MotionController$prepare$1$plan$1 extends SuspendLambda implements F
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Map map;
-        MachineSafety limits;
-        MotionPlan plan;
+        MachineSafety machineSafetyLimits;
+        MotionPlan motionPlanPlan;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
         }
         ResultKt.throwOnFailure(obj);
         ManualMotionSession manualMotionSession = this.$manual;
-        if (manualMotionSession != null && (plan = manualMotionSession.plan(this.$request, this.$frame, this.$connection)) != null) {
-            return plan;
+        if (manualMotionSession != null && (motionPlanPlan = manualMotionSession.plan(this.$request, this.$frame, this.$connection)) != null) {
+            return motionPlanPlan;
         }
         WritingProfile writingProfile = this.$profile;
         MotionRequest motionRequest = this.$request;
@@ -75,12 +74,12 @@ final class MotionController$prepare$1$plan$1 extends SuspendLambda implements F
         MachineSafety machineSafety = this.$configured;
         MotionController motionController = this.this$0;
         String str = this.$connection;
-        if (writingProfile == null || (limits = writingProfile.limits(motionRequest, machineFrame, pair)) == null) {
+        if (writingProfile == null || (machineSafetyLimits = writingProfile.limits(motionRequest, machineFrame, pair)) == null) {
             Intrinsics.checkNotNull(machineSafety);
         } else {
-            machineSafety = limits;
+            machineSafety = machineSafetyLimits;
         }
-        map = motionController.diagnosticContext;
+        Map map = motionController.diagnosticContext;
         Intrinsics.checkNotNullExpressionValue(map, "access$getDiagnosticContext$p(...)");
         map.put("任务参数", machineSafety.toString());
         return MotionPlan.INSTANCE.build(motionRequest, machineFrame, machineSafety, str);

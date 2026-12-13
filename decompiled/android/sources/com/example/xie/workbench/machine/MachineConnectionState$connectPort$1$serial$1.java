@@ -11,10 +11,10 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: MachineConnectionState.kt */
+/* JADX INFO: compiled from: MachineConnectionState.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "Lcom/example/xie/workbench/machine/SerialBytes;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.machine.MachineConnectionState$connectPort$1$serial$1", m455f = "MachineConnectionState.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class MachineConnectionState$connectPort$1$serial$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super SerialBytes>, Object> {
     final /* synthetic */ UsbPortInfo $port;
     final /* synthetic */ int $session;
@@ -40,20 +40,17 @@ final class MachineConnectionState$connectPort$1$serial$1 extends SuspendLambda 
     }
 
     static final boolean invokeSuspend$lambda$0(int i, MachineConnectionState machineConnectionState) {
-        int i2;
-        i2 = machineConnectionState.generation;
-        return i == i2;
+        return i == machineConnectionState.generation;
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        UsbBackend usbBackend;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
         }
         ResultKt.throwOnFailure(obj);
-        usbBackend = this.this$0.backend;
+        UsbBackend usbBackend = this.this$0.backend;
         UsbPortInfo usbPortInfo = this.$port;
         final int i = this.$session;
         final MachineConnectionState machineConnectionState = this.this$0;

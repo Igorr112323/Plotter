@@ -11,11 +11,12 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: WritingEffectsJson.kt */
+/* JADX INFO: compiled from: WritingEffectsJson.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007J\u000e\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u0005¨\u0006\n"}, m444d2 = {"Lcom/example/xie/workbench/writing/WritingEffectsJson;", "", "<init>", "()V", "encode", "Lorg/json/JSONObject;", "e", "Lcom/example/xie/workbench/writing/WritingEffects;", "decode", "o", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class WritingEffectsJson {
     public static final int $stable = 0;
     public static final WritingEffectsJson INSTANCE = new WritingEffectsJson();
@@ -23,7 +24,7 @@ public final class WritingEffectsJson {
     private WritingEffectsJson() {
     }
 
-    public final JSONObject encode(WritingEffects e) {
+    public final JSONObject encode(WritingEffects e) throws JSONException {
         Intrinsics.checkNotNullParameter(e, "e");
         JSONObject jSONObject = new JSONObject();
         jSONObject.put("seed", e.getSeed());
@@ -48,12 +49,12 @@ public final class WritingEffectsJson {
         jSONObject.put("fontSeed", e.getFontSeed());
         jSONObject.put("pathMode", e.getPathMode().name());
         jSONObject.put("chineseCursiveStyle", e.getChineseCursiveStyle().name());
-        JSONObject put = new JSONObject().put("enabled", e.getStrokeConnections().getEnabled()).put("frequency", e.getStrokeConnections().getFrequency());
+        JSONObject jSONObjectPut = new JSONObject().put("enabled", e.getStrokeConnections().getEnabled()).put("frequency", e.getStrokeConnections().getFrequency());
         EnumEntries<StrokeConnectionRule> entries = StrokeConnectionRule.getEntries();
         ArrayList arrayList = new ArrayList();
-        for (Object obj : entries) {
-            if (e.getStrokeConnections().getRules().contains((StrokeConnectionRule) obj)) {
-                arrayList.add(obj);
+        for (StrokeConnectionRule strokeConnectionRule : entries) {
+            if (e.getStrokeConnections().getRules().contains(strokeConnectionRule)) {
+                arrayList.add(strokeConnectionRule);
             }
         }
         ArrayList arrayList2 = arrayList;
@@ -62,7 +63,7 @@ public final class WritingEffectsJson {
         while (it.hasNext()) {
             arrayList3.add(((StrokeConnectionRule) it.next()).name());
         }
-        jSONObject.put("strokeConnections", put.put("rules", new JSONArray((Collection) arrayList3)));
+        jSONObject.put("strokeConnections", jSONObjectPut.put("rules", new JSONArray((Collection) arrayList3)));
         for (CursiveLanguage cursiveLanguage : CursiveLanguage.getEntries()) {
             CursiveSetting cursiveSetting = cursiveLanguage.setting(e);
             jSONObject.put(cursiveLanguage.getKey() + "CursiveEnabled", cursiveSetting.getEnabled());
@@ -71,7 +72,7 @@ public final class WritingEffectsJson {
         return jSONObject;
     }
 
-    private static final int decode$int(JSONObject jSONObject, String str, int i, int i2) {
+    private static final int decode$int(JSONObject jSONObject, String str, int i, int i2) throws JSONException {
         double d = jSONObject.getDouble(str);
         if (Math.abs(d) > Double.MAX_VALUE || d % 1.0d != 0.0d || d < i || d > i2) {
             throw new IllegalArgumentException((str + " 无效").toString());
@@ -87,31 +88,31 @@ public final class WritingEffectsJson {
         return f3;
     }
 
-    public final WritingEffects decode(JSONObject o) {
+    public final WritingEffects decode(JSONObject o) throws JSONException {
         String str;
-        TextGlyphPathMode textGlyphPathMode;
-        ChineseCursiveConnectionStyle chineseCursiveConnectionStyle;
+        TextGlyphPathMode textGlyphPathModeValueOf;
+        ChineseCursiveConnectionStyle chineseCursiveConnectionStyleValueOf;
         StrokeConnections strokeConnections;
         Intrinsics.checkNotNullParameter(o, "o");
-        int decode$int = decode$int(o, "seed", Integer.MIN_VALUE, Integer.MAX_VALUE);
-        int decode$int2 = decode$int(o, "baseline", 0, 200);
-        int decode$int3 = decode$int(o, "jitter", 0, 100);
-        float decode$float = decode$float(o, "lineStart", 0.0f, 1000.0f);
-        float decode$float2 = decode$float(o, "lineEnd", 0.0f, 1000.0f);
-        int decode$int4 = decode$int(o, "sizeMin", 0, 500);
-        int decode$int5 = decode$int(o, "sizeMax", 0, 500);
-        int decode$int6 = decode$int(o, "spacingMin", 0, 500);
-        int decode$int7 = decode$int(o, "spacingMax", 0, 500);
-        int decode$int8 = decode$int(o, "horizontalMin", 0, 500);
-        int decode$int9 = decode$int(o, "horizontalMax", 0, 500);
-        int decode$int10 = decode$int(o, "verticalMin", 0, 500);
-        int decode$int11 = decode$int(o, "verticalMax", 0, 500);
-        int decode$int12 = decode$int(o, "rotationMin", -180, 180);
-        int decode$int13 = decode$int(o, "rotationMax", -180, 180);
-        int decode$int14 = decode$int(o, "naturalness", 0, 100);
+        int iDecode$int = decode$int(o, "seed", Integer.MIN_VALUE, Integer.MAX_VALUE);
+        int iDecode$int2 = decode$int(o, "baseline", 0, 200);
+        int iDecode$int3 = decode$int(o, "jitter", 0, 100);
+        float fDecode$float = decode$float(o, "lineStart", 0.0f, 1000.0f);
+        float fDecode$float2 = decode$float(o, "lineEnd", 0.0f, 1000.0f);
+        int iDecode$int4 = decode$int(o, "sizeMin", 0, 500);
+        int iDecode$int5 = decode$int(o, "sizeMax", 0, 500);
+        int iDecode$int6 = decode$int(o, "spacingMin", 0, 500);
+        int iDecode$int7 = decode$int(o, "spacingMax", 0, 500);
+        int iDecode$int8 = decode$int(o, "horizontalMin", 0, 500);
+        int iDecode$int9 = decode$int(o, "horizontalMax", 0, 500);
+        int iDecode$int10 = decode$int(o, "verticalMin", 0, 500);
+        int iDecode$int11 = decode$int(o, "verticalMax", 0, 500);
+        int iDecode$int12 = decode$int(o, "rotationMin", -180, 180);
+        int iDecode$int13 = decode$int(o, "rotationMax", -180, 180);
+        int iDecode$int14 = decode$int(o, "naturalness", 0, 100);
         String string = o.getString("widthCharacters");
         Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
-        WritingEffects writingEffects = new WritingEffects(decode$int, decode$int2, decode$int3, decode$float, decode$float2, decode$int4, decode$int5, decode$int6, decode$int7, decode$int8, decode$int9, decode$int10, decode$int11, decode$int12, decode$int13, decode$int14, string, decode$float(o, "leftIncrease", -50.0f, 100.0f), decode$float(o, "rightIncrease", -50.0f, 100.0f), o.has("fontSeed") ? decode$int(o, "fontSeed", Integer.MIN_VALUE, Integer.MAX_VALUE) : 20260910, false, 0, false, 0, null, false, 0, false, 0, false, 0, false, 0, false, 0, null, null, -1048576, 31, null);
+        WritingEffects writingEffects = new WritingEffects(iDecode$int, iDecode$int2, iDecode$int3, fDecode$float, fDecode$float2, iDecode$int4, iDecode$int5, iDecode$int6, iDecode$int7, iDecode$int8, iDecode$int9, iDecode$int10, iDecode$int11, iDecode$int12, iDecode$int13, iDecode$int14, string, decode$float(o, "leftIncrease", -50.0f, 100.0f), decode$float(o, "rightIncrease", -50.0f, 100.0f), o.has("fontSeed") ? decode$int(o, "fontSeed", Integer.MIN_VALUE, Integer.MAX_VALUE) : 20260910, false, 0, false, 0, null, false, 0, false, 0, false, 0, false, 0, false, 0, null, null, -1048576, 31, null);
         for (CursiveLanguage cursiveLanguage : CursiveLanguage.getEntries()) {
             String str2 = cursiveLanguage.getKey() + "CursiveEnabled";
             String str3 = cursiveLanguage.getKey() + "CursiveFrequency";
@@ -121,20 +122,20 @@ public final class WritingEffectsJson {
             String string2 = o.getString("pathMode");
             str = "getString(...)";
             Intrinsics.checkNotNullExpressionValue(string2, str);
-            textGlyphPathMode = TextGlyphPathMode.valueOf(string2);
+            textGlyphPathModeValueOf = TextGlyphPathMode.valueOf(string2);
         } else {
             str = "getString(...)";
-            textGlyphPathMode = TextGlyphPathMode.Auto;
+            textGlyphPathModeValueOf = TextGlyphPathMode.Auto;
         }
-        TextGlyphPathMode textGlyphPathMode2 = textGlyphPathMode;
+        TextGlyphPathMode textGlyphPathMode = textGlyphPathModeValueOf;
         if (o.has("chineseCursiveStyle")) {
             String string3 = o.getString("chineseCursiveStyle");
             Intrinsics.checkNotNullExpressionValue(string3, str);
-            chineseCursiveConnectionStyle = ChineseCursiveConnectionStyle.valueOf(string3);
+            chineseCursiveConnectionStyleValueOf = ChineseCursiveConnectionStyle.valueOf(string3);
         } else {
-            chineseCursiveConnectionStyle = ChineseCursiveConnectionStyle.ShortLink;
+            chineseCursiveConnectionStyleValueOf = ChineseCursiveConnectionStyle.ShortLink;
         }
-        ChineseCursiveConnectionStyle chineseCursiveConnectionStyle2 = chineseCursiveConnectionStyle;
+        ChineseCursiveConnectionStyle chineseCursiveConnectionStyle = chineseCursiveConnectionStyleValueOf;
         if (o.has("strokeConnections")) {
             JSONObject jSONObject = o.getJSONObject("strokeConnections");
             int i = jSONObject.getInt("frequency");
@@ -143,9 +144,9 @@ public final class WritingEffectsJson {
             }
             JSONArray jSONArray = jSONObject.getJSONArray("rules");
             boolean z = jSONObject.getBoolean("enabled");
-            IntRange until = RangesKt.until(0, jSONArray.length());
-            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(until, 10));
-            Iterator<Integer> it = until.iterator();
+            IntRange intRangeUntil = RangesKt.until(0, jSONArray.length());
+            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(intRangeUntil, 10));
+            Iterator<Integer> it = intRangeUntil.iterator();
             while (it.hasNext()) {
                 String string4 = jSONArray.getString(((IntIterator) it).nextInt());
                 Intrinsics.checkNotNullExpressionValue(string4, str);
@@ -155,6 +156,6 @@ public final class WritingEffectsJson {
         } else {
             strokeConnections = new StrokeConnections(false, 0, null, 7, null);
         }
-        return WritingEffects.copy$default(writingEffects, 0, 0, 0, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null, 0.0f, 0.0f, 0, false, 0, false, 0, chineseCursiveConnectionStyle2, false, 0, false, 0, false, 0, false, 0, false, 0, textGlyphPathMode2, strokeConnections, -16777217, 7, null);
+        return WritingEffects.copy$default(writingEffects, 0, 0, 0, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, null, 0.0f, 0.0f, 0, false, 0, false, 0, chineseCursiveConnectionStyle, false, 0, false, 0, false, 0, false, 0, false, 0, textGlyphPathMode, strokeConnections, -16777217, 7, null);
     }
 }

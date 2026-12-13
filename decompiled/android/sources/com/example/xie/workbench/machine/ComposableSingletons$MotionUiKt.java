@@ -11,9 +11,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: MotionUi.kt */
+/* JADX INFO: compiled from: MotionUi.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposableSingletons$MotionUiKt {
     public static final ComposableSingletons$MotionUiKt INSTANCE = new ComposableSingletons$MotionUiKt();
     private static Function3<RowScope, Composer, Integer, Unit> lambda$195853562 = ComposableLambdaKt.composableLambdaInstance(195853562, false, new Function3() { // from class: com.example.xie.workbench.machine.ComposableSingletons$MotionUiKt$$ExternalSyntheticLambda0
@@ -29,7 +29,7 @@ public final class ComposableSingletons$MotionUiKt {
         }
     });
 
-    /* renamed from: lambda$-1346427263, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-1346427263, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2116lambda$1346427263 = ComposableLambdaKt.composableLambdaInstance(-1346427263, false, new Function2() { // from class: com.example.xie.workbench.machine.ComposableSingletons$MotionUiKt$$ExternalSyntheticLambda2
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -37,7 +37,7 @@ public final class ComposableSingletons$MotionUiKt {
         }
     });
 
-    /* renamed from: getLambda$-1346427263$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-1346427263$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8674getLambda$1346427263$app() {
         return f2116lambda$1346427263;
     }

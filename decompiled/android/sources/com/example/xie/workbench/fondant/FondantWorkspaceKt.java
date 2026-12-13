@@ -5,9 +5,9 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 
-/* compiled from: FondantWorkspace.kt */
+/* JADX INFO: compiled from: FondantWorkspace.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u001a\n\u0010\u0000\u001a\u00020\u0001*\u00020\u0001¨\u0006\u0002"}, m444d2 = {"migrateOpenFont", "Lcom/example/xie/workbench/fondant/FondantWorkspace;", "app"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class FondantWorkspaceKt {
     public static final FondantWorkspace migrateOpenFont(FondantWorkspace fondantWorkspace) {
         String str;

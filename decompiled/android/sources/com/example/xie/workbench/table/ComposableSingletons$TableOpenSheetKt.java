@@ -11,9 +11,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: TableOpenSheet.kt */
+/* JADX INFO: compiled from: TableOpenSheet.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposableSingletons$TableOpenSheetKt {
     public static final ComposableSingletons$TableOpenSheetKt INSTANCE = new ComposableSingletons$TableOpenSheetKt();
     private static Function3<RowScope, Composer, Integer, Unit> lambda$183163984 = ComposableLambdaKt.composableLambdaInstance(183163984, false, new Function3() { // from class: com.example.xie.workbench.table.ComposableSingletons$TableOpenSheetKt$$ExternalSyntheticLambda0
@@ -29,7 +29,7 @@ public final class ComposableSingletons$TableOpenSheetKt {
         }
     });
 
-    /* renamed from: lambda$-1756550583, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-1756550583, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2118lambda$1756550583 = ComposableLambdaKt.composableLambdaInstance(-1756550583, false, new Function2() { // from class: com.example.xie.workbench.table.ComposableSingletons$TableOpenSheetKt$$ExternalSyntheticLambda2
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -37,7 +37,7 @@ public final class ComposableSingletons$TableOpenSheetKt {
         }
     });
 
-    /* renamed from: lambda$-1513013720, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-1513013720, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2117lambda$1513013720 = ComposableLambdaKt.composableLambdaInstance(-1513013720, false, new Function2() { // from class: com.example.xie.workbench.table.ComposableSingletons$TableOpenSheetKt$$ExternalSyntheticLambda3
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -45,7 +45,7 @@ public final class ComposableSingletons$TableOpenSheetKt {
         }
     });
 
-    /* renamed from: lambda$-490274553, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-490274553, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2119lambda$490274553 = ComposableLambdaKt.composableLambdaInstance(-490274553, false, new Function3() { // from class: com.example.xie.workbench.table.ComposableSingletons$TableOpenSheetKt$$ExternalSyntheticLambda4
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -53,17 +53,17 @@ public final class ComposableSingletons$TableOpenSheetKt {
         }
     });
 
-    /* renamed from: getLambda$-1513013720$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-1513013720$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8676getLambda$1513013720$app() {
         return f2117lambda$1513013720;
     }
 
-    /* renamed from: getLambda$-1756550583$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-1756550583$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8677getLambda$1756550583$app() {
         return f2118lambda$1756550583;
     }
 
-    /* renamed from: getLambda$-490274553$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-490274553$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8678getLambda$490274553$app() {
         return f2119lambda$490274553;
     }

@@ -20,10 +20,10 @@ import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 
-/* compiled from: LessonScanDialog.kt */
+/* JADX INFO: compiled from: LessonScanDialog.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.lesson.LessonScanDialogKt$LessonScanDialog$1$1", m455f = "LessonScanDialog.kt", m456i = {0}, m457l = {64}, m458m = "invokeSuspend", m459n = {"needsCorners"}, m460s = {"I$0"})
-/* loaded from: classes2.dex */
 final class LessonScanDialogKt$LessonScanDialog$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<Boolean> $adjusting$delegate;
     final /* synthetic */ Context $context;
@@ -57,38 +57,41 @@ final class LessonScanDialogKt$LessonScanDialog$1$1 extends SuspendLambda implem
         return ((LessonScanDialogKt$LessonScanDialog$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v2 */
+    /* JADX WARN: Type inference failed for: r0v3 */
+    /* JADX WARN: Type inference failed for: r0v7 */
     /* JADX WARN: Type inference failed for: r7v0 */
     /* JADX WARN: Type inference failed for: r7v1, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r7v2 */
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        float[] LessonScanDialog$lambda$2;
-        int i;
+        ?? r0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = this.label;
+        int i = this.label;
         try {
-            if (i2 == 0) {
+            if (i == 0) {
                 ResultKt.throwOnFailure(obj);
-                LessonScanDialog$lambda$2 = LessonScanDialogKt.LessonScanDialog$lambda$2(this.$corners$delegate);
-                ?? r7 = LessonScanDialog$lambda$2 == null ? 1 : 0;
+                ?? r7 = LessonScanDialogKt.LessonScanDialog$lambda$2(this.$corners$delegate) == null ? 1 : 0;
                 this.I$0 = r7;
                 this.label = 1;
-                obj = BuildersKt.withContext(Dispatchers.getIO(), new C13491(this.$context, this.$source, r7, this.$rotation$delegate, null), this);
+                obj = BuildersKt.withContext(Dispatchers.getIO(), new C20851(this.$context, this.$source, r7, this.$rotation$delegate, null), this);
                 if (obj == coroutine_suspended) {
                     return coroutine_suspended;
                 }
-                i = r7;
+                r0 = r7;
             } else {
-                if (i2 != 1) {
+                if (i != 1) {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
-                i = this.I$0;
+                int i2 = this.I$0;
                 ResultKt.throwOnFailure(obj);
+                r0 = i2;
             }
             Pair pair = (Pair) obj;
             Bitmap bitmap = (Bitmap) pair.component1();
             float[] fArr = (float[]) pair.component2();
-            if (i != 0) {
+            if (r0 != 0) {
                 this.$corners$delegate.setValue(fArr == null ? LessonPaperScan.INSTANCE.fullPhoto() : fArr);
                 LessonScanDialogKt.LessonScanDialog$lambda$11(this.$adjusting$delegate, fArr == null);
             }
@@ -101,11 +104,11 @@ final class LessonScanDialogKt$LessonScanDialog$1$1 extends SuspendLambda implem
         return Unit.INSTANCE;
     }
 
-    /* compiled from: LessonScanDialog.kt */
+    /* JADX INFO: renamed from: com.example.xie.workbench.lesson.LessonScanDialogKt$LessonScanDialog$1$1$1 */
+    /* JADX INFO: compiled from: LessonScanDialog.kt */
     @Metadata(m443d1 = {"\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0014\n\u0002\u0018\u0002\u0010\u0000\u001a\u0010\u0012\u0004\u0012\u00020\u0002\u0012\u0006\u0012\u0004\u0018\u00010\u00030\u0001*\u00020\u0004H\n"}, m444d2 = {"<anonymous>", "Lkotlin/Pair;", "Landroid/graphics/Bitmap;", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     @DebugMetadata(m454c = "com.example.xie.workbench.lesson.LessonScanDialogKt$LessonScanDialog$1$1$1", m455f = "LessonScanDialog.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-    /* renamed from: com.example.xie.workbench.lesson.LessonScanDialogKt$LessonScanDialog$1$1$1 */
-    static final class C13491 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Pair<? extends Bitmap, ? extends float[]>>, Object> {
+    static final class C20851 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Pair<? extends Bitmap, ? extends float[]>>, Object> {
         final /* synthetic */ Context $context;
         final /* synthetic */ boolean $needsCorners;
         final /* synthetic */ MutableIntState $rotation$delegate;
@@ -113,7 +116,7 @@ final class LessonScanDialogKt$LessonScanDialog$1$1 extends SuspendLambda implem
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C13491(Context context, Uri uri, boolean z, MutableIntState mutableIntState, Continuation<? super C13491> continuation) {
+        C20851(Context context, Uri uri, boolean z, MutableIntState mutableIntState, Continuation<? super C20851> continuation) {
             super(2, continuation);
             this.$context = context;
             this.$source = uri;
@@ -123,7 +126,7 @@ final class LessonScanDialogKt$LessonScanDialog$1$1 extends SuspendLambda implem
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            return new C13491(this.$context, this.$source, this.$needsCorners, this.$rotation$delegate, continuation);
+            return new C20851(this.$context, this.$source, this.$needsCorners, this.$rotation$delegate, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
@@ -131,30 +134,25 @@ final class LessonScanDialogKt$LessonScanDialog$1$1 extends SuspendLambda implem
             return invoke2(coroutineScope, (Continuation<? super Pair<Bitmap, float[]>>) continuation);
         }
 
-        /* renamed from: invoke, reason: avoid collision after fix types in other method */
+        /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
         public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Pair<Bitmap, float[]>> continuation) {
-            return ((C13491) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C20851) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-        public final Object invokeSuspend(Object obj) {
-            int LessonScanDialog$lambda$6;
+        public final Object invokeSuspend(Object obj) throws Exception {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
-            if (this.label != 0) {
-                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            if (this.label == 0) {
+                ResultKt.throwOnFailure(obj);
+                Bitmap bitmapDecode = LessonPaperScan.INSTANCE.decode(this.$context, this.$source, 1200, LessonScanDialogKt.LessonScanDialog$lambda$6(this.$rotation$delegate));
+                try {
+                    return TuplesKt.m451to(bitmapDecode, this.$needsCorners ? LessonPaperScan.INSTANCE.findPaper(bitmapDecode) : null);
+                } catch (Exception e) {
+                    bitmapDecode.recycle();
+                    throw e;
+                }
             }
-            ResultKt.throwOnFailure(obj);
-            LessonPaperScan lessonPaperScan = LessonPaperScan.INSTANCE;
-            Context context = this.$context;
-            Uri uri = this.$source;
-            LessonScanDialog$lambda$6 = LessonScanDialogKt.LessonScanDialog$lambda$6(this.$rotation$delegate);
-            Bitmap decode = lessonPaperScan.decode(context, uri, 1200, LessonScanDialog$lambda$6);
-            try {
-                return TuplesKt.m451to(decode, this.$needsCorners ? LessonPaperScan.INSTANCE.findPaper(decode) : null);
-            } catch (Exception e) {
-                decode.recycle();
-                throw e;
-            }
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
         }
     }
 }

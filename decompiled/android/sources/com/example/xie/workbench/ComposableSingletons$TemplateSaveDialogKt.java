@@ -8,9 +8,9 @@ import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 
-/* compiled from: TemplateSaveDialog.kt */
+/* JADX INFO: compiled from: TemplateSaveDialog.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposableSingletons$TemplateSaveDialogKt {
     public static final ComposableSingletons$TemplateSaveDialogKt INSTANCE = new ComposableSingletons$TemplateSaveDialogKt();
     private static Function2<Composer, Integer, Unit> lambda$641698474 = ComposableLambdaKt.composableLambdaInstance(641698474, false, new Function2() { // from class: com.example.xie.workbench.ComposableSingletons$TemplateSaveDialogKt$$ExternalSyntheticLambda0

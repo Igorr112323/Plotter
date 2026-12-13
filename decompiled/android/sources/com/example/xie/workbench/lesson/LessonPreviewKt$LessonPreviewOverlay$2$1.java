@@ -18,10 +18,10 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: LessonPreview.kt */
+/* JADX INFO: compiled from: LessonPreview.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.lesson.LessonPreviewKt$LessonPreviewOverlay$2$1", m455f = "LessonPreview.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class LessonPreviewKt$LessonPreviewOverlay$2$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ List<LessonElement> $cells;
     final /* synthetic */ EditorDraft $draft;
@@ -57,24 +57,24 @@ final class LessonPreviewKt$LessonPreviewOverlay$2$1 extends SuspendLambda imple
         ResultKt.throwOnFailure(obj);
         LessonCellSelection lessonCellSelection = this.$state.getLessonCellSelection();
         if (lessonCellSelection != null) {
-            LessonCellSelection lessonCellSelection2 = null;
-            LessonCellSelection lessonCellSelection3 = (lessonCellSelection.getMode() == this.$draft.getMode() && Intrinsics.areEqual(lessonCellSelection.getPageId(), this.$page.getId())) ? lessonCellSelection : null;
-            if (lessonCellSelection3 != null) {
+            LessonCellSelection lessonCellSelectionCopy$default = null;
+            LessonCellSelection lessonCellSelection2 = (lessonCellSelection.getMode() == this.$draft.getMode() && Intrinsics.areEqual(lessonCellSelection.getPageId(), this.$page.getId())) ? lessonCellSelection : null;
+            if (lessonCellSelection2 != null) {
                 List<LessonElement> list = this.$cells;
                 WorkbenchState workbenchState = this.$state;
-                Set<String> ids = lessonCellSelection3.getIds();
+                Set<String> ids = lessonCellSelection2.getIds();
                 List<LessonElement> list2 = list;
                 ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list2, 10));
                 Iterator<T> it = list2.iterator();
                 while (it.hasNext()) {
                     arrayList.add(((LessonElement) it.next()).getId());
                 }
-                Set intersect = CollectionsKt.intersect(ids, CollectionsKt.toSet(arrayList));
-                boolean z = lessonCellSelection3.getWholeTable() && Intrinsics.areEqual(workbenchState.getSheet(), "fontSelection");
-                if ((workbenchState.getSheet() == null || z) && (!lessonCellSelection3.getWholeTable() || !intersect.isEmpty())) {
-                    lessonCellSelection2 = LessonCellSelection.copy$default(lessonCellSelection3, null, null, intersect, false, 11, null);
+                Set setIntersect = CollectionsKt.intersect(ids, CollectionsKt.toSet(arrayList));
+                boolean z = lessonCellSelection2.getWholeTable() && Intrinsics.areEqual(workbenchState.getSheet(), "fontSelection");
+                if ((workbenchState.getSheet() == null || z) && (!lessonCellSelection2.getWholeTable() || !setIntersect.isEmpty())) {
+                    lessonCellSelectionCopy$default = LessonCellSelection.copy$default(lessonCellSelection2, null, null, setIntersect, false, 11, null);
                 }
-                workbenchState.setLessonCellSelection(lessonCellSelection2);
+                workbenchState.setLessonCellSelection(lessonCellSelectionCopy$default);
             }
         }
         return Unit.INSTANCE;

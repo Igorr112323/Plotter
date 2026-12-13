@@ -19,7 +19,7 @@ import androidx.compose.p000ui.platform.TestTagKt;
 import androidx.compose.p000ui.semantics.SemanticsModifierKt;
 import androidx.compose.p000ui.semantics.SemanticsPropertiesKt;
 import androidx.compose.p000ui.semantics.SemanticsPropertyReceiver;
-import androidx.compose.p000ui.unit.C0747Dp;
+import androidx.compose.p000ui.unit.C1364Dp;
 import androidx.compose.runtime.Applier;
 import androidx.compose.runtime.ComposablesKt;
 import androidx.compose.runtime.Composer;
@@ -55,9 +55,9 @@ import kotlin.ranges.ClosedFloatingPointRange;
 import kotlin.ranges.RangesKt;
 import org.opencv.videoio.Videoio;
 
-/* compiled from: StrokeDeformationSheet.kt */
+/* JADX INFO: compiled from: StrokeDeformationSheet.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u001a\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\u001a\u001d\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0007¢\u0006\u0002\u0010\u0006¨\u0006\u0007²\u0006\n\u0010\b\u001a\u00020\tX\u008a\u008e\u0002"}, m444d2 = {"StrokeDeformationSheet", "", "state", "Lcom/example/xie/workbench/WorkbenchState;", "mode", "Lcom/example/xie/workbench/CreationMode;", "(Lcom/example/xie/workbench/WorkbenchState;Lcom/example/xie/workbench/CreationMode;Landroidx/compose/runtime/Composer;I)V", "app", "naturalness", ""}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class StrokeDeformationSheetKt {
     static final Unit StrokeDeformationSheet$lambda$22(WorkbenchState workbenchState, CreationMode creationMode, int i, Composer composer, int i2) {
         StrokeDeformationSheet(workbenchState, creationMode, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
@@ -68,73 +68,72 @@ public final class StrokeDeformationSheetKt {
         int i2;
         Intrinsics.checkNotNullParameter(state, "state");
         Intrinsics.checkNotNullParameter(mode, "mode");
-        Composer startRestartGroup = composer.startRestartGroup(1977137336);
-        ComposerKt.sourceInformation(startRestartGroup, "C(StrokeDeformationSheet)N(state,mode)22@862L168,22@845L185,25@1053L18,25@1079L795,37@1876L1761,25@1035L2602:StrokeDeformationSheet.kt#ccbhr6");
+        Composer composerStartRestartGroup = composer.startRestartGroup(1977137336);
+        ComposerKt.sourceInformation(composerStartRestartGroup, "C(StrokeDeformationSheet)N(state,mode)22@862L168,22@845L185,25@1053L18,25@1079L795,37@1876L1761,25@1035L2602:StrokeDeformationSheet.kt#ccbhr6");
         if ((i & 6) == 0) {
-            i2 = (startRestartGroup.changedInstance(state) ? 4 : 2) | i;
+            i2 = (composerStartRestartGroup.changedInstance(state) ? 4 : 2) | i;
         } else {
             i2 = i;
         }
         if ((i & 48) == 0) {
-            i2 |= startRestartGroup.changed(mode.ordinal()) ? 32 : 16;
+            i2 |= composerStartRestartGroup.changed(mode.ordinal()) ? 32 : 16;
         }
-        if (startRestartGroup.shouldExecute((i2 & 19) != 18, i2 & 1)) {
+        if (composerStartRestartGroup.shouldExecute((i2 & 19) != 18, i2 & 1)) {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1977137336, i2, -1, "com.example.xie.workbench.writing.StrokeDeformationSheet (StrokeDeformationSheet.kt:21)");
             }
             Object[] objArr = new Object[0];
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1653440384, "CC(remember):StrokeDeformationSheet.kt#9igjgp");
-            boolean changedInstance = ((i2 & 112) == 32) | startRestartGroup.changedInstance(state);
-            Object rememberedValue = startRestartGroup.rememberedValue();
-            if (changedInstance || rememberedValue == Composer.INSTANCE.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda7
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1653440384, "CC(remember):StrokeDeformationSheet.kt#9igjgp");
+            boolean zChangedInstance = ((i2 & 112) == 32) | composerStartRestartGroup.changedInstance(state);
+            Object objRememberedValue = composerStartRestartGroup.rememberedValue();
+            if (zChangedInstance || objRememberedValue == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue = new Function0() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda7
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        MutableIntState mutableIntStateOf;
-                        mutableIntStateOf = SnapshotIntStateKt.mutableIntStateOf(RangesKt.coerceIn((r2.getRoute() == Route.CHARACTER ? r0.characterEffects() : ((EditorDraft) MapsKt.getValue(WorkbenchState.this.getDrafts(), mode)).getWritingEffects()).getNaturalness(), 0, 100));
-                        return mutableIntStateOf;
+                        WorkbenchState workbenchState = state;
+                        return SnapshotIntStateKt.mutableIntStateOf(RangesKt.coerceIn((workbenchState.getRoute() == Route.CHARACTER ? workbenchState.characterEffects() : ((EditorDraft) MapsKt.getValue(workbenchState.getDrafts(), mode)).getWritingEffects()).getNaturalness(), 0, 100));
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue);
             }
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            final MutableIntState mutableIntState = (MutableIntState) RememberSaveableKt.rememberSaveable(objArr, (Function0) rememberedValue, startRestartGroup, 0);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1653446346, "CC(remember):StrokeDeformationSheet.kt#9igjgp");
-            boolean changedInstance2 = startRestartGroup.changedInstance(state);
-            Object rememberedValue2 = startRestartGroup.rememberedValue();
-            if (changedInstance2 || rememberedValue2 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda8
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            final MutableIntState mutableIntState = (MutableIntState) RememberSaveableKt.rememberSaveable(objArr, (Function0) objRememberedValue, composerStartRestartGroup, 0);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1653446346, "CC(remember):StrokeDeformationSheet.kt#9igjgp");
+            boolean zChangedInstance2 = composerStartRestartGroup.changedInstance(state);
+            Object objRememberedValue2 = composerStartRestartGroup.rememberedValue();
+            if (zChangedInstance2 || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue2 = new Function0() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda8
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$5$lambda$4(WorkbenchState.this);
+                        return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$5$lambda$4(state);
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue2);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue2);
             }
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            EditorSheetsKt.SheetFrame("笔画变形", (Function0) rememberedValue2, ComposableLambdaKt.rememberComposableLambda(-354950021, true, new Function2() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda9
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            EditorSheetsKt.SheetFrame("笔画变形", (Function0) objRememberedValue2, ComposableLambdaKt.rememberComposableLambda(-354950021, true, new Function2() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda9
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$13(WorkbenchState.this, mutableIntState, mode, (Composer) obj, ((Integer) obj2).intValue());
+                    return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$13(state, mutableIntState, mode, (Composer) obj, ((Integer) obj2).intValue());
                 }
-            }, startRestartGroup, 54), false, ComposableLambdaKt.rememberComposableLambda(-520651991, true, new Function3() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda10
+            }, composerStartRestartGroup, 54), false, ComposableLambdaKt.rememberComposableLambda(-520651991, true, new Function3() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda10
                 @Override // kotlin.jvm.functions.Function3
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
-                    return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$21(MutableIntState.this, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
+                    return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$21(mutableIntState, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
-            }, startRestartGroup, 54), startRestartGroup, 24966, 8);
+            }, composerStartRestartGroup, 54), composerStartRestartGroup, 24966, 8);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
         } else {
-            startRestartGroup.skipToGroupEnd();
+            composerStartRestartGroup.skipToGroupEnd();
         }
-        ScopeUpdateScope endRestartGroup = startRestartGroup.endRestartGroup();
-        if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda1
+        ScopeUpdateScope scopeUpdateScopeEndRestartGroup = composerStartRestartGroup.endRestartGroup();
+        if (scopeUpdateScopeEndRestartGroup != null) {
+            scopeUpdateScopeEndRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda1
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$22(WorkbenchState.this, mode, i, (Composer) obj, ((Integer) obj2).intValue());
+                    return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$22(state, mode, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
             });
         }
@@ -159,14 +158,14 @@ public final class StrokeDeformationSheetKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-354950021, i, -1, "com.example.xie.workbench.writing.StrokeDeformationSheet.<anonymous> (StrokeDeformationSheet.kt:26)");
             }
-            Arrangement.HorizontalOrVertical m1317spacedBy0680j_4 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C0747Dp.m8149constructorimpl(4.0f));
+            Arrangement.HorizontalOrVertical horizontalOrVerticalM1317spacedBy0680j_4 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C1364Dp.m8149constructorimpl(4.0f));
             ComposerKt.sourceInformationMarkerStart(composer2, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
             Modifier.Companion companion = Modifier.INSTANCE;
-            MeasurePolicy columnMeasurePolicy = ColumnKt.columnMeasurePolicy(m1317spacedBy0680j_4, Alignment.INSTANCE.getStart(), composer2, 6);
+            MeasurePolicy measurePolicyColumnMeasurePolicy = ColumnKt.columnMeasurePolicy(horizontalOrVerticalM1317spacedBy0680j_4, Alignment.INSTANCE.getStart(), composer2, 6);
             ComposerKt.sourceInformationMarkerStart(composer2, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer2, 0));
+            int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer2, 0));
             CompositionLocalMap currentCompositionLocalMap = composer2.getCurrentCompositionLocalMap();
-            Modifier materializeModifier = ComposedModifierKt.materializeModifier(composer2, companion);
+            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composer2, companion);
             Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer2, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer2.getApplier() instanceof Applier)) {
@@ -178,12 +177,12 @@ public final class StrokeDeformationSheetKt {
             } else {
                 composer2.useNode();
             }
-            Composer m4636constructorimpl = Updater.m4636constructorimpl(composer2);
-            Updater.m4644setimpl(m4636constructorimpl, columnMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl, materializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl = Updater.m4636constructorimpl(composer2);
+            Updater.m4644setimpl(composerM4636constructorimpl, measurePolicyColumnMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer2, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer2, -212808286, "C28@1276L582:StrokeDeformationSheet.kt#ccbhr6");
@@ -202,14 +201,14 @@ public final class StrokeDeformationSheetKt {
                 composer2.startReplaceGroup(-213979715);
             }
             composer2.endReplaceGroup();
-            Arrangement.HorizontalOrVertical m1317spacedBy0680j_42 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C0747Dp.m8149constructorimpl(8.0f));
+            Arrangement.HorizontalOrVertical horizontalOrVerticalM1317spacedBy0680j_5 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C1364Dp.m8149constructorimpl(8.0f));
             ComposerKt.sourceInformationMarkerStart(composer2, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
             Modifier.Companion companion2 = Modifier.INSTANCE;
-            MeasurePolicy rowMeasurePolicy = RowKt.rowMeasurePolicy(m1317spacedBy0680j_42, Alignment.INSTANCE.getTop(), composer2, i2);
+            MeasurePolicy measurePolicyRowMeasurePolicy = RowKt.rowMeasurePolicy(horizontalOrVerticalM1317spacedBy0680j_5, Alignment.INSTANCE.getTop(), composer2, i2);
             ComposerKt.sourceInformationMarkerStart(composer2, -1159599143, str);
-            int hashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer2, 0));
+            int iHashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer2, 0));
             CompositionLocalMap currentCompositionLocalMap2 = composer2.getCurrentCompositionLocalMap();
-            Modifier materializeModifier2 = ComposedModifierKt.materializeModifier(composer2, companion2);
+            Modifier modifierMaterializeModifier2 = ComposedModifierKt.materializeModifier(composer2, companion2);
             Function0<ComposeUiNode> constructor2 = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer2, -553112988, str2);
             if (!(composer2.getApplier() instanceof Applier)) {
@@ -221,45 +220,45 @@ public final class StrokeDeformationSheetKt {
             } else {
                 composer2.useNode();
             }
-            Composer m4636constructorimpl2 = Updater.m4636constructorimpl(composer2);
-            Updater.m4644setimpl(m4636constructorimpl2, rowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl2, Integer.valueOf(hashCode2), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl2, materializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl2 = Updater.m4636constructorimpl(composer2);
+            Updater.m4644setimpl(composerM4636constructorimpl2, measurePolicyRowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl2, Integer.valueOf(iHashCode2), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl2, modifierMaterializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer2, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer2, -688103470, "C29@1426L18,29@1348L96,30@1539L305,30@1461L383:StrokeDeformationSheet.kt#ccbhr6");
-            Modifier testTag = TestTagKt.testTag(RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), "cancel_stroke_deformation");
+            Modifier modifierTestTag = TestTagKt.testTag(RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), "cancel_stroke_deformation");
             ComposerKt.sourceInformationMarkerStart(composer2, -853478861, "CC(remember):StrokeDeformationSheet.kt#9igjgp");
-            boolean changedInstance = composer2.changedInstance(workbenchState);
-            Object rememberedValue = composer2.rememberedValue();
-            if (changedInstance || rememberedValue == Composer.INSTANCE.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda3
+            boolean zChangedInstance = composer2.changedInstance(workbenchState);
+            Object objRememberedValue = composer2.rememberedValue();
+            if (zChangedInstance || objRememberedValue == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue = new Function0() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda3
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return StrokeDeformationSheetKt.m333x8f65f214(WorkbenchState.this);
+                        return StrokeDeformationSheetKt.m333x8f65f214(workbenchState);
                     }
                 };
-                composer2.updateRememberedValue(rememberedValue);
+                composer2.updateRememberedValue(objRememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer2);
-            ComponentsKt.SecondaryButton("取消", testTag, false, false, (Function0) rememberedValue, composer, 6, 12);
-            Modifier testTag2 = TestTagKt.testTag(RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), "confirm_stroke_deformation");
+            ComponentsKt.SecondaryButton("取消", modifierTestTag, false, false, (Function0) objRememberedValue, composer, 6, 12);
+            Modifier modifierTestTag2 = TestTagKt.testTag(RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null), "confirm_stroke_deformation");
             ComposerKt.sourceInformationMarkerStart(composer, -853474958, "CC(remember):StrokeDeformationSheet.kt#9igjgp");
-            boolean changedInstance2 = composer.changedInstance(workbenchState) | composer.changed(mutableIntState) | composer.changed(creationMode.ordinal());
-            Object rememberedValue2 = composer.rememberedValue();
-            if (changedInstance2 || rememberedValue2 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda4
+            boolean zChangedInstance2 = composer.changedInstance(workbenchState) | composer.changed(mutableIntState) | composer.changed(creationMode.ordinal());
+            Object objRememberedValue2 = composer.rememberedValue();
+            if (zChangedInstance2 || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue2 = new Function0() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda4
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return StrokeDeformationSheetKt.m331xaebbbb93(WorkbenchState.this, creationMode, mutableIntState);
+                        return StrokeDeformationSheetKt.m331xaebbbb93(workbenchState, creationMode, mutableIntState);
                     }
                 };
-                composer.updateRememberedValue(rememberedValue2);
+                composer.updateRememberedValue(objRememberedValue2);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ComponentsKt.PrimaryButton("确定", testTag2, false, null, (Function0) rememberedValue2, composer, 6, 12);
+            ComponentsKt.PrimaryButton("确定", modifierTestTag2, false, null, (Function0) objRememberedValue2, composer, 6, 12);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -281,19 +280,19 @@ public final class StrokeDeformationSheetKt {
         return Unit.INSTANCE;
     }
 
-    /* renamed from: StrokeDeformationSheet$lambda$13$lambda$12$lambda$11$lambda$7$lambda$6 */
+    /* JADX INFO: renamed from: StrokeDeformationSheet$lambda$13$lambda$12$lambda$11$lambda$7$lambda$6 */
     static final Unit m333x8f65f214(WorkbenchState workbenchState) {
         workbenchState.setSheet(null);
         return Unit.INSTANCE;
     }
 
-    /* renamed from: StrokeDeformationSheet$lambda$13$lambda$12$lambda$11$lambda$10$lambda$9 */
+    /* JADX INFO: renamed from: StrokeDeformationSheet$lambda$13$lambda$12$lambda$11$lambda$10$lambda$9 */
     static final Unit m331xaebbbb93(WorkbenchState workbenchState, CreationMode creationMode, final MutableIntState mutableIntState) {
         if (workbenchState.getRoute() == Route.CHARACTER) {
             workbenchState.updateCharacterEffects(new Function1() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda2
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
-                    return StrokeDeformationSheetKt.m332x16e1b88c(MutableIntState.this, (WritingEffects) obj);
+                    return StrokeDeformationSheetKt.m332x16e1b88c(mutableIntState, (WritingEffects) obj);
                 }
             });
         } else {
@@ -303,7 +302,7 @@ public final class StrokeDeformationSheetKt {
         return Unit.INSTANCE;
     }
 
-    /* renamed from: StrokeDeformationSheet$lambda$13$lambda$12$lambda$11$lambda$10$lambda$9$lambda$8 */
+    /* JADX INFO: renamed from: StrokeDeformationSheet$lambda$13$lambda$12$lambda$11$lambda$10$lambda$9$lambda$8 */
     static final WritingEffects m332x16e1b88c(MutableIntState mutableIntState, WritingEffects it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return WritingEffects.copy$default(it, 0, 0, 0, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, StrokeDeformationSheet$lambda$2(mutableIntState), null, 0.0f, 0.0f, 0, false, 0, false, 0, null, false, 0, false, 0, false, 0, false, 0, false, 0, null, null, -32769, 31, null);
@@ -318,10 +317,10 @@ public final class StrokeDeformationSheetKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-520651991, i, -1, "com.example.xie.workbench.writing.StrokeDeformationSheet.<anonymous> (StrokeDeformationSheet.kt:38)");
             }
-            ComponentsKt.m8569CloudCard3Q90X8A(NoteDemoControlsKt.noteDemoTarget(Modifier.INSTANCE, "笔画自然度", composer, 54), 0L, C0747Dp.m8149constructorimpl(0.0f), C0747Dp.m8149constructorimpl(12.0f), ComposableLambdaKt.rememberComposableLambda(482637123, true, new Function3() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda0
+            ComponentsKt.m8569CloudCard3Q90X8A(NoteDemoControlsKt.noteDemoTarget(Modifier.INSTANCE, "笔画自然度", composer, 54), 0L, C1364Dp.m8149constructorimpl(0.0f), C1364Dp.m8149constructorimpl(12.0f), ComposableLambdaKt.rememberComposableLambda(482637123, true, new Function3() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda0
                 @Override // kotlin.jvm.functions.Function3
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
-                    return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$21$lambda$20(MutableIntState.this, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
+                    return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$21$lambda$20(mutableIntState, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
             }, composer, 54), composer, 28032, 2);
             if (ComposerKt.isTraceInProgress()) {
@@ -338,14 +337,14 @@ public final class StrokeDeformationSheetKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(482637123, i, -1, "com.example.xie.workbench.writing.StrokeDeformationSheet.<anonymous>.<anonymous> (StrokeDeformationSheet.kt:39)");
             }
-            Modifier fillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
+            Modifier modifierFillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
             Alignment.Vertical centerVertically = Alignment.INSTANCE.getCenterVertically();
             ComposerKt.sourceInformationMarkerStart(composer, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
-            MeasurePolicy rowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), centerVertically, composer, 48);
+            MeasurePolicy measurePolicyRowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), centerVertically, composer, 48);
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+            int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap = composer.getCurrentCompositionLocalMap();
-            Modifier materializeModifier = ComposedModifierKt.materializeModifier(composer, fillMaxWidth$default);
+            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composer, modifierFillMaxWidth$default);
             Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -357,12 +356,12 @@ public final class StrokeDeformationSheetKt {
             } else {
                 composer.useNode();
             }
-            Composer m4636constructorimpl = Updater.m4636constructorimpl(composer);
-            Updater.m4644setimpl(m4636constructorimpl, rowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl, materializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl = Updater.m4636constructorimpl(composer);
+            Updater.m4644setimpl(composerM4636constructorimpl, measurePolicyRowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, 290451459, "C40@2114L10,40@2063L73,41@2239L10,41@2153L127:StrokeDeformationSheet.kt#ccbhr6");
@@ -374,45 +373,45 @@ public final class StrokeDeformationSheetKt {
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
-            float StrokeDeformationSheet$lambda$2 = StrokeDeformationSheet$lambda$2(mutableIntState);
-            Modifier testTag = TestTagKt.testTag(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), "stroke_naturalness_slider");
+            float fStrokeDeformationSheet$lambda$2 = StrokeDeformationSheet$lambda$2(mutableIntState);
+            Modifier modifierTestTag = TestTagKt.testTag(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), "stroke_naturalness_slider");
             ComposerKt.sourceInformationMarkerStart(composer, -42170528, "CC(remember):StrokeDeformationSheet.kt#9igjgp");
-            boolean changed = composer.changed(mutableIntState);
-            Object rememberedValue = composer.rememberedValue();
-            if (changed || rememberedValue == Composer.INSTANCE.getEmpty()) {
-                rememberedValue = new Function1() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda5
+            boolean zChanged = composer.changed(mutableIntState);
+            Object objRememberedValue = composer.rememberedValue();
+            if (zChanged || objRememberedValue == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue = new Function1() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda5
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
-                        return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$21$lambda$20$lambda$16$lambda$15(MutableIntState.this, (SemanticsPropertyReceiver) obj);
+                        return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$21$lambda$20$lambda$16$lambda$15(mutableIntState, (SemanticsPropertyReceiver) obj);
                     }
                 };
-                composer.updateRememberedValue(rememberedValue);
+                composer.updateRememberedValue(objRememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            Modifier semantics$default = SemanticsModifierKt.semantics$default(testTag, false, (Function1) rememberedValue, 1, null);
-            ClosedFloatingPointRange<Float> rangeTo = RangesKt.rangeTo(0.0f, 100.0f);
+            Modifier modifierSemantics$default = SemanticsModifierKt.semantics$default(modifierTestTag, false, (Function1) objRememberedValue, 1, null);
+            ClosedFloatingPointRange<Float> closedFloatingPointRangeRangeTo = RangesKt.rangeTo(0.0f, 100.0f);
             ComposerKt.sourceInformationMarkerStart(composer, -42174928, "CC(remember):StrokeDeformationSheet.kt#9igjgp");
-            boolean changed2 = composer.changed(mutableIntState);
-            Object rememberedValue2 = composer.rememberedValue();
-            if (changed2 || rememberedValue2 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue2 = new Function1() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda6
+            boolean zChanged2 = composer.changed(mutableIntState);
+            Object objRememberedValue2 = composer.rememberedValue();
+            if (zChanged2 || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue2 = new Function1() { // from class: com.example.xie.workbench.writing.StrokeDeformationSheetKt$$ExternalSyntheticLambda6
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
-                        return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$21$lambda$20$lambda$18$lambda$17(MutableIntState.this, ((Float) obj).floatValue());
+                        return StrokeDeformationSheetKt.StrokeDeformationSheet$lambda$21$lambda$20$lambda$18$lambda$17(mutableIntState, ((Float) obj).floatValue());
                     }
                 };
-                composer.updateRememberedValue(rememberedValue2);
+                composer.updateRememberedValue(objRememberedValue2);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            SliderKt.Slider(StrokeDeformationSheet$lambda$2, (Function1) rememberedValue2, semantics$default, false, null, null, null, 99, null, ComposableSingletons$StrokeDeformationSheetKt.INSTANCE.getLambda$788173824$app(), rangeTo, composer, 817889280, 0, 376);
-            Modifier fillMaxWidth$default2 = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
+            SliderKt.Slider(fStrokeDeformationSheet$lambda$2, (Function1) objRememberedValue2, modifierSemantics$default, false, null, null, null, 99, null, ComposableSingletons$StrokeDeformationSheetKt.INSTANCE.getLambda$788173824$app(), closedFloatingPointRangeRangeTo, composer, 817889280, 0, 376);
+            Modifier modifierFillMaxWidth$default2 = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
             Arrangement.HorizontalOrVertical spaceBetween = Arrangement.INSTANCE.getSpaceBetween();
             ComposerKt.sourceInformationMarkerStart(composer, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
-            MeasurePolicy rowMeasurePolicy2 = RowKt.rowMeasurePolicy(spaceBetween, Alignment.INSTANCE.getTop(), composer, 6);
+            MeasurePolicy measurePolicyRowMeasurePolicy2 = RowKt.rowMeasurePolicy(spaceBetween, Alignment.INSTANCE.getTop(), composer, 6);
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+            int iHashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap2 = composer.getCurrentCompositionLocalMap();
-            Modifier materializeModifier2 = ComposedModifierKt.materializeModifier(composer, fillMaxWidth$default2);
+            Modifier modifierMaterializeModifier2 = ComposedModifierKt.materializeModifier(composer, modifierFillMaxWidth$default2);
             Function0<ComposeUiNode> constructor2 = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -424,12 +423,12 @@ public final class StrokeDeformationSheetKt {
             } else {
                 composer.useNode();
             }
-            Composer m4636constructorimpl2 = Updater.m4636constructorimpl(composer);
-            Updater.m4644setimpl(m4636constructorimpl2, rowMeasurePolicy2, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl2, Integer.valueOf(hashCode2), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl2, materializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl2 = Updater.m4636constructorimpl(composer);
+            Updater.m4644setimpl(composerM4636constructorimpl2, measurePolicyRowMeasurePolicy2, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl2, Integer.valueOf(iHashCode2), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl2, modifierMaterializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance2 = RowScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -1423926319, "C59@3489L10,59@3459L65,60@3572L10,60@3541L66:StrokeDeformationSheet.kt#ccbhr6");

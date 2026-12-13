@@ -13,10 +13,10 @@ import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
 import org.opencv.imgproc.Imgproc;
 
-/* compiled from: LessonSheets.kt */
+/* JADX INFO: compiled from: LessonSheets.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\n"}, m444d2 = {"<anonymous>", "", "Lcom/example/xie/workbench/lesson/LessonPage;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.lesson.LessonSheetsKt$LessonAddSheet$addPages$1$pages$1", m455f = "LessonSheets.kt", m456i = {}, m457l = {Imgproc.COLOR_YUV2BGRA_NV12, 97}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class LessonSheetsKt$LessonAddSheet$addPages$1$pages$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super List<? extends LessonPage>>, Object> {
     final /* synthetic */ Context $context;
     final /* synthetic */ float[] $crop;
@@ -57,16 +57,16 @@ final class LessonSheetsKt$LessonAddSheet$addPages$1$pages$1 extends SuspendLamb
         return invoke2(coroutineScope, (Continuation<? super List<LessonPage>>) continuation);
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super List<LessonPage>> continuation) {
         return ((LessonSheetsKt$LessonAddSheet$addPages$1$pages$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0050, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0050, code lost:
     
         if (r14 == r0) goto L19;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x008e, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x008e, code lost:
     
         if (r14 == r0) goto L19;
      */
@@ -75,7 +75,7 @@ final class LessonSheetsKt$LessonAddSheet$addPages$1$pages$1 extends SuspendLamb
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public final java.lang.Object invokeSuspend(java.lang.Object r14) {
+    public final java.lang.Object invokeSuspend(java.lang.Object r14) throws java.lang.Throwable {
         /*
             r13 = this;
             java.lang.Object r0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()

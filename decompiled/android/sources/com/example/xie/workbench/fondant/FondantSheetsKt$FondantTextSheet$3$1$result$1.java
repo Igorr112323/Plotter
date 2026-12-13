@@ -15,10 +15,10 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: FondantSheets.kt */
+/* JADX INFO: compiled from: FondantSheets.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\n"}, m444d2 = {"<anonymous>", "Lkotlin/Result;", "Landroid/graphics/Bitmap;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fondant.FondantSheetsKt$FondantTextSheet$3$1$result$1", m455f = "FondantSheets.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class FondantSheetsKt$FondantTextSheet$3$1$result$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Result<? extends Bitmap>>, Object> {
     final /* synthetic */ EditorDraft $input;
     final /* synthetic */ Ref.ObjectRef<Bitmap> $rendered;
@@ -46,7 +46,7 @@ final class FondantSheetsKt$FondantTextSheet$3$1$result$1 extends SuspendLambda 
         return invoke2(coroutineScope, (Continuation<? super Result<Bitmap>>) continuation);
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Result<Bitmap>> continuation) {
         return ((FondantSheetsKt$FondantTextSheet$3$1$result$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
@@ -54,7 +54,7 @@ final class FondantSheetsKt$FondantTextSheet$3$1$result$1 extends SuspendLambda 
     /* JADX WARN: Type inference failed for: r3v4, types: [T, android.graphics.Bitmap, java.lang.Object] */
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object m8696constructorimpl;
+        Object objM8696constructorimpl;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -65,13 +65,13 @@ final class FondantSheetsKt$FondantTextSheet$3$1$result$1 extends SuspendLambda 
         Ref.ObjectRef<Bitmap> objectRef = this.$rendered;
         try {
             Result.Companion companion = Result.INSTANCE;
-            ?? renderFondantText = workbenchState.renderFondantText(editorDraft);
-            objectRef.element = renderFondantText;
-            m8696constructorimpl = Result.m8696constructorimpl(renderFondantText);
+            ?? RenderFondantText = workbenchState.renderFondantText(editorDraft);
+            objectRef.element = RenderFondantText;
+            objM8696constructorimpl = Result.m8696constructorimpl(RenderFondantText);
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+            objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
         }
-        return Result.m8695boximpl(m8696constructorimpl);
+        return Result.m8695boximpl(objM8696constructorimpl);
     }
 }

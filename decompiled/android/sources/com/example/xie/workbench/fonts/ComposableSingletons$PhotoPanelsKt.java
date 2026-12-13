@@ -11,9 +11,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: PhotoPanels.kt */
+/* JADX INFO: compiled from: PhotoPanels.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposableSingletons$PhotoPanelsKt {
     public static final ComposableSingletons$PhotoPanelsKt INSTANCE = new ComposableSingletons$PhotoPanelsKt();
     private static Function3<RowScope, Composer, Integer, Unit> lambda$34389887 = ComposableLambdaKt.composableLambdaInstance(34389887, false, new Function3() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$PhotoPanelsKt$$ExternalSyntheticLambda0
@@ -23,7 +23,7 @@ public final class ComposableSingletons$PhotoPanelsKt {
         }
     });
 
-    /* renamed from: lambda$-888777539, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-888777539, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2110lambda$888777539 = ComposableLambdaKt.composableLambdaInstance(-888777539, false, new Function3() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$PhotoPanelsKt$$ExternalSyntheticLambda5
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -31,7 +31,7 @@ public final class ComposableSingletons$PhotoPanelsKt {
         }
     });
 
-    /* renamed from: lambda$-195056296, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-195056296, reason: not valid java name */
     private static Function2<Composer, Integer, Unit> f2107lambda$195056296 = ComposableLambdaKt.composableLambdaInstance(-195056296, false, new Function2() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$PhotoPanelsKt$$ExternalSyntheticLambda6
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
@@ -57,7 +57,7 @@ public final class ComposableSingletons$PhotoPanelsKt {
         }
     });
 
-    /* renamed from: lambda$-315991592, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-315991592, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2108lambda$315991592 = ComposableLambdaKt.composableLambdaInstance(-315991592, false, new Function3() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$PhotoPanelsKt$$ExternalSyntheticLambda10
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -83,7 +83,7 @@ public final class ComposableSingletons$PhotoPanelsKt {
         }
     });
 
-    /* renamed from: lambda$-1876472719, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-1876472719, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2106lambda$1876472719 = ComposableLambdaKt.composableLambdaInstance(-1876472719, false, new Function3() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$PhotoPanelsKt$$ExternalSyntheticLambda3
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -91,7 +91,7 @@ public final class ComposableSingletons$PhotoPanelsKt {
         }
     });
 
-    /* renamed from: lambda$-507008198, reason: not valid java name */
+    /* JADX INFO: renamed from: lambda$-507008198, reason: not valid java name */
     private static Function3<RowScope, Composer, Integer, Unit> f2109lambda$507008198 = ComposableLambdaKt.composableLambdaInstance(-507008198, false, new Function3() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$PhotoPanelsKt$$ExternalSyntheticLambda4
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(Object obj, Object obj2, Object obj3) {
@@ -99,27 +99,27 @@ public final class ComposableSingletons$PhotoPanelsKt {
         }
     });
 
-    /* renamed from: getLambda$-1876472719$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-1876472719$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8658getLambda$1876472719$app() {
         return f2106lambda$1876472719;
     }
 
-    /* renamed from: getLambda$-195056296$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-195056296$app, reason: not valid java name */
     public final Function2<Composer, Integer, Unit> m8659getLambda$195056296$app() {
         return f2107lambda$195056296;
     }
 
-    /* renamed from: getLambda$-315991592$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-315991592$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8660getLambda$315991592$app() {
         return f2108lambda$315991592;
     }
 
-    /* renamed from: getLambda$-507008198$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-507008198$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8661getLambda$507008198$app() {
         return f2109lambda$507008198;
     }
 
-    /* renamed from: getLambda$-888777539$app, reason: not valid java name */
+    /* JADX INFO: renamed from: getLambda$-888777539$app, reason: not valid java name */
     public final Function3<RowScope, Composer, Integer, Unit> m8662getLambda$888777539$app() {
         return f2110lambda$888777539;
     }

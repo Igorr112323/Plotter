@@ -21,11 +21,12 @@ import kotlin.sequences.Sequence;
 import kotlin.sequences.SequencesKt;
 import kotlin.text.CharsKt;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: FontProjects.kt */
+/* JADX INFO: compiled from: FontProjects.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0010\f\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J \u0010\u0004\u001a\u00020\u00052\u0018\u0010\u0006\u001a\u0014\u0012\u0004\u0012\u00020\b\u0012\n\u0012\b\u0012\u0004\u0012\u00020\n0\t0\u0007J\"\u0010\u000b\u001a\u0014\u0012\u0004\u0012\u00020\b\u0012\n\u0012\b\u0012\u0004\u0012\u00020\n0\t0\u00072\b\u0010\u0006\u001a\u0004\u0018\u00010\u0005J\u0014\u0010\f\u001a\u00020\r2\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\n0\tJ\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\n0\t2\u0006\u0010\u0010\u001a\u00020\r¨\u0006\u0011"}, m444d2 = {"Lcom/example/xie/workbench/fonts/GlyphJson;", "", "<init>", "()V", "encodeMap", "Lorg/json/JSONObject;", "glyphs", "", "", "", "Lcom/example/xie/workbench/writing/PenStroke;", "decodeMap", "encode", "Lorg/json/JSONArray;", "strokes", "decode", PDPageLabelRange.STYLE_LETTERS_LOWER, "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class GlyphJson {
     public static final int $stable = 0;
     public static final GlyphJson INSTANCE = new GlyphJson();
@@ -33,7 +34,7 @@ public final class GlyphJson {
     private GlyphJson() {
     }
 
-    public final JSONObject encodeMap(Map<Character, ? extends List<PenStroke>> glyphs) {
+    public final JSONObject encodeMap(Map<Character, ? extends List<PenStroke>> glyphs) throws JSONException {
         Intrinsics.checkNotNullParameter(glyphs, "glyphs");
         JSONObject jSONObject = new JSONObject();
         for (Map.Entry<Character, ? extends List<PenStroke>> entry : glyphs.entrySet()) {
@@ -42,23 +43,23 @@ public final class GlyphJson {
         return jSONObject;
     }
 
-    public final Map<Character, List<PenStroke>> decodeMap(JSONObject glyphs) {
+    public final Map<Character, List<PenStroke>> decodeMap(JSONObject glyphs) throws JSONException {
         LinkedHashMap linkedHashMap;
         if (glyphs != null) {
-            Iterator<String> keys = glyphs.keys();
-            Intrinsics.checkNotNullExpressionValue(keys, "keys(...)");
-            Sequence<String> asSequence = SequencesKt.asSequence(keys);
+            Iterator<String> itKeys = glyphs.keys();
+            Intrinsics.checkNotNullExpressionValue(itKeys, "keys(...)");
+            Sequence<String> sequenceAsSequence = SequencesKt.asSequence(itKeys);
             linkedHashMap = new LinkedHashMap();
-            for (String str : asSequence) {
+            for (String str : sequenceAsSequence) {
                 if (str.length() != 1 || CharsKt.isSurrogate(str.charAt(0))) {
                     throw new IllegalArgumentException("Failed requirement.".toString());
                 }
-                Character valueOf = Character.valueOf(str.charAt(0));
+                Character chValueOf = Character.valueOf(str.charAt(0));
                 GlyphJson glyphJson = INSTANCE;
                 JSONArray jSONArray = glyphs.getJSONArray(str);
                 Intrinsics.checkNotNullExpressionValue(jSONArray, "getJSONArray(...)");
-                Pair m451to = TuplesKt.m451to(valueOf, glyphJson.decode(jSONArray));
-                linkedHashMap.put(m451to.getFirst(), m451to.getSecond());
+                Pair pairM451to = TuplesKt.m451to(chValueOf, glyphJson.decode(jSONArray));
+                linkedHashMap.put(pairM451to.getFirst(), pairM451to.getSecond());
             }
         } else {
             linkedHashMap = null;
@@ -79,23 +80,23 @@ public final class GlyphJson {
         return jSONArray;
     }
 
-    public final List<PenStroke> decode(JSONArray a) {
+    public final List<PenStroke> decode(JSONArray a) throws JSONException {
         Intrinsics.checkNotNullParameter(a, "a");
         if (a.length() > 512) {
             throw new IllegalArgumentException("笔画过多".toString());
         }
-        IntRange until = RangesKt.until(0, a.length());
-        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(until, 10));
-        Iterator<Integer> it = until.iterator();
+        IntRange intRangeUntil = RangesKt.until(0, a.length());
+        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(intRangeUntil, 10));
+        Iterator<Integer> it = intRangeUntil.iterator();
         while (it.hasNext()) {
             JSONArray jSONArray = a.getJSONArray(((IntIterator) it).nextInt());
             int length = jSONArray.length();
             if (2 > length || length >= 10001) {
                 throw new IllegalArgumentException("Failed requirement.".toString());
             }
-            IntRange until2 = RangesKt.until(0, jSONArray.length());
-            ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(until2, 10));
-            Iterator<Integer> it2 = until2.iterator();
+            IntRange intRangeUntil2 = RangesKt.until(0, jSONArray.length());
+            ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(intRangeUntil2, 10));
+            Iterator<Integer> it2 = intRangeUntil2.iterator();
             while (it2.hasNext()) {
                 JSONArray jSONArray2 = jSONArray.getJSONArray(((IntIterator) it2).nextInt());
                 float f = (float) jSONArray2.getDouble(0);

@@ -12,10 +12,10 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Job;
 
-/* compiled from: AuthenticationState.kt */
+/* JADX INFO: compiled from: AuthenticationState.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.auth.AuthenticationState$discardPdfPickerSession$1", m455f = "AuthenticationState.kt", m456i = {0}, m457l = {123}, m458m = "invokeSuspend", m459n = {"$this$launch"}, m460s = {"L$0"})
-/* loaded from: classes2.dex */
 final class AuthenticationState$discardPdfPickerSession$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ Job $recovery;
     final /* synthetic */ String $reference;

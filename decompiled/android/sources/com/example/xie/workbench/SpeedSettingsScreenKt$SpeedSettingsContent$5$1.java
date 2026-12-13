@@ -11,9 +11,9 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function1;
 
-/* compiled from: SpeedSettingsScreen.kt */
+/* JADX INFO: compiled from: SpeedSettingsScreen.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final class SpeedSettingsScreenKt$SpeedSettingsContent$5$1 implements PointerInputEventHandler {
     final /* synthetic */ MutableState<Boolean> $boardVisible$delegate;
 
@@ -29,12 +29,12 @@ final class SpeedSettingsScreenKt$SpeedSettingsContent$5$1 implements PointerInp
     @Override // androidx.compose.p000ui.input.pointer.PointerInputEventHandler
     public final Object invoke(PointerInputScope pointerInputScope, Continuation<? super Unit> continuation) {
         final MutableState<Boolean> mutableState = this.$boardVisible$delegate;
-        Object detectTapGestures$default = TapGestureDetectorKt.detectTapGestures$default(pointerInputScope, new Function1() { // from class: com.example.xie.workbench.SpeedSettingsScreenKt$SpeedSettingsContent$5$1$$ExternalSyntheticLambda0
+        Object objDetectTapGestures$default = TapGestureDetectorKt.detectTapGestures$default(pointerInputScope, new Function1() { // from class: com.example.xie.workbench.SpeedSettingsScreenKt$SpeedSettingsContent$5$1$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return SpeedSettingsScreenKt$SpeedSettingsContent$5$1.invoke$lambda$0(MutableState.this, (Offset) obj);
+                return SpeedSettingsScreenKt$SpeedSettingsContent$5$1.invoke$lambda$0(mutableState, (Offset) obj);
             }
         }, null, null, null, continuation, 14, null);
-        return detectTapGestures$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? detectTapGestures$default : Unit.INSTANCE;
+        return objDetectTapGestures$default == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objDetectTapGestures$default : Unit.INSTANCE;
     }
 }

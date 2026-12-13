@@ -7,6 +7,7 @@ import com.example.xie.workbench.auth.AppUpdateClient;
 import com.example.xie.workbench.auth.AuthenticationState;
 import com.example.xie.workbench.auth.HttpsAuthorizationTransport;
 import com.example.xie.workbench.auth.ServerProfile;
+import java.io.IOException;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -21,10 +22,10 @@ import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 
-/* compiled from: MainScreens.kt */
+/* JADX INFO: compiled from: MainScreens.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u0006\n\u0000\n\u0002\u0018\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u0001H\n"}, m444d2 = {"<anonymous>", "Lcom/example/xie/workbench/auth/AppUpdate;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.MainScreensKt$AccountScreen$12$1", m455f = "MainScreens.kt", m456i = {}, m457l = {171}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class MainScreensKt$AccountScreen$12$1 extends SuspendLambda implements Function1<Continuation<? super AppUpdate>, Object> {
     final /* synthetic */ AuthenticationState $auth;
     final /* synthetic */ Context $context;
@@ -47,17 +48,17 @@ final class MainScreensKt$AccountScreen$12$1 extends SuspendLambda implements Fu
         return ((MainScreensKt$AccountScreen$12$1) create(continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* compiled from: MainScreens.kt */
+    /* JADX INFO: renamed from: com.example.xie.workbench.MainScreensKt$AccountScreen$12$1$1 */
+    /* JADX INFO: compiled from: MainScreens.kt */
     @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "Lcom/example/xie/workbench/auth/AppUpdate;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     @DebugMetadata(m454c = "com.example.xie.workbench.MainScreensKt$AccountScreen$12$1$1", m455f = "MainScreens.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-    /* renamed from: com.example.xie.workbench.MainScreensKt$AccountScreen$12$1$1 */
-    static final class C12051 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super AppUpdate>, Object> {
+    static final class C19011 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super AppUpdate>, Object> {
         final /* synthetic */ AuthenticationState $auth;
         final /* synthetic */ Context $context;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C12051(AuthenticationState authenticationState, Context context, Continuation<? super C12051> continuation) {
+        C19011(AuthenticationState authenticationState, Context context, Continuation<? super C19011> continuation) {
             super(2, continuation);
             this.$auth = authenticationState;
             this.$context = context;
@@ -65,30 +66,30 @@ final class MainScreensKt$AccountScreen$12$1 extends SuspendLambda implements Fu
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            return new C12051(this.$auth, this.$context, continuation);
+            return new C19011(this.$auth, this.$context, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super AppUpdate> continuation) {
-            return ((C12051) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C19011) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-        public final Object invokeSuspend(Object obj) {
-            ServerProfile bundled;
+        public final Object invokeSuspend(Object obj) throws IOException {
+            ServerProfile serverProfileBundled;
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
             ResultKt.throwOnFailure(obj);
             AuthenticationState authenticationState = this.$auth;
-            if (authenticationState == null || (bundled = authenticationState.getProfile()) == null) {
+            if (authenticationState == null || (serverProfileBundled = authenticationState.getProfile()) == null) {
                 ServerProfile.Companion companion = ServerProfile.INSTANCE;
                 Context applicationContext = this.$context.getApplicationContext();
                 Intrinsics.checkNotNullExpressionValue(applicationContext, "getApplicationContext(...)");
-                bundled = companion.bundled(applicationContext);
+                serverProfileBundled = companion.bundled(applicationContext);
             }
-            return new AppUpdateClient(new HttpsAuthorizationTransport(bundled, null, 2, null), bundled.getUrl()).check(BuildConfig.VERSION_NAME);
+            return new AppUpdateClient(new HttpsAuthorizationTransport(serverProfileBundled, null, 2, null), serverProfileBundled.getUrl()).check(BuildConfig.VERSION_NAME);
         }
     }
 
@@ -105,7 +106,7 @@ final class MainScreensKt$AccountScreen$12$1 extends SuspendLambda implements Fu
         }
         ResultKt.throwOnFailure(obj);
         this.label = 1;
-        Object withContext = BuildersKt.withContext(Dispatchers.getIO(), new C12051(this.$auth, this.$context, null), this);
-        return withContext == coroutine_suspended ? coroutine_suspended : withContext;
+        Object objWithContext = BuildersKt.withContext(Dispatchers.getIO(), new C19011(this.$auth, this.$context, null), this);
+        return objWithContext == coroutine_suspended ? coroutine_suspended : objWithContext;
     }
 }

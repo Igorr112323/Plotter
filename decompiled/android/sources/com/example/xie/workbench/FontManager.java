@@ -1,38 +1,50 @@
 package com.example.xie.workbench;
 
 import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
 import android.util.AtomicFile;
 import androidx.compose.runtime.MutableIntState;
 import androidx.compose.runtime.SnapshotIntStateKt;
+import androidx.core.view.PointerIconCompat;
 import com.example.xie.workbench.writing.GfontData;
 import com.example.xie.workbench.writing.GfontGlyph;
 import com.example.xie.workbench.writing.GfontReader;
 import com.example.xie.workbench.writing.GfontWriter;
 import com.example.xie.workbench.writing.GlyphGeometry;
 import com.example.xie.workbench.writing.PenStroke;
+import com.example.xie.workbench.writing.SfntFontInfo;
 import com.example.xie.workbench.writing.UserCursiveProfile;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import kotlin.Metadata;
+import kotlin.Result;
+import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.ArraysKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.IntIterator;
 import kotlin.collections.MapsKt;
+import kotlin.collections.SetsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -47,24 +59,25 @@ import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.opencv.imgcodecs.Imgcodecs;
 
-/* compiled from: FontManager.kt */
+/* JADX INFO: compiled from: FontManager.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u0089\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010$\n\u0002\u0010\f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f*\u0001\f\bÇ\u0002\u0018\u00002\u00020\u0001:\u0001HB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aJ\f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\t0\u001cJ\u000e\u0010\u001d\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aJ\u0010\u0010\u001e\u001a\u0004\u0018\u00010\t2\u0006\u0010\u001f\u001a\u00020\bJ\u000e\u0010 \u001a\u00020\u00052\u0006\u0010\u001e\u001a\u00020\tJ)\u0010!\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\t0\u001c0\"2\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010#\u001a\u00020$¢\u0006\u0004\b%\u0010&J\u001c\u0010!\u001a\b\u0012\u0004\u0012\u00020\t0\u001c2\u0006\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020\bJ\u0010\u0010*\u001a\u0004\u0018\u00010+2\u0006\u0010\u001f\u001a\u00020\bJ\u000e\u0010,\u001a\u00020-2\u0006\u0010\u001f\u001a\u00020\bJ\u0016\u0010.\u001a\u00020\u00182\u0006\u0010\u001f\u001a\u00020\b2\u0006\u0010/\u001a\u00020-J\u000e\u00100\u001a\u0002012\u0006\u0010\u001f\u001a\u00020\bJL\u00102\u001a\u00020\t2\u0006\u00103\u001a\u00020\b2\u0006\u00104\u001a\u00020\b2\u0018\u00105\u001a\u0014\u0012\u0004\u0012\u000207\u0012\n\u0012\b\u0012\u0004\u0012\u0002080\u001c062\n\b\u0002\u0010\u001f\u001a\u0004\u0018\u00010\b2\u000e\b\u0002\u00109\u001a\b\u0012\u0004\u0012\u00020\u00180:J7\u0010;\u001a\u00020\t2\u0006\u0010<\u001a\u00020\b2\u0006\u0010=\u001a\u00020\b2\u0018\u00105\u001a\u0014\u0012\u0004\u0012\u000207\u0012\n\u0012\b\u0012\u0004\u0012\u0002080\u001c06H\u0000¢\u0006\u0002\b>JZ\u0010?\u001a\u00020\t2\u0006\u00103\u001a\u00020\b2\u0006\u00104\u001a\u00020\b2\u0018\u00105\u001a\u0014\u0012\u0004\u0012\u000207\u0012\n\u0012\b\u0012\u0004\u0012\u0002080\u001c062\b\u0010@\u001a\u0004\u0018\u00010\t2\u0006\u0010A\u001a\u00020\b2\u0006\u0010B\u001a\u0002012\f\u00109\u001a\b\u0012\u0004\u0012\u00020\u00180:H\u0002J \u0010C\u001a\u0014\u0012\u0004\u0012\u000207\u0012\n\u0012\b\u0012\u0004\u0012\u0002080\u001c062\u0006\u0010\u001f\u001a\u00020\bJ\u0010\u0010D\u001a\u00020\b2\u0006\u0010E\u001a\u00020\bH\u0002J\b\u0010F\u001a\u00020\u0018H\u0002J\u0010\u0010G\u001a\u00020\b2\u0006\u0010 \u001a\u00020\u0005H\u0002R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R*\u0010\u0006\u001a\u001e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007j\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t`\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\rR+\u0010\u0010\u001a\u00020\u000f2\u0006\u0010\u000e\u001a\u00020\u000f8F@BX\u0086\u008e\u0002¢\u0006\u0012\n\u0004\b\u0015\u0010\u0016\u001a\u0004\b\u0011\u0010\u0012\"\u0004\b\u0013\u0010\u0014¨\u0006I"}, m444d2 = {"Lcom/example/xie/workbench/FontManager;", "", "<init>", "()V", "root", "Ljava/io/File;", "imported", "Ljava/util/LinkedHashMap;", "", "Lcom/example/xie/workbench/FontManager$ImportedFont;", "Lkotlin/collections/LinkedHashMap;", "cache", "com/example/xie/workbench/FontManager$cache$1", "Lcom/example/xie/workbench/FontManager$cache$1;", "<set-?>", "", "revision", "getRevision", "()I", "setRevision", "(I)V", "revision$delegate", "Landroidx/compose/runtime/MutableIntState;", "initialize", "", "context", "Landroid/content/Context;", "entries", "", "reload", "entry", "name", "file", "import", "Lkotlin/Result;", "uri", "Landroid/net/Uri;", "import-gIAlu-s", "(Landroid/content/Context;Landroid/net/Uri;)Ljava/lang/Object;", "input", "Ljava/io/InputStream;", "originalName", "data", "Lcom/example/xie/workbench/writing/GfontData;", "cursiveSamples", "Lorg/json/JSONArray;", "saveCursive", "samples", "remove", "", "saveRecorded", "fontName", "author", "glyphs", "", "", "Lcom/example/xie/workbench/writing/PenStroke;", "cancelCheck", "Lkotlin/Function0;", "saveFormula", "projectId", "profileName", "saveFormula$app", "saveGfont", "previous", "id", "editable", "recordedGlyphs", "uniqueName", "base", "persist", "hash", "ImportedFont", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class FontManager {
     private static File root;
     public static final FontManager INSTANCE = new FontManager();
     private static final LinkedHashMap<String, ImportedFont> imported = new LinkedHashMap<>();
     private static final FontManager$cache$1 cache = new FontManager$cache$1();
 
-    /* renamed from: revision$delegate, reason: from kotlin metadata */
+    /* JADX INFO: renamed from: revision$delegate, reason: from kotlin metadata */
     private static final MutableIntState revision = SnapshotIntStateKt.mutableIntStateOf(0);
     public static final int $stable = 8;
 
     private FontManager() {
     }
 
-    /* compiled from: FontManager.kt */
+    /* JADX INFO: compiled from: FontManager.kt */
     @Metadata(m443d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0011\b\u0087\b\u0018\u00002\u00020\u0001Bc\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\u0003\u0012\b\b\u0002\u0010\n\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u000b\u001a\u00020\b\u0012\b\b\u0002\u0010\f\u001a\u00020\u0003\u0012\b\b\u0002\u0010\r\u001a\u00020\u000e¢\u0006\u0004\b\u000f\u0010\u0010J\u000e\u0010\u001e\u001a\n  *\u0004\u0018\u00010\u001f0\u001fJ\t\u0010!\u001a\u00020\u0003HÆ\u0003J\t\u0010\"\u001a\u00020\u0003HÆ\u0003J\t\u0010#\u001a\u00020\u0003HÆ\u0003J\t\u0010$\u001a\u00020\u0003HÆ\u0003J\t\u0010%\u001a\u00020\bHÆ\u0003J\t\u0010&\u001a\u00020\u0003HÆ\u0003J\t\u0010'\u001a\u00020\u0003HÆ\u0003J\t\u0010(\u001a\u00020\bHÆ\u0003J\t\u0010)\u001a\u00020\u0003HÆ\u0003J\t\u0010*\u001a\u00020\u000eHÆ\u0003Jm\u0010+\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\u00032\b\b\u0002\u0010\n\u001a\u00020\u00032\b\b\u0002\u0010\u000b\u001a\u00020\b2\b\b\u0002\u0010\f\u001a\u00020\u00032\b\b\u0002\u0010\r\u001a\u00020\u000eHÆ\u0001J\u0013\u0010,\u001a\u00020\u000e2\b\u0010-\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010.\u001a\u00020\bHÖ\u0001J\t\u0010/\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0012R\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0012R\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0012R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0012R\u0011\u0010\n\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0012R\u0011\u0010\u000b\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0017R\u0011\u0010\f\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u0012R\u0011\u0010\r\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001d¨\u00060"}, m444d2 = {"Lcom/example/xie/workbench/FontManager$ImportedFont;", "", "name", "", "id", "fileName", "format", "glyphCount", "", "fontName", "author", "faceIndex", "sha256", "editable", "", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;ILjava/lang/String;Z)V", "getName", "()Ljava/lang/String;", "getId", "getFileName", "getFormat", "getGlyphCount", "()I", "getFontName", "getAuthor", "getFaceIndex", "getSha256", "getEditable", "()Z", "json", "Lorg/json/JSONObject;", "kotlin.jvm.PlatformType", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "component10", "copy", "equals", "other", "hashCode", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* data */ class ImportedFont {
         public static final int $stable = 0;
@@ -119,52 +132,52 @@ public final class FontManager {
             return importedFont.copy(str, str2, str3, str4, i5, str10, str9, i4, str8, z2);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final String getName() {
             return this.name;
         }
 
-        /* renamed from: component10, reason: from getter */
+        /* JADX INFO: renamed from: component10, reason: from getter */
         public final boolean getEditable() {
             return this.editable;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final String getId() {
             return this.id;
         }
 
-        /* renamed from: component3, reason: from getter */
+        /* JADX INFO: renamed from: component3, reason: from getter */
         public final String getFileName() {
             return this.fileName;
         }
 
-        /* renamed from: component4, reason: from getter */
+        /* JADX INFO: renamed from: component4, reason: from getter */
         public final String getFormat() {
             return this.format;
         }
 
-        /* renamed from: component5, reason: from getter */
+        /* JADX INFO: renamed from: component5, reason: from getter */
         public final int getGlyphCount() {
             return this.glyphCount;
         }
 
-        /* renamed from: component6, reason: from getter */
+        /* JADX INFO: renamed from: component6, reason: from getter */
         public final String getFontName() {
             return this.fontName;
         }
 
-        /* renamed from: component7, reason: from getter */
+        /* JADX INFO: renamed from: component7, reason: from getter */
         public final String getAuthor() {
             return this.author;
         }
 
-        /* renamed from: component8, reason: from getter */
+        /* JADX INFO: renamed from: component8, reason: from getter */
         public final int getFaceIndex() {
             return this.faceIndex;
         }
 
-        /* renamed from: component9, reason: from getter */
+        /* JADX INFO: renamed from: component9, reason: from getter */
         public final String getSha256() {
             return this.sha256;
         }
@@ -277,28 +290,121 @@ public final class FontManager {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x016f A[Catch: Exception -> 0x01fe, all -> 0x021a, TryCatch #1 {Exception -> 0x01fe, blocks: (B:19:0x0169, B:21:0x016f, B:22:0x0176, B:24:0x0181, B:26:0x019b, B:28:0x01ac, B:31:0x01d5, B:34:0x01b6, B:35:0x01ba, B:37:0x01c0, B:33:0x01d8, B:46:0x01db, B:47:0x01e3, B:49:0x01e9, B:51:0x01f3, B:65:0x00d7, B:67:0x011e, B:69:0x0143, B:71:0x014f, B:73:0x0156, B:76:0x015c, B:77:0x0168, B:88:0x0206, B:89:0x0209), top: B:13:0x0044 }] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0181 A[Catch: Exception -> 0x01fe, all -> 0x021a, TryCatch #1 {Exception -> 0x01fe, blocks: (B:19:0x0169, B:21:0x016f, B:22:0x0176, B:24:0x0181, B:26:0x019b, B:28:0x01ac, B:31:0x01d5, B:34:0x01b6, B:35:0x01ba, B:37:0x01c0, B:33:0x01d8, B:46:0x01db, B:47:0x01e3, B:49:0x01e9, B:51:0x01f3, B:65:0x00d7, B:67:0x011e, B:69:0x0143, B:71:0x014f, B:73:0x0156, B:76:0x015c, B:77:0x0168, B:88:0x0206, B:89:0x0209), top: B:13:0x0044 }] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x01e9 A[Catch: Exception -> 0x01fe, all -> 0x021a, LOOP:2: B:47:0x01e3->B:49:0x01e9, LOOP_END, TryCatch #1 {Exception -> 0x01fe, blocks: (B:19:0x0169, B:21:0x016f, B:22:0x0176, B:24:0x0181, B:26:0x019b, B:28:0x01ac, B:31:0x01d5, B:34:0x01b6, B:35:0x01ba, B:37:0x01c0, B:33:0x01d8, B:46:0x01db, B:47:0x01e3, B:49:0x01e9, B:51:0x01f3, B:65:0x00d7, B:67:0x011e, B:69:0x0143, B:71:0x014f, B:73:0x0156, B:76:0x015c, B:77:0x0168, B:88:0x0206, B:89:0x0209), top: B:13:0x0044 }] */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x0174  */
     /* JADX WARN: Type inference failed for: r24v1 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public final synchronized void initialize(android.content.Context r24) {
-        /*
-            Method dump skipped, instructions count: 541
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.FontManager.initialize(android.content.Context):void");
+    public final synchronized void initialize(Context context) {
+        int i;
+        Intrinsics.checkNotNullParameter(context, "context");
+        File canonicalFile = new File(context.getFilesDir(), "font-manager").getCanonicalFile();
+        if (Intrinsics.areEqual(root, canonicalFile)) {
+            return;
+        }
+        root = canonicalFile;
+        imported.clear();
+        cache.clear();
+        Object obj = null;
+        try {
+            AtomicFile atomicFile = new AtomicFile(new File(canonicalFile, "fonts.json"));
+            try {
+                if (atomicFile.getBaseFile().exists() || new File(canonicalFile, "fonts.json.bak").exists()) {
+                    FileInputStream fileInputStreamOpenRead = atomicFile.openRead();
+                    Intrinsics.checkNotNullExpressionValue(fileInputStreamOpenRead, "openRead(...)");
+                    Reader inputStreamReader = new InputStreamReader(fileInputStreamOpenRead, Charsets.UTF_8);
+                    BufferedReader bufferedReader = inputStreamReader instanceof BufferedReader ? (BufferedReader) inputStreamReader : new BufferedReader(inputStreamReader, 8192);
+                    try {
+                        String text = TextStreamsKt.readText(bufferedReader);
+                        CloseableKt.closeFinally(bufferedReader, null);
+                        JSONArray jSONArray = new JSONArray(text);
+                        int length = jSONArray.length();
+                        int i2 = 0;
+                        while (i2 < length) {
+                            JSONObject jSONObject = jSONArray.getJSONObject(i2);
+                            String string = jSONObject.getString("name");
+                            Intrinsics.checkNotNull(string);
+                            String string2 = jSONObject.getString("id");
+                            Intrinsics.checkNotNullExpressionValue(string2, "getString(...)");
+                            String string3 = jSONObject.getString("fileName");
+                            Intrinsics.checkNotNullExpressionValue(string3, "getString(...)");
+                            String string4 = jSONObject.getString("format");
+                            Intrinsics.checkNotNullExpressionValue(string4, "getString(...)");
+                            int iOptInt = jSONObject.optInt("glyphCount");
+                            String strOptString = jSONObject.optString("fontName", string);
+                            Object obj2 = obj;
+                            Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
+                            String strOptString2 = jSONObject.optString("author");
+                            Intrinsics.checkNotNullExpressionValue(strOptString2, "optString(...)");
+                            int iOptInt2 = jSONObject.optInt("faceIndex");
+                            String strOptString3 = jSONObject.optString("sha256");
+                            Intrinsics.checkNotNullExpressionValue(strOptString3, "optString(...)");
+                            ImportedFont importedFont = new ImportedFont(string, string2, string3, string4, iOptInt, strOptString, strOptString2, iOptInt2, strOptString3, jSONObject.optBoolean("editable"));
+                            if (!new Regex("[A-Za-z0-9_-]{1,64}").matches(importedFont.getId()) || !SetsKt.setOf((Object[]) new String[]{"ttf", "otf", "ttc", "gfont"}).contains(importedFont.getFormat())) {
+                                throw new IllegalArgumentException("字体库记录损坏".toString());
+                            }
+                            if (INSTANCE.file(importedFont).isFile()) {
+                                imported.put(string, importedFont);
+                            }
+                            i2++;
+                            obj = obj2;
+                        }
+                    } catch (Throwable th) {
+                        try {
+                            throw th;
+                        } catch (Throwable th2) {
+                            CloseableKt.closeFinally(bufferedReader, th);
+                            throw th2;
+                        }
+                    }
+                }
+                File[] fileArrListFiles = canonicalFile.listFiles();
+                if (fileArrListFiles == null) {
+                    i = 0;
+                    fileArrListFiles = new File[0];
+                } else {
+                    i = 0;
+                }
+                ArrayList arrayList = new ArrayList();
+                int length2 = fileArrListFiles.length;
+                for (int i3 = i; i3 < length2; i3++) {
+                    File file = fileArrListFiles[i3];
+                    String name = file.getName();
+                    Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
+                    if (new Regex("[a-f0-9]{32}\\.(gfont|ttf|otf|ttc)").matches(name)) {
+                        Collection<ImportedFont> collectionValues = imported.values();
+                        Intrinsics.checkNotNullExpressionValue(collectionValues, "<get-values>(...)");
+                        Collection<ImportedFont> collection = collectionValues;
+                        if (!(collection instanceof Collection) || !collection.isEmpty()) {
+                            Iterator<T> it = collection.iterator();
+                            do {
+                                if (it.hasNext()) {
+                                }
+                            } while (!Intrinsics.areEqual(((ImportedFont) it.next()).getFileName(), file.getName()));
+                        }
+                        arrayList.add(file);
+                        break;
+                    }
+                }
+                Iterator it2 = arrayList.iterator();
+                while (it2.hasNext()) {
+                    ((File) it2.next()).delete();
+                }
+                setRevision(getRevision() + 1);
+            } catch (Exception e) {
+                e = e;
+                root = context;
+                imported.clear();
+                cache.clear();
+                throw e;
+            }
+        } catch (Exception e2) {
+            e = e2;
+            context = obj;
+        }
     }
 
     public final synchronized List<ImportedFont> entries() {
-        Collection<ImportedFont> values;
-        values = imported.values();
-        Intrinsics.checkNotNullExpressionValue(values, "<get-values>(...)");
-        return CollectionsKt.toList(values);
+        Collection<ImportedFont> collectionValues;
+        collectionValues = imported.values();
+        Intrinsics.checkNotNullExpressionValue(collectionValues, "<get-values>(...)");
+        return CollectionsKt.toList(collectionValues);
     }
 
     public final synchronized void reload(Context context) {
@@ -325,369 +431,231 @@ public final class FontManager {
         return new File(file, entry.getFileName());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x003e, code lost:
-    
-        if (r1 == null) goto L21;
-     */
-    /* renamed from: import-gIAlu-s, reason: not valid java name */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public final java.lang.Object m8613importgIAlus(android.content.Context r9, android.net.Uri r10) {
-        /*
-            r8 = this;
-            java.lang.String r0 = "context"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r9, r0)
-            java.lang.String r0 = "uri"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r10, r0)
-            kotlin.Result$Companion r0 = kotlin.Result.INSTANCE     // Catch: java.lang.Throwable -> L95
-            r0 = r8
-            com.example.xie.workbench.FontManager r0 = (com.example.xie.workbench.FontManager) r0     // Catch: java.lang.Throwable -> L95
-            r8.initialize(r9)     // Catch: java.lang.Throwable -> L95
-            android.content.ContentResolver r1 = r9.getContentResolver()     // Catch: java.lang.Throwable -> L95
-            r0 = 1
-            java.lang.String[] r3 = new java.lang.String[r0]     // Catch: java.lang.Throwable -> L95
-            java.lang.String r0 = "_display_name"
-            r7 = 0
-            r3[r7] = r0     // Catch: java.lang.Throwable -> L95
-            r5 = 0
-            r6 = 0
-            r4 = 0
-            r2 = r10
-            android.database.Cursor r10 = r1.query(r2, r3, r4, r5, r6)     // Catch: java.lang.Throwable -> L95
-            r0 = 0
-            if (r10 == 0) goto L4a
-            java.io.Closeable r10 = (java.io.Closeable) r10     // Catch: java.lang.Throwable -> L95
-            r1 = r10
-            android.database.Cursor r1 = (android.database.Cursor) r1     // Catch: java.lang.Throwable -> L41
-            boolean r3 = r1.moveToFirst()     // Catch: java.lang.Throwable -> L41
-            if (r3 == 0) goto L3a
-            java.lang.String r1 = r1.getString(r7)     // Catch: java.lang.Throwable -> L41
-            goto L3b
-        L3a:
-            r1 = r0
-        L3b:
-            kotlin.p010io.CloseableKt.closeFinally(r10, r0)     // Catch: java.lang.Throwable -> L95
-            if (r1 != 0) goto L57
-            goto L4a
-        L41:
-            r0 = move-exception
-            r8 = r0
-            throw r8     // Catch: java.lang.Throwable -> L44
-        L44:
-            r0 = move-exception
-            r9 = r0
-            kotlin.p010io.CloseableKt.closeFinally(r10, r8)     // Catch: java.lang.Throwable -> L95
-            throw r9     // Catch: java.lang.Throwable -> L95
-        L4a:
-            java.lang.String r10 = r2.getLastPathSegment()     // Catch: java.lang.Throwable -> L95
-            if (r10 == 0) goto L88
-            r1 = 47
-            r3 = 2
-            java.lang.String r1 = kotlin.text.StringsKt.substringAfterLast$default(r10, r1, r0, r3, r0)     // Catch: java.lang.Throwable -> L95
-        L57:
-            android.content.ContentResolver r9 = r9.getContentResolver()     // Catch: java.lang.Throwable -> L95
-            java.io.InputStream r9 = r9.openInputStream(r2)     // Catch: java.lang.Throwable -> L95
-            java.io.Closeable r9 = (java.io.Closeable) r9     // Catch: java.lang.Throwable -> L95
-            r10 = r9
-            java.io.InputStream r10 = (java.io.InputStream) r10     // Catch: java.lang.Throwable -> L7f
-            if (r10 == 0) goto L72
-            java.util.List r8 = r8.m8612import(r10, r1)     // Catch: java.lang.Throwable -> L7f
-            kotlin.p010io.CloseableKt.closeFinally(r9, r0)     // Catch: java.lang.Throwable -> L95
-            java.lang.Object r8 = kotlin.Result.m8696constructorimpl(r8)     // Catch: java.lang.Throwable -> L95
-            return r8
-        L72:
-            java.lang.String r8 = "无法读取字体文件"
-            java.lang.IllegalArgumentException r10 = new java.lang.IllegalArgumentException     // Catch: java.lang.Throwable -> L7f
-            java.lang.String r8 = r8.toString()     // Catch: java.lang.Throwable -> L7f
-            r10.<init>(r8)     // Catch: java.lang.Throwable -> L7f
-            throw r10     // Catch: java.lang.Throwable -> L7f
-        L7f:
-            r0 = move-exception
-            r8 = r0
-            throw r8     // Catch: java.lang.Throwable -> L82
-        L82:
-            r0 = move-exception
-            r10 = r0
-            kotlin.p010io.CloseableKt.closeFinally(r9, r8)     // Catch: java.lang.Throwable -> L95
-            throw r10     // Catch: java.lang.Throwable -> L95
-        L88:
-            java.lang.IllegalStateException r8 = new java.lang.IllegalStateException     // Catch: java.lang.Throwable -> L95
-            java.lang.String r9 = "无法读取文件名"
-            java.lang.String r9 = r9.toString()     // Catch: java.lang.Throwable -> L95
-            r8.<init>(r9)     // Catch: java.lang.Throwable -> L95
-            throw r8     // Catch: java.lang.Throwable -> L95
-        L95:
-            r0 = move-exception
-            r8 = r0
-            kotlin.Result$Companion r9 = kotlin.Result.INSTANCE
-            java.lang.Object r8 = kotlin.ResultKt.createFailure(r8)
-            java.lang.Object r8 = kotlin.Result.m8696constructorimpl(r8)
-            return r8
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.FontManager.m8613importgIAlus(android.content.Context, android.net.Uri):java.lang.Object");
+    /* JADX WARN: Code duplicated, block: B:21:0x004a A[Catch: all -> 0x0095, TryCatch #3 {all -> 0x0095, blocks: (B:3:0x000b, B:5:0x002a, B:11:0x003b, B:24:0x0057, B:28:0x006a, B:37:0x0084, B:38:0x0087, B:19:0x0046, B:20:0x0049, B:21:0x004a, B:23:0x0050, B:39:0x0088, B:40:0x0094, B:6:0x002c, B:8:0x0035, B:34:0x0081, B:16:0x0043, B:25:0x0061, B:27:0x0066, B:30:0x0072, B:31:0x007e), top: B:50:0x000b, inners: #0, #1, #2, #4 }] */
+    /* JADX WARN: Code duplicated, block: B:23:0x0050 A[Catch: all -> 0x0095, TryCatch #3 {all -> 0x0095, blocks: (B:3:0x000b, B:5:0x002a, B:11:0x003b, B:24:0x0057, B:28:0x006a, B:37:0x0084, B:38:0x0087, B:19:0x0046, B:20:0x0049, B:21:0x004a, B:23:0x0050, B:39:0x0088, B:40:0x0094, B:6:0x002c, B:8:0x0035, B:34:0x0081, B:16:0x0043, B:25:0x0061, B:27:0x0066, B:30:0x0072, B:31:0x007e), top: B:50:0x000b, inners: #0, #1, #2, #4 }] */
+    /* JADX WARN: Code duplicated, block: B:39:0x0088 A[Catch: all -> 0x0095, TryCatch #3 {all -> 0x0095, blocks: (B:3:0x000b, B:5:0x002a, B:11:0x003b, B:24:0x0057, B:28:0x006a, B:37:0x0084, B:38:0x0087, B:19:0x0046, B:20:0x0049, B:21:0x004a, B:23:0x0050, B:39:0x0088, B:40:0x0094, B:6:0x002c, B:8:0x0035, B:34:0x0081, B:16:0x0043, B:25:0x0061, B:27:0x0066, B:30:0x0072, B:31:0x007e), top: B:50:0x000b, inners: #0, #1, #2, #4 }] */
+    /* JADX INFO: renamed from: import-gIAlu-s, reason: not valid java name */
+    public final Object m8613importgIAlus(Context context, Uri uri) {
+        String lastPathSegment;
+        String strSubstringAfterLast$default;
+        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(uri, "uri");
+        try {
+            Result.Companion companion = Result.INSTANCE;
+            FontManager fontManager = this;
+            initialize(context);
+            Cursor cursorQuery = context.getContentResolver().query(uri, new String[]{"_display_name"}, null, null, null);
+            if (cursorQuery != null) {
+                Cursor cursor = cursorQuery;
+                try {
+                    Cursor cursor2 = cursor;
+                    strSubstringAfterLast$default = cursor2.moveToFirst() ? cursor2.getString(0) : null;
+                    CloseableKt.closeFinally(cursor, null);
+                    if (strSubstringAfterLast$default == null) {
+                        lastPathSegment = uri.getLastPathSegment();
+                        if (lastPathSegment != null) {
+                            throw new IllegalStateException("无法读取文件名".toString());
+                        }
+                        strSubstringAfterLast$default = StringsKt.substringAfterLast$default(lastPathSegment, '/', (String) null, 2, (Object) null);
+                    }
+                } catch (Throwable th) {
+                    try {
+                        throw th;
+                    } catch (Throwable th2) {
+                        CloseableKt.closeFinally(cursor, th);
+                        throw th2;
+                    }
+                }
+            } else {
+                lastPathSegment = uri.getLastPathSegment();
+                if (lastPathSegment != null) {
+                    throw new IllegalStateException("无法读取文件名".toString());
+                }
+                strSubstringAfterLast$default = StringsKt.substringAfterLast$default(lastPathSegment, '/', (String) null, 2, (Object) null);
+            }
+            InputStream inputStreamOpenInputStream = context.getContentResolver().openInputStream(uri);
+            try {
+                InputStream inputStream = inputStreamOpenInputStream;
+                if (inputStream != null) {
+                    List<ImportedFont> listM8612import = m8612import(inputStream, strSubstringAfterLast$default);
+                    CloseableKt.closeFinally(inputStreamOpenInputStream, null);
+                    return Result.m8696constructorimpl(listM8612import);
+                }
+                throw new IllegalArgumentException("无法读取字体文件".toString());
+            } catch (Throwable th3) {
+                try {
+                    throw th3;
+                } catch (Throwable th4) {
+                    CloseableKt.closeFinally(inputStreamOpenInputStream, th3);
+                    throw th4;
+                }
+            }
+        } catch (Throwable th5) {
+            Result.Companion companion2 = Result.INSTANCE;
+            return Result.m8696constructorimpl(ResultKt.createFailure(th5));
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x01ff, code lost:
-    
-        if (r5.hasNext() == false) goto L132;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x0201, code lost:
-    
-        r6 = (com.example.xie.workbench.writing.SfntFontInfo) r5.next();
-        r7 = r6.characters();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:103:0x0212, code lost:
-    
-        if (r7.isEmpty() != false) goto L131;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:104:0x0214, code lost:
-    
-        r9 = com.example.xie.workbench.FontManager.INSTANCE.uniqueName(r6.getFamilyName());
-        r10 = java.util.UUID.randomUUID().toString();
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r10, "toString(...)");
-        r0.add(new com.example.xie.workbench.FontManager.ImportedFont(r9, kotlin.text.StringsKt.replace$default(r10, "-", "", false, 4, (java.lang.Object) null), "", r11, r7.size(), r6.getFamilyName(), null, r6.getFaceIndex(), r5, false, 576, null));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x026a, code lost:
-    
-        throw new java.lang.IllegalArgumentException("字体没有可用字形".toString());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x026b, code lost:
-    
-        r5 = new java.util.HashSet();
-        r6 = new java.util.ArrayList();
-        r0 = r0.iterator();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:111:0x0281, code lost:
-    
-        if (r0.hasNext() == false) goto L133;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:112:0x0283, code lost:
-    
-        r7 = r0.next();
-        r8 = ((com.example.xie.workbench.FontManager.ImportedFont) r7).getName().toLowerCase(java.util.Locale.ROOT);
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r8, "toLowerCase(...)");
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x029e, code lost:
-    
-        if (r5.add(r8) == false) goto L136;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:115:0x02a0, code lost:
-    
-        r6.add(r7);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:120:0x02a4, code lost:
-    
-        r0 = r6;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:122:0x037d, code lost:
-    
-        r0 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:123:0x037e, code lost:
-    
-        r6 = r16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:124:0x0382, code lost:
-    
-        r2 = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x00b6, code lost:
-    
-        r16 = r6;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00b8, code lost:
-    
-        r0 = kotlin.Unit.INSTANCE;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00bd, code lost:
-    
-        kotlin.p010io.CloseableKt.closeFinally(r16, null);
-        r5 = hash(r3);
-        r6 = com.example.xie.workbench.FontManager.imported.values();
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r6, "<get-values>(...)");
-        r9 = new java.util.ArrayList();
-        r6 = r6.iterator();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x00e0, code lost:
-    
-        if (r6.hasNext() == false) goto L123;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00e2, code lost:
-    
-        r10 = r6.next();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00f1, code lost:
-    
-        if (kotlin.jvm.internal.Intrinsics.areEqual(((com.example.xie.workbench.FontManager.ImportedFont) r10).getSha256(), r5) == false) goto L126;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00f3, code lost:
-    
-        r9.add(r10);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x00f7, code lost:
-    
-        r9 = r9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x0100, code lost:
-    
-        if (r9.isEmpty() != false) goto L39;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x0103, code lost:
-    
-        r9 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x0104, code lost:
-    
-        if (r9 == null) goto L44;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x010a, code lost:
-    
-        return r9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x0113, code lost:
-    
-        if (kotlin.jvm.internal.Intrinsics.areEqual(r11, "gfont") == false) goto L51;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x0115, code lost:
-    
-        r0 = com.example.xie.workbench.writing.GfontReader.read$default(com.example.xie.workbench.writing.GfontReader.INSTANCE, kotlin.p010io.FilesKt.readBytes(r3), kotlin.text.StringsKt.substringBeforeLast$default(r29, '.', (java.lang.String) null, 2, (java.lang.Object) null), null, 4, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x0135, code lost:
-    
-        if (kotlin.text.StringsKt.isBlank(r0.getAuthor()) == false) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x0137, code lost:
-    
-        r2 = r0.getName();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x0163, code lost:
-    
-        r8 = uniqueName(r2);
-        r12 = java.util.UUID.randomUUID().toString();
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r12, "toString(...)");
-        r2 = 10;
-        r0 = kotlin.collections.CollectionsKt.listOf(new com.example.xie.workbench.FontManager.ImportedFont(r8, kotlin.text.StringsKt.replace$default(r12, "-", "", false, 4, (java.lang.Object) null), "", r11, r0.getGlyphs().size(), r0.getName(), r0.getAuthor(), 0, r5, false, org.opencv.imgcodecs.Imgcodecs.IMWRITE_JPEGXL_QUALITY, null));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x02a7, code lost:
-    
-        r12 = java.util.UUID.randomUUID().toString();
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r12, "toString(...)");
-        r5 = new java.io.File(r4, kotlin.text.StringsKt.replace$default(r12, "-", "", false, 4, (java.lang.Object) null) + "." + r11);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x02e2, code lost:
-    
-        if (r3.renameTo(r5) == false) goto L89;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x02e4, code lost:
-    
-        r0 = r0;
-        r4 = new java.util.ArrayList(kotlin.collections.CollectionsKt.collectionSizeOrDefault(r0, r2));
-        r0 = r0.iterator();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x02f9, code lost:
-    
-        if (r0.hasNext() == false) goto L128;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x02fb, code lost:
-    
-        r6 = (com.example.xie.workbench.FontManager.ImportedFont) r0.next();
-        r9 = r5.getName();
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r9, "getName(...)");
-        r4.add(com.example.xie.workbench.FontManager.ImportedFont.copy$default(r6, null, null, r9, null, 0, null, null, 0, null, false, androidx.core.view.PointerIconCompat.TYPE_ZOOM_OUT, null));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x0321, code lost:
-    
-        r4 = r4;
-        r2 = new java.util.LinkedHashMap(com.example.xie.workbench.FontManager.imported);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:77:0x032c, code lost:
-    
-        r0 = r4.iterator();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x0337, code lost:
-    
-        if (r0.hasNext() == false) goto L129;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x0339, code lost:
-    
-        r6 = (com.example.xie.workbench.FontManager.ImportedFont) r0.next();
-        com.example.xie.workbench.FontManager.imported.put(r6.getName(), r6);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x034b, code lost:
-    
-        persist();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:83:0x034e, code lost:
-    
-        com.example.xie.workbench.FontManager.cache.clear();
-        setRevision(getRevision() + 1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x0360, code lost:
-    
-        return r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:88:0x0361, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:89:0x0362, code lost:
-    
-        r4 = com.example.xie.workbench.FontManager.imported;
-        r4.clear();
-        r4.putAll(r2);
-        r5.delete();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x036f, code lost:
-    
-        throw r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x037c, code lost:
-    
-        throw new java.lang.IllegalStateException("字体文件保存失败".toString());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x013c, code lost:
-    
-        r2 = r0.getName() + "（" + r0.getAuthor() + "）";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x01ad, code lost:
-    
-        r2 = 10;
-        r5 = kotlin.p010io.FilesKt.readBytes(r3);
-        r0 = kotlin.ranges.RangesKt.until(0, new com.example.xie.workbench.writing.SfntFontInfo(r5, 0, 2, (kotlin.jvm.internal.DefaultConstructorMarker) null).getFaceCount());
-        r6 = new java.util.ArrayList(kotlin.collections.CollectionsKt.collectionSizeOrDefault(r0, 10));
-        r0 = r0.iterator();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:96:0x01d6, code lost:
-    
-        if (r0.hasNext() == false) goto L130;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x01d8, code lost:
-    
-        r6.add(new com.example.xie.workbench.writing.SfntFontInfo(r5, ((kotlin.collections.IntIterator) r0).nextInt()));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x01e8, code lost:
-    
-        r6 = r6;
-        r0 = new java.util.ArrayList(kotlin.collections.CollectionsKt.collectionSizeOrDefault(r6, 10));
-        r5 = r6.iterator();
-     */
-    /* renamed from: import, reason: not valid java name */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public final synchronized java.util.List<com.example.xie.workbench.FontManager.ImportedFont> m8612import(java.io.InputStream r28, java.lang.String r29) {
-        /*
-            Method dump skipped, instructions count: 939
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.FontManager.m8612import(java.io.InputStream, java.lang.String):java.util.List");
+    /* JADX INFO: renamed from: import, reason: not valid java name */
+    public final synchronized List<ImportedFont> m8612import(InputStream input, String originalName) {
+        Throwable th;
+        int i;
+        ArrayList arrayListListOf;
+        Intrinsics.checkNotNullParameter(input, "input");
+        Intrinsics.checkNotNullParameter(originalName, "originalName");
+        String lowerCase = StringsKt.substringAfterLast(originalName, '.', "").toLowerCase(Locale.ROOT);
+        Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+        if (!SetsKt.setOf((Object[]) new String[]{"ttf", "otf", "ttc", "gfont"}).contains(lowerCase)) {
+            throw new IllegalArgumentException("仅支持 TTF、OTF、TTC、GFONT 字体文件".toString());
+        }
+        File file = root;
+        if (file == null) {
+            throw new IllegalArgumentException("字体库尚未初始化".toString());
+        }
+        if (!file.exists() && !file.mkdirs()) {
+            throw new IllegalStateException("Check failed.");
+        }
+        File fileCreateTempFile = File.createTempFile("import-", "." + lowerCase, file);
+        try {
+            Intrinsics.checkNotNull(fileCreateTempFile);
+            FileOutputStream fileOutputStream = new FileOutputStream(fileCreateTempFile);
+            try {
+                FileOutputStream fileOutputStream2 = fileOutputStream;
+                byte[] bArr = new byte[65536];
+                long j = 0;
+                while (true) {
+                    int i2 = input.read(bArr);
+                    if (i2 >= 0) {
+                        FileOutputStream fileOutputStream3 = fileOutputStream;
+                        j += (long) i2;
+                        if (j > 67108864) {
+                            throw new IllegalArgumentException("字体文件超过64MB".toString());
+                        }
+                        try {
+                            fileOutputStream2.write(bArr, 0, i2);
+                            fileOutputStream = fileOutputStream3;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            fileOutputStream = fileOutputStream3;
+                        }
+                        th = th2;
+                        fileOutputStream = fileOutputStream3;
+                        try {
+                            throw th;
+                        } catch (Throwable th3) {
+                            CloseableKt.closeFinally(fileOutputStream, th);
+                            throw th3;
+                        }
+                    }
+                    FileOutputStream fileOutputStream4 = fileOutputStream;
+                    try {
+                        Unit unit = Unit.INSTANCE;
+                        CloseableKt.closeFinally(fileOutputStream4, null);
+                        String strHash = hash(fileCreateTempFile);
+                        Collection<ImportedFont> collectionValues = imported.values();
+                        Intrinsics.checkNotNullExpressionValue(collectionValues, "<get-values>(...)");
+                        ArrayList arrayList = new ArrayList();
+                        for (Object obj : collectionValues) {
+                            if (Intrinsics.areEqual(((ImportedFont) obj).getSha256(), strHash)) {
+                                arrayList.add(obj);
+                            }
+                        }
+                        ArrayList arrayList2 = arrayList;
+                        if (arrayList2.isEmpty()) {
+                            arrayList2 = null;
+                        }
+                        if (arrayList2 == null) {
+                            if (Intrinsics.areEqual(lowerCase, "gfont")) {
+                                GfontData gfontData = GfontReader.read$default(GfontReader.INSTANCE, FilesKt.readBytes(fileCreateTempFile), StringsKt.substringBeforeLast$default(originalName, '.', (String) null, 2, (Object) null), null, 4, null);
+                                String strUniqueName = uniqueName(StringsKt.isBlank(gfontData.getAuthor()) ? gfontData.getName() : gfontData.getName() + "（" + gfontData.getAuthor() + "）");
+                                String string = UUID.randomUUID().toString();
+                                Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
+                                i = 10;
+                                arrayListListOf = CollectionsKt.listOf(new ImportedFont(strUniqueName, StringsKt.replace$default(string, "-", "", false, 4, (Object) null), "", lowerCase, gfontData.getGlyphs().size(), gfontData.getName(), gfontData.getAuthor(), 0, strHash, false, Imgcodecs.IMWRITE_JPEGXL_QUALITY, null));
+                            } else {
+                                i = 10;
+                                byte[] bytes = FilesKt.readBytes(fileCreateTempFile);
+                                IntRange intRangeUntil = RangesKt.until(0, new SfntFontInfo(bytes, 0, 2, (DefaultConstructorMarker) null).getFaceCount());
+                                ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(intRangeUntil, 10));
+                                Iterator<Integer> it = intRangeUntil.iterator();
+                                while (it.hasNext()) {
+                                    arrayList3.add(new SfntFontInfo(bytes, ((IntIterator) it).nextInt()));
+                                }
+                                ArrayList<SfntFontInfo> arrayList4 = arrayList3;
+                                ArrayList arrayList5 = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList4, 10));
+                                for (SfntFontInfo sfntFontInfo : arrayList4) {
+                                    List<Character> listCharacters = sfntFontInfo.characters();
+                                    if (listCharacters.isEmpty()) {
+                                        throw new IllegalArgumentException("字体没有可用字形".toString());
+                                    }
+                                    String strUniqueName2 = INSTANCE.uniqueName(sfntFontInfo.getFamilyName());
+                                    String string2 = UUID.randomUUID().toString();
+                                    Intrinsics.checkNotNullExpressionValue(string2, "toString(...)");
+                                    arrayList5.add(new ImportedFont(strUniqueName2, StringsKt.replace$default(string2, "-", "", false, 4, (Object) null), "", lowerCase, listCharacters.size(), sfntFontInfo.getFamilyName(), null, sfntFontInfo.getFaceIndex(), strHash, false, 576, null));
+                                }
+                                HashSet hashSet = new HashSet();
+                                ArrayList arrayList6 = new ArrayList();
+                                for (Object obj2 : arrayList5) {
+                                    String lowerCase2 = ((ImportedFont) obj2).getName().toLowerCase(Locale.ROOT);
+                                    Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
+                                    if (hashSet.add(lowerCase2)) {
+                                        arrayList6.add(obj2);
+                                    }
+                                }
+                                arrayListListOf = arrayList6;
+                            }
+                            String string3 = UUID.randomUUID().toString();
+                            Intrinsics.checkNotNullExpressionValue(string3, "toString(...)");
+                            File file2 = new File(file, StringsKt.replace$default(string3, "-", "", false, 4, (Object) null) + "." + lowerCase);
+                            if (!fileCreateTempFile.renameTo(file2)) {
+                                throw new IllegalStateException("字体文件保存失败".toString());
+                            }
+                            Iterable<ImportedFont> iterable = arrayListListOf;
+                            ArrayList arrayList7 = new ArrayList(CollectionsKt.collectionSizeOrDefault(iterable, i));
+                            for (ImportedFont importedFont : iterable) {
+                                String name = file2.getName();
+                                Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
+                                arrayList7.add(ImportedFont.copy$default(importedFont, null, null, name, null, 0, null, null, 0, null, false, PointerIconCompat.TYPE_ZOOM_OUT, null));
+                            }
+                            ArrayList<ImportedFont> arrayList8 = arrayList7;
+                            LinkedHashMap linkedHashMap = new LinkedHashMap(imported);
+                            try {
+                                for (ImportedFont importedFont2 : arrayList8) {
+                                    imported.put(importedFont2.getName(), importedFont2);
+                                }
+                                persist();
+                                cache.clear();
+                                setRevision(getRevision() + 1);
+                                fileCreateTempFile.delete();
+                                return arrayList8;
+                            } catch (Exception e) {
+                                LinkedHashMap<String, ImportedFont> linkedHashMap2 = imported;
+                                linkedHashMap2.clear();
+                                linkedHashMap2.putAll(linkedHashMap);
+                                file2.delete();
+                                throw e;
+                            }
+                        }
+                        fileCreateTempFile.delete();
+                        return arrayList2;
+                    } catch (Throwable th4) {
+                        th = th4;
+                        fileOutputStream = fileOutputStream4;
+                        th = th;
+                        throw th;
+                    }
+                }
+            } catch (Throwable th5) {
+                th = th5;
+            }
+        } catch (Throwable th6) {
+            fileCreateTempFile.delete();
+            throw th6;
+        }
     }
 
     public final synchronized GfontData data(String name) {
-        GfontData data;
+        GfontData gfontDataData;
         Intrinsics.checkNotNullParameter(name, "name");
         ImportedFont importedFont = imported.get(name);
         if (importedFont == null) {
@@ -699,17 +667,17 @@ public final class FontManager {
             if (Intrinsics.areEqual(importedFont.getFormat(), "gfont")) {
                 GfontReader gfontReader = GfontReader.INSTANCE;
                 FontManager fontManager = INSTANCE;
-                GfontData read$default = GfontReader.read$default(gfontReader, FilesKt.readBytes(fontManager.file(importedFont)), importedFont.getFontName(), null, 4, null);
+                GfontData gfontData2 = GfontReader.read$default(gfontReader, FilesKt.readBytes(fontManager.file(importedFont)), importedFont.getFontName(), null, 4, null);
                 String name2 = importedFont.getName();
-                JSONArray cursiveSamples = fontManager.cursiveSamples(name);
-                if (cursiveSamples.length() <= 0) {
-                    cursiveSamples = null;
+                JSONArray jSONArrayCursiveSamples = fontManager.cursiveSamples(name);
+                if (jSONArrayCursiveSamples.length() <= 0) {
+                    jSONArrayCursiveSamples = null;
                 }
-                data = GfontData.copy$default(read$default, name2, null, 0.0f, 0.0f, null, null, cursiveSamples != null ? new UserCursiveProfile(cursiveSamples) : null, false, null, null, 958, null);
+                gfontDataData = GfontData.copy$default(gfontData2, name2, null, 0.0f, 0.0f, null, null, jSONArrayCursiveSamples != null ? new UserCursiveProfile(jSONArrayCursiveSamples) : null, false, null, null, 958, null);
             } else {
-                data = new AndroidTypefaceFont(importedFont.getName(), INSTANCE.file(importedFont), importedFont.getFaceIndex(), importedFont.getSha256(), 0, 16, null).data();
+                gfontDataData = new AndroidTypefaceFont(importedFont.getName(), INSTANCE.file(importedFont), importedFont.getFaceIndex(), importedFont.getSha256(), 0, 16, null).data();
             }
-            gfontData = data;
+            gfontData = gfontDataData;
             fontManager$cache$1.put(name, gfontData);
         }
         return gfontData;
@@ -728,15 +696,21 @@ public final class FontManager {
         }
         AtomicFile atomicFile = new AtomicFile(new File(file, importedFont.getId() + "-cursive.json"));
         if (atomicFile.getBaseFile().exists()) {
-            FileInputStream openRead = atomicFile.openRead();
-            Intrinsics.checkNotNullExpressionValue(openRead, "openRead(...)");
-            Reader inputStreamReader = new InputStreamReader(openRead, Charsets.UTF_8);
+            FileInputStream fileInputStreamOpenRead = atomicFile.openRead();
+            Intrinsics.checkNotNullExpressionValue(fileInputStreamOpenRead, "openRead(...)");
+            Reader inputStreamReader = new InputStreamReader(fileInputStreamOpenRead, Charsets.UTF_8);
             BufferedReader bufferedReader = inputStreamReader instanceof BufferedReader ? (BufferedReader) inputStreamReader : new BufferedReader(inputStreamReader, 8192);
             try {
-                String readText = TextStreamsKt.readText(bufferedReader);
+                String text = TextStreamsKt.readText(bufferedReader);
                 CloseableKt.closeFinally(bufferedReader, null);
-                jSONArray = new JSONArray(readText);
-            } finally {
+                jSONArray = new JSONArray(text);
+            } catch (Throwable th) {
+                try {
+                    throw th;
+                } catch (Throwable th2) {
+                    CloseableKt.closeFinally(bufferedReader, th);
+                    throw th2;
+                }
             }
         } else {
             jSONArray = new JSONArray();
@@ -751,12 +725,12 @@ public final class FontManager {
         if (importedFont == null) {
             throw new IllegalStateException("请先保存个人字体".toString());
         }
-        JSONArray cursiveSamples = cursiveSamples(name);
-        IntRange until = RangesKt.until(0, cursiveSamples.length());
-        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(until, 10));
-        Iterator<Integer> it = until.iterator();
+        JSONArray jSONArrayCursiveSamples = cursiveSamples(name);
+        IntRange intRangeUntil = RangesKt.until(0, jSONArrayCursiveSamples.length());
+        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(intRangeUntil, 10));
+        Iterator<Integer> it = intRangeUntil.iterator();
         while (it.hasNext()) {
-            arrayList.add(cursiveSamples.getJSONObject(((IntIterator) it).nextInt()));
+            arrayList.add(jSONArrayCursiveSamples.getJSONObject(((IntIterator) it).nextInt()));
         }
         ArrayList arrayList2 = arrayList;
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(arrayList2, 10)), 16));
@@ -776,18 +750,18 @@ public final class FontManager {
             throw new IllegalArgumentException("Required value was null.".toString());
         }
         AtomicFile atomicFile = new AtomicFile(new File(file, importedFont.getId() + "-cursive.json"));
-        FileOutputStream startWrite = atomicFile.startWrite();
+        FileOutputStream fileOutputStreamStartWrite = atomicFile.startWrite();
         try {
-            String jSONArray2 = jSONArray.toString();
-            Intrinsics.checkNotNullExpressionValue(jSONArray2, "toString(...)");
-            byte[] bytes = jSONArray2.getBytes(Charsets.UTF_8);
+            String string = jSONArray.toString();
+            Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
+            byte[] bytes = string.getBytes(Charsets.UTF_8);
             Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
-            startWrite.write(bytes);
-            atomicFile.finishWrite(startWrite);
+            fileOutputStreamStartWrite.write(bytes);
+            atomicFile.finishWrite(fileOutputStreamStartWrite);
             cache.remove((Object) name);
             setRevision(getRevision() + 1);
         } catch (Exception e) {
-            atomicFile.failWrite(startWrite);
+            atomicFile.failWrite(fileOutputStreamStartWrite);
             throw e;
         }
     }
@@ -795,8 +769,8 @@ public final class FontManager {
     public final synchronized boolean remove(String name) {
         Intrinsics.checkNotNullParameter(name, "name");
         LinkedHashMap<String, ImportedFont> linkedHashMap = imported;
-        ImportedFont remove = linkedHashMap.remove(name);
-        if (remove == null) {
+        ImportedFont importedFontRemove = linkedHashMap.remove(name);
+        if (importedFontRemove == null) {
             return false;
         }
         try {
@@ -805,28 +779,29 @@ public final class FontManager {
             setRevision(getRevision() + 1);
             File file = root;
             if (file != null) {
-                new File(file, remove.getId() + "-cursive.json").delete();
-                Collection<ImportedFont> values = linkedHashMap.values();
-                Intrinsics.checkNotNullExpressionValue(values, "<get-values>(...)");
-                Collection<ImportedFont> collection = values;
+                new File(file, importedFontRemove.getId() + "-cursive.json").delete();
+                Collection<ImportedFont> collectionValues = linkedHashMap.values();
+                Intrinsics.checkNotNullExpressionValue(collectionValues, "<get-values>(...)");
+                Collection<ImportedFont> collection = collectionValues;
                 if (!collection.isEmpty()) {
                     Iterator<T> it = collection.iterator();
                     while (it.hasNext()) {
-                        if (Intrinsics.areEqual(((ImportedFont) it.next()).getFileName(), remove.getFileName())) {
-                            break;
+                        if (Intrinsics.areEqual(((ImportedFont) it.next()).getFileName(), importedFontRemove.getFileName())) {
+                            return true;
                         }
                     }
                 }
-                file(remove).delete();
+                file(importedFontRemove).delete();
                 return true;
             }
             throw new IllegalArgumentException("Required value was null.".toString());
         } catch (Exception e) {
-            imported.put(name, remove);
+            imported.put(name, importedFontRemove);
             throw e;
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static /* synthetic */ ImportedFont saveRecorded$default(FontManager fontManager, String str, String str2, Map map, String str3, Function0 function0, int i, Object obj) {
         if ((i & 8) != 0) {
             str3 = null;
@@ -836,168 +811,124 @@ public final class FontManager {
             function0 = new Function0() { // from class: com.example.xie.workbench.FontManager$$ExternalSyntheticLambda2
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    Unit unit;
-                    unit = Unit.INSTANCE;
-                    return unit;
+                    return Unit.INSTANCE;
                 }
             };
         }
         return fontManager.saveRecorded(str, str2, map, str4, function0);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x009c, code lost:
-    
-        r0 = r5.getId();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x00a0, code lost:
-    
-        if (r0 != null) goto L38;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public final synchronized com.example.xie.workbench.FontManager.ImportedFont saveRecorded(java.lang.String r16, java.lang.String r17, java.util.Map<java.lang.Character, ? extends java.util.List<com.example.xie.workbench.writing.PenStroke>> r18, java.lang.String r19, kotlin.jvm.functions.Function0<kotlin.Unit> r20) {
-        /*
-            Method dump skipped, instructions count: 228
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.FontManager.saveRecorded(java.lang.String, java.lang.String, java.util.Map, java.lang.String, kotlin.jvm.functions.Function0):com.example.xie.workbench.FontManager$ImportedFont");
+    public final synchronized ImportedFont saveRecorded(String fontName, String author, Map<Character, ? extends List<PenStroke>> glyphs, String name, Function0<Unit> cancelCheck) {
+        ImportedFont importedFont;
+        String strReplace$default;
+        Intrinsics.checkNotNullParameter(fontName, "fontName");
+        Intrinsics.checkNotNullParameter(author, "author");
+        Intrinsics.checkNotNullParameter(glyphs, "glyphs");
+        Intrinsics.checkNotNullParameter(cancelCheck, "cancelCheck");
+        int length = StringsKt.trim((CharSequence) fontName).toString().length();
+        if (1 <= length && length < 33) {
+            String str = fontName;
+            for (int i = 0; i < str.length(); i++) {
+                if (!Character.isISOControl(str.charAt(i))) {
+                }
+            }
+            int length2 = StringsKt.trim((CharSequence) author).toString().length();
+            if (1 <= length2 && length2 < 5) {
+                String str2 = author;
+                for (int i2 = 0; i2 < str2.length(); i2++) {
+                    if (!Character.isISOControl(str2.charAt(i2))) {
+                    }
+                }
+                importedFont = name != null ? imported.get(name) : null;
+                if (importedFont != null && !importedFont.getEditable()) {
+                    throw new IllegalArgumentException("只能编辑录入字体".toString());
+                }
+                if (importedFont == null || (strReplace$default = importedFont.getId()) == null) {
+                    String string = UUID.randomUUID().toString();
+                    Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
+                    strReplace$default = StringsKt.replace$default(string, "-", "", false, 4, (Object) null);
+                }
+            }
+            throw new IllegalArgumentException("作者需1–4字".toString());
+        }
+        throw new IllegalArgumentException("字体名称需1–32字".toString());
+        return saveGfont(fontName, author, glyphs, importedFont, strReplace$default, true, cancelCheck);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x007a, code lost:
-    
-        if (r10 == null) goto L19;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v10, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r0v6 */
-    /* JADX WARN: Type inference failed for: r0v8 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public final synchronized com.example.xie.workbench.FontManager.ImportedFont saveFormula$app(java.lang.String r10, java.lang.String r11, java.util.Map<java.lang.Character, ? extends java.util.List<com.example.xie.workbench.writing.PenStroke>> r12) {
-        /*
-            r9 = this;
-            java.lang.String r0 = "formula-"
-            monitor-enter(r9)
-            java.lang.String r1 = "projectId"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r10, r1)     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r1 = "profileName"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r11, r1)     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r1 = "glyphs"
-            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r12, r1)     // Catch: java.lang.Throwable -> Laf
-            java.nio.charset.Charset r1 = kotlin.text.Charsets.UTF_8     // Catch: java.lang.Throwable -> Laf
-            byte[] r10 = r10.getBytes(r1)     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r1 = "getBytes(...)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r10, r1)     // Catch: java.lang.Throwable -> Laf
-            java.util.UUID r10 = java.util.UUID.nameUUIDFromBytes(r10)     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r1 = r10.toString()     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r10 = "toString(...)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r10)     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r2 = "-"
-            java.lang.String r3 = ""
-            r5 = 4
-            r6 = 0
-            r4 = 0
-            java.lang.String r10 = kotlin.text.StringsKt.replace$default(r1, r2, r3, r4, r5, r6)     // Catch: java.lang.Throwable -> Laf
-            java.lang.StringBuilder r1 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Laf
-            r1.<init>(r0)     // Catch: java.lang.Throwable -> Laf
-            java.lang.StringBuilder r10 = r1.append(r10)     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r6 = r10.toString()     // Catch: java.lang.Throwable -> Laf
-            java.util.LinkedHashMap<java.lang.String, com.example.xie.workbench.FontManager$ImportedFont> r10 = com.example.xie.workbench.FontManager.imported     // Catch: java.lang.Throwable -> Laf
-            java.util.Collection r10 = r10.values()     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r0 = "<get-values>(...)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r10, r0)     // Catch: java.lang.Throwable -> Laf
-            java.lang.Iterable r10 = (java.lang.Iterable) r10     // Catch: java.lang.Throwable -> Laf
-            java.util.Iterator r10 = r10.iterator()     // Catch: java.lang.Throwable -> Laf
-        L54:
-            boolean r0 = r10.hasNext()     // Catch: java.lang.Throwable -> Laf
-            if (r0 == 0) goto L70
-            java.lang.Object r0 = r10.next()     // Catch: java.lang.Throwable -> L6c
-            r1 = r0
-            com.example.xie.workbench.FontManager$ImportedFont r1 = (com.example.xie.workbench.FontManager.ImportedFont) r1     // Catch: java.lang.Throwable -> L6c
-            java.lang.String r1 = r1.getId()     // Catch: java.lang.Throwable -> L6c
-            boolean r1 = kotlin.jvm.internal.Intrinsics.areEqual(r1, r6)     // Catch: java.lang.Throwable -> L6c
-            if (r1 == 0) goto L54
-            goto L71
-        L6c:
-            r0 = move-exception
-            r10 = r0
-            r1 = r9
-            goto Lb2
-        L70:
-            r0 = 0
-        L71:
-            r5 = r0
-            com.example.xie.workbench.FontManager$ImportedFont r5 = (com.example.xie.workbench.FontManager.ImportedFont) r5     // Catch: java.lang.Throwable -> Laf
-            if (r5 == 0) goto L7f
-            java.lang.String r10 = r5.getFontName()     // Catch: java.lang.Throwable -> L6c
-            if (r10 != 0) goto L7d
-            goto L7f
-        L7d:
-            r2 = r10
-            goto L9e
-        L7f:
-            java.lang.CharSequence r11 = (java.lang.CharSequence) r11     // Catch: java.lang.Throwable -> Laf
-            java.lang.CharSequence r10 = kotlin.text.StringsKt.trim(r11)     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r10 = r10.toString()     // Catch: java.lang.Throwable -> Laf
-            java.lang.StringBuilder r11 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Laf
-            r11.<init>()     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r0 = "公式字形 · "
-            java.lang.StringBuilder r11 = r11.append(r0)     // Catch: java.lang.Throwable -> Laf
-            java.lang.StringBuilder r10 = r11.append(r10)     // Catch: java.lang.Throwable -> Laf
-            java.lang.String r10 = r10.toString()     // Catch: java.lang.Throwable -> Laf
-            goto L7d
-        L9e:
-            java.lang.String r3 = "手写"
-            com.example.xie.workbench.FontManager$$ExternalSyntheticLambda1 r8 = new com.example.xie.workbench.FontManager$$ExternalSyntheticLambda1     // Catch: java.lang.Throwable -> Laf
-            r8.<init>()     // Catch: java.lang.Throwable -> Laf
-            r7 = 0
-            r1 = r9
-            r4 = r12
-            com.example.xie.workbench.FontManager$ImportedFont r9 = r1.saveGfont(r2, r3, r4, r5, r6, r7, r8)     // Catch: java.lang.Throwable -> Lb4
-            monitor-exit(r1)
-            return r9
-        Laf:
-            r0 = move-exception
-            r1 = r9
-        Lb1:
-            r10 = r0
-        Lb2:
-            monitor-exit(r1)     // Catch: java.lang.Throwable -> Lb4
-            throw r10
-        Lb4:
-            r0 = move-exception
-            goto Lb1
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.FontManager.saveFormula$app(java.lang.String, java.lang.String, java.util.Map):com.example.xie.workbench.FontManager$ImportedFont");
+    public final synchronized ImportedFont saveFormula$app(String projectId, String profileName, Map<Character, ? extends List<PenStroke>> glyphs) throws Throwable {
+        Throwable th;
+        Object next;
+        String fontName;
+        try {
+            try {
+                Intrinsics.checkNotNullParameter(projectId, "projectId");
+                Intrinsics.checkNotNullParameter(profileName, "profileName");
+                Intrinsics.checkNotNullParameter(glyphs, "glyphs");
+                byte[] bytes = projectId.getBytes(Charsets.UTF_8);
+                Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
+                String string = UUID.nameUUIDFromBytes(bytes).toString();
+                Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
+                String str = "formula-" + StringsKt.replace$default(string, "-", "", false, 4, (Object) null);
+                Collection<ImportedFont> collectionValues = imported.values();
+                Intrinsics.checkNotNullExpressionValue(collectionValues, "<get-values>(...)");
+                Iterator<T> it = collectionValues.iterator();
+                do {
+                    if (!it.hasNext()) {
+                        next = null;
+                        break;
+                    }
+                    try {
+                        next = it.next();
+                    } catch (Throwable th2) {
+                        th = th2;
+                        throw th;
+                    }
+                } while (!Intrinsics.areEqual(((ImportedFont) next).getId(), str));
+                ImportedFont importedFont = (ImportedFont) next;
+                if (importedFont == null || (fontName = importedFont.getFontName()) == null) {
+                    fontName = "公式字形 · " + StringsKt.trim((CharSequence) profileName).toString();
+                }
+                return saveGfont(fontName, "手写", glyphs, importedFont, str, false, new Function0() { // from class: com.example.xie.workbench.FontManager$$ExternalSyntheticLambda1
+                    @Override // kotlin.jvm.functions.Function0
+                    public final Object invoke() {
+                        return Unit.INSTANCE;
+                    }
+                });
+            } catch (Throwable th3) {
+                th = th3;
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th4) {
+            th = th4;
+            th = th;
+            throw th;
+        }
     }
 
-    private final ImportedFont saveGfont(String fontName, String author, Map<Character, ? extends List<PenStroke>> glyphs, ImportedFont previous, String id, boolean editable, Function0<Unit> cancelCheck) {
-        String uniqueName;
+    private final ImportedFont saveGfont(String fontName, String author, Map<Character, ? extends List<PenStroke>> glyphs, ImportedFont previous, String id, boolean editable, Function0<Unit> cancelCheck) throws Exception {
+        String strUniqueName;
         cancelCheck.invoke();
         String str = fontName;
         String str2 = author;
-        byte[] encode = GfontWriter.INSTANCE.encode(StringsKt.trim((CharSequence) str).toString(), StringsKt.trim((CharSequence) str2).toString(), glyphs, cancelCheck);
-        GfontData read$default = GfontReader.read$default(GfontReader.INSTANCE, encode, null, cancelCheck, 2, null);
+        byte[] bArrEncode = GfontWriter.INSTANCE.encode(StringsKt.trim((CharSequence) str).toString(), StringsKt.trim((CharSequence) str2).toString(), glyphs, cancelCheck);
+        GfontData gfontData = GfontReader.read$default(GfontReader.INSTANCE, bArrEncode, null, cancelCheck, 2, null);
         File file = root;
         if (file != null) {
-            String uuid = UUID.randomUUID().toString();
-            Intrinsics.checkNotNullExpressionValue(uuid, "toString(...)");
-            File file2 = new File(file, StringsKt.replace$default(uuid, "-", "", false, 4, (Object) null) + ".gfont");
+            String string = UUID.randomUUID().toString();
+            Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
+            File file2 = new File(file, StringsKt.replace$default(string, "-", "", false, 4, (Object) null) + ".gfont");
             cancelCheck.invoke();
             File parentFile = file2.getParentFile();
             Intrinsics.checkNotNull(parentFile);
             parentFile.mkdirs();
-            FilesKt.writeBytes(file2, encode);
-            if (previous == null || (uniqueName = previous.getName()) == null) {
-                uniqueName = uniqueName(StringsKt.trim((CharSequence) str).toString() + "（" + StringsKt.trim((CharSequence) str2).toString() + "）");
+            FilesKt.writeBytes(file2, bArrEncode);
+            if (previous == null || (strUniqueName = previous.getName()) == null) {
+                strUniqueName = uniqueName(StringsKt.trim((CharSequence) str).toString() + "（" + StringsKt.trim((CharSequence) str2).toString() + "）");
             }
             String name = file2.getName();
             Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
-            ImportedFont importedFont = new ImportedFont(uniqueName, id, name, "gfont", read$default.getGlyphs().size(), StringsKt.trim((CharSequence) str).toString(), StringsKt.trim((CharSequence) str2).toString(), 0, hash(file2), editable, 128, null);
+            ImportedFont importedFont = new ImportedFont(strUniqueName, id, name, "gfont", gfontData.getGlyphs().size(), StringsKt.trim((CharSequence) str).toString(), StringsKt.trim((CharSequence) str2).toString(), 0, hash(file2), editable, 128, null);
             try {
                 cancelCheck.invoke();
                 imported.put(importedFont.getName(), importedFont);
@@ -1023,114 +954,123 @@ public final class FontManager {
 
     public final Map<Character, List<PenStroke>> recordedGlyphs(String name) {
         Intrinsics.checkNotNullParameter(name, "name");
-        GfontData data = data(name);
-        if (data == null) {
+        GfontData gfontDataData = data(name);
+        if (gfontDataData == null) {
             throw new IllegalArgumentException("字体不存在".toString());
         }
-        Map<Character, GfontGlyph> glyphs = data.getGlyphs();
+        Map<Character, GfontGlyph> glyphs = gfontDataData.getGlyphs();
         LinkedHashMap linkedHashMap = new LinkedHashMap(MapsKt.mapCapacity(glyphs.size()));
         Iterator<T> it = glyphs.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry entry = (Map.Entry) it.next();
-            linkedHashMap.put(entry.getKey(), GlyphGeometry.build$default(GlyphGeometry.INSTANCE, (GfontGlyph) entry.getValue(), 0.0f, 1.0f, 1.0f, data.getSourceSize(), false, null, null, 192, null));
+            linkedHashMap.put(entry.getKey(), GlyphGeometry.INSTANCE.build((GfontGlyph) entry.getValue(), 0.0f, 1.0f, 1.0f, gfontDataData.getSourceSize(), (192 & 32) != 0, (192 & 64) != 0 ? null : null, (192 & 128) != 0 ? null : null));
         }
         return linkedHashMap;
     }
 
     private final synchronized String uniqueName(String base) {
         String str;
-        String obj = StringsKt.trim((CharSequence) base).toString();
-        if (StringsKt.isBlank(obj)) {
-            obj = "导入字体";
+        String string = StringsKt.trim((CharSequence) base).toString();
+        if (StringsKt.isBlank(string)) {
+            string = "导入字体";
         }
-        String str2 = obj;
+        String str2 = string;
         int i = 2;
         str = str2;
         loop0: while (true) {
             Set<String> builtinNames = BundledFontCatalog.INSTANCE.getBuiltinNames();
             if (!(builtinNames instanceof Collection) || !builtinNames.isEmpty()) {
                 Iterator<T> it = builtinNames.iterator();
-                while (it.hasNext()) {
-                    if (StringsKt.equals((String) it.next(), str, true)) {
-                        break;
+                while (true) {
+                    if (it.hasNext()) {
+                        if (StringsKt.equals((String) it.next(), str, true)) {
+                        }
                     }
+                    str = str2 + " (" + i + ")";
+                    i++;
                 }
             }
-            Set<String> keySet = imported.keySet();
-            Intrinsics.checkNotNullExpressionValue(keySet, "<get-keys>(...)");
-            Set<String> set = keySet;
-            if (!(set instanceof Collection) || !set.isEmpty()) {
-                Iterator<T> it2 = set.iterator();
-                while (it2.hasNext()) {
-                    if (StringsKt.equals((String) it2.next(), str, true)) {
-                        str = str2 + " (" + i + ")";
-                        i++;
-                    }
-                }
-                break loop0;
+            Set<String> setKeySet = imported.keySet();
+            Intrinsics.checkNotNullExpressionValue(setKeySet, "<get-keys>(...)");
+            Set<String> set = setKeySet;
+            if ((set instanceof Collection) && set.isEmpty()) {
+                break;
             }
-            break;
+            Iterator<T> it2 = set.iterator();
+            do {
+                if (!it2.hasNext()) {
+                    break loop0;
+                }
+            } while (!StringsKt.equals((String) it2.next(), str, true));
+            str = str2 + " (" + i + ")";
+            i++;
         }
         return str;
     }
 
-    private final void persist() {
+    private final void persist() throws Exception {
         File file = root;
         if (file != null) {
             AtomicFile atomicFile = new AtomicFile(new File(file, "fonts.json"));
-            FileOutputStream startWrite = atomicFile.startWrite();
+            FileOutputStream fileOutputStreamStartWrite = atomicFile.startWrite();
             try {
                 JSONArray jSONArray = new JSONArray();
-                Collection<ImportedFont> values = imported.values();
-                Intrinsics.checkNotNullExpressionValue(values, "<get-values>(...)");
-                Iterator<T> it = values.iterator();
+                Collection<ImportedFont> collectionValues = imported.values();
+                Intrinsics.checkNotNullExpressionValue(collectionValues, "<get-values>(...)");
+                Iterator<T> it = collectionValues.iterator();
                 while (it.hasNext()) {
                     jSONArray.put(((ImportedFont) it.next()).json());
                 }
-                String jSONArray2 = jSONArray.toString();
-                Intrinsics.checkNotNullExpressionValue(jSONArray2, "toString(...)");
-                byte[] bytes = jSONArray2.getBytes(Charsets.UTF_8);
+                String string = jSONArray.toString();
+                Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
+                byte[] bytes = string.getBytes(Charsets.UTF_8);
                 Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
-                startWrite.write(bytes);
-                atomicFile.finishWrite(startWrite);
+                fileOutputStreamStartWrite.write(bytes);
+                atomicFile.finishWrite(fileOutputStreamStartWrite);
                 return;
             } catch (Exception e) {
-                atomicFile.failWrite(startWrite);
+                atomicFile.failWrite(fileOutputStreamStartWrite);
                 throw e;
             }
         }
         throw new IllegalArgumentException("Required value was null.".toString());
     }
 
-    private final String hash(File file) {
+    private final String hash(File file) throws NoSuchAlgorithmException, IOException {
         MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
         FileInputStream fileInputStream = new FileInputStream(file);
         try {
             FileInputStream fileInputStream2 = fileInputStream;
             byte[] bArr = new byte[65536];
             while (true) {
-                int read = fileInputStream2.read(bArr);
-                if (read < 0) {
+                int i = fileInputStream2.read(bArr);
+                if (i < 0) {
                     Unit unit = Unit.INSTANCE;
                     CloseableKt.closeFinally(fileInputStream, null);
-                    byte[] digest = messageDigest.digest();
-                    Intrinsics.checkNotNullExpressionValue(digest, "digest(...)");
-                    return ArraysKt.joinToString$default(digest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.example.xie.workbench.FontManager$$ExternalSyntheticLambda0
+                    byte[] bArrDigest = messageDigest.digest();
+                    Intrinsics.checkNotNullExpressionValue(bArrDigest, "digest(...)");
+                    return ArraysKt.joinToString$default(bArrDigest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.example.xie.workbench.FontManager$$ExternalSyntheticLambda0
                         @Override // kotlin.jvm.functions.Function1
                         public final Object invoke(Object obj) {
                             return FontManager.hash$lambda$52(((Byte) obj).byteValue());
                         }
                     }, 30, (Object) null);
                 }
-                messageDigest.update(bArr, 0, read);
+                messageDigest.update(bArr, 0, i);
             }
-        } finally {
+        } catch (Throwable th) {
+            try {
+                throw th;
+            } catch (Throwable th2) {
+                CloseableKt.closeFinally(fileInputStream, th);
+                throw th2;
+            }
         }
     }
 
     static final CharSequence hash$lambda$52(byte b) {
-        String format = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(b)}, 1));
-        Intrinsics.checkNotNullExpressionValue(format, "format(...)");
-        return format;
+        String str = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(b)}, 1));
+        Intrinsics.checkNotNullExpressionValue(str, "format(...)");
+        return str;
     }
 }

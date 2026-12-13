@@ -18,16 +18,16 @@ import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 
-/* compiled from: PhotoPanels.kt */
+/* JADX INFO: compiled from: PhotoPanels.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.PhotoPanelsKt$PaperTemplatePanel$download$1$1$1", m455f = "PhotoPanels.kt", m456i = {0, 0, 0}, m457l = {173}, m458m = "invokeSuspend", m459n = {"$this$launch", "$this$invokeSuspend_u24lambda_u240", "$i$a$-runCatching-PhotoPanelsKt$PaperTemplatePanel$download$1$1$1$1"}, m460s = {"L$0", "L$1", "I$0"})
-/* loaded from: classes2.dex */
 final class PhotoPanelsKt$PaperTemplatePanel$download$1$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ Context $context;
     final /* synthetic */ Uri $uri;
 
-    /* renamed from: $w */
-    final /* synthetic */ FontWorkspace f302$w;
+    /* JADX INFO: renamed from: $w */
+    final /* synthetic */ FontWorkspace f304$w;
     int I$0;
     private /* synthetic */ Object L$0;
     Object L$1;
@@ -38,12 +38,12 @@ final class PhotoPanelsKt$PaperTemplatePanel$download$1$1$1 extends SuspendLambd
         super(2, continuation);
         this.$context = context;
         this.$uri = uri;
-        this.f302$w = fontWorkspace;
+        this.f304$w = fontWorkspace;
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-        PhotoPanelsKt$PaperTemplatePanel$download$1$1$1 photoPanelsKt$PaperTemplatePanel$download$1$1$1 = new PhotoPanelsKt$PaperTemplatePanel$download$1$1$1(this.$context, this.$uri, this.f302$w, continuation);
+        PhotoPanelsKt$PaperTemplatePanel$download$1$1$1 photoPanelsKt$PaperTemplatePanel$download$1$1$1 = new PhotoPanelsKt$PaperTemplatePanel$download$1$1$1(this.$context, this.$uri, this.f304$w, continuation);
         photoPanelsKt$PaperTemplatePanel$download$1$1$1.L$0 = obj;
         return photoPanelsKt$PaperTemplatePanel$download$1$1$1;
     }
@@ -55,7 +55,7 @@ final class PhotoPanelsKt$PaperTemplatePanel$download$1$1$1 extends SuspendLambd
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object m8696constructorimpl;
+        Object objM8696constructorimpl;
         CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -81,15 +81,15 @@ final class PhotoPanelsKt$PaperTemplatePanel$download$1$1$1 extends SuspendLambd
                 }
                 ResultKt.throwOnFailure(obj);
             }
-            m8696constructorimpl = Result.m8696constructorimpl(Boxing.boxLong(((Number) obj).longValue()));
+            objM8696constructorimpl = Result.m8696constructorimpl(Boxing.boxLong(((Number) obj).longValue()));
         } catch (Throwable th) {
             Result.Companion companion2 = Result.INSTANCE;
-            m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+            objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
         }
-        FontWorkspace fontWorkspace = this.f302$w;
-        Throwable m8699exceptionOrNullimpl = Result.m8699exceptionOrNullimpl(m8696constructorimpl);
-        if (m8699exceptionOrNullimpl != null) {
-            fontWorkspace.fail("模板保存失败：" + m8699exceptionOrNullimpl.getMessage());
+        FontWorkspace fontWorkspace = this.f304$w;
+        Throwable thM8699exceptionOrNullimpl = Result.m8699exceptionOrNullimpl(objM8696constructorimpl);
+        if (thM8699exceptionOrNullimpl != null) {
+            fontWorkspace.fail("模板保存失败：" + thM8699exceptionOrNullimpl.getMessage());
         }
         return Unit.INSTANCE;
     }

@@ -1,10 +1,14 @@
 package com.example.xie.workbench.fondant;
 
 import android.content.Context;
+import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.ImageDecoder;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.pdf.PdfRenderer;
 import android.net.Uri;
@@ -12,7 +16,13 @@ import android.os.ParcelFileDescriptor;
 import com.example.xie.workbench.EditorDraft;
 import com.example.xie.workbench.FontManager;
 import com.example.xie.workbench.OpenFonts;
+import com.example.xie.workbench.PageParameters;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -20,18 +30,25 @@ import java.util.Iterator;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.Pair;
+import kotlin.TuplesKt;
+import kotlin.Unit;
+import kotlin.collections.ArraysKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.jdk7.AutoCloseableKt;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Ref;
 import kotlin.math.MathKt;
+import kotlin.p010io.CloseableKt;
 import kotlin.p010io.FilesKt;
 import kotlin.ranges.RangesKt;
+import kotlin.text.Charsets;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 
-/* compiled from: FondantFiles.kt */
+/* JADX INFO: compiled from: FondantFiles.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u00002\u00020\u0001:\u0002!\"B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0012\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\bH\u0002J\u0010\u0010\r\u001a\u00020\u00032\u0006\u0010\f\u001a\u00020\bH\u0002J\u000e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\f\u001a\u00020\bJ\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u0011J\u000e\u0010\u0013\u001a\u00020\u00032\u0006\u0010\f\u001a\u00020\bJ \u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u00192\b\b\u0002\u0010\u001a\u001a\u00020\u001bJ\u000e\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001fJ\u000e\u0010 \u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u001fR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0006\u001a\u0010\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006#"}, m444d2 = {"Lcom/example/xie/workbench/fondant/FondantFiles;", "", "directory", "Ljava/io/File;", "<init>", "(Ljava/io/File;)V", "cachedCoverage", "Lkotlin/Pair;", "", "Lcom/example/xie/workbench/fondant/FondantFontCoverage;", "managed", "Lcom/example/xie/workbench/FontManager$ImportedFont;", "reference", "fontFile", "typeface", "Landroid/graphics/Typeface;", "fonts", "", "Lcom/example/xie/workbench/fondant/FondantFiles$FontEntry;", "file", "import", "Lcom/example/xie/workbench/fondant/FondantFiles$Imported;", "context", "Landroid/content/Context;", "uri", "Landroid/net/Uri;", "font", "", "bitmap", "Landroid/graphics/Bitmap;", "draft", "Lcom/example/xie/workbench/EditorDraft;", "renderText", "FontEntry", "Imported", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class FondantFiles {
     public static final int $stable = 8;
     private Pair<String, FondantFontCoverage> cachedCoverage;
@@ -43,20 +60,17 @@ public final class FondantFiles {
     }
 
     private final FontManager.ImportedFont managed(String reference) {
-        Object obj;
+        Object next;
         Iterator<T> it = FontManager.INSTANCE.entries().iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                obj = null;
-                break;
-            }
-            obj = it.next();
-            FontManager.ImportedFont importedFont = (FontManager.ImportedFont) obj;
+        while (it.hasNext()) {
+            next = it.next();
+            FontManager.ImportedFont importedFont = (FontManager.ImportedFont) next;
             if (Intrinsics.areEqual(reference, "managed:" + importedFont.getId()) && !Intrinsics.areEqual(importedFont.getFormat(), "gfont")) {
-                break;
+                return (FontManager.ImportedFont) next;
             }
         }
-        return (FontManager.ImportedFont) obj;
+        next = null;
+        return (FontManager.ImportedFont) next;
     }
 
     private final File fontFile(String reference) {
@@ -72,14 +86,14 @@ public final class FondantFiles {
             return file(reference);
         }
         FontManager fontManager = FontManager.INSTANCE;
-        FontManager.ImportedFont managed = managed(reference);
-        if (managed != null) {
-            return fontManager.file(managed);
+        FontManager.ImportedFont importedFontManaged = managed(reference);
+        if (importedFontManaged != null) {
+            return fontManager.file(importedFontManaged);
         }
         throw new IllegalArgumentException("字体已删除，请重新选择".toString());
     }
 
-    /* compiled from: FondantFiles.kt */
+    /* JADX INFO: compiled from: FondantFiles.kt */
     @Metadata(m443d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001J\t\u0010\u0012\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\u0013"}, m444d2 = {"Lcom/example/xie/workbench/fondant/FondantFiles$FontEntry;", "", "reference", "", "name", "<init>", "(Ljava/lang/String;Ljava/lang/String;)V", "getReference", "()Ljava/lang/String;", "getName", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* data */ class FontEntry {
         public static final int $stable = 0;
@@ -96,12 +110,12 @@ public final class FondantFiles {
             return fontEntry.copy(str, str2);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final String getReference() {
             return this.reference;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final String getName() {
             return this.name;
         }
@@ -150,20 +164,20 @@ public final class FondantFiles {
     public final Typeface typeface(String reference) {
         Intrinsics.checkNotNullParameter(reference, "reference");
         Typeface.Builder builder = new Typeface.Builder(fontFile(reference));
-        FontManager.ImportedFont managed = managed(reference);
-        Typeface build = builder.setTtcIndex(managed != null ? managed.getFaceIndex() : 0).build();
-        Intrinsics.checkNotNullExpressionValue(build, "build(...)");
-        return build;
+        FontManager.ImportedFont importedFontManaged = managed(reference);
+        Typeface typefaceBuild = builder.setTtcIndex(importedFontManaged != null ? importedFontManaged.getFaceIndex() : 0).build();
+        Intrinsics.checkNotNullExpressionValue(typefaceBuild, "build(...)");
+        return typefaceBuild;
     }
 
     public final List<FontEntry> fonts() {
-        String str;
-        File[] listFiles = this.directory.listFiles();
-        if (listFiles == null) {
-            listFiles = new File[0];
+        String text$default;
+        File[] fileArrListFiles = this.directory.listFiles();
+        if (fileArrListFiles == null) {
+            fileArrListFiles = new File[0];
         }
         ArrayList arrayList = new ArrayList();
-        for (File file : listFiles) {
+        for (File file : fileArrListFiles) {
             Intrinsics.checkNotNull(file);
             if (Intrinsics.areEqual(FilesKt.getExtension(file), "ttf")) {
                 arrayList.add(file);
@@ -178,12 +192,12 @@ public final class FondantFiles {
             if (!file3.isFile()) {
                 file3 = null;
             }
-            if (file3 == null || (str = FilesKt.readText$default(file3, null, 1, null)) == null) {
+            if (file3 == null || (text$default = FilesKt.readText$default(file3, null, 1, null)) == null) {
                 String name2 = file2.getName();
                 Intrinsics.checkNotNullExpressionValue(name2, "getName(...)");
-                str = "导入字体 " + StringsKt.take(name2, 6);
+                text$default = "导入字体 " + StringsKt.take(name2, 6);
             }
-            arrayList3.add(new FontEntry(name, str));
+            arrayList3.add(new FontEntry(name, text$default));
         }
         ArrayList arrayList4 = arrayList3;
         List<OpenFonts.Face> faces = OpenFonts.INSTANCE.getFaces();
@@ -192,9 +206,9 @@ public final class FondantFiles {
             arrayList5.add(new FontEntry("open:" + face.getId(), face.getName()));
         }
         ArrayList arrayList6 = arrayList5;
-        List<FontManager.ImportedFont> entries = FontManager.INSTANCE.entries();
+        List<FontManager.ImportedFont> listEntries = FontManager.INSTANCE.entries();
         ArrayList arrayList7 = new ArrayList();
-        for (Object obj : entries) {
+        for (Object obj : listEntries) {
             if (!Intrinsics.areEqual(((FontManager.ImportedFont) obj).getFormat(), "gfont")) {
                 arrayList7.add(obj);
             }
@@ -207,7 +221,7 @@ public final class FondantFiles {
         return CollectionsKt.plus((Collection) CollectionsKt.plus((Collection) arrayList6, (Iterable) arrayList9), (Iterable) arrayList4);
     }
 
-    /* compiled from: FondantFiles.kt */
+    /* JADX INFO: compiled from: FondantFiles.kt */
     @Metadata(m443d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0013\b\u0087\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\nJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0015\u001a\u00020\bHÆ\u0003J1\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0013\u0010\u0017\u001a\u00020\u00062\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0019\u001a\u00020\bHÖ\u0001J\t\u0010\u001a\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u001b"}, m444d2 = {"Lcom/example/xie/workbench/fondant/FondantFiles$Imported;", "", "reference", "", "name", "pdf", "", "pages", "", "<init>", "(Ljava/lang/String;Ljava/lang/String;ZI)V", "getReference", "()Ljava/lang/String;", "getName", "getPdf", "()Z", "getPages", "()I", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final /* data */ class Imported {
         public static final int $stable = 0;
@@ -232,22 +246,22 @@ public final class FondantFiles {
             return imported.copy(str, str2, z, i);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final String getReference() {
             return this.reference;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final String getName() {
             return this.name;
         }
 
-        /* renamed from: component3, reason: from getter */
+        /* JADX INFO: renamed from: component3, reason: from getter */
         public final boolean getPdf() {
             return this.pdf;
         }
 
-        /* renamed from: component4, reason: from getter */
+        /* JADX INFO: renamed from: component4, reason: from getter */
         public final int getPages() {
             return this.pages;
         }
@@ -322,239 +336,204 @@ public final class FondantFiles {
         return fondantFiles.m8628import(context, uri, z);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:100:0x015e, code lost:
-    
-        if (r11.outWidth <= 0) goto L104;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x0162, code lost:
-    
-        if (r11.outHeight <= 0) goto L104;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:104:0x0229, code lost:
-    
-        throw new java.lang.IllegalArgumentException("无法读取图片，请选择图片或 PDF".toString());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:105:0x00dd, code lost:
-    
-        if (r2 == false) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:106:0x00df, code lost:
-    
-        r3 = "pdf";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x00e2, code lost:
-    
-        r3 = "img";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x022a, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:112:0x022c, code lost:
-    
-        throw r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:114:0x022d, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:116:0x0231, code lost:
-    
-        throw r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x00a5, code lost:
-    
-        r16 = r4;
-        r3 = kotlin.Unit.INSTANCE;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x00aa, code lost:
-    
-        kotlin.p010io.CloseableKt.closeFinally(r6, null);
-        r3 = kotlin.Unit.INSTANCE;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x00af, code lost:
-    
-        kotlin.p010io.CloseableKt.closeFinally(r2, null);
-        r2 = new byte[4];
-        r3 = new java.io.FileInputStream(r1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00bc, code lost:
-    
-        r3.read(r2);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x00c3, code lost:
-    
-        kotlin.p010io.CloseableKt.closeFinally(r3, null);
-        r3 = "%PDF".getBytes(kotlin.text.Charsets.UTF_8);
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r3, "getBytes(...)");
-        r2 = java.util.Arrays.equals(r2, r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x00d7, code lost:
-    
-        if (r28 == false) goto L44;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x00d9, code lost:
-    
-        r3 = "ttf";
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00e4, code lost:
-    
-        r4 = new kotlin.jvm.internal.Ref.IntRef();
-        r4.element = 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x00ee, code lost:
-    
-        if (r28 == false) goto L56;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x00f0, code lost:
-    
-        r7 = r16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00f6, code lost:
-    
-        if (kotlin.text.StringsKt.endsWith(r7, ".ttf", true) == false) goto L54;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x00f8, code lost:
-    
-        new com.example.xie.workbench.fondant.FondantFontCoverage(r1, 0, 2, null);
-        android.graphics.Typeface.createFromFile(r1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x0164, code lost:
-    
-        r8 = java.security.MessageDigest.getInstance("SHA-256");
-        r11 = new java.io.FileInputStream(r1);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0171, code lost:
-    
-        r12 = r11;
-        r10 = new byte[65536];
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0176, code lost:
-    
-        r13 = r12.read(r10);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x017a, code lost:
-    
-        if (r13 < 0) goto L153;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x017c, code lost:
-    
-        r8.update(r10, 0, r13);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0180, code lost:
-    
-        r9 = kotlin.Unit.INSTANCE;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x0183, code lost:
-    
-        kotlin.p010io.CloseableKt.closeFinally(r11, null);
-        r8 = r8.digest();
-        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r8, "digest(...)");
-        r3 = kotlin.collections.ArraysKt.joinToString$default(r8, (java.lang.CharSequence) "", (java.lang.CharSequence) null, (java.lang.CharSequence) null, 0, (java.lang.CharSequence) null, new com.example.xie.workbench.fondant.FondantFiles$$ExternalSyntheticLambda1(), 30, (java.lang.Object) null) + "." + r3;
-        r8 = new java.io.File(r25.directory, r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x01ce, code lost:
-    
-        if (r8.exists() != false) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x01d4, code lost:
-    
-        if (r1.renameTo(r8) == false) goto L91;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x01e3, code lost:
-    
-        throw new java.lang.IllegalStateException("无法保存原素材".toString());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x01e4, code lost:
-    
-        if (r28 == false) goto L95;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x01e6, code lost:
-    
-        kotlin.p010io.FilesKt.writeText$default(new java.io.File(r25.directory, r3 + ".name"), kotlin.text.StringsKt.removeSuffix(r7, (java.lang.CharSequence) ".ttf"), null, 2, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x0214, code lost:
-    
-        return new com.example.xie.workbench.fondant.FondantFiles.Imported(r3, r7, r2, r4.element);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x0215, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:77:0x010e, code lost:
-    
-        throw new java.lang.IllegalArgumentException("请选择 TTF 字体".toString());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:78:0x010f, code lost:
-    
-        r7 = r16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x0111, code lost:
-    
-        if (r2 == false) goto L75;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x0113, code lost:
-    
-        r11 = new android.graphics.pdf.PdfRenderer(android.os.ParcelFileDescriptor.open(r1, 268435456));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x0120, code lost:
-    
-        r4.element = r11.getPageCount();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:83:0x012b, code lost:
-    
-        if (1 > r4.element) goto L67;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x0131, code lost:
-    
-        if (r4.element >= 10001) goto L67;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x0133, code lost:
-    
-        r8 = kotlin.Unit.INSTANCE;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:88:0x0136, code lost:
-    
-        kotlin.jdk7.AutoCloseableKt.closeFinally(r11, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x0145, code lost:
-    
-        throw new java.lang.IllegalArgumentException("PDF 页数无效".toString());
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x0146, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x014e, code lost:
-    
-        r11 = new android.graphics.BitmapFactory.Options();
-        r11.inJustDecodeBounds = true;
-        android.graphics.BitmapFactory.decodeFile(r1.getPath(), r11);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:9:0x0040, code lost:
-    
-        if (r4 == null) goto L19;
-     */
-    /* renamed from: import, reason: not valid java name */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public final com.example.xie.workbench.fondant.FondantFiles.Imported m8628import(android.content.Context r26, android.net.Uri r27, boolean r28) {
-        /*
-            Method dump skipped, instructions count: 596
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.fondant.FondantFiles.m8628import(android.content.Context, android.net.Uri, boolean):com.example.xie.workbench.fondant.FondantFiles$Imported");
+    /* JADX WARN: Code duplicated, block: B:19:0x004b  */
+    /* JADX WARN: Code duplicated, block: B:21:0x0051  */
+    /* JADX INFO: renamed from: import, reason: not valid java name */
+    public final Imported m8628import(Context context, Uri uri, boolean font) throws IOException {
+        String lastPathSegment;
+        String str;
+        String str2;
+        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(uri, "uri");
+        this.directory.mkdirs();
+        Cursor cursorQuery = context.getContentResolver().query(uri, new String[]{"_display_name"}, null, null, null);
+        if (cursorQuery != null) {
+            Cursor cursor = cursorQuery;
+            try {
+                Cursor cursor2 = cursor;
+                lastPathSegment = cursor2.moveToFirst() ? cursor2.getString(0) : null;
+                CloseableKt.closeFinally(cursor, null);
+                if (lastPathSegment == null) {
+                    lastPathSegment = uri.getLastPathSegment();
+                    if (lastPathSegment == null) {
+                        lastPathSegment = "导入素材";
+                    }
+                }
+            } catch (Throwable th) {
+                try {
+                    throw th;
+                } catch (Throwable th2) {
+                    CloseableKt.closeFinally(cursor, th);
+                    throw th2;
+                }
+            }
+        } else {
+            lastPathSegment = uri.getLastPathSegment();
+            if (lastPathSegment == null) {
+                lastPathSegment = "导入素材";
+            }
+        }
+        File fileCreateTempFile = File.createTempFile("import-", ".tmp", this.directory);
+        try {
+            InputStream inputStreamOpenInputStream = context.getContentResolver().openInputStream(uri);
+            if (inputStreamOpenInputStream == null) {
+                throw new IllegalStateException("无法读取文件，请重新选择".toString());
+            }
+            InputStream inputStream = inputStreamOpenInputStream;
+            try {
+                InputStream inputStream2 = inputStream;
+                Intrinsics.checkNotNull(fileCreateTempFile);
+                FileOutputStream fileOutputStream = new FileOutputStream(fileCreateTempFile);
+                try {
+                    FileOutputStream fileOutputStream2 = fileOutputStream;
+                    byte[] bArr = new byte[65536];
+                    long j = 0;
+                    while (true) {
+                        int i = inputStream2.read(bArr);
+                        if (i < 0) {
+                            String str3 = lastPathSegment;
+                            Unit unit = Unit.INSTANCE;
+                            CloseableKt.closeFinally(fileOutputStream, null);
+                            Unit unit2 = Unit.INSTANCE;
+                            CloseableKt.closeFinally(inputStream, null);
+                            byte[] bArr2 = new byte[4];
+                            FileInputStream fileInputStream = new FileInputStream(fileCreateTempFile);
+                            try {
+                                fileInputStream.read(bArr2);
+                                CloseableKt.closeFinally(fileInputStream, null);
+                                byte[] bytes = "%PDF".getBytes(Charsets.UTF_8);
+                                Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
+                                boolean zEquals = Arrays.equals(bArr2, bytes);
+                                if (font) {
+                                    str = "ttf";
+                                } else {
+                                    str = zEquals ? "pdf" : "img";
+                                }
+                                Ref.IntRef intRef = new Ref.IntRef();
+                                intRef.element = 1;
+                                if (font) {
+                                    str2 = str3;
+                                    if (!StringsKt.endsWith(str2, ".ttf", true)) {
+                                        throw new IllegalArgumentException("请选择 TTF 字体".toString());
+                                    }
+                                    new FondantFontCoverage(fileCreateTempFile, 0, 2, null);
+                                    Typeface.createFromFile(fileCreateTempFile);
+                                } else {
+                                    str2 = str3;
+                                    if (zEquals) {
+                                        PdfRenderer pdfRenderer = new PdfRenderer(ParcelFileDescriptor.open(fileCreateTempFile, 268435456));
+                                        try {
+                                            intRef.element = pdfRenderer.getPageCount();
+                                            if (1 > intRef.element || intRef.element >= 10001) {
+                                                throw new IllegalArgumentException("PDF 页数无效".toString());
+                                            }
+                                            Unit unit3 = Unit.INSTANCE;
+                                            AutoCloseableKt.closeFinally(pdfRenderer, null);
+                                        } catch (Throwable th3) {
+                                            try {
+                                                throw th3;
+                                            } catch (Throwable th4) {
+                                                AutoCloseableKt.closeFinally(pdfRenderer, th3);
+                                                throw th4;
+                                            }
+                                        }
+                                    } else {
+                                        BitmapFactory.Options options = new BitmapFactory.Options();
+                                        options.inJustDecodeBounds = true;
+                                        BitmapFactory.decodeFile(fileCreateTempFile.getPath(), options);
+                                        if (options.outWidth <= 0 || options.outHeight <= 0) {
+                                            throw new IllegalArgumentException("无法读取图片，请选择图片或 PDF".toString());
+                                        }
+                                    }
+                                }
+                                MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                                FileInputStream fileInputStream2 = new FileInputStream(fileCreateTempFile);
+                                try {
+                                    FileInputStream fileInputStream3 = fileInputStream2;
+                                    byte[] bArr3 = new byte[65536];
+                                    while (true) {
+                                        int i2 = fileInputStream3.read(bArr3);
+                                        if (i2 < 0) {
+                                            break;
+                                        }
+                                        messageDigest.update(bArr3, 0, i2);
+                                        fileCreateTempFile.delete();
+                                        throw th;
+                                    }
+                                    Unit unit4 = Unit.INSTANCE;
+                                    CloseableKt.closeFinally(fileInputStream2, null);
+                                    byte[] bArrDigest = messageDigest.digest();
+                                    Intrinsics.checkNotNullExpressionValue(bArrDigest, "digest(...)");
+                                    String str4 = ArraysKt.joinToString$default(bArrDigest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.example.xie.workbench.fondant.FondantFiles$$ExternalSyntheticLambda1
+                                        @Override // kotlin.jvm.functions.Function1
+                                        public final Object invoke(Object obj) {
+                                            return FondantFiles.import$lambda$22(((Byte) obj).byteValue());
+                                        }
+                                    }, 30, (Object) null) + "." + str;
+                                    File file = new File(this.directory, str4);
+                                    if (!file.exists() && !fileCreateTempFile.renameTo(file)) {
+                                        throw new IllegalStateException("无法保存原素材".toString());
+                                    }
+                                    if (font) {
+                                        FilesKt.writeText$default(new File(this.directory, str4 + ".name"), StringsKt.removeSuffix(str2, (CharSequence) ".ttf"), null, 2, null);
+                                    }
+                                    Imported imported = new Imported(str4, str2, zEquals, intRef.element);
+                                    fileCreateTempFile.delete();
+                                    return imported;
+                                } catch (Throwable th5) {
+                                    try {
+                                        throw th5;
+                                    } catch (Throwable th6) {
+                                        CloseableKt.closeFinally(fileInputStream2, th5);
+                                        throw th6;
+                                    }
+                                }
+                            } catch (Throwable th7) {
+                                try {
+                                    throw th7;
+                                } catch (Throwable th8) {
+                                    CloseableKt.closeFinally(fileInputStream, th7);
+                                    throw th8;
+                                }
+                            }
+                        }
+                        String str5 = lastPathSegment;
+                        j += (long) i;
+                        if (j > 67108864) {
+                            throw new IllegalArgumentException("文件不能超过64 MB".toString());
+                        }
+                        fileOutputStream2.write(bArr, 0, i);
+                        lastPathSegment = str5;
+                    }
+                } catch (Throwable th9) {
+                    try {
+                        throw th9;
+                    } catch (Throwable th10) {
+                        CloseableKt.closeFinally(fileOutputStream, th9);
+                        throw th10;
+                    }
+                }
+            } catch (Throwable th11) {
+                try {
+                    throw th11;
+                } catch (Throwable th12) {
+                    CloseableKt.closeFinally(inputStream, th11);
+                    throw th12;
+                }
+            }
+        } catch (Throwable th13) {
+            fileCreateTempFile.delete();
+            throw th13;
+        }
     }
 
     static final CharSequence import$lambda$22(byte b) {
-        String format = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(b)}, 1));
-        Intrinsics.checkNotNullExpressionValue(format, "format(...)");
-        return format;
+        String str = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(b)}, 1));
+        Intrinsics.checkNotNullExpressionValue(str, "format(...)");
+        return str;
     }
 
-    public final Bitmap bitmap(EditorDraft draft) {
+    public final Bitmap bitmap(EditorDraft draft) throws Exception {
         Intrinsics.checkNotNullParameter(draft, "draft");
         FondantWorkspace fondant = draft.getFondant();
         if (fondant.getSource().length() == 0) {
@@ -562,7 +541,7 @@ public final class FondantFiles {
         }
         File file = file(fondant.getSource());
         if (fondant.getPdf()) {
-            PdfRenderer.Page pdfRenderer = new PdfRenderer(ParcelFileDescriptor.open(file, 268435456));
+            PdfRenderer pdfRenderer = new PdfRenderer(ParcelFileDescriptor.open(file, 268435456));
             try {
                 PdfRenderer pdfRenderer2 = pdfRenderer;
                 int pageCount = pdfRenderer2.getPageCount();
@@ -570,39 +549,51 @@ public final class FondantFiles {
                 if (sourcePage < 0 || sourcePage >= pageCount) {
                     throw new IllegalArgumentException("PDF 页码无效".toString());
                 }
-                pdfRenderer = pdfRenderer2.openPage(fondant.getSourcePage());
+                PdfRenderer.Page pageOpenPage = pdfRenderer2.openPage(fondant.getSourcePage());
                 try {
-                    float coerceAtLeast = RangesKt.coerceAtLeast(Math.min(4096.0f / Math.max(r0.getWidth(), r0.getHeight()), Math.min((draft.getParameters().getWidth() * 10.0f) / r0.getWidth(), (draft.getParameters().getHeight() * 10.0f) / r0.getHeight())), 0.01f);
-                    Bitmap createBitmap = Bitmap.createBitmap(Math.max(1, MathKt.roundToInt(r0.getWidth() * coerceAtLeast)), Math.max(1, MathKt.roundToInt(r0.getHeight() * coerceAtLeast)), Bitmap.Config.ARGB_8888);
-                    createBitmap.eraseColor(-1);
-                    pdfRenderer.render(createBitmap, null, null, 2);
-                    Intrinsics.checkNotNullExpressionValue(createBitmap, "apply(...)");
+                    PdfRenderer.Page page = pageOpenPage;
+                    float fCoerceAtLeast = RangesKt.coerceAtLeast(Math.min(4096.0f / Math.max(page.getWidth(), page.getHeight()), Math.min((draft.getParameters().getWidth() * 10.0f) / page.getWidth(), (draft.getParameters().getHeight() * 10.0f) / page.getHeight())), 0.01f);
+                    Bitmap bitmapCreateBitmap = Bitmap.createBitmap(Math.max(1, MathKt.roundToInt(page.getWidth() * fCoerceAtLeast)), Math.max(1, MathKt.roundToInt(page.getHeight() * fCoerceAtLeast)), Bitmap.Config.ARGB_8888);
+                    bitmapCreateBitmap.eraseColor(-1);
+                    page.render(bitmapCreateBitmap, null, null, 2);
+                    Intrinsics.checkNotNullExpressionValue(bitmapCreateBitmap, "apply(...)");
+                    AutoCloseableKt.closeFinally(pageOpenPage, null);
                     AutoCloseableKt.closeFinally(pdfRenderer, null);
-                    AutoCloseableKt.closeFinally(pdfRenderer, null);
-                    Intrinsics.checkNotNullExpressionValue(createBitmap, "use(...)");
-                    return createBitmap;
-                } finally {
+                    Intrinsics.checkNotNullExpressionValue(bitmapCreateBitmap, "use(...)");
+                    return bitmapCreateBitmap;
+                } catch (Throwable th) {
+                    try {
+                        throw th;
+                    } catch (Throwable th2) {
+                        AutoCloseableKt.closeFinally(pageOpenPage, th);
+                        throw th2;
+                    }
                 }
-            } finally {
-            }
-        } else {
-            Bitmap decodeBitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(file), new ImageDecoder.OnHeaderDecodedListener() { // from class: com.example.xie.workbench.fondant.FondantFiles$$ExternalSyntheticLambda2
-                @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
-                public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
-                    FondantFiles.bitmap$lambda$28(imageDecoder, imageInfo, source);
+            } catch (Throwable th3) {
+                try {
+                    throw th3;
+                } catch (Throwable th4) {
+                    AutoCloseableKt.closeFinally(pdfRenderer, th3);
+                    throw th4;
                 }
-            });
-            Intrinsics.checkNotNullExpressionValue(decodeBitmap, "decodeBitmap(...)");
-            try {
-                Bitmap createBitmap2 = Bitmap.createBitmap(decodeBitmap.getWidth(), decodeBitmap.getHeight(), Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap2);
-                canvas.drawColor(-1);
-                canvas.drawBitmap(decodeBitmap, 0.0f, 0.0f, (Paint) null);
-                Intrinsics.checkNotNull(createBitmap2);
-                return createBitmap2;
-            } finally {
-                decodeBitmap.recycle();
             }
+        }
+        Bitmap bitmapDecodeBitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(file), new ImageDecoder.OnHeaderDecodedListener() { // from class: com.example.xie.workbench.fondant.FondantFiles$$ExternalSyntheticLambda2
+            @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
+            public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
+                FondantFiles.bitmap$lambda$28(imageDecoder, imageInfo, source);
+            }
+        });
+        Intrinsics.checkNotNullExpressionValue(bitmapDecodeBitmap, "decodeBitmap(...)");
+        try {
+            Bitmap bitmapCreateBitmap2 = Bitmap.createBitmap(bitmapDecodeBitmap.getWidth(), bitmapDecodeBitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmapCreateBitmap2);
+            canvas.drawColor(-1);
+            canvas.drawBitmap(bitmapDecodeBitmap, 0.0f, 0.0f, (Paint) null);
+            Intrinsics.checkNotNull(bitmapCreateBitmap2);
+            return bitmapCreateBitmap2;
+        } finally {
+            bitmapDecodeBitmap.recycle();
         }
     }
 
@@ -611,24 +602,110 @@ public final class FondantFiles {
         Intrinsics.checkNotNullParameter(info, "info");
         Intrinsics.checkNotNullParameter(source, "<unused var>");
         decoder.setAllocator(1);
-        float min = Math.min(1.0f, 4096.0f / Math.max(info.getSize().getWidth(), info.getSize().getHeight()));
-        decoder.setTargetSize(Math.max(1, MathKt.roundToInt(info.getSize().getWidth() * min)), Math.max(1, MathKt.roundToInt(info.getSize().getHeight() * min)));
+        float fMin = Math.min(1.0f, 4096.0f / Math.max(info.getSize().getWidth(), info.getSize().getHeight()));
+        decoder.setTargetSize(Math.max(1, MathKt.roundToInt(info.getSize().getWidth() * fMin)), Math.max(1, MathKt.roundToInt(info.getSize().getHeight() * fMin)));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x007e, code lost:
-    
-        if (r7 != null) goto L21;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public final android.graphics.Bitmap renderText(com.example.xie.workbench.EditorDraft r28) {
-        /*
-            Method dump skipped, instructions count: 587
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.fondant.FondantFiles.renderText(com.example.xie.workbench.EditorDraft):android.graphics.Bitmap");
+    /* JADX WARN: Code duplicated, block: B:16:0x0080  */
+    /* JADX WARN: Code duplicated, block: B:18:0x0094  */
+    /* JADX WARN: Code duplicated, block: B:19:0x0099  */
+    public final Bitmap renderText(EditorDraft draft) {
+        FondantFontCoverage fondantFontCoverage;
+        FontManager.ImportedFont importedFontManaged;
+        int faceIndex;
+        Intrinsics.checkNotNullParameter(draft, "draft");
+        FondantWorkspace fondantWorkspaceValidate = draft.getFondant().validate();
+        if (StringsKt.isBlank(draft.getText())) {
+            throw new IllegalArgumentException("请输入要生成的文字".toString());
+        }
+        PageParameters parameters = draft.getParameters();
+        float fMin = Math.min(10.0f, 4096.0f / Math.max(parameters.getWidth(), parameters.getHeight()));
+        Paint paint = new Paint(1);
+        paint.setTypeface(typeface(fondantWorkspaceValidate.getFont()));
+        paint.setTextSize((fondantWorkspaceValidate.getFontSize() * fMin) / 10.0f);
+        paint.setColor(-16777216);
+        if (fondantWorkspaceValidate.getItalic()) {
+            paint.setTextSkewX(-0.22f);
+        }
+        Pair<String, FondantFontCoverage> pair = this.cachedCoverage;
+        int i = 0;
+        if (pair == null) {
+            File fileFontFile = fontFile(fondantWorkspaceValidate.getFont());
+            importedFontManaged = managed(fondantWorkspaceValidate.getFont());
+            if (importedFontManaged != null) {
+                faceIndex = importedFontManaged.getFaceIndex();
+            } else {
+                faceIndex = 0;
+            }
+            fondantFontCoverage = new FondantFontCoverage(fileFontFile, faceIndex);
+            this.cachedCoverage = TuplesKt.m451to(fondantWorkspaceValidate.getFont(), fondantFontCoverage);
+        } else {
+            if (!Intrinsics.areEqual(pair.getFirst(), fondantWorkspaceValidate.getFont())) {
+                pair = null;
+            }
+            if (pair == null || (fondantFontCoverage = pair.getSecond()) == null) {
+                File fileFontFile2 = fontFile(fondantWorkspaceValidate.getFont());
+                importedFontManaged = managed(fondantWorkspaceValidate.getFont());
+                if (importedFontManaged != null) {
+                    faceIndex = importedFontManaged.getFaceIndex();
+                } else {
+                    faceIndex = 0;
+                }
+                fondantFontCoverage = new FondantFontCoverage(fileFontFile2, faceIndex);
+                this.cachedCoverage = TuplesKt.m451to(fondantWorkspaceValidate.getFont(), fondantFontCoverage);
+            }
+        }
+        List<Integer> listMissing = fondantFontCoverage.missing(draft.getText());
+        if (!listMissing.isEmpty()) {
+            throw new IllegalArgumentException(("字体缺字：" + CollectionsKt.joinToString$default(CollectionsKt.take(CollectionsKt.distinct(listMissing), 20), "", null, null, 0, null, new Function1() { // from class: com.example.xie.workbench.fondant.FondantFiles$$ExternalSyntheticLambda0
+                @Override // kotlin.jvm.functions.Function1
+                public final Object invoke(Object obj) {
+                    return FondantFiles.renderText$lambda$36$lambda$35(((Integer) obj).intValue());
+                }
+            }, 30, null)).toString());
+        }
+        Path path = new Path();
+        float fMax = Math.max(0.1f * fMin, Math.max(paint.getTextSize(), paint.getFontSpacing()) + (fondantWorkspaceValidate.getLineSpacing() * fMin));
+        for (Object obj : StringsKt.split$default((CharSequence) StringsKt.replace$default(StringsKt.replace$default(draft.getText(), "\r\n", "\n", false, 4, (Object) null), '\r', '\n', false, 4, (Object) null), new char[]{'\n'}, false, 0, 6, (Object) null)) {
+            int i2 = i + 1;
+            if (i < 0) {
+                CollectionsKt.throwIndexOverflow();
+            }
+            String str = (String) obj;
+            if (str.length() > 0) {
+                Path path2 = new Path();
+                paint.getTextPath(str, 0, str.length(), 0.0f, i * fMax, path2);
+                path.addPath(path2);
+            }
+            i = i2;
+        }
+        if (fondantWorkspaceValidate.getBold() && fondantWorkspaceValidate.getBoldAmount() > 0.0f) {
+            paint.setStyle(Paint.Style.FILL_AND_STROKE);
+            paint.setStrokeWidth(fondantWorkspaceValidate.getBoldAmount() * fMin);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+            Path path3 = new Path();
+            paint.getFillPath(path, path3);
+            path.set(path3);
+            paint.setStyle(Paint.Style.FILL);
+        }
+        if (path.isEmpty()) {
+            throw new IllegalArgumentException("文字没有可用轮廓".toString());
+        }
+        RectF rectF = new RectF();
+        path.computeBounds(rectF, true);
+        float f = 10.0f * fMin;
+        if (rectF.width() > (parameters.getWidth() * fMin) - f || rectF.height() > (parameters.getHeight() * fMin) - f) {
+            throw new IllegalArgumentException("文字超出页面，请减小字号或减少文字".toString());
+        }
+        int iCeil = (int) Math.ceil(parameters.getWidth() * fMin);
+        int iCeil2 = (int) Math.ceil(parameters.getHeight() * fMin);
+        path.offset(((iCeil - rectF.width()) / 2.0f) - rectF.left, ((iCeil2 - rectF.height()) / 2.0f) - rectF.top);
+        Bitmap bitmapCreateBitmap = Bitmap.createBitmap(iCeil, iCeil2, Bitmap.Config.ARGB_8888);
+        Intrinsics.checkNotNullExpressionValue(bitmapCreateBitmap, "createBitmap(...)");
+        Canvas canvas = new Canvas(bitmapCreateBitmap);
+        canvas.drawColor(-1);
+        canvas.drawPath(path, paint);
+        return bitmapCreateBitmap;
     }
 
     static final CharSequence renderText$lambda$36$lambda$35(int i) {

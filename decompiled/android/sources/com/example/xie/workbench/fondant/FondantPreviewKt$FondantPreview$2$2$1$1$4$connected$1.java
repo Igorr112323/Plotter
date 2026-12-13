@@ -12,10 +12,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: FondantPreview.kt */
+/* JADX INFO: compiled from: FondantPreview.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010 \n\u0002\u0010\b\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\n"}, m444d2 = {"<anonymous>", "", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fondant.FondantPreviewKt$FondantPreview$2$2$1$1$4$connected$1", m455f = "FondantPreview.kt", m456i = {}, m457l = {107}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class FondantPreviewKt$FondantPreview$2$2$1$1$4$connected$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super List<? extends Integer>>, Object> {
     final /* synthetic */ List<PenStroke> $all;
     final /* synthetic */ List<Integer> $hits;
@@ -38,7 +38,7 @@ final class FondantPreviewKt$FondantPreview$2$2$1$1$4$connected$1 extends Suspen
         return invoke2(coroutineScope, (Continuation<? super List<Integer>>) continuation);
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super List<Integer>> continuation) {
         return ((FondantPreviewKt$FondantPreview$2$2$1$1$4$connected$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
@@ -56,7 +56,7 @@ final class FondantPreviewKt$FondantPreview$2$2$1$1$4$connected$1 extends Suspen
         }
         ResultKt.throwOnFailure(obj);
         this.label = 1;
-        Object connected = FondantSelection.INSTANCE.connected(this.$all, this.$hits, this);
-        return connected == coroutine_suspended ? coroutine_suspended : connected;
+        Object objConnected = FondantSelection.INSTANCE.connected(this.$all, this.$hits, this);
+        return objConnected == coroutine_suspended ? coroutine_suspended : objConnected;
     }
 }

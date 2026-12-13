@@ -13,10 +13,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: WorkbenchState.kt */
+/* JADX INFO: compiled from: WorkbenchState.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001*\u00020\u0003H\n"}, m444d2 = {"<anonymous>", "Lkotlin/Result;", "Lcom/example/xie/workbench/writing/TrialWritePolicy$Prepared;", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.WorkbenchState$initializeWritingEngine$1$2$trial$1", m455f = "WorkbenchState.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class WorkbenchState$initializeWritingEngine$1$2$trial$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Result<? extends TrialWritePolicy.Prepared>>, Object> {
     final /* synthetic */ WritingEngine $engine;
     final /* synthetic */ Object $loaded;
@@ -44,16 +44,15 @@ final class WorkbenchState$initializeWritingEngine$1$2$trial$1 extends SuspendLa
         return invoke2(coroutineScope, (Continuation<? super Result<TrialWritePolicy.Prepared>>) continuation);
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final Object invoke2(CoroutineScope coroutineScope, Continuation<? super Result<TrialWritePolicy.Prepared>> continuation) {
         return ((WorkbenchState$initializeWritingEngine$1$2$trial$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object m8696constructorimpl;
-        TrialWritePolicy.Prepared.Companion companion;
-        String str;
+        Object objM8696constructorimpl;
+        String message;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -63,20 +62,20 @@ final class WorkbenchState$initializeWritingEngine$1$2$trial$1 extends SuspendLa
         Object obj2 = this.$loaded;
         EditorDraft editorDraft = this.$trialDraft;
         try {
-            Result.Companion companion2 = Result.INSTANCE;
-            companion = TrialWritePolicy.Prepared.INSTANCE;
+            Result.Companion companion = Result.INSTANCE;
+            TrialWritePolicy.Prepared.Companion companion2 = TrialWritePolicy.Prepared.INSTANCE;
+            if (writingEngine != null) {
+                objM8696constructorimpl = Result.m8696constructorimpl(companion2.generate(writingEngine, editorDraft));
+                return Result.m8695boximpl(objM8696constructorimpl);
+            }
+            Throwable thM8699exceptionOrNullimpl = Result.m8699exceptionOrNullimpl(obj2);
+            if (thM8699exceptionOrNullimpl == null || (message = thM8699exceptionOrNullimpl.getMessage()) == null) {
+                message = "真实字体读取失败";
+            }
+            throw new IllegalStateException(message.toString());
         } catch (Throwable th) {
             Result.Companion companion3 = Result.INSTANCE;
-            m8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
+            objM8696constructorimpl = Result.m8696constructorimpl(ResultKt.createFailure(th));
         }
-        if (writingEngine != null) {
-            m8696constructorimpl = Result.m8696constructorimpl(companion.generate(writingEngine, editorDraft));
-            return Result.m8695boximpl(m8696constructorimpl);
-        }
-        Throwable m8699exceptionOrNullimpl = Result.m8699exceptionOrNullimpl(obj2);
-        if (m8699exceptionOrNullimpl == null || (str = m8699exceptionOrNullimpl.getMessage()) == null) {
-            str = "真实字体读取失败";
-        }
-        throw new IllegalStateException(str.toString());
     }
 }

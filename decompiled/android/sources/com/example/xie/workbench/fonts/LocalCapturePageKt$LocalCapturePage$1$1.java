@@ -13,10 +13,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: LocalCapturePage.kt */
+/* JADX INFO: compiled from: LocalCapturePage.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.LocalCapturePageKt$LocalCapturePage$1$1", m455f = "LocalCapturePage.kt", m456i = {}, m457l = {}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class LocalCapturePageKt$LocalCapturePage$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<WebView> $browser$delegate;
     final /* synthetic */ UiLanguage $language;
@@ -41,13 +41,12 @@ final class LocalCapturePageKt$LocalCapturePage$1$1 extends SuspendLambda implem
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        WebView LocalCapturePage$lambda$13;
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label == 0) {
             ResultKt.throwOnFailure(obj);
-            LocalCapturePage$lambda$13 = LocalCapturePageKt.LocalCapturePage$lambda$13(this.$browser$delegate);
-            if (LocalCapturePage$lambda$13 != null) {
-                LocalCapturePage$lambda$13.evaluateJavascript(LocalCapturePageKt.capturePageLanguageScript(this.$language), null);
+            WebView webViewLocalCapturePage$lambda$13 = LocalCapturePageKt.LocalCapturePage$lambda$13(this.$browser$delegate);
+            if (webViewLocalCapturePage$lambda$13 != null) {
+                webViewLocalCapturePage$lambda$13.evaluateJavascript(LocalCapturePageKt.capturePageLanguageScript(this.$language), null);
             }
             return Unit.INSTANCE;
         }

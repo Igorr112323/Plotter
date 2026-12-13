@@ -14,9 +14,9 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 
-/* compiled from: MotionCompletion.kt */
+/* JADX INFO: compiled from: MotionCompletion.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\b\n\u0000\n\u0002\u0010 \n\u0002\u0010\u0006\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0001\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\u0014\b\u0002\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007¢\u0006\u0004\b\n\u0010\u000bJ\u0006\u0010\u0012\u001a\u00020\tJ\u000e\u0010\u0013\u001a\u00020\u00052\u0006\u0010\u0014\u001a\u00020\u0015R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0006\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\t0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00110\u0010X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, m444d2 = {"Lcom/example/xie/workbench/machine/MotionCompletion;", "", "plan", "Lcom/example/xie/workbench/machine/MotionPlan;", "singleIdleSample", "", "reportMismatch", "Lkotlin/Function1;", "", "", "<init>", "(Lcom/example/xie/workbench/machine/MotionPlan;ZLkotlin/jvm/functions/Function1;)V", "confirmedOffset", "idleSamples", "", "expectedMachine", "", "", "reset", "observe", NotificationCompat.CATEGORY_STATUS, "Lcom/example/xie/workbench/machine/GrblStatus;", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class MotionCompletion {
     public static final int $stable = 8;
     private boolean confirmedOffset;
@@ -86,15 +86,15 @@ public final class MotionCompletion {
             reset();
             return false;
         }
-        MachineFrame fromCompleteOrNull = MachineFrame.INSTANCE.fromCompleteOrNull(status, this.plan.getFrame().getCoordinateReportInches());
-        if (fromCompleteOrNull == null || (workOffset = fromCompleteOrNull.getOffset()) == null) {
+        MachineFrame machineFrameFromCompleteOrNull = MachineFrame.INSTANCE.fromCompleteOrNull(status, this.plan.getFrame().getCoordinateReportInches());
+        if (machineFrameFromCompleteOrNull == null || (workOffset = machineFrameFromCompleteOrNull.getOffset()) == null) {
             workOffset = status.getWorkOffset();
         }
         if (workOffset != null) {
             if (workOffset.size() == 3) {
-                List<Pair> zip = CollectionsKt.zip(workOffset, this.plan.getFrame().getOffset());
-                if (!(zip instanceof Collection) || !zip.isEmpty()) {
-                    for (Pair pair : zip) {
+                List<Pair> listZip = CollectionsKt.zip(workOffset, this.plan.getFrame().getOffset());
+                if (!(listZip instanceof Collection) || !listZip.isEmpty()) {
+                    for (Pair pair : listZip) {
                         if (Math.abs(((Number) pair.getFirst()).doubleValue() - ((Number) pair.getSecond()).doubleValue()) <= 0.01d) {
                         }
                     }
@@ -104,7 +104,7 @@ public final class MotionCompletion {
         }
         observe$checkPosition(this, status, status.getWorkPosition(), this.plan.getFinalWork());
         observe$checkPosition(this, status, status.getMachinePosition(), this.expectedMachine);
-        if (fromCompleteOrNull != null) {
+        if (machineFrameFromCompleteOrNull != null) {
             this.confirmedOffset = true;
         }
         if (this.singleIdleSample && status.getMachinePosition() != null && status.getWorkPosition() == null && status.getWorkOffset() == null && !StringsKt.contains$default((CharSequence) status.getRaw(), (CharSequence) "|WCO:", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) status.getRaw(), (CharSequence) "|WPos:", false, 2, (Object) null)) {
@@ -122,11 +122,11 @@ public final class MotionCompletion {
     private static final void observe$checkPosition(MotionCompletion motionCompletion, GrblStatus grblStatus, List<Double> list, List<Double> list2) {
         if (list != null) {
             if (list.size() == 3) {
-                List<Pair> zip = CollectionsKt.zip(list, list2);
-                if ((zip instanceof Collection) && zip.isEmpty()) {
+                List<Pair> listZip = CollectionsKt.zip(list, list2);
+                if ((listZip instanceof Collection) && listZip.isEmpty()) {
                     return;
                 }
-                for (Pair pair : zip) {
+                for (Pair pair : listZip) {
                     if (Math.abs(((Number) pair.getFirst()).doubleValue() - ((Number) pair.getSecond()).doubleValue()) > 0.06d) {
                     }
                 }

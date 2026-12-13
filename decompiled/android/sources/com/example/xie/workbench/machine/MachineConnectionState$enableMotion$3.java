@@ -1,13 +1,17 @@
 package com.example.xie.workbench.machine;
 
 import androidx.core.app.NotificationCompat;
-import com.example.xie.workbench.machine.MotionController;
 import kotlin.Metadata;
+import kotlin.ResultKt;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.Intrinsics;
+import kotlinx.coroutines.Job;
+import kotlinx.coroutines.JobKt;
 
-/* compiled from: MachineConnectionState.kt */
+/* JADX INFO: compiled from: MachineConnectionState.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u00003\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u000e\u0010\u000e\u001a\u00020\u000fH\u0096@¢\u0006\u0002\u0010\u0010J\u0010\u0010\u0011\u001a\u00020\u00122\u0006\u0010\n\u001a\u00020\u000bH\u0016J\b\u0010\u0013\u001a\u00020\u0012H\u0016J\u0010\u0010\u0014\u001a\u00020\u00122\u0006\u0010\u0015\u001a\u00020\u0003H\u0016R\u0016\u0010\u0002\u001a\u0004\u0018\u00010\u00038VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0004\u0010\u0005R\u0014\u0010\u0006\u001a\u00020\u00078VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\tR\u0016\u0010\n\u001a\u0004\u0018\u00010\u000b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\f\u0010\r¨\u0006\u0016"}, m444d2 = {"com/example/xie/workbench/machine/MachineConnectionState$enableMotion$3", "Lcom/example/xie/workbench/machine/MotionController$Endpoint;", "connectionKey", "", "getConnectionKey", "()Ljava/lang/String;", "dialect", "Lcom/example/xie/workbench/machine/ControllerDialect;", "getDialect", "()Lcom/example/xie/workbench/machine/ControllerDialect;", NotificationCompat.CATEGORY_STATUS, "Lcom/example/xie/workbench/machine/GrblStatus;", "getStatus", "()Lcom/example/xie/workbench/machine/GrblStatus;", "acquire", "Lcom/example/xie/workbench/machine/GrblReadGateway;", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "updateStatus", "", "release", "invalidate", "reason", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class MachineConnectionState$enableMotion$3 implements MotionController.Endpoint {
     final /* synthetic */ MachineConnectionState this$0;
 
@@ -15,11 +19,7 @@ public final class MachineConnectionState$enableMotion$3 implements MotionContro
         this.this$0 = machineConnectionState;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x004b, code lost:
-    
-        if (kotlin.jvm.internal.Intrinsics.areEqual(r0, r2 != null ? r2.getActiveJobId$app() : null) == false) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x006c, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x006c, code lost:
     
         if (r0.getCanKeepRunningInBackground$app() == true) goto L24;
      */
@@ -87,9 +87,8 @@ public final class MachineConnectionState$enableMotion$3 implements MotionContro
 
     @Override // com.example.xie.workbench.machine.MotionController.Endpoint
     public ControllerDialect getDialect() {
-        GrblReadGateway grblReadGateway;
         ControllerDialect dialect;
-        grblReadGateway = this.this$0.gateway;
+        GrblReadGateway grblReadGateway = this.this$0.gateway;
         return (grblReadGateway == null || (dialect = grblReadGateway.getDialect()) == null) ? ControllerDialect.GRBL : dialect;
     }
 
@@ -98,84 +97,47 @@ public final class MachineConnectionState$enableMotion$3 implements MotionContro
         return this.this$0.getStatus();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0064 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0065  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0024  */
+    /* JADX WARN: Code duplicated, block: B:7:0x0014  */
     @Override // com.example.xie.workbench.machine.MotionController.Endpoint
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public java.lang.Object acquire(kotlin.coroutines.Continuation<? super com.example.xie.workbench.machine.GrblReadGateway> r5) {
-        /*
-            r4 = this;
-            boolean r0 = r5 instanceof com.example.xie.workbench.machine.MachineConnectionState$enableMotion$3$acquire$1
-            if (r0 == 0) goto L14
-            r0 = r5
-            com.example.xie.workbench.machine.MachineConnectionState$enableMotion$3$acquire$1 r0 = (com.example.xie.workbench.machine.MachineConnectionState$enableMotion$3$acquire$1) r0
-            int r1 = r0.label
-            r2 = -2147483648(0xffffffff80000000, float:-0.0)
-            r1 = r1 & r2
-            if (r1 == 0) goto L14
-            int r5 = r0.label
-            int r5 = r5 - r2
-            r0.label = r5
-            goto L19
-        L14:
-            com.example.xie.workbench.machine.MachineConnectionState$enableMotion$3$acquire$1 r0 = new com.example.xie.workbench.machine.MachineConnectionState$enableMotion$3$acquire$1
-            r0.<init>(r4, r5)
-        L19:
-            java.lang.Object r5 = r0.result
-            java.lang.Object r1 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED()
-            int r2 = r0.label
-            r3 = 1
-            if (r2 == 0) goto L32
-            if (r2 != r3) goto L2a
-            kotlin.ResultKt.throwOnFailure(r5)
-            goto L56
-        L2a:
-            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
-            java.lang.String r5 = "call to 'resume' before 'invoke' with coroutine"
-            r4.<init>(r5)
-            throw r4
-        L32:
-            kotlin.ResultKt.throwOnFailure(r5)
-            com.example.xie.workbench.machine.MachineConnectionState r5 = r4.this$0
-            boolean r5 = r5.getConnected()
-            if (r5 == 0) goto L72
-            com.example.xie.workbench.machine.MachineConnectionState r5 = r4.this$0
-            boolean r5 = r5.getBusy()
-            if (r5 != 0) goto L72
-            com.example.xie.workbench.machine.MachineConnectionState r5 = r4.this$0
-            kotlinx.coroutines.Job r5 = com.example.xie.workbench.machine.MachineConnectionState.access$getPoller$p(r5)
-            if (r5 == 0) goto L56
-            r0.label = r3
-            java.lang.Object r5 = kotlinx.coroutines.JobKt.cancelAndJoin(r5, r0)
-            if (r5 != r1) goto L56
-            return r1
-        L56:
-            com.example.xie.workbench.machine.MachineConnectionState r5 = r4.this$0
-            r0 = 0
-            com.example.xie.workbench.machine.MachineConnectionState.access$setPoller$p(r5, r0)
-            com.example.xie.workbench.machine.MachineConnectionState r4 = r4.this$0
-            com.example.xie.workbench.machine.GrblReadGateway r4 = com.example.xie.workbench.machine.MachineConnectionState.access$getGateway$p(r4)
-            if (r4 == 0) goto L65
-            return r4
-        L65:
-            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
-            java.lang.String r5 = "设备连接失效"
-            java.lang.String r5 = r5.toString()
-            r4.<init>(r5)
-            throw r4
-        L72:
-            java.lang.IllegalStateException r4 = new java.lang.IllegalStateException
-            java.lang.String r5 = "设备尚未完成连接"
-            java.lang.String r5 = r5.toString()
-            r4.<init>(r5)
-            throw r4
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.machine.MachineConnectionState$enableMotion$3.acquire(kotlin.coroutines.Continuation):java.lang.Object");
+    public Object acquire(Continuation<? super GrblReadGateway> continuation) {
+        MachineConnectionState$enableMotion$3$acquire$1 machineConnectionState$enableMotion$3$acquire$1;
+        if (continuation instanceof MachineConnectionState$enableMotion$3$acquire$1) {
+            machineConnectionState$enableMotion$3$acquire$1 = (MachineConnectionState$enableMotion$3$acquire$1) continuation;
+            if ((machineConnectionState$enableMotion$3$acquire$1.label & Integer.MIN_VALUE) != 0) {
+                machineConnectionState$enableMotion$3$acquire$1.label -= Integer.MIN_VALUE;
+            } else {
+                machineConnectionState$enableMotion$3$acquire$1 = new MachineConnectionState$enableMotion$3$acquire$1(this, continuation);
+            }
+        } else {
+            machineConnectionState$enableMotion$3$acquire$1 = new MachineConnectionState$enableMotion$3$acquire$1(this, continuation);
+        }
+        Object obj = machineConnectionState$enableMotion$3$acquire$1.result;
+        Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        int i = machineConnectionState$enableMotion$3$acquire$1.label;
+        if (i == 0) {
+            ResultKt.throwOnFailure(obj);
+            if (!this.this$0.getConnected() || this.this$0.getBusy()) {
+                throw new IllegalStateException("设备尚未完成连接".toString());
+            }
+            Job job = this.this$0.poller;
+            if (job != null) {
+                machineConnectionState$enableMotion$3$acquire$1.label = 1;
+                if (JobKt.cancelAndJoin(job, machineConnectionState$enableMotion$3$acquire$1) == coroutine_suspended) {
+                    return coroutine_suspended;
+                }
+            }
+        } else {
+            if (i != 1) {
+                throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+            }
+            ResultKt.throwOnFailure(obj);
+        }
+        this.this$0.poller = null;
+        GrblReadGateway grblReadGateway = this.this$0.gateway;
+        if (grblReadGateway != null) {
+            return grblReadGateway;
+        }
+        throw new IllegalStateException("设备连接失效".toString());
     }
 
     @Override // com.example.xie.workbench.machine.MotionController.Endpoint
@@ -186,16 +148,13 @@ public final class MachineConnectionState$enableMotion$3 implements MotionContro
 
     @Override // com.example.xie.workbench.machine.MotionController.Endpoint
     public void release() {
-        GrblReadGateway grblReadGateway;
-        int i;
         if (!this.this$0.getConnected() || this.this$0.getBoardBusy() || this.this$0.getAlarmBusy() || this.this$0.getModeBusy()) {
             return;
         }
         MachineConnectionState machineConnectionState = this.this$0;
-        grblReadGateway = machineConnectionState.gateway;
+        GrblReadGateway grblReadGateway = machineConnectionState.gateway;
         Intrinsics.checkNotNull(grblReadGateway);
-        i = this.this$0.generation;
-        machineConnectionState.startPolling(grblReadGateway, i);
+        machineConnectionState.startPolling(grblReadGateway, this.this$0.generation);
     }
 
     @Override // com.example.xie.workbench.machine.MotionController.Endpoint

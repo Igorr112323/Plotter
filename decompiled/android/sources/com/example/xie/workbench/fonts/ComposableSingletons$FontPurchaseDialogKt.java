@@ -10,9 +10,9 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: FontPurchaseDialog.kt */
+/* JADX INFO: compiled from: FontPurchaseDialog.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class ComposableSingletons$FontPurchaseDialogKt {
     public static final ComposableSingletons$FontPurchaseDialogKt INSTANCE = new ComposableSingletons$FontPurchaseDialogKt();
     private static Function3<RowScope, Composer, Integer, Unit> lambda$1833611289 = ComposableLambdaKt.composableLambdaInstance(1833611289, false, new Function3() { // from class: com.example.xie.workbench.fonts.ComposableSingletons$FontPurchaseDialogKt$$ExternalSyntheticLambda0

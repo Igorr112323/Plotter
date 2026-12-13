@@ -7,9 +7,9 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: FontWorkspace.kt */
+/* JADX INFO: compiled from: FontWorkspace.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class FontWorkspace$generateStyles$2$matches$1$1 extends FunctionReferenceImpl implements Function1<String, GfontData> {
     FontWorkspace$generateStyles$2$matches$1$1(Object obj) {
         super(1, obj, BundledFonts.class, "font", "font(Ljava/lang/String;)Lcom/example/xie/workbench/writing/GfontData;", 0);

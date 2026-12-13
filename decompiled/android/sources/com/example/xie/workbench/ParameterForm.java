@@ -13,9 +13,9 @@ import kotlin.collections.MapsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 
-/* compiled from: EditorSheets.kt */
+/* JADX INFO: compiled from: EditorSheets.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010$\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\bÇ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\bJ\u0018\u0010\t\u001a\n \u000b*\u0004\u0018\u00010\n0\n2\u0006\u0010\f\u001a\u00020\rH\u0002J&\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\bJ.\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\u000f2\u0012\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\u000f2\u0006\u0010\u0007\u001a\u00020\bJ.\u0010\u0013\u001a\u00020\u00112\u0006\u0010\u0014\u001a\u00020\u00112\u0012\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\n0\u000f2\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b¨\u0006\u0015"}, m444d2 = {"Lcom/example/xie/workbench/ParameterForm;", "", "<init>", "()V", "fields", "", "Lcom/example/xie/workbench/ParameterField;", "mode", "Lcom/example/xie/workbench/CreationMode;", "number", "", "kotlin.jvm.PlatformType", "value", "", "values", "", "p", "Lcom/example/xie/workbench/PageParameters;", "errors", "apply", "original", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class ParameterForm {
     public static final int $stable = 0;
     public static final ParameterForm INSTANCE = new ParameterForm();
@@ -25,26 +25,26 @@ public final class ParameterForm {
 
     public final List<ParameterField> fields(CreationMode mode) {
         Intrinsics.checkNotNullParameter(mode, "mode");
-        List createListBuilder = CollectionsKt.createListBuilder();
-        createListBuilder.add(new ParameterField("width", "宽", 1.0f, 1000.0f, null, false, 48, null));
-        createListBuilder.add(new ParameterField("height", "高", 1.0f, 1000.0f, null, false, 48, null));
+        List listCreateListBuilder = CollectionsKt.createListBuilder();
+        listCreateListBuilder.add(new ParameterField("width", "宽", 1.0f, 1000.0f, null, false, 48, null));
+        listCreateListBuilder.add(new ParameterField("height", "高", 1.0f, 1000.0f, null, false, 48, null));
         if (mode != CreationMode.FONDANT) {
-            createListBuilder.add(new ParameterField("rows", "行数", 1.0f, 100.0f, "", true));
+            listCreateListBuilder.add(new ParameterField("rows", "行数", 1.0f, 100.0f, "", true));
             if (mode == CreationMode.GRID) {
-                createListBuilder.add(new ParameterField("columns", "列数", 1.0f, 100.0f, "", true));
-                createListBuilder.add(new ParameterField("rowSpacing", "行间距", 0.0f, 50.0f, null, false, 48, null));
-                createListBuilder.add(new ParameterField("columnSpacing", "列间距", 0.0f, 50.0f, null, false, 48, null));
+                listCreateListBuilder.add(new ParameterField("columns", "列数", 1.0f, 100.0f, "", true));
+                listCreateListBuilder.add(new ParameterField("rowSpacing", "行间距", 0.0f, 50.0f, null, false, 48, null));
+                listCreateListBuilder.add(new ParameterField("columnSpacing", "列间距", 0.0f, 50.0f, null, false, 48, null));
             }
-            createListBuilder.add(new ParameterField("letterSpacing", "字间隔", -20.0f, 50.0f, null, false, 48, null));
+            listCreateListBuilder.add(new ParameterField("letterSpacing", "字间隔", -20.0f, 50.0f, null, false, 48, null));
             if (mode == CreationMode.NOTE) {
-                createListBuilder.add(new ParameterField("doubleLine", "双横线间隔", 0.0f, 50.0f, null, false, 48, null));
-                createListBuilder.add(new ParameterField("pageGap", "双页间距", 0.0f, 200.0f, null, false, 48, null));
-                createListBuilder.add(new ParameterField("leftPageRows", "左页行数", 1.0f, 100.0f, "", true));
-                createListBuilder.add(new ParameterField("rightPageRows", "右页行数", 1.0f, 100.0f, "", true));
+                listCreateListBuilder.add(new ParameterField("doubleLine", "双横线间隔", 0.0f, 50.0f, null, false, 48, null));
+                listCreateListBuilder.add(new ParameterField("pageGap", "双页间距", 0.0f, 200.0f, null, false, 48, null));
+                listCreateListBuilder.add(new ParameterField("leftPageRows", "左页行数", 1.0f, 100.0f, "", true));
+                listCreateListBuilder.add(new ParameterField("rightPageRows", "右页行数", 1.0f, 100.0f, "", true));
             }
-            createListBuilder.add(new ParameterField("indent", "段落缩进", 0.0f, mode == CreationMode.GRID ? 20.0f : 5.0f, "字符", true));
+            listCreateListBuilder.add(new ParameterField("indent", "段落缩进", 0.0f, mode == CreationMode.GRID ? 20.0f : 5.0f, "字符", true));
         }
-        return CollectionsKt.build(createListBuilder);
+        return CollectionsKt.build(listCreateListBuilder);
     }
 
     private final String number(float value) {
@@ -90,9 +90,9 @@ public final class ParameterForm {
         String str;
         Intrinsics.checkNotNullParameter(values, "values");
         Intrinsics.checkNotNullParameter(mode, "mode");
-        List<ParameterField> fields = fields(mode);
+        List<ParameterField> listFields = fields(mode);
         ArrayList arrayList = new ArrayList();
-        for (ParameterField parameterField : fields) {
+        for (ParameterField parameterField : listFields) {
             String str2 = values.get(parameterField.getKey());
             Float floatOrNull = str2 != null ? StringsKt.toFloatOrNull(str2) : null;
             if (floatOrNull == null || Math.abs(floatOrNull.floatValue()) > Float.MAX_VALUE) {
@@ -102,9 +102,9 @@ public final class ParameterForm {
             } else {
                 str = (!parameterField.getInteger() || floatOrNull.floatValue() % 1.0f == 0.0f) ? null : "请输入整数";
             }
-            Pair m451to = str != null ? TuplesKt.m451to(parameterField.getKey(), str) : null;
-            if (m451to != null) {
-                arrayList.add(m451to);
+            Pair pairM451to = str != null ? TuplesKt.m451to(parameterField.getKey(), str) : null;
+            if (pairM451to != null) {
+                arrayList.add(pairM451to);
             }
         }
         Map<String, String> map = MapsKt.toMap(arrayList);
@@ -130,20 +130,20 @@ public final class ParameterForm {
         Boolean booleanStrictOrNull5;
         Intrinsics.checkNotNullParameter(original, "original");
         Intrinsics.checkNotNullParameter(values, "values");
-        float parseFloat = Float.parseFloat((String) MapsKt.getValue(values, "width"));
-        float parseFloat2 = Float.parseFloat((String) MapsKt.getValue(values, "height"));
-        int parseFloat3 = (int) Float.parseFloat((String) MapsKt.getValue(values, "rows"));
-        int parseFloat4 = (int) Float.parseFloat((String) MapsKt.getValue(values, "columns"));
-        int parseFloat5 = (int) Float.parseFloat((String) MapsKt.getValue(values, "fontScale"));
-        float parseFloat6 = Float.parseFloat((String) MapsKt.getValue(values, "letterSpacing"));
-        float parseFloat7 = Float.parseFloat((String) MapsKt.getValue(values, "rowSpacing"));
-        float parseFloat8 = Float.parseFloat((String) MapsKt.getValue(values, "columnSpacing"));
-        float parseFloat9 = Float.parseFloat((String) MapsKt.getValue(values, "doubleLine"));
-        int parseFloat10 = (int) Float.parseFloat((String) MapsKt.getValue(values, "indent"));
+        float f = Float.parseFloat((String) MapsKt.getValue(values, "width"));
+        float f2 = Float.parseFloat((String) MapsKt.getValue(values, "height"));
+        int i = (int) Float.parseFloat((String) MapsKt.getValue(values, "rows"));
+        int i2 = (int) Float.parseFloat((String) MapsKt.getValue(values, "columns"));
+        int i3 = (int) Float.parseFloat((String) MapsKt.getValue(values, "fontScale"));
+        float f3 = Float.parseFloat((String) MapsKt.getValue(values, "letterSpacing"));
+        float f4 = Float.parseFloat((String) MapsKt.getValue(values, "rowSpacing"));
+        float f5 = Float.parseFloat((String) MapsKt.getValue(values, "columnSpacing"));
+        float f6 = Float.parseFloat((String) MapsKt.getValue(values, "doubleLine"));
+        int i4 = (int) Float.parseFloat((String) MapsKt.getValue(values, "indent"));
         String str = (String) MapsKt.getValue(values, "direction");
         String str2 = (String) MapsKt.getValue(values, "firstLine");
-        int parseInt = Integer.parseInt((String) MapsKt.getValue(values, "rotation"));
-        boolean parseBoolean = Boolean.parseBoolean((String) MapsKt.getValue(values, "lockRatio"));
+        int i5 = Integer.parseInt((String) MapsKt.getValue(values, "rotation"));
+        boolean z = Boolean.parseBoolean((String) MapsKt.getValue(values, "lockRatio"));
         String str3 = values.get("keepDigitRunsInOneCell");
         boolean keepDigitRunsInOneCell = (str3 == null || (booleanStrictOrNull5 = StringsKt.toBooleanStrictOrNull(str3)) == null) ? original.getKeepDigitRunsInOneCell() : booleanStrictOrNull5.booleanValue();
         String str4 = values.get("outputBorders");
@@ -154,7 +154,7 @@ public final class ParameterForm {
             String str5 = values.get("paragraphIndentEnabled");
             paragraphIndentEnabled = (str5 == null || (booleanStrictOrNull = StringsKt.toBooleanStrictOrNull(str5)) == null) ? original.getParagraphIndentEnabled() : booleanStrictOrNull.booleanValue();
         }
-        boolean z = paragraphIndentEnabled;
+        boolean z2 = paragraphIndentEnabled;
         String str6 = values.get("doublePage");
         boolean doublePage = (str6 == null || (booleanStrictOrNull3 = StringsKt.toBooleanStrictOrNull(str6)) == null) ? original.getDoublePage() : booleanStrictOrNull3.booleanValue();
         String str7 = values.get("pageGap");
@@ -164,6 +164,6 @@ public final class ParameterForm {
         String str9 = values.get("leftPageRows");
         int leftPageRows = (str9 == null || (intOrNull2 = StringsKt.toIntOrNull(str9)) == null) ? original.getLeftPageRows() : intOrNull2.intValue();
         String str10 = values.get("rightPageRows");
-        return original.copy(parseFloat, parseFloat2, parseFloat3, parseFloat4, parseFloat5, parseFloat6, parseFloat7, parseFloat8, parseFloat9, str, str2, parseFloat10, parseInt, parseBoolean, keepDigitRunsInOneCell, outputBorders, z, doublePage, pageGap, mixedPageRows, leftPageRows, (str10 == null || (intOrNull = StringsKt.toIntOrNull(str10)) == null) ? original.getRightPageRows() : intOrNull.intValue());
+        return original.copy(f, f2, i, i2, i3, f3, f4, f5, f6, str, str2, i4, i5, z, keepDigitRunsInOneCell, outputBorders, z2, doublePage, pageGap, mixedPageRows, leftPageRows, (str10 == null || (intOrNull = StringsKt.toIntOrNull(str10)) == null) ? original.getRightPageRows() : intOrNull.intValue());
     }
 }

@@ -7,9 +7,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: WritingEngine.kt */
+/* JADX INFO: compiled from: WritingEngine.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class WritingEngine$layoutResolved$pages$raw$3$1$3 extends FunctionReferenceImpl implements Function2<Character, Integer, FontChoice> {
     final /* synthetic */ List<FontChoice> $pool;
     final /* synthetic */ WritingEngine this$0;
@@ -22,9 +22,7 @@ final /* synthetic */ class WritingEngine$layoutResolved$pages$raw$3$1$3 extends
     }
 
     public final FontChoice invoke(char c, int i) {
-        FontChoice layoutResolved$choose;
-        layoutResolved$choose = WritingEngine.layoutResolved$choose(this.$pool, this.this$0, c, i);
-        return layoutResolved$choose;
+        return WritingEngine.layoutResolved$choose(this.$pool, this.this$0, c, i);
     }
 
     @Override // kotlin.jvm.functions.Function2

@@ -20,9 +20,9 @@ import kotlin.ranges.IntRange;
 import kotlin.text.CharsKt;
 import kotlin.text.StringsKt;
 
-/* compiled from: NoteFormatting.kt */
+/* JADX INFO: compiled from: NoteFormatting.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u00000\n\u0000\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u001a\f\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u0002\u001a&\u0010\u0003\u001a\u00020\u0004*\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\b\b\u0002\u0010\n\u001a\u00020\u000bH\u0000\u001a\u001c\u0010\f\u001a\u00020\u0004*\u00020\u00052\u0006\u0010\r\u001a\u00020\u000e2\b\b\u0002\u0010\u0006\u001a\u00020\u0007¨\u0006\u000f"}, m444d2 = {"hasValues", "", "Lcom/example/xie/workbench/writing/NoteTextStyle;", "applyTextLayout", "", "Lcom/example/xie/workbench/WorkbenchState;", "mode", "Lcom/example/xie/workbench/CreationMode;", "alignment", "Lcom/example/xie/workbench/writing/GridAlignment;", "indent", "", "applyNoteColor", "color", "Lcom/example/xie/workbench/writing/NotePenColor;", "app"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class NoteFormattingKt {
     /* JADX INFO: Access modifiers changed from: private */
     public static final boolean hasValues(NoteTextStyle noteTextStyle) {
@@ -47,13 +47,13 @@ public final class NoteFormattingKt {
             throw new IllegalArgumentException("Failed requirement.".toString());
         }
         EditorDraft editorDraft = (EditorDraft) MapsKt.getValue(workbenchState.getDrafts(), mode);
-        List<IntRange> textSelection = workbenchState.textSelection(mode);
-        final LessonElement active = mode.isPageEditor() ? editorDraft.getLesson().active(editorDraft.getPage()) : null;
-        if (active != null && active.getVector().isEmpty() && textSelection.isEmpty() && !editorDraft.getLesson().getFlowIds().contains(active.getId())) {
+        List<IntRange> listTextSelection = workbenchState.textSelection(mode);
+        final LessonElement lessonElementActive = mode.isPageEditor() ? editorDraft.getLesson().active(editorDraft.getPage()) : null;
+        if (lessonElementActive != null && lessonElementActive.getVector().isEmpty() && listTextSelection.isEmpty() && !editorDraft.getLesson().getFlowIds().contains(lessonElementActive.getId())) {
             LessonDocumentKt.updateLesson(workbenchState, new Function1() { // from class: com.example.xie.workbench.writing.NoteFormattingKt$$ExternalSyntheticLambda1
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
-                    return NoteFormattingKt.applyTextLayout$lambda$1(LessonElement.this, alignment, i, (LessonDocument) obj);
+                    return NoteFormattingKt.applyTextLayout$lambda$1(lessonElementActive, alignment, i, (LessonDocument) obj);
                 }
             });
             return;
@@ -69,50 +69,57 @@ public final class NoteFormattingKt {
             boolean z = list instanceof Collection;
             if (!z || !list.isEmpty()) {
                 Iterator it = list.iterator();
-                while (true) {
-                    if (it.hasNext()) {
-                        if (StringsKt.getOrNull(editorDraft.getText(), ((Number) it.next()).intValue()) != null && (!CharsKt.isWhitespace(r13.charValue()))) {
-                            if (!textSelection.isEmpty()) {
-                                if (!z || !list.isEmpty()) {
-                                    Iterator it2 = list.iterator();
-                                    while (it2.hasNext()) {
-                                        int intValue = ((Number) it2.next()).intValue();
-                                        List<IntRange> list2 = textSelection;
-                                        if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                                            for (IntRange intRange : list2) {
+                while (it.hasNext()) {
+                    Character orNull = StringsKt.getOrNull(editorDraft.getText(), ((Number) it.next()).intValue());
+                    if (orNull != null && (!CharsKt.isWhitespace(orNull.charValue()))) {
+                        if (!listTextSelection.isEmpty()) {
+                            if (!z || !list.isEmpty()) {
+                                Iterator it2 = list.iterator();
+                                while (it2.hasNext()) {
+                                    int iIntValue = ((Number) it2.next()).intValue();
+                                    List<IntRange> list2 = listTextSelection;
+                                    if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                                        Iterator<T> it3 = list2.iterator();
+                                        while (true) {
+                                            if (it3.hasNext()) {
+                                                IntRange intRange = (IntRange) it3.next();
                                                 int first = intRange.getFirst();
-                                                if (intValue > intRange.getLast() || first > intValue) {
+                                                if (iIntValue > intRange.getLast() || first > iIntValue) {
                                                 }
+                                            } else {
+                                                continue;
                                             }
                                         }
                                     }
                                 }
+                                break;
                             }
-                            arrayList.add(obj);
                             break;
                         }
+                        arrayList.add(obj);
+                        break;
                     }
                 }
             }
         }
-        ArrayList arrayList2 = arrayList;
-        if (textSelection.isEmpty() && !mode.isPageEditor()) {
-            arrayList2 = CollectionsKt.take(arrayList2, 1);
+        ArrayList arrayListTake = arrayList;
+        if (listTextSelection.isEmpty() && !mode.isPageEditor()) {
+            arrayListTake = CollectionsKt.take(arrayListTake, 1);
         }
-        Iterable<List> iterable = arrayList2;
-        ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(iterable, 10));
+        Iterable<List> iterable = arrayListTake;
+        ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(iterable, 10));
         for (List list3 : iterable) {
-            arrayList3.add(new IntRange(((Number) CollectionsKt.minOrThrow((Iterable<Double>) list3)).intValue(), ((Number) CollectionsKt.maxOrThrow((Iterable<Double>) list3)).intValue()));
+            arrayList2.add(new IntRange(((Number) CollectionsKt.minOrThrow((Iterable<Double>) list3)).intValue(), ((Number) CollectionsKt.maxOrThrow((Iterable<Double>) list3)).intValue()));
         }
-        final ArrayList arrayList4 = arrayList3;
-        if (arrayList4.isEmpty()) {
+        final ArrayList arrayList3 = arrayList2;
+        if (arrayList3.isEmpty()) {
             return;
         }
         final NoteTextStyle noteTextStyle = new NoteTextStyle(0, 0, null, null, null, null, null, alignment, 0, true, null, 1148, null);
         workbenchState.updateDraft(mode, new Function1() { // from class: com.example.xie.workbench.writing.NoteFormattingKt$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj2) {
-                return NoteFormattingKt.applyTextLayout$lambda$9(arrayList4, noteTextStyle, i, (EditorDraft) obj2);
+                return NoteFormattingKt.applyTextLayout$lambda$9(arrayList3, noteTextStyle, i, (EditorDraft) obj2);
             }
         });
     }
@@ -122,37 +129,35 @@ public final class NoteFormattingKt {
         return book.replaceElement(lessonElement.getId(), new Function1() { // from class: com.example.xie.workbench.writing.NoteFormattingKt$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return NoteFormattingKt.applyTextLayout$lambda$1$lambda$0(GridAlignment.this, i, (LessonElement) obj);
+                return NoteFormattingKt.applyTextLayout$lambda$1$lambda$0(gridAlignment, i, (LessonElement) obj);
             }
         });
     }
 
     static final LessonElement applyTextLayout$lambda$1$lambda$0(GridAlignment gridAlignment, int i, LessonElement target) {
-        EditorDraft copy;
         Intrinsics.checkNotNullParameter(target, "target");
         NoteTextStyle noteTextStyle = new NoteTextStyle(0, 0, null, null, null, null, null, gridAlignment, Integer.valueOf(i), true, null, 1148, null);
-        NoteFormatting copy$default = NoteFormatting.copy$default(target.getDraft().getNote().clearFields(noteTextStyle), null, CollectionsKt.emptyList(), null, 0.0f, 0.0f, 0.0f, null, 125, null);
+        NoteFormatting noteFormattingCopy$default = NoteFormatting.copy$default(target.getDraft().getNote().clearFields(noteTextStyle), null, CollectionsKt.emptyList(), null, 0.0f, 0.0f, 0.0f, null, 125, null);
         if (target.getDraft().getText().length() != 0) {
-            copy$default = copy$default.apply(CollectionsKt.listOf(StringsKt.getIndices(target.getDraft().getText())), noteTextStyle);
+            noteFormattingCopy$default = noteFormattingCopy$default.apply(CollectionsKt.listOf(StringsKt.getIndices(target.getDraft().getText())), noteTextStyle);
         }
-        copy = r2.copy((r29 & 1) != 0 ? r2.mode : null, (r29 & 2) != 0 ? r2.text : null, (r29 & 4) != 0 ? r2.parameters : PageParameters.copy$default(target.getDraft().getParameters(), 0.0f, 0.0f, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, null, null, i, 0, false, false, false, i > 0, false, 0.0f, false, 0, 0, 4126719, null), (r29 & 8) != 0 ? r2.page : 0, (r29 & 16) != 0 ? r2.asset : null, (r29 & 32) != 0 ? r2.fontChoices : null, (r29 & 64) != 0 ? r2.saved : false, (r29 & 128) != 0 ? r2.desktopExtensions : null, (r29 & 256) != 0 ? r2.writingEffects : null, (r29 & 512) != 0 ? r2.baselineOverrides : null, (r29 & 1024) != 0 ? r2.fondant : null, (r29 & 2048) != 0 ? r2.grid : null, (r29 & 4096) != 0 ? r2.note : copy$default, (r29 & 8192) != 0 ? target.getDraft().lesson : null);
-        return LessonElement.copy$default(target, null, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0.0f, false, copy, null, null, null, gridAlignment, 0, 192511, null);
+        NoteFormatting noteFormatting = noteFormattingCopy$default;
+        EditorDraft draft = target.getDraft();
+        return LessonElement.copy$default(target, null, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0.0f, false, draft.copy((12287 & 1) != 0 ? draft.mode : null, (12287 & 2) != 0 ? draft.text : null, (12287 & 4) != 0 ? draft.parameters : PageParameters.copy$default(target.getDraft().getParameters(), 0.0f, 0.0f, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, null, null, i, 0, false, false, false, i > 0, false, 0.0f, false, 0, 0, 4126719, null), (12287 & 8) != 0 ? draft.page : 0, (12287 & 16) != 0 ? draft.asset : null, (12287 & 32) != 0 ? draft.fontChoices : null, (12287 & 64) != 0 ? draft.saved : false, (12287 & 128) != 0 ? draft.desktopExtensions : null, (12287 & 256) != 0 ? draft.writingEffects : null, (12287 & 512) != 0 ? draft.baselineOverrides : null, (12287 & 1024) != 0 ? draft.fondant : null, (12287 & 2048) != 0 ? draft.grid : null, (12287 & 4096) != 0 ? draft.note : noteFormatting, (12287 & 8192) != 0 ? draft.lesson : null), null, null, null, gridAlignment, 0, 192511, null);
     }
 
     static final EditorDraft applyTextLayout$lambda$9(List list, NoteTextStyle noteTextStyle, int i, EditorDraft it) {
-        EditorDraft copy;
         Intrinsics.checkNotNullParameter(it, "it");
-        NoteFormatting apply = it.getNote().apply(list, noteTextStyle);
+        NoteFormatting noteFormattingApply = it.getNote().apply(list, noteTextStyle);
         if (i != 0) {
             List<IntRange> list2 = list;
             ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list2, 10));
             for (IntRange intRange : list2) {
                 arrayList.add(new IntRange(intRange.getFirst(), intRange.getFirst()));
             }
-            apply = apply.apply(arrayList, NoteTextStyle.copy$default(noteTextStyle, 0, 0, null, null, null, null, null, null, Integer.valueOf(i), false, null, 1791, null));
+            noteFormattingApply = noteFormattingApply.apply(arrayList, NoteTextStyle.copy$default(noteTextStyle, 0, 0, null, null, null, null, null, null, Integer.valueOf(i), false, null, 1791, null));
         }
-        copy = it.copy((r29 & 1) != 0 ? it.mode : null, (r29 & 2) != 0 ? it.text : null, (r29 & 4) != 0 ? it.parameters : null, (r29 & 8) != 0 ? it.page : 0, (r29 & 16) != 0 ? it.asset : null, (r29 & 32) != 0 ? it.fontChoices : null, (r29 & 64) != 0 ? it.saved : false, (r29 & 128) != 0 ? it.desktopExtensions : null, (r29 & 256) != 0 ? it.writingEffects : null, (r29 & 512) != 0 ? it.baselineOverrides : null, (r29 & 1024) != 0 ? it.fondant : null, (r29 & 2048) != 0 ? it.grid : null, (r29 & 4096) != 0 ? it.note : apply, (r29 & 8192) != 0 ? it.lesson : null);
-        return copy;
+        return it.copy((12287 & 1) != 0 ? it.mode : null, (12287 & 2) != 0 ? it.text : null, (12287 & 4) != 0 ? it.parameters : null, (12287 & 8) != 0 ? it.page : 0, (12287 & 16) != 0 ? it.asset : null, (12287 & 32) != 0 ? it.fontChoices : null, (12287 & 64) != 0 ? it.saved : false, (12287 & 128) != 0 ? it.desktopExtensions : null, (12287 & 256) != 0 ? it.writingEffects : null, (12287 & 512) != 0 ? it.baselineOverrides : null, (12287 & 1024) != 0 ? it.fondant : null, (12287 & 2048) != 0 ? it.grid : null, (12287 & 4096) != 0 ? it.note : noteFormattingApply, (12287 & 8192) != 0 ? it.lesson : null);
     }
 
     public static /* synthetic */ void applyNoteColor$default(WorkbenchState workbenchState, NotePenColor notePenColor, CreationMode creationMode, int i, Object obj) {
@@ -167,12 +172,12 @@ public final class NoteFormattingKt {
         Intrinsics.checkNotNullParameter(color, "color");
         Intrinsics.checkNotNullParameter(mode, "mode");
         EditorDraft editorDraft = (EditorDraft) MapsKt.getValue(workbenchState.getDrafts(), mode);
-        List<IntRange> textSelection = workbenchState.textSelection(mode);
-        if (textSelection.isEmpty()) {
-            textSelection = CollectionsKt.listOf(StringsKt.getIndices(editorDraft.getText()));
+        List<IntRange> listTextSelection = workbenchState.textSelection(mode);
+        if (listTextSelection.isEmpty()) {
+            listTextSelection = CollectionsKt.listOf(StringsKt.getIndices(editorDraft.getText()));
         }
         ArrayList arrayList = new ArrayList();
-        for (Object obj : textSelection) {
+        for (Object obj : listTextSelection) {
             if (!((IntRange) obj).isEmpty()) {
                 arrayList.add(obj);
             }
@@ -190,9 +195,7 @@ public final class NoteFormattingKt {
     }
 
     static final EditorDraft applyNoteColor$lambda$12(List list, NotePenColor notePenColor, EditorDraft it) {
-        EditorDraft copy;
         Intrinsics.checkNotNullParameter(it, "it");
-        copy = it.copy((r29 & 1) != 0 ? it.mode : null, (r29 & 2) != 0 ? it.text : null, (r29 & 4) != 0 ? it.parameters : null, (r29 & 8) != 0 ? it.page : 0, (r29 & 16) != 0 ? it.asset : null, (r29 & 32) != 0 ? it.fontChoices : null, (r29 & 64) != 0 ? it.saved : false, (r29 & 128) != 0 ? it.desktopExtensions : null, (r29 & 256) != 0 ? it.writingEffects : null, (r29 & 512) != 0 ? it.baselineOverrides : null, (r29 & 1024) != 0 ? it.fondant : null, (r29 & 2048) != 0 ? it.grid : null, (r29 & 4096) != 0 ? it.note : it.getNote().apply(list, new NoteTextStyle(0, 0, null, null, null, null, notePenColor, null, null, false, null, 1980, null)), (r29 & 8192) != 0 ? it.lesson : null);
-        return copy;
+        return it.copy((12287 & 1) != 0 ? it.mode : null, (12287 & 2) != 0 ? it.text : null, (12287 & 4) != 0 ? it.parameters : null, (12287 & 8) != 0 ? it.page : 0, (12287 & 16) != 0 ? it.asset : null, (12287 & 32) != 0 ? it.fontChoices : null, (12287 & 64) != 0 ? it.saved : false, (12287 & 128) != 0 ? it.desktopExtensions : null, (12287 & 256) != 0 ? it.writingEffects : null, (12287 & 512) != 0 ? it.baselineOverrides : null, (12287 & 1024) != 0 ? it.fondant : null, (12287 & 2048) != 0 ? it.grid : null, (12287 & 4096) != 0 ? it.note : it.getNote().apply(list, new NoteTextStyle(0, 0, null, null, null, null, notePenColor, null, null, false, null, 1980, null)), (12287 & 8192) != 0 ? it.lesson : null);
     }
 }

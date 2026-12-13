@@ -44,7 +44,7 @@ import androidx.compose.p000ui.platform.TestTagKt;
 import androidx.compose.p000ui.semantics.Role;
 import androidx.compose.p000ui.text.TextStyle;
 import androidx.compose.p000ui.text.input.VisualTransformation;
-import androidx.compose.p000ui.unit.C0747Dp;
+import androidx.compose.p000ui.unit.C1364Dp;
 import androidx.compose.runtime.Applier;
 import androidx.compose.runtime.ComposablesKt;
 import androidx.compose.runtime.Composer;
@@ -65,7 +65,6 @@ import com.example.xie.workbench.ComponentsKt;
 import com.example.xie.workbench.Glyph;
 import com.example.xie.workbench.NoteDemoControlsKt;
 import com.example.xie.workbench.WorkbenchState;
-import com.example.xie.workbench.fondant.FondantFiles;
 import com.example.xie.workbench.localization.LocalizedUiKt;
 import com.tom_roush.pdfbox.pdmodel.interactive.action.PDWindowsLaunchParams;
 import java.util.ArrayList;
@@ -84,9 +83,9 @@ import org.bouncycastle.asn1.cmc.BodyPartID;
 import org.bouncycastle.pqc.crypto.crystals.kyber.KyberEngine;
 import org.opencv.videoio.Videoio;
 
-/* compiled from: FondantFontPicker.kt */
+/* JADX INFO: compiled from: FondantFontPicker.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u00004\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\u001aG\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\b2\u0012\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00010\u000bH\u0001¢\u0006\u0002\u0010\f¨\u0006\r²\u0006\n\u0010\u000e\u001a\u00020\u000fX\u008a\u008e\u0002²\u0006\n\u0010\u0010\u001a\u00020\bX\u008a\u008e\u0002²\u0006\f\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u008a\u0084\u0002"}, m444d2 = {"FondantFontPicker", "", "state", "Lcom/example/xie/workbench/WorkbenchState;", "catalog", "", "Lcom/example/xie/workbench/fondant/FondantFiles$FontEntry;", "reference", "", "name", "onSelect", "Lkotlin/Function1;", "(Lcom/example/xie/workbench/WorkbenchState;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)V", "app", PDWindowsLaunchParams.OPERATION_OPEN, "", "search", "typeface", "Landroid/graphics/Typeface;"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class FondantFontPickerKt {
     static final Unit FondantFontPicker$lambda$30(WorkbenchState workbenchState, List list, String str, String str2, Function1 function1, int i, Composer composer, int i2) {
         FondantFontPicker(workbenchState, list, str, str2, function1, composer, RecomposeScopeImplKt.updateChangedFlags(i | 1));
@@ -101,158 +100,154 @@ public final class FondantFontPickerKt {
         Intrinsics.checkNotNullParameter(reference, "reference");
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(onSelect, "onSelect");
-        Composer startRestartGroup = composer.startRestartGroup(-285790293);
-        ComposerKt.sourceInformation(startRestartGroup, "C(FondantFontPicker)N(state,catalog,reference,name,onSelect)31@1306L23,31@1290L39,32@1364L20,32@1348L36,33@1389L2523:FondantFontPicker.kt#pfrg1e");
+        Composer composerStartRestartGroup = composer.startRestartGroup(-285790293);
+        ComposerKt.sourceInformation(composerStartRestartGroup, "C(FondantFontPicker)N(state,catalog,reference,name,onSelect)31@1306L23,31@1290L39,32@1364L20,32@1348L36,33@1389L2523:FondantFontPicker.kt#pfrg1e");
         if ((i & 6) == 0) {
-            i2 = (startRestartGroup.changedInstance(state) ? 4 : 2) | i;
+            i2 = (composerStartRestartGroup.changedInstance(state) ? 4 : 2) | i;
         } else {
             i2 = i;
         }
         if ((i & 48) == 0) {
-            i2 |= startRestartGroup.changedInstance(catalog) ? 32 : 16;
+            i2 |= composerStartRestartGroup.changedInstance(catalog) ? 32 : 16;
         }
         if ((i & KyberEngine.KyberPolyBytes) == 0) {
-            i2 |= startRestartGroup.changed(reference) ? 256 : 128;
+            i2 |= composerStartRestartGroup.changed(reference) ? 256 : 128;
         }
         if ((i & 3072) == 0) {
-            i2 |= startRestartGroup.changed(name) ? 2048 : 1024;
+            i2 |= composerStartRestartGroup.changed(name) ? 2048 : 1024;
         }
         if ((i & 24576) == 0) {
-            i2 |= startRestartGroup.changedInstance(onSelect) ? 16384 : 8192;
+            i2 |= composerStartRestartGroup.changedInstance(onSelect) ? 16384 : 8192;
         }
-        if (startRestartGroup.shouldExecute((i2 & 9363) != 9362, i2 & 1)) {
+        if (composerStartRestartGroup.shouldExecute((i2 & 9363) != 9362, i2 & 1)) {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(-285790293, i2, -1, "com.example.xie.workbench.fondant.FondantFontPicker (FondantFontPicker.kt:30)");
             }
             Object[] objArr = new Object[0];
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 233441954, "CC(remember):FondantFontPicker.kt#9igjgp");
-            Object rememberedValue = startRestartGroup.rememberedValue();
-            if (rememberedValue == Composer.INSTANCE.getEmpty()) {
-                rememberedValue = new Function0() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda0
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 233441954, "CC(remember):FondantFontPicker.kt#9igjgp");
+            Object objRememberedValue = composerStartRestartGroup.rememberedValue();
+            if (objRememberedValue == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue = new Function0() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda0
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        MutableState mutableStateOf$default;
-                        mutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
-                        return mutableStateOf$default;
+                        return SnapshotStateKt__SnapshotStateKt.mutableStateOf$default(false, null, 2, null);
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue);
             }
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            final MutableState mutableState = (MutableState) RememberSaveableKt.rememberSaveable(objArr, (Function0) rememberedValue, startRestartGroup, 48);
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            final MutableState mutableState = (MutableState) RememberSaveableKt.rememberSaveable(objArr, (Function0) objRememberedValue, composerStartRestartGroup, 48);
             Object[] objArr2 = new Object[0];
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 233443807, "CC(remember):FondantFontPicker.kt#9igjgp");
-            Object rememberedValue2 = startRestartGroup.rememberedValue();
-            if (rememberedValue2 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue2 = new Function0() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda1
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 233443807, "CC(remember):FondantFontPicker.kt#9igjgp");
+            Object objRememberedValue2 = composerStartRestartGroup.rememberedValue();
+            if (objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue2 = new Function0() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda1
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        MutableState mutableStateOf$default;
-                        mutableStateOf$default = SnapshotStateKt__SnapshotStateKt.mutableStateOf$default("", null, 2, null);
-                        return mutableStateOf$default;
+                        return SnapshotStateKt__SnapshotStateKt.mutableStateOf$default("", null, 2, null);
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue2);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue2);
             }
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            final MutableState mutableState2 = (MutableState) RememberSaveableKt.rememberSaveable(objArr2, (Function0) rememberedValue2, startRestartGroup, 48);
-            Modifier fillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            final MutableState mutableState2 = (MutableState) RememberSaveableKt.rememberSaveable(objArr2, (Function0) objRememberedValue2, composerStartRestartGroup, 48);
+            Modifier modifierFillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
             Alignment.Vertical centerVertically = Alignment.INSTANCE.getCenterVertically();
-            Arrangement.HorizontalOrVertical m1317spacedBy0680j_4 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C0747Dp.m8149constructorimpl(12.0f));
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
-            MeasurePolicy rowMeasurePolicy = RowKt.rowMeasurePolicy(m1317spacedBy0680j_4, centerVertically, startRestartGroup, 54);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(startRestartGroup, 0));
-            CompositionLocalMap currentCompositionLocalMap = startRestartGroup.getCurrentCompositionLocalMap();
-            Modifier materializeModifier = ComposedModifierKt.materializeModifier(startRestartGroup, fillMaxWidth$default);
+            Arrangement.HorizontalOrVertical horizontalOrVerticalM1317spacedBy0680j_4 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C1364Dp.m8149constructorimpl(12.0f));
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
+            MeasurePolicy measurePolicyRowMeasurePolicy = RowKt.rowMeasurePolicy(horizontalOrVerticalM1317spacedBy0680j_4, centerVertically, composerStartRestartGroup, 54);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
+            int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composerStartRestartGroup, 0));
+            CompositionLocalMap currentCompositionLocalMap = composerStartRestartGroup.getCurrentCompositionLocalMap();
+            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composerStartRestartGroup, modifierFillMaxWidth$default);
             Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
-            if (!(startRestartGroup.getApplier() instanceof Applier)) {
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
+            if (!(composerStartRestartGroup.getApplier() instanceof Applier)) {
                 ComposablesKt.invalidApplier();
             }
-            startRestartGroup.startReusableNode();
-            if (startRestartGroup.getInserting()) {
-                startRestartGroup.createNode(constructor);
+            composerStartRestartGroup.startReusableNode();
+            if (composerStartRestartGroup.getInserting()) {
+                composerStartRestartGroup.createNode(constructor);
             } else {
-                startRestartGroup.useNode();
+                composerStartRestartGroup.useNode();
             }
-            Composer m4636constructorimpl = Updater.m4636constructorimpl(startRestartGroup);
-            Updater.m4644setimpl(m4636constructorimpl, rowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl, materializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
+            Composer composerM4636constructorimpl = Updater.m4636constructorimpl(composerStartRestartGroup);
+            Updater.m4644setimpl(composerM4636constructorimpl, measurePolicyRowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
             RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1899996205, "C34@1555L10,34@1523L102,35@1634L2272:FondantFontPicker.kt#pfrg1e");
-            LocalizedUiKt.m8673UiTextIbK3jfQ("选择字体", TestTagKt.testTag(Modifier.INSTANCE, "fondant_font_label"), 0L, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(startRestartGroup, MaterialTheme.$stable).getTitleSmall(), false, startRestartGroup, 54, 0, 196604);
-            Modifier weight$default = RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1042775818, "CC(Box)N(modifier,contentAlignment,propagateMinConstraints,content)71@3424L131:Box.kt#2w3rfo");
-            MeasurePolicy maybeCachedBoxMeasurePolicy = BoxKt.maybeCachedBoxMeasurePolicy(Alignment.INSTANCE.getTopStart(), false);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(startRestartGroup, 0));
-            CompositionLocalMap currentCompositionLocalMap2 = startRestartGroup.getCurrentCompositionLocalMap();
-            Modifier materializeModifier2 = ComposedModifierKt.materializeModifier(startRestartGroup, weight$default);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1899996205, "C34@1555L10,34@1523L102,35@1634L2272:FondantFontPicker.kt#pfrg1e");
+            LocalizedUiKt.m8673UiTextIbK3jfQ("选择字体", TestTagKt.testTag(Modifier.INSTANCE, "fondant_font_label"), 0L, 0L, null, null, null, 0L, null, null, 0L, 0, false, 0, 0, null, MaterialTheme.INSTANCE.getTypography(composerStartRestartGroup, MaterialTheme.$stable).getTitleSmall(), false, composerStartRestartGroup, 54, 0, 196604);
+            Modifier modifierWeight$default = RowScope.weight$default(rowScopeInstance, Modifier.INSTANCE, 1.0f, false, 2, null);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1042775818, "CC(Box)N(modifier,contentAlignment,propagateMinConstraints,content)71@3424L131:Box.kt#2w3rfo");
+            MeasurePolicy measurePolicyMaybeCachedBoxMeasurePolicy = BoxKt.maybeCachedBoxMeasurePolicy(Alignment.INSTANCE.getTopStart(), false);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
+            int iHashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composerStartRestartGroup, 0));
+            CompositionLocalMap currentCompositionLocalMap2 = composerStartRestartGroup.getCurrentCompositionLocalMap();
+            Modifier modifierMaterializeModifier2 = ComposedModifierKt.materializeModifier(composerStartRestartGroup, modifierWeight$default);
             Function0<ComposeUiNode> constructor2 = ComposeUiNode.INSTANCE.getConstructor();
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
-            if (!(startRestartGroup.getApplier() instanceof Applier)) {
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
+            if (!(composerStartRestartGroup.getApplier() instanceof Applier)) {
                 ComposablesKt.invalidApplier();
             }
-            startRestartGroup.startReusableNode();
-            if (startRestartGroup.getInserting()) {
-                startRestartGroup.createNode(constructor2);
+            composerStartRestartGroup.startReusableNode();
+            if (composerStartRestartGroup.getInserting()) {
+                composerStartRestartGroup.createNode(constructor2);
             } else {
-                startRestartGroup.useNode();
+                composerStartRestartGroup.useNode();
             }
-            Composer m4636constructorimpl2 = Updater.m4636constructorimpl(startRestartGroup);
-            Updater.m4644setimpl(m4636constructorimpl2, maybeCachedBoxMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl2, Integer.valueOf(hashCode2), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl2, materializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, 1833054614, "C72@3469L9:Box.kt#2w3rfo");
+            Composer composerM4636constructorimpl2 = Updater.m4636constructorimpl(composerStartRestartGroup);
+            Updater.m4644setimpl(composerM4636constructorimpl2, measurePolicyMaybeCachedBoxMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl2, Integer.valueOf(iHashCode2), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl2, modifierMaterializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, 1833054614, "C72@3469L9:Box.kt#2w3rfo");
             BoxScopeInstance boxScopeInstance = BoxScopeInstance.INSTANCE;
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1708994609, "C36@1684L12,36@1772L24,36@1797L195,36@1669L323,40@2045L12,40@2112L1784,40@2001L1895:FondantFontPicker.kt#pfrg1e");
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1717698579, "CC(remember):FondantFontPicker.kt#9igjgp");
-            boolean changed = startRestartGroup.changed(mutableState);
-            Object rememberedValue3 = startRestartGroup.rememberedValue();
-            if (changed || rememberedValue3 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue3 = new Function0() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda2
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -1708994609, "C36@1684L12,36@1772L24,36@1797L195,36@1669L323,40@2045L12,40@2112L1784,40@2001L1895:FondantFontPicker.kt#pfrg1e");
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -1717698579, "CC(remember):FondantFontPicker.kt#9igjgp");
+            boolean zChanged = composerStartRestartGroup.changed(mutableState);
+            Object objRememberedValue3 = composerStartRestartGroup.rememberedValue();
+            if (zChanged || objRememberedValue3 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue3 = new Function0() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda2
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return FondantFontPickerKt.FondantFontPicker$lambda$29$lambda$28$lambda$9$lambda$8(MutableState.this);
+                        return FondantFontPickerKt.FondantFontPicker$lambda$29$lambda$28$lambda$9$lambda$8(mutableState);
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue3);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue3);
             }
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            ButtonKt.OutlinedButton((Function0) rememberedValue3, NoteDemoControlsKt.noteDemoTarget(TestTagKt.testTag(SizeKt.m1481heightInVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), C0747Dp.m8149constructorimpl(48.0f), 0.0f, 2, null), "fondant_choose_font"), "翻糖字体按钮", startRestartGroup, 54), false, null, null, null, null, null, null, ComposableLambdaKt.rememberComposableLambda(-1802239537, true, new Function3() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda3
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            ButtonKt.OutlinedButton((Function0) objRememberedValue3, NoteDemoControlsKt.noteDemoTarget(TestTagKt.testTag(SizeKt.m1481heightInVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), C1364Dp.m8149constructorimpl(48.0f), 0.0f, 2, null), "fondant_choose_font"), "翻糖字体按钮", composerStartRestartGroup, 54), false, null, null, null, null, null, null, ComposableLambdaKt.rememberComposableLambda(-1802239537, true, new Function3() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda3
                 @Override // kotlin.jvm.functions.Function3
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
                     return FondantFontPickerKt.FondantFontPicker$lambda$29$lambda$28$lambda$10(name, mutableState, (RowScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
-            }, startRestartGroup, 54), startRestartGroup, 805306368, Videoio.CAP_PROP_XI_DEBOUNCE_T0);
-            boolean FondantFontPicker$lambda$2 = FondantFontPicker$lambda$2(mutableState);
-            ComposerKt.sourceInformationMarkerStart(startRestartGroup, -1717687027, "CC(remember):FondantFontPicker.kt#9igjgp");
-            boolean changed2 = startRestartGroup.changed(mutableState);
-            Object rememberedValue4 = startRestartGroup.rememberedValue();
-            if (changed2 || rememberedValue4 == Composer.INSTANCE.getEmpty()) {
-                rememberedValue4 = new Function0() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda4
+            }, composerStartRestartGroup, 54), composerStartRestartGroup, 805306368, Videoio.CAP_PROP_XI_DEBOUNCE_T0);
+            boolean zFondantFontPicker$lambda$2 = FondantFontPicker$lambda$2(mutableState);
+            ComposerKt.sourceInformationMarkerStart(composerStartRestartGroup, -1717687027, "CC(remember):FondantFontPicker.kt#9igjgp");
+            boolean zChanged2 = composerStartRestartGroup.changed(mutableState);
+            Object objRememberedValue4 = composerStartRestartGroup.rememberedValue();
+            if (zChanged2 || objRememberedValue4 == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue4 = new Function0() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda4
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return FondantFontPickerKt.FondantFontPicker$lambda$29$lambda$28$lambda$12$lambda$11(MutableState.this);
+                        return FondantFontPickerKt.FondantFontPicker$lambda$29$lambda$28$lambda$12$lambda$11(mutableState);
                     }
                 };
-                startRestartGroup.updateRememberedValue(rememberedValue4);
+                composerStartRestartGroup.updateRememberedValue(objRememberedValue4);
             }
-            ComposerKt.sourceInformationMarkerEnd(startRestartGroup);
-            AndroidMenu_androidKt.m2337DropdownMenuIlH_yew(FondantFontPicker$lambda$2, (Function0) rememberedValue4, SizeKt.m1481heightInVpY3zN4$default(SizeKt.m1498width3ABfNKs(Modifier.INSTANCE, C0747Dp.m8149constructorimpl(320.0f)), 0.0f, C0747Dp.m8149constructorimpl(420.0f), 1, null), 0L, null, null, null, 0L, 0.0f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(1146614652, true, new Function3() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda5
+            ComposerKt.sourceInformationMarkerEnd(composerStartRestartGroup);
+            AndroidMenu_androidKt.m2337DropdownMenuIlH_yew(zFondantFontPicker$lambda$2, (Function0) objRememberedValue4, SizeKt.m1481heightInVpY3zN4$default(SizeKt.m1498width3ABfNKs(Modifier.INSTANCE, C1364Dp.m8149constructorimpl(320.0f)), 0.0f, C1364Dp.m8149constructorimpl(420.0f), 1, null), 0L, null, null, null, 0L, 0.0f, 0.0f, null, ComposableLambdaKt.rememberComposableLambda(1146614652, true, new Function3() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda5
                 @Override // kotlin.jvm.functions.Function3
                 public final Object invoke(Object obj, Object obj2, Object obj3) {
-                    return FondantFontPickerKt.FondantFontPicker$lambda$29$lambda$28$lambda$27(MutableState.this, catalog, state, onSelect, mutableState, reference, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
+                    return FondantFontPickerKt.FondantFontPicker$lambda$29$lambda$28$lambda$27(mutableState2, catalog, state, onSelect, mutableState, reference, (ColumnScope) obj, (Composer) obj2, ((Integer) obj3).intValue());
                 }
-            }, startRestartGroup, 54), startRestartGroup, KyberEngine.KyberPolyBytes, 48, 2040);
-            composer2 = startRestartGroup;
+            }, composerStartRestartGroup, 54), composerStartRestartGroup, KyberEngine.KyberPolyBytes, 48, 2040);
+            composer2 = composerStartRestartGroup;
             ComposerKt.sourceInformationMarkerEnd(composer2);
             ComposerKt.sourceInformationMarkerEnd(composer2);
             composer2.endNode();
@@ -269,15 +264,15 @@ public final class FondantFontPickerKt {
                 ComposerKt.traceEventEnd();
             }
         } else {
-            composer2 = startRestartGroup;
+            composer2 = composerStartRestartGroup;
             composer2.skipToGroupEnd();
         }
-        ScopeUpdateScope endRestartGroup = composer2.endRestartGroup();
-        if (endRestartGroup != null) {
-            endRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda6
+        ScopeUpdateScope scopeUpdateScopeEndRestartGroup = composer2.endRestartGroup();
+        if (scopeUpdateScopeEndRestartGroup != null) {
+            scopeUpdateScopeEndRestartGroup.updateScope(new Function2() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda6
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return FondantFontPickerKt.FondantFontPicker$lambda$30(WorkbenchState.this, catalog, reference, name, onSelect, i, (Composer) obj, ((Integer) obj2).intValue());
+                    return FondantFontPickerKt.FondantFontPicker$lambda$30(state, catalog, reference, name, onSelect, i, (Composer) obj, ((Integer) obj2).intValue());
                 }
             });
         }
@@ -318,12 +313,12 @@ public final class FondantFontPickerKt {
             }
             LocalizedUiKt.m8673UiTextIbK3jfQ(str, RowScope.weight$default(OutlinedButton, Modifier.INSTANCE, 1.0f, false, 2, null), 0L, 0L, null, null, null, 0L, null, null, 0L, 0, false, 2, 0, null, null, false, composer, 0, 12585984, 122876);
             Glyph glyph = Glyph.CHEVRON_DOWN;
-            Modifier rotate = RotateKt.rotate(Modifier.INSTANCE, FondantFontPicker$lambda$2(mutableState) ? 180.0f : 0.0f);
+            Modifier modifierRotate = RotateKt.rotate(Modifier.INSTANCE, FondantFontPicker$lambda$2(mutableState) ? 180.0f : 0.0f);
             ProvidableCompositionLocal<Color> localContentColor = ContentColorKt.getLocalContentColor();
             ComposerKt.sourceInformationMarkerStart(composer, 2023513938, "CC(<get-current>):CompositionLocal.kt#9igjgp");
-            Object consume = composer.consume(localContentColor);
+            Object objConsume = composer.consume(localContentColor);
             ComposerKt.sourceInformationMarkerEnd(composer);
-            ComponentsKt.m8572Symbolcf5BqRc(glyph, rotate, ((Color) consume).m5376unboximpl(), null, composer, 6, 8);
+            ComponentsKt.m8572Symbolcf5BqRc(glyph, modifierRotate, ((Color) objConsume).m5376unboximpl(), null, composer, 6, 8);
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventEnd();
             }
@@ -345,14 +340,14 @@ public final class FondantFontPickerKt {
             if (ComposerKt.isTraceInProgress()) {
                 ComposerKt.traceEventStart(1146614652, i, -1, "com.example.xie.workbench.fondant.FondantFontPicker.<anonymous>.<anonymous>.<anonymous> (FondantFontPicker.kt:41)");
             }
-            Arrangement.HorizontalOrVertical m1317spacedBy0680j_4 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C0747Dp.m8149constructorimpl(10.0f));
+            Arrangement.HorizontalOrVertical horizontalOrVerticalM1317spacedBy0680j_4 = Arrangement.INSTANCE.m1317spacedBy0680j_4(C1364Dp.m8149constructorimpl(10.0f));
             ComposerKt.sourceInformationMarkerStart(composer, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
             Modifier.Companion companion = Modifier.INSTANCE;
-            MeasurePolicy columnMeasurePolicy = ColumnKt.columnMeasurePolicy(m1317spacedBy0680j_4, Alignment.INSTANCE.getStart(), composer, 6);
+            MeasurePolicy measurePolicyColumnMeasurePolicy = ColumnKt.columnMeasurePolicy(horizontalOrVerticalM1317spacedBy0680j_4, Alignment.INSTANCE.getStart(), composer, 6);
             ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-            int hashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+            int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
             CompositionLocalMap currentCompositionLocalMap = composer.getCurrentCompositionLocalMap();
-            Modifier materializeModifier = ComposedModifierKt.materializeModifier(composer, companion);
+            Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composer, companion);
             Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
             ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
             if (!(composer.getApplier() instanceof Applier)) {
@@ -364,31 +359,31 @@ public final class FondantFontPickerKt {
             } else {
                 composer.useNode();
             }
-            Composer m4636constructorimpl = Updater.m4636constructorimpl(composer);
-            Updater.m4644setimpl(m4636constructorimpl, columnMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-            Updater.m4644setimpl(m4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-            Updater.m4640initimpl(m4636constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-            Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-            Updater.m4644setimpl(m4636constructorimpl, materializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+            Composer composerM4636constructorimpl = Updater.m4636constructorimpl(composer);
+            Updater.m4644setimpl(composerM4636constructorimpl, measurePolicyColumnMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+            Updater.m4644setimpl(composerM4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+            Updater.m4640initimpl(composerM4636constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+            Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+            Updater.m4644setimpl(composerM4636constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
             ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
             ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
             ComposerKt.sourceInformationMarkerStart(composer, -1862294787, "C42@2217L11,42@2192L155,45@2563L1313,45@2481L1395:FondantFontPicker.kt#pfrg1e");
-            String FondantFontPicker$lambda$6 = FondantFontPicker$lambda$6(mutableState);
-            Modifier testTag = TestTagKt.testTag(PaddingKt.m1449paddingVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), C0747Dp.m8149constructorimpl(12.0f), 0.0f, 2, null), "fondant_font_search");
+            String strFondantFontPicker$lambda$6 = FondantFontPicker$lambda$6(mutableState);
+            Modifier modifierTestTag = TestTagKt.testTag(PaddingKt.m1449paddingVpY3zN4$default(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), C1364Dp.m8149constructorimpl(12.0f), 0.0f, 2, null), "fondant_font_search");
             ComposerKt.sourceInformationMarkerStart(composer, -614264227, "CC(remember):FondantFontPicker.kt#9igjgp");
-            boolean changed = composer.changed(mutableState);
-            Object rememberedValue = composer.rememberedValue();
-            if (changed || rememberedValue == Composer.INSTANCE.getEmpty()) {
-                rememberedValue = new Function1() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda8
+            boolean zChanged = composer.changed(mutableState);
+            Object objRememberedValue = composer.rememberedValue();
+            if (zChanged || objRememberedValue == Composer.INSTANCE.getEmpty()) {
+                objRememberedValue = new Function1() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda8
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
-                        return FondantFontPickerKt.m238x4301fbf6(MutableState.this, (String) obj);
+                        return FondantFontPickerKt.m238x4301fbf6(mutableState, (String) obj);
                     }
                 };
-                composer.updateRememberedValue(rememberedValue);
+                composer.updateRememberedValue(objRememberedValue);
             }
             ComposerKt.sourceInformationMarkerEnd(composer);
-            OutlinedTextFieldKt.OutlinedTextField(FondantFontPicker$lambda$6, (Function1<? super String, Unit>) rememberedValue, testTag, false, false, (TextStyle) null, (Function2<? super Composer, ? super Integer, Unit>) ComposableSingletons$FondantFontPickerKt.INSTANCE.getLambda$1113683468$app(), (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, false, (VisualTransformation) null, (KeyboardOptions) null, (KeyboardActions) null, true, 0, 0, (MutableInteractionSource) null, (Shape) null, (TextFieldColors) null, composer, 1573248, 12582912, 0, 8257464);
+            OutlinedTextFieldKt.OutlinedTextField(strFondantFontPicker$lambda$6, (Function1<? super String, Unit>) objRememberedValue, modifierTestTag, false, false, (TextStyle) null, (Function2<? super Composer, ? super Integer, Unit>) ComposableSingletons$FondantFontPickerKt.INSTANCE.getLambda$1113683468$app(), (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, (Function2<? super Composer, ? super Integer, Unit>) null, false, (VisualTransformation) null, (KeyboardOptions) null, (KeyboardActions) null, true, 0, 0, (MutableInteractionSource) null, (Shape) null, (TextFieldColors) null, composer, 1573248, 12582912, 0, 8257464);
             ArrayList arrayList2 = new ArrayList();
             for (Object obj : list) {
                 if (StringsKt.contains((CharSequence) ((FondantFiles.FontEntry) obj).getName(), (CharSequence) FondantFontPicker$lambda$6(mutableState), true)) {
@@ -408,23 +403,23 @@ public final class FondantFontPickerKt {
                 composer2.startReplaceGroup(-1864522448);
             }
             composer2.endReplaceGroup();
-            Modifier testTag2 = TestTagKt.testTag(SizeKt.m1479height3ABfNKs(SizeKt.m1498width3ABfNKs(Modifier.INSTANCE, C0747Dp.m8149constructorimpl(320.0f)), C0747Dp.m8149constructorimpl(280.0f)), "fondant_font_gallery");
+            Modifier modifierTestTag2 = TestTagKt.testTag(SizeKt.m1479height3ABfNKs(SizeKt.m1498width3ABfNKs(Modifier.INSTANCE, C1364Dp.m8149constructorimpl(320.0f)), C1364Dp.m8149constructorimpl(280.0f)), "fondant_font_gallery");
             ComposerKt.sourceInformationMarkerStart(composer2, -614251853, "CC(remember):FondantFontPicker.kt#9igjgp");
             final ArrayList arrayList4 = arrayList;
-            boolean changedInstance = composer2.changedInstance(arrayList4) | composer2.changedInstance(workbenchState) | composer2.changed(function1) | composer2.changed(mutableState2) | composer2.changed(str);
-            Object rememberedValue2 = composer2.rememberedValue();
-            if (changedInstance || rememberedValue2 == Composer.INSTANCE.getEmpty()) {
-                Function1 function12 = new Function1() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda9
+            boolean zChangedInstance = composer2.changedInstance(arrayList4) | composer2.changedInstance(workbenchState) | composer2.changed(function1) | composer2.changed(mutableState2) | composer2.changed(str);
+            Object objRememberedValue2 = composer2.rememberedValue();
+            if (zChangedInstance || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
+                Function1 function2 = new Function1() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda9
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj2) {
                         return FondantFontPickerKt.m239xdf985436(arrayList4, workbenchState, function1, mutableState2, str, (LazyListScope) obj2);
                     }
                 };
-                composer2.updateRememberedValue(function12);
-                rememberedValue2 = function12;
+                composer2.updateRememberedValue(function2);
+                objRememberedValue2 = function2;
             }
             ComposerKt.sourceInformationMarkerEnd(composer2);
-            LazyDslKt.LazyColumn(testTag2, null, null, false, null, null, null, false, null, (Function1) rememberedValue2, composer, 6, Videoio.CAP_PROP_XI_DEBOUNCE_POL);
+            LazyDslKt.LazyColumn(modifierTestTag2, null, null, false, null, null, null, false, null, (Function1) objRememberedValue2, composer, 6, Videoio.CAP_PROP_XI_DEBOUNCE_POL);
             ComposerKt.sourceInformationMarkerEnd(composer);
             ComposerKt.sourceInformationMarkerEnd(composer);
             composer.endNode();
@@ -440,23 +435,23 @@ public final class FondantFontPickerKt {
         return Unit.INSTANCE;
     }
 
-    /* renamed from: FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$14$lambda$13 */
+    /* JADX INFO: renamed from: FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$14$lambda$13 */
     static final Unit m238x4301fbf6(MutableState mutableState, String it) {
         Intrinsics.checkNotNullParameter(it, "it");
         mutableState.setValue(it);
         return Unit.INSTANCE;
     }
 
-    /* renamed from: FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$25$lambda$24 */
+    /* JADX INFO: renamed from: FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$25$lambda$24 */
     static final Unit m239xdf985436(final List list, final WorkbenchState workbenchState, final Function1 function1, final MutableState mutableState, final String str, LazyListScope LazyColumn) {
         Intrinsics.checkNotNullParameter(LazyColumn, "$this$LazyColumn");
-        final Function1 function12 = new Function1() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda7
+        final Function1 function2 = new Function1() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$$ExternalSyntheticLambda7
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return FondantFontPickerKt.m240x2af1c134((FondantFiles.FontEntry) obj);
             }
         };
-        final C1238x8843d11 c1238x8843d11 = new Function1() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$25$lambda$24$$inlined$items$default$1
+        final C1957x8843d11 c1957x8843d11 = new Function1() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$25$lambda$24$$inlined$items$default$1
             @Override // kotlin.jvm.functions.Function1
             public final Void invoke(FondantFiles.FontEntry fontEntry) {
                 return null;
@@ -474,7 +469,7 @@ public final class FondantFontPickerKt {
             }
 
             public final Object invoke(int i) {
-                return Function1.this.invoke(list.get(i));
+                return function2.invoke(list.get(i));
             }
         }, new Function1<Integer, Object>() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$25$lambda$24$$inlined$items$default$3
             @Override // kotlin.jvm.functions.Function1
@@ -483,7 +478,7 @@ public final class FondantFontPickerKt {
             }
 
             public final Object invoke(int i) {
-                return Function1.this.invoke(list.get(i));
+                return c1957x8843d11.invoke(list.get(i));
             }
         }, ComposableLambdaKt.composableLambdaInstance(802480018, true, new Function4<LazyItemScope, Integer, Composer, Integer, Unit>() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$25$lambda$24$$inlined$items$default$4
             @Override // kotlin.jvm.functions.Function4
@@ -515,45 +510,45 @@ public final class FondantFontPickerKt {
                 ComposerKt.sourceInformation(composer, "CN(entry)*47@2705L100,47@2660L145,48@2889L28,48@2826L978,59@3825L19:FondantFontPicker.kt#pfrg1e");
                 String reference = fontEntry.getReference();
                 ComposerKt.sourceInformationMarkerStart(composer, 1062317352, "CC(remember):FondantFontPicker.kt#9igjgp");
-                boolean changedInstance = composer.changedInstance(workbenchState) | composer.changed(fontEntry);
-                Object rememberedValue = composer.rememberedValue();
-                if (changedInstance || rememberedValue == Composer.INSTANCE.getEmpty()) {
-                    rememberedValue = (Function2) new FondantFontPickerKt$FondantFontPicker$1$1$4$1$2$1$2$typeface$2$1(workbenchState, fontEntry, null);
-                    composer.updateRememberedValue(rememberedValue);
+                boolean zChangedInstance = composer.changedInstance(workbenchState) | composer.changed(fontEntry);
+                Object objRememberedValue = composer.rememberedValue();
+                if (zChangedInstance || objRememberedValue == Composer.INSTANCE.getEmpty()) {
+                    objRememberedValue = (Function2) new FondantFontPickerKt$FondantFontPicker$1$1$4$1$2$1$2$typeface$2$1(workbenchState, fontEntry, null);
+                    composer.updateRememberedValue(objRememberedValue);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer);
-                final State produceState = SnapshotStateKt.produceState((Object) null, reference, (Function2<? super ProduceStateScope<Object>, ? super Continuation<? super Unit>, ? extends Object>) rememberedValue, composer, 6);
-                Modifier fillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
-                Role m7361boximpl = Role.m7361boximpl(Role.INSTANCE.m7373getRadioButtono7Vup1c());
+                final State stateProduceState = SnapshotStateKt.produceState((Object) null, reference, (Function2<? super ProduceStateScope<Object>, ? super Continuation<? super Unit>, ? extends Object>) objRememberedValue, composer, 6);
+                Modifier modifierFillMaxWidth$default = SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null);
+                Role roleM7361boximpl = Role.m7361boximpl(Role.INSTANCE.m7373getRadioButtono7Vup1c());
                 ComposerKt.sourceInformationMarkerStart(composer, 1062323168, "CC(remember):FondantFontPicker.kt#9igjgp");
-                boolean changed = composer.changed(function1) | composer.changed(fontEntry) | composer.changed(mutableState);
-                Object rememberedValue2 = composer.rememberedValue();
-                if (changed || rememberedValue2 == Composer.INSTANCE.getEmpty()) {
-                    final Function1 function13 = function1;
+                boolean zChanged = composer.changed(function1) | composer.changed(fontEntry) | composer.changed(mutableState);
+                Object objRememberedValue2 = composer.rememberedValue();
+                if (zChanged || objRememberedValue2 == Composer.INSTANCE.getEmpty()) {
+                    final Function1 function3 = function1;
                     final MutableState mutableState2 = mutableState;
-                    rememberedValue2 = (Function0) new Function0<Unit>() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$FondantFontPicker$1$1$4$1$2$1$2$1$1
+                    objRememberedValue2 = (Function0) new Function0<Unit>() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$FondantFontPicker$1$1$4$1$2$1$2$1$1
                         @Override // kotlin.jvm.functions.Function0
                         public /* bridge */ /* synthetic */ Unit invoke() {
                             invoke2();
                             return Unit.INSTANCE;
                         }
 
-                        /* renamed from: invoke, reason: avoid collision after fix types in other method */
+                        /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
                         public final void invoke2() {
-                            function13.invoke(fontEntry);
+                            function3.invoke(fontEntry);
                             FondantFontPickerKt.FondantFontPicker$lambda$3(mutableState2, false);
                         }
                     };
-                    composer.updateRememberedValue(rememberedValue2);
+                    composer.updateRememberedValue(objRememberedValue2);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer);
-                Modifier m1449paddingVpY3zN4$default = PaddingKt.m1449paddingVpY3zN4$default(ClickableKt.m928clickableoSLSa3U$default(fillMaxWidth$default, false, null, m7361boximpl, null, (Function0) rememberedValue2, 11, null), 0.0f, C0747Dp.m8149constructorimpl(10.0f), 1, null);
+                Modifier modifierM1449paddingVpY3zN4$default = PaddingKt.m1449paddingVpY3zN4$default(ClickableKt.m928clickableoSLSa3U$default(modifierFillMaxWidth$default, false, null, roleM7361boximpl, null, (Function0) objRememberedValue2, 11, null), 0.0f, C1364Dp.m8149constructorimpl(10.0f), 1, null);
                 ComposerKt.sourceInformationMarkerStart(composer, 1341605231, "CC(Column)N(modifier,verticalArrangement,horizontalAlignment,content)87@4443L61,88@4509L134:Column.kt#2w3rfo");
-                MeasurePolicy columnMeasurePolicy = ColumnKt.columnMeasurePolicy(Arrangement.INSTANCE.getTop(), Alignment.INSTANCE.getStart(), composer, 0);
+                MeasurePolicy measurePolicyColumnMeasurePolicy = ColumnKt.columnMeasurePolicy(Arrangement.INSTANCE.getTop(), Alignment.INSTANCE.getStart(), composer, 0);
                 ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-                int hashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+                int iHashCode = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
                 CompositionLocalMap currentCompositionLocalMap = composer.getCurrentCompositionLocalMap();
-                Modifier materializeModifier = ComposedModifierKt.materializeModifier(composer, m1449paddingVpY3zN4$default);
+                Modifier modifierMaterializeModifier = ComposedModifierKt.materializeModifier(composer, modifierM1449paddingVpY3zN4$default);
                 Function0<ComposeUiNode> constructor = ComposeUiNode.INSTANCE.getConstructor();
                 ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
                 if (!(composer.getApplier() instanceof Applier)) {
@@ -565,22 +560,22 @@ public final class FondantFontPickerKt {
                 } else {
                     composer.useNode();
                 }
-                Composer m4636constructorimpl = Updater.m4636constructorimpl(composer);
-                Updater.m4644setimpl(m4636constructorimpl, columnMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-                Updater.m4644setimpl(m4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-                Updater.m4640initimpl(m4636constructorimpl, Integer.valueOf(hashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-                Updater.m4642reconcileimpl(m4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-                Updater.m4644setimpl(m4636constructorimpl, materializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
+                Composer composerM4636constructorimpl = Updater.m4636constructorimpl(composer);
+                Updater.m4644setimpl(composerM4636constructorimpl, measurePolicyColumnMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+                Updater.m4644setimpl(composerM4636constructorimpl, currentCompositionLocalMap, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+                Updater.m4640initimpl(composerM4636constructorimpl, Integer.valueOf(iHashCode), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+                Updater.m4642reconcileimpl(composerM4636constructorimpl, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+                Updater.m4644setimpl(composerM4636constructorimpl, modifierMaterializeModifier, ComposeUiNode.INSTANCE.getSetModifier());
                 ComposerKt.sourceInformationMarkerStart(composer, 2093002350, "C89@4557L9:Column.kt#2w3rfo");
                 ColumnScopeInstance columnScopeInstance = ColumnScopeInstance.INSTANCE;
                 ComposerKt.sourceInformationMarkerStart(composer, 1593951484, "C49@2969L152,50@3168L11,51@3269L513,51@3223L559:FondantFontPicker.kt#pfrg1e");
                 ComposerKt.sourceInformationMarkerStart(composer, 844473419, "CC(Row)N(modifier,horizontalArrangement,verticalAlignment,content)99@5125L58,100@5188L131:Row.kt#2w3rfo");
                 Modifier.Companion companion = Modifier.INSTANCE;
-                MeasurePolicy rowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), Alignment.INSTANCE.getTop(), composer, 0);
+                MeasurePolicy measurePolicyRowMeasurePolicy = RowKt.rowMeasurePolicy(Arrangement.INSTANCE.getStart(), Alignment.INSTANCE.getTop(), composer, 0);
                 ComposerKt.sourceInformationMarkerStart(composer, -1159599143, "CC(Layout)P(!1,2)81@3355L27,84@3521L416:Layout.kt#80mrfh");
-                int hashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
+                int iHashCode2 = Long.hashCode(ComposablesKt.getCurrentCompositeKeyHashCode(composer, 0));
                 CompositionLocalMap currentCompositionLocalMap2 = composer.getCurrentCompositionLocalMap();
-                Modifier materializeModifier2 = ComposedModifierKt.materializeModifier(composer, companion);
+                Modifier modifierMaterializeModifier2 = ComposedModifierKt.materializeModifier(composer, companion);
                 Function0<ComposeUiNode> constructor2 = ComposeUiNode.INSTANCE.getConstructor();
                 ComposerKt.sourceInformationMarkerStart(composer, -553112988, "CC(ReusableComposeNode)N(factory,update,content)399@15590L9:Composables.kt#9igjgp");
                 if (!(composer.getApplier() instanceof Applier)) {
@@ -592,12 +587,12 @@ public final class FondantFontPickerKt {
                 } else {
                     composer.useNode();
                 }
-                Composer m4636constructorimpl2 = Updater.m4636constructorimpl(composer);
-                Updater.m4644setimpl(m4636constructorimpl2, rowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
-                Updater.m4644setimpl(m4636constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
-                Updater.m4640initimpl(m4636constructorimpl2, Integer.valueOf(hashCode2), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
-                Updater.m4642reconcileimpl(m4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
-                Updater.m4644setimpl(m4636constructorimpl2, materializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
+                Composer composerM4636constructorimpl2 = Updater.m4636constructorimpl(composer);
+                Updater.m4644setimpl(composerM4636constructorimpl2, measurePolicyRowMeasurePolicy, ComposeUiNode.INSTANCE.getSetMeasurePolicy());
+                Updater.m4644setimpl(composerM4636constructorimpl2, currentCompositionLocalMap2, ComposeUiNode.INSTANCE.getSetResolvedCompositionLocals());
+                Updater.m4640initimpl(composerM4636constructorimpl2, Integer.valueOf(iHashCode2), ComposeUiNode.INSTANCE.getSetCompositeKeyHash());
+                Updater.m4642reconcileimpl(composerM4636constructorimpl2, ComposeUiNode.INSTANCE.getApplyOnDeactivatedNodeAssertion());
+                Updater.m4644setimpl(composerM4636constructorimpl2, modifierMaterializeModifier2, ComposeUiNode.INSTANCE.getSetModifier());
                 ComposerKt.sourceInformationMarkerStart(composer, 1456264949, "C101@5233L9:Row.kt#2w3rfo");
                 RowScopeInstance rowScopeInstance = RowScopeInstance.INSTANCE;
                 ComposerKt.sourceInformationMarkerStart(composer, -193535342, "C49@2973L52,49@3082L10,49@3026L94:FondantFontPicker.kt#pfrg1e");
@@ -609,43 +604,42 @@ public final class FondantFontPickerKt {
                 ComposerKt.sourceInformationMarkerEnd(composer);
                 ComposerKt.sourceInformationMarkerEnd(composer);
                 ComposerKt.sourceInformationMarkerEnd(composer);
-                final int m5420toArgb8_81llA = ColorKt.m5420toArgb8_81llA(MaterialTheme.INSTANCE.getColorScheme(composer, MaterialTheme.$stable).getOnSurface());
-                Modifier m1479height3ABfNKs = SizeKt.m1479height3ABfNKs(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), C0747Dp.m8149constructorimpl(44.0f));
+                final int iM5420toArgb8_81llA = ColorKt.m5420toArgb8_81llA(MaterialTheme.INSTANCE.getColorScheme(composer, MaterialTheme.$stable).getOnSurface());
+                Modifier modifierM1479height3ABfNKs = SizeKt.m1479height3ABfNKs(SizeKt.fillMaxWidth$default(Modifier.INSTANCE, 0.0f, 1, null), C1364Dp.m8149constructorimpl(44.0f));
                 ComposerKt.sourceInformationMarkerStart(composer, 1436900411, "CC(remember):FondantFontPicker.kt#9igjgp");
-                boolean changed2 = composer.changed(produceState) | composer.changed(m5420toArgb8_81llA);
-                Object rememberedValue3 = composer.rememberedValue();
-                if (changed2 || rememberedValue3 == Composer.INSTANCE.getEmpty()) {
-                    rememberedValue3 = (Function1) new Function1<DrawScope, Unit>() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$FondantFontPicker$1$1$4$1$2$1$2$2$2$1
+                boolean zChanged2 = composer.changed(stateProduceState) | composer.changed(iM5420toArgb8_81llA);
+                Object objRememberedValue3 = composer.rememberedValue();
+                if (zChanged2 || objRememberedValue3 == Composer.INSTANCE.getEmpty()) {
+                    objRememberedValue3 = (Function1) new Function1<DrawScope, Unit>() { // from class: com.example.xie.workbench.fondant.FondantFontPickerKt$FondantFontPicker$1$1$4$1$2$1$2$2$2$1
                         @Override // kotlin.jvm.functions.Function1
                         public /* bridge */ /* synthetic */ Unit invoke(DrawScope drawScope) {
                             invoke2(drawScope);
                             return Unit.INSTANCE;
                         }
 
-                        /* renamed from: invoke, reason: avoid collision after fix types in other method */
+                        /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
                         public final void invoke2(DrawScope Canvas) {
-                            Typeface m241x5a6115d0;
                             Intrinsics.checkNotNullParameter(Canvas, "$this$Canvas");
-                            m241x5a6115d0 = FondantFontPickerKt.m241x5a6115d0(produceState);
-                            if (m241x5a6115d0 == null) {
+                            Typeface typefaceM241x5a6115d0 = FondantFontPickerKt.m241x5a6115d0(stateProduceState);
+                            if (typefaceM241x5a6115d0 == null) {
                                 return;
                             }
                             Paint paint = new Paint(1);
-                            int i4 = m5420toArgb8_81llA;
-                            paint.setTypeface(m241x5a6115d0);
+                            int i4 = iM5420toArgb8_81llA;
+                            paint.setTypeface(typefaceM241x5a6115d0);
                             paint.setColor(i4);
-                            paint.setTextSize(Canvas.mo1034toPx0680j_4(C0747Dp.m8149constructorimpl(28.0f)));
-                            float measureText = paint.measureText("12AB你好！");
-                            if (measureText > Float.intBitsToFloat((int) (Canvas.mo5940getSizeNHjbRc() >> 32))) {
-                                paint.setTextSize(paint.getTextSize() * (Float.intBitsToFloat((int) (Canvas.mo5940getSizeNHjbRc() >> 32)) / measureText));
+                            paint.setTextSize(Canvas.mo1034toPx0680j_4(C1364Dp.m8149constructorimpl(28.0f)));
+                            float fMeasureText = paint.measureText("12AB你好！");
+                            if (fMeasureText > Float.intBitsToFloat((int) (Canvas.mo5940getSizeNHjbRc() >> 32))) {
+                                paint.setTextSize(paint.getTextSize() * (Float.intBitsToFloat((int) (Canvas.mo5940getSizeNHjbRc() >> 32)) / fMeasureText));
                             }
                             AndroidCanvas_androidKt.getNativeCanvas(Canvas.getDrawContext().getCanvas()).drawText("12AB你好！", 0.0f, ((Float.intBitsToFloat((int) (Canvas.mo5940getSizeNHjbRc() & BodyPartID.bodyIdMax)) - paint.ascent()) - paint.descent()) / 2.0f, paint);
                         }
                     };
-                    composer.updateRememberedValue(rememberedValue3);
+                    composer.updateRememberedValue(objRememberedValue3);
                 }
                 ComposerKt.sourceInformationMarkerEnd(composer);
-                CanvasKt.Canvas(m1479height3ABfNKs, (Function1) rememberedValue3, composer, 6);
+                CanvasKt.Canvas(modifierM1479height3ABfNKs, (Function1) objRememberedValue3, composer, 6);
                 ComposerKt.sourceInformationMarkerEnd(composer);
                 ComposerKt.sourceInformationMarkerEnd(composer);
                 composer.endNode();
@@ -662,14 +656,14 @@ public final class FondantFontPickerKt {
         return Unit.INSTANCE;
     }
 
-    /* renamed from: FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$25$lambda$24$lambda$16 */
+    /* JADX INFO: renamed from: FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$25$lambda$24$lambda$16 */
     static final Object m240x2af1c134(FondantFiles.FontEntry it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return it.getReference();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* renamed from: FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$25$lambda$24$lambda$23$lambda$18 */
+    /* JADX INFO: renamed from: FondantFontPicker$lambda$29$lambda$28$lambda$27$lambda$26$lambda$25$lambda$24$lambda$23$lambda$18 */
     public static final Typeface m241x5a6115d0(State<? extends Typeface> state) {
         return state.getValue();
     }

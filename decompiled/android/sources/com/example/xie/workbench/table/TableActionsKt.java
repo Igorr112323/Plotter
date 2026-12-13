@@ -18,16 +18,16 @@ import kotlin.collections.MapsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: TableActions.kt */
+/* JADX INFO: compiled from: TableActions.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\f\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\u001a\f\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\u0000¨\u0006\u0003"}, m444d2 = {"clearCurrentTablePage", "", "Lcom/example/xie/workbench/WorkbenchState;", "app"}, m445k = 2, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class TableActionsKt {
     public static final void clearCurrentTablePage(WorkbenchState workbenchState) {
         Intrinsics.checkNotNullParameter(workbenchState, "<this>");
         if (workbenchState.currentMode() == CreationMode.TABLE && workbenchState.getCanEditCoordinates()) {
             EditorDraft editorDraft = (EditorDraft) MapsKt.getValue(workbenchState.getDrafts(), CreationMode.TABLE);
-            LessonPage page = editorDraft.getLesson().page(editorDraft.getPage());
-            if (page.getElements().isEmpty() && page.getBackground().length() == 0) {
+            LessonPage lessonPagePage = editorDraft.getLesson().page(editorDraft.getPage());
+            if (lessonPagePage.getElements().isEmpty() && lessonPagePage.getBackground().length() == 0) {
                 return;
             }
             workbenchState.setLessonCellSelection(null);

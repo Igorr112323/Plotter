@@ -3,6 +3,7 @@ package com.example.xie.workbench.auth;
 import android.content.Context;
 import com.google.android.gms.common.internal.ImagesContract;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
@@ -18,15 +19,16 @@ import kotlin.text.Charsets;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import org.bouncycastle.i18n.TextBundle;
+import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: ServerProfile.kt */
+/* JADX INFO: compiled from: ServerProfile.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0087\b\u0018\u0000 \u001a2\u00020\u0001:\u0001\u001aB\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003¢\u0006\u0004\b\u0006\u0010\u0007J\u0006\u0010\f\u001a\u00020\u0000J\u000e\u0010\r\u001a\n \u000f*\u0004\u0018\u00010\u000e0\u000eJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J'\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\t\u0010\u0019\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\t¨\u0006\u001b"}, m444d2 = {"Lcom/example/xie/workbench/auth/ServerProfile;", "", ImagesContract.URL, "", "tlsCertificateSha256", "permitPublicKeySha256", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getUrl", "()Ljava/lang/String;", "getTlsCertificateSha256", "getPermitPublicKeySha256", "validated", "json", "Lorg/json/JSONObject;", "kotlin.jvm.PlatformType", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "", "toString", "Companion", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final /* data */ class ServerProfile {
     public static final int $stable = 0;
 
-    /* renamed from: Companion, reason: from kotlin metadata */
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
     private final String permitPublicKeySha256;
     private final String tlsCertificateSha256;
@@ -45,17 +47,17 @@ public final /* data */ class ServerProfile {
         return serverProfile.copy(str, str2, str3);
     }
 
-    /* renamed from: component1, reason: from getter */
+    /* JADX INFO: renamed from: component1, reason: from getter */
     public final String getUrl() {
         return this.url;
     }
 
-    /* renamed from: component2, reason: from getter */
+    /* JADX INFO: renamed from: component2, reason: from getter */
     public final String getTlsCertificateSha256() {
         return this.tlsCertificateSha256;
     }
 
-    /* renamed from: component3, reason: from getter */
+    /* JADX INFO: renamed from: component3, reason: from getter */
     public final String getPermitPublicKeySha256() {
         return this.permitPublicKeySha256;
     }
@@ -121,10 +123,10 @@ public final /* data */ class ServerProfile {
     }
 
     private static final String validated$pin(String str) {
-        String obj = StringsKt.trim((CharSequence) str).toString();
+        String string = StringsKt.trim((CharSequence) str).toString();
         Locale ROOT = Locale.ROOT;
         Intrinsics.checkNotNullExpressionValue(ROOT, "ROOT");
-        String upperCase = obj.toUpperCase(ROOT);
+        String upperCase = string.toUpperCase(ROOT);
         Intrinsics.checkNotNullExpressionValue(upperCase, "toUpperCase(...)");
         if (new Regex("[0-9A-F]{64}").matches(upperCase)) {
             return upperCase;
@@ -132,7 +134,7 @@ public final /* data */ class ServerProfile {
         throw new IllegalArgumentException("请填写电脑提供的64位SHA-256可信指纹".toString());
     }
 
-    /* compiled from: ServerProfile.kt */
+    /* JADX INFO: compiled from: ServerProfile.kt */
     @Metadata(m443d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007J\u000e\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\n¨\u0006\u000b"}, m444d2 = {"Lcom/example/xie/workbench/auth/ServerProfile$Companion;", "", "<init>", "()V", "bundled", "Lcom/example/xie/workbench/auth/ServerProfile;", "context", "Landroid/content/Context;", "parse", TextBundle.TEXT_ENTRY, "", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -142,21 +144,27 @@ public final /* data */ class ServerProfile {
         private Companion() {
         }
 
-        public final ServerProfile bundled(Context context) {
+        public final ServerProfile bundled(Context context) throws IOException {
             Intrinsics.checkNotNullParameter(context, "context");
-            InputStream open = context.getAssets().open("auth/default-server.json");
-            Intrinsics.checkNotNullExpressionValue(open, "open(...)");
-            Reader inputStreamReader = new InputStreamReader(open, Charsets.UTF_8);
+            InputStream inputStreamOpen = context.getAssets().open("auth/default-server.json");
+            Intrinsics.checkNotNullExpressionValue(inputStreamOpen, "open(...)");
+            Reader inputStreamReader = new InputStreamReader(inputStreamOpen, Charsets.UTF_8);
             BufferedReader bufferedReader = inputStreamReader instanceof BufferedReader ? (BufferedReader) inputStreamReader : new BufferedReader(inputStreamReader, 8192);
             try {
-                ServerProfile parse = ServerProfile.INSTANCE.parse(TextStreamsKt.readText(bufferedReader));
+                ServerProfile serverProfile = ServerProfile.INSTANCE.parse(TextStreamsKt.readText(bufferedReader));
                 CloseableKt.closeFinally(bufferedReader, null);
-                return parse;
-            } finally {
+                return serverProfile;
+            } catch (Throwable th) {
+                try {
+                    throw th;
+                } catch (Throwable th2) {
+                    CloseableKt.closeFinally(bufferedReader, th);
+                    throw th2;
+                }
             }
         }
 
-        public final ServerProfile parse(String text) {
+        public final ServerProfile parse(String text) throws JSONException {
             Intrinsics.checkNotNullParameter(text, "text");
             if (text.length() > 8192) {
                 throw new IllegalArgumentException("连接配置过长".toString());

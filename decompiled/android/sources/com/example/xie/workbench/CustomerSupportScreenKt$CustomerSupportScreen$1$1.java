@@ -10,10 +10,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: CustomerSupportScreen.kt */
+/* JADX INFO: compiled from: CustomerSupportScreen.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.CustomerSupportScreenKt$CustomerSupportScreen$1$1", m455f = "CustomerSupportScreen.kt", m456i = {0, 1, 2}, m457l = {36, 37, 37}, m458m = "invokeSuspend", m459n = {"sync", "sync", "sync"}, m460s = {"L$0", "L$0", "L$0"})
-/* loaded from: classes2.dex */
 final class CustomerSupportScreenKt$CustomerSupportScreen$1$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ CustomerSupportChat $chat;
     final /* synthetic */ Context $context;
@@ -39,20 +39,22 @@ final class CustomerSupportScreenKt$CustomerSupportScreen$1$1 extends SuspendLam
         return ((CustomerSupportScreenKt$CustomerSupportScreen$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0074, code lost:
-    
-        if (kotlinx.coroutines.DelayKt.delay(300000, r12) == r0) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0063, code lost:
-    
-        if (r1.refresh(r12) == r0) goto L23;
-     */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:11:0x0074 -> B:12:0x0058). Please report as a decompilation issue!!! */
+    /* JADX WARN: Code duplicated, block: B:18:0x0058 A[PHI: r1
+      0x0058: PHI (r1v2 com.example.xie.workbench.CustomerSupportSync) = 
+      (r1v1 com.example.xie.workbench.CustomerSupportSync)
+      (r1v3 com.example.xie.workbench.CustomerSupportSync)
+      (r1v5 com.example.xie.workbench.CustomerSupportSync)
+     binds: [B:17:0x0057, B:22:0x0074, B:11:0x0022] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Code duplicated, block: B:21:0x0066 A[PHI: r1
+      0x0066: PHI (r1v3 com.example.xie.workbench.CustomerSupportSync) = (r1v2 com.example.xie.workbench.CustomerSupportSync), (r1v7 com.example.xie.workbench.CustomerSupportSync) binds: [B:19:0x0063, B:10:0x001a] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:22:0x0074 -> B:18:0x0058). Please report as a decompilation issue!!! */
+    /*  JADX ERROR: JadxOverflowException in pass: RegionMakerVisitor
+        jadx.core.utils.exceptions.JadxOverflowException: Regions stack size limit reached
+        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:59)
+        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
+        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
+        */
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
     public final java.lang.Object invokeSuspend(java.lang.Object r13) {
         /*
             r12 = this;

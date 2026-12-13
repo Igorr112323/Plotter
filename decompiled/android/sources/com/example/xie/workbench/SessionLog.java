@@ -23,9 +23,9 @@ import kotlin.text.StringsKt;
 import org.bouncycastle.i18n.TextBundle;
 import org.bouncycastle.jcajce.util.AnnotatedPrivateKey;
 
-/* compiled from: SessionLog.kt */
+/* JADX INFO: compiled from: SessionLog.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0007\b\u0007\u0018\u0000 >2\u00020\u0001:\u0003<=>B!\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0004\b\u0007\u0010\bJ\u0011\u0010\u001d\u001a\u0004\u0018\u00010\u0006H\u0000¢\u0006\u0004\b\u001e\u0010\u001fJ\r\u0010 \u001a\u00020!H\u0000¢\u0006\u0002\b\"J\r\u0010#\u001a\u00020!H\u0000¢\u0006\u0002\b$J\u0016\u0010%\u001a\u00020!2\u0006\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020'J#\u0010)\u001a\u00020!2\u0006\u0010&\u001a\u00020'2\f\u0010(\u001a\b\u0012\u0004\u0012\u00020'0\u0005H\u0000¢\u0006\u0002\b*J*\u0010+\u001a\u00020!2\u0006\u0010&\u001a\u00020'2\u0006\u0010,\u001a\u00020'2\b\u0010-\u001a\u0004\u0018\u00010\u00012\b\u0010.\u001a\u0004\u0018\u00010\u0001J\"\u0010/\u001a\u00020'2\u001a\b\u0002\u00100\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020'\u0012\u0004\u0012\u00020'010\u0011J\u000e\u00100\u001a\u0002022\u0006\u00103\u001a\u00020\u000bJ\u000e\u00104\u001a\u00020'2\u0006\u00103\u001a\u00020\u000bJ\u000e\u00105\u001a\u00020!2\u0006\u00103\u001a\u00020\u000bJ\u001e\u00106\u001a\u00020!2\u0006\u00107\u001a\u0002082\u0006\u00109\u001a\u00020'2\u0006\u0010:\u001a\u00020'J\u0010\u0010;\u001a\u00020'2\u0006\u0010.\u001a\u00020'H\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\u00020\f8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0017\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u00118F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u0016\u0010\u0015\u001a\n \u0017*\u0004\u0018\u00010\u00160\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006?"}, m444d2 = {"Lcom/example/xie/workbench/SessionLog;", "", "clock", "Ljava/time/Clock;", "nanoTime", "Lkotlin/Function0;", "", "<init>", "(Ljava/time/Clock;Lkotlin/jvm/functions/Function0;)V", "buffers", "", "Lcom/example/xie/workbench/SessionLogChannel;", "Lcom/example/xie/workbench/SessionLogBuffer;", "operations", "getOperations", "()Lcom/example/xie/workbench/SessionLogBuffer;", "entries", "", "Lcom/example/xie/workbench/SessionLogEntry;", "getEntries", "()Ljava/util/List;", "format", "Ljava/time/format/DateTimeFormatter;", "kotlin.jvm.PlatformType", "pendingChange", "Lcom/example/xie/workbench/SessionLog$PendingChange;", "capture", "Lcom/example/xie/workbench/SessionLog$Capture;", "captureCount", "activeDiagnosticSession", "activeDiagnosticSession$app", "()Ljava/lang/Long;", "startDiagnostics", "", "startDiagnostics$app", "stopDiagnostics", "stopDiagnostics$app", "record", "category", "", "detail", "recordDiagnostic", "recordDiagnostic$app", "recordChange", AnnotatedPrivateKey.LABEL, "old", "value", "export", "snapshot", "Lkotlin/Pair;", "Lcom/example/xie/workbench/SessionLogSnapshot;", "channel", TextBundle.TEXT_ENTRY, "clear", "recordWire", "outgoing", "", "message", "source", "clean", "PendingChange", "Capture", "Companion", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final class SessionLog {
     private final Map<SessionLogChannel, SessionLogBuffer> buffers;
     private volatile Capture capture;
@@ -35,7 +35,7 @@ public final class SessionLog {
     private final Function0<Long> nanoTime;
     private PendingChange pendingChange;
 
-    /* renamed from: Companion, reason: from kotlin metadata */
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
     public static final int $stable = 8;
     private static final Regex bearer = new Regex("(?i)Bearer\\s+[^\\s,;\\\"']+");
@@ -55,21 +55,22 @@ public final class SessionLog {
         this.nanoTime = nanoTime;
         EnumEntries<SessionLogChannel> entries = SessionLogChannel.getEntries();
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(entries, 10)), 16));
-        for (Object obj : entries) {
-            linkedHashMap.put(obj, new SessionLogBuffer());
+        Iterator<SessionLogChannel> it = entries.iterator();
+        while (it.hasNext()) {
+            linkedHashMap.put(it.next(), new SessionLogBuffer());
         }
         this.buffers = linkedHashMap;
         this.format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS").withZone(this.clock.getZone());
         record("软件", "打开软件，开始本次日志");
     }
 
-    /* compiled from: SessionLog.kt */
+    /* JADX INFO: renamed from: com.example.xie.workbench.SessionLog$1 */
+    /* JADX INFO: compiled from: SessionLog.kt */
     @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-    /* renamed from: com.example.xie.workbench.SessionLog$1 */
-    static final /* synthetic */ class C12201 extends FunctionReferenceImpl implements Function0<Long> {
-        public static final C12201 INSTANCE = new C12201();
+    static final /* synthetic */ class C19211 extends FunctionReferenceImpl implements Function0<Long> {
+        public static final C19211 INSTANCE = new C19211();
 
-        C12201() {
+        C19211() {
             super(0, System.class, "nanoTime", "nanoTime()J", 0);
         }
 
@@ -81,28 +82,12 @@ public final class SessionLog {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public /* synthetic */ SessionLog(java.time.Clock r1, com.example.xie.workbench.SessionLog.C12201 r2, int r3, kotlin.jvm.internal.DefaultConstructorMarker r4) {
-        /*
-            r0 = this;
-            r4 = r3 & 1
-            if (r4 == 0) goto Le
-            java.time.Clock r1 = java.time.Clock.systemDefaultZone()
-            java.lang.String r4 = "systemDefaultZone(...)"
-            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r4)
-        Le:
-            r3 = r3 & 2
-            if (r3 == 0) goto L16
-            com.example.xie.workbench.SessionLog$1 r2 = com.example.xie.workbench.SessionLog.C12201.INSTANCE
-            kotlin.jvm.functions.Function0 r2 = (kotlin.jvm.functions.Function0) r2
-        L16:
-            r0.<init>(r1, r2)
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.SessionLog.<init>(java.time.Clock, kotlin.jvm.functions.Function0, int, kotlin.jvm.internal.DefaultConstructorMarker):void");
+    public /* synthetic */ SessionLog(Clock clock, C19211 c19211, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        if ((i & 1) != 0) {
+            clock = Clock.systemDefaultZone();
+            Intrinsics.checkNotNullExpressionValue(clock, "systemDefaultZone(...)");
+        }
+        this(clock, (i & 2) != 0 ? C19211.INSTANCE : c19211);
     }
 
     private final SessionLogBuffer getOperations() {
@@ -113,7 +98,7 @@ public final class SessionLog {
         return getOperations().snapshot().getEntries();
     }
 
-    /* compiled from: SessionLog.kt */
+    /* JADX INFO: compiled from: SessionLog.kt */
     @Metadata(m443d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0082\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0007HÆ\u0003J1\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001J\t\u0010\u001a\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000bR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u001b"}, m444d2 = {"Lcom/example/xie/workbench/SessionLog$PendingChange;", "", "category", "", AnnotatedPrivateKey.LABEL, "original", "time", "Ljava/time/Instant;", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;)V", "getCategory", "()Ljava/lang/String;", "getLabel", "getOriginal", "getTime", "()Ljava/time/Instant;", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "", "toString", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     private static final /* data */ class PendingChange {
         private final String category;
@@ -137,22 +122,22 @@ public final class SessionLog {
             return pendingChange.copy(str, str2, str3, instant);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final String getCategory() {
             return this.category;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final String getLabel() {
             return this.label;
         }
 
-        /* renamed from: component3, reason: from getter */
+        /* JADX INFO: renamed from: component3, reason: from getter */
         public final String getOriginal() {
             return this.original;
         }
 
-        /* renamed from: component4, reason: from getter */
+        /* JADX INFO: renamed from: component4, reason: from getter */
         public final Instant getTime() {
             return this.time;
         }
@@ -212,7 +197,7 @@ public final class SessionLog {
         }
     }
 
-    /* compiled from: SessionLog.kt */
+    /* JADX INFO: compiled from: SessionLog.kt */
     @Metadata(m443d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\t\n\u0002\b\n\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0082\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\u0014"}, m444d2 = {"Lcom/example/xie/workbench/SessionLog$Capture;", "", "id", "", "deadline", "<init>", "(JJ)V", "getId", "()J", "getDeadline", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     private static final /* data */ class Capture {
         private final long deadline;
@@ -228,12 +213,12 @@ public final class SessionLog {
             return capture.copy(j, j2);
         }
 
-        /* renamed from: component1, reason: from getter */
+        /* JADX INFO: renamed from: component1, reason: from getter */
         public final long getId() {
             return this.id;
         }
 
-        /* renamed from: component2, reason: from getter */
+        /* JADX INFO: renamed from: component2, reason: from getter */
         public final long getDeadline() {
             return this.deadline;
         }
@@ -299,12 +284,12 @@ public final class SessionLog {
         Intrinsics.checkNotNullParameter(category, "category");
         Intrinsics.checkNotNullParameter(detail, "detail");
         this.pendingChange = null;
-        String format = this.format.format(Instant.now(this.clock));
-        String clean = clean(category);
-        String clean2 = clean(detail);
+        String str = this.format.format(Instant.now(this.clock));
+        String strClean = clean(category);
+        String strClean2 = clean(detail);
         SessionLogBuffer operations = getOperations();
-        Intrinsics.checkNotNull(format);
-        operations.append(format, clean, clean2);
+        Intrinsics.checkNotNull(str);
+        operations.append(str, strClean, strClean2);
     }
 
     public final synchronized void recordDiagnostic$app(String category, Function0<String> detail) {
@@ -314,38 +299,38 @@ public final class SessionLog {
             return;
         }
         SessionLogBuffer sessionLogBuffer = (SessionLogBuffer) MapsKt.getValue(this.buffers, SessionLogChannel.EXCEPTIONS);
-        String format = this.format.format(Instant.now(this.clock));
-        Intrinsics.checkNotNullExpressionValue(format, "format(...)");
-        sessionLogBuffer.append(format, clean(category), clean(detail.invoke()));
+        String str = this.format.format(Instant.now(this.clock));
+        Intrinsics.checkNotNullExpressionValue(str, "format(...)");
+        sessionLogBuffer.append(str, clean(category), clean(detail.invoke()));
     }
 
     public final synchronized void recordChange(String category, String label, Object old, Object value) {
-        String valueOf;
+        String strValueOf;
         Intrinsics.checkNotNullParameter(category, "category");
         Intrinsics.checkNotNullParameter(label, "label");
         if (Intrinsics.areEqual(old, value)) {
             return;
         }
-        Instant now = Instant.now(this.clock);
+        Instant instantNow = Instant.now(this.clock);
         PendingChange pendingChange = this.pendingChange;
-        boolean z = pendingChange != null && Intrinsics.areEqual(pendingChange.getCategory(), category) && Intrinsics.areEqual(pendingChange.getLabel(), label) && !now.isBefore(pendingChange.getTime()) && now.toEpochMilli() - pendingChange.getTime().toEpochMilli() <= 1500;
+        boolean z = pendingChange != null && Intrinsics.areEqual(pendingChange.getCategory(), category) && Intrinsics.areEqual(pendingChange.getLabel(), label) && !instantNow.isBefore(pendingChange.getTime()) && instantNow.toEpochMilli() - pendingChange.getTime().toEpochMilli() <= 1500;
         if (z) {
             Intrinsics.checkNotNull(pendingChange);
-            valueOf = pendingChange.getOriginal();
+            strValueOf = pendingChange.getOriginal();
         } else {
-            valueOf = String.valueOf(old);
+            strValueOf = String.valueOf(old);
         }
-        String clean = clean(label + "：" + valueOf + " → " + value);
+        String strClean = clean(label + "：" + strValueOf + " → " + value);
         if (z) {
             SessionLogBuffer operations = getOperations();
-            String format = this.format.format(now);
-            Intrinsics.checkNotNullExpressionValue(format, "format(...)");
-            operations.replaceLast(format, clean);
+            String str = this.format.format(instantNow);
+            Intrinsics.checkNotNullExpressionValue(str, "format(...)");
+            operations.replaceLast(str, strClean);
         } else {
-            record(category, clean);
+            record(category, strClean);
         }
-        Intrinsics.checkNotNull(now);
-        this.pendingChange = new PendingChange(category, label, valueOf, now);
+        Intrinsics.checkNotNull(instantNow);
+        this.pendingChange = new PendingChange(category, label, strValueOf, instantNow);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -402,16 +387,16 @@ public final class SessionLog {
         }
         String str = (outgoing ? ">> " : "<< ") + message;
         SessionLogBuffer sessionLogBuffer = (SessionLogBuffer) MapsKt.getValue(this.buffers, MachineLogClassifier.INSTANCE.isException(str) ? SessionLogChannel.EXCEPTIONS : SessionLogChannel.WRITING);
-        String format = this.format.format(Instant.now(this.clock));
-        Intrinsics.checkNotNullExpressionValue(format, "format(...)");
-        sessionLogBuffer.append(format, clean(source), clean(str));
+        String str2 = this.format.format(Instant.now(this.clock));
+        Intrinsics.checkNotNullExpressionValue(str2, "format(...)");
+        sessionLogBuffer.append(str2, clean(source), clean(str));
     }
 
     private final String clean(String value) {
         return StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(INSTANCE.redact$app(value), "\r", "\\r", false, 4, (Object) null), "\n", "\\n", false, 4, (Object) null), "\t", " ", false, 4, (Object) null);
     }
 
-    /* compiled from: SessionLog.kt */
+    /* JADX INFO: compiled from: SessionLog.kt */
     @Metadata(m443d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0080\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0015\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0005H\u0000¢\u0006\u0002\b\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\r"}, m444d2 = {"Lcom/example/xie/workbench/SessionLog$Companion;", "", "<init>", "()V", "redact", "", "value", "redact$app", "bearer", "Lkotlin/text/Regex;", "webAddress", "networkAddress", "credentials", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {

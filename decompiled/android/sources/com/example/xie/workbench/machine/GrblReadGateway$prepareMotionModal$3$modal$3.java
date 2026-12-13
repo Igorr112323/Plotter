@@ -5,9 +5,9 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: GrblProtocol.kt */
+/* JADX INFO: compiled from: GrblProtocol.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class GrblReadGateway$prepareMotionModal$3$modal$3 extends FunctionReferenceImpl implements Function0<Boolean> {
     final /* synthetic */ long $generation;
     final /* synthetic */ Function0<Boolean> $stillCurrent;
@@ -24,8 +24,6 @@ final /* synthetic */ class GrblReadGateway$prepareMotionModal$3$modal$3 extends
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // kotlin.jvm.functions.Function0
     public final Boolean invoke() {
-        boolean prepareMotionModal$lambda$55$current;
-        prepareMotionModal$lambda$55$current = GrblReadGateway.prepareMotionModal$lambda$55$current(this.$stillCurrent, this.this$0, this.$generation);
-        return Boolean.valueOf(prepareMotionModal$lambda$55$current);
+        return Boolean.valueOf(GrblReadGateway.prepareMotionModal$lambda$55$current(this.$stillCurrent, this.this$0, this.$generation));
     }
 }

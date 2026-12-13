@@ -5,15 +5,16 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Regex;
+import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: WeChatAppPayment.kt */
+/* JADX INFO: compiled from: WeChatAppPayment.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u001a\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0081\b\u0018\u0000 \"2\u00020\u0001:\u0001\"B?\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\u0003\u0012\u0006\u0010\t\u001a\u00020\u0003¢\u0006\u0004\b\n\u0010\u000bJ\b\u0010\u0014\u001a\u00020\u0003H\u0016J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001b\u001a\u00020\u0003HÆ\u0003JO\u0010\u001c\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\u00032\b\b\u0002\u0010\t\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\u001d\u001a\u00020\u001e2\b\u0010\u001f\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010 \u001a\u00020!HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\rR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\rR\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\rR\u0011\u0010\b\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\rR\u0011\u0010\t\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\r¨\u0006#"}, m444d2 = {"Lcom/example/xie/workbench/auth/WeChatAppPayment;", "", "appId", "", "partnerId", "prepayId", "packageValue", "nonceStr", "timeStamp", "sign", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "getAppId", "()Ljava/lang/String;", "getPartnerId", "getPrepayId", "getPackageValue", "getNonceStr", "getTimeStamp", "getSign", "toString", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "copy", "equals", "", "other", "hashCode", "", "Companion", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 public final /* data */ class WeChatAppPayment {
     public static final int $stable = 0;
 
-    /* renamed from: Companion, reason: from kotlin metadata */
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
     private final String appId;
     private final String nonceStr;
@@ -52,37 +53,37 @@ public final /* data */ class WeChatAppPayment {
         return weChatAppPayment.copy(str, str2, str11, str4, str10, str8, str9);
     }
 
-    /* renamed from: component1, reason: from getter */
+    /* JADX INFO: renamed from: component1, reason: from getter */
     public final String getAppId() {
         return this.appId;
     }
 
-    /* renamed from: component2, reason: from getter */
+    /* JADX INFO: renamed from: component2, reason: from getter */
     public final String getPartnerId() {
         return this.partnerId;
     }
 
-    /* renamed from: component3, reason: from getter */
+    /* JADX INFO: renamed from: component3, reason: from getter */
     public final String getPrepayId() {
         return this.prepayId;
     }
 
-    /* renamed from: component4, reason: from getter */
+    /* JADX INFO: renamed from: component4, reason: from getter */
     public final String getPackageValue() {
         return this.packageValue;
     }
 
-    /* renamed from: component5, reason: from getter */
+    /* JADX INFO: renamed from: component5, reason: from getter */
     public final String getNonceStr() {
         return this.nonceStr;
     }
 
-    /* renamed from: component6, reason: from getter */
+    /* JADX INFO: renamed from: component6, reason: from getter */
     public final String getTimeStamp() {
         return this.timeStamp;
     }
 
-    /* renamed from: component7, reason: from getter */
+    /* JADX INFO: renamed from: component7, reason: from getter */
     public final String getSign() {
         return this.sign;
     }
@@ -158,7 +159,7 @@ public final /* data */ class WeChatAppPayment {
         return this.timeStamp;
     }
 
-    /* compiled from: WeChatAppPayment.kt */
+    /* JADX INFO: compiled from: WeChatAppPayment.kt */
     @Metadata(m443d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, m444d2 = {"Lcom/example/xie/workbench/auth/WeChatAppPayment$Companion;", "", "<init>", "()V", "parse", "Lcom/example/xie/workbench/auth/WeChatAppPayment;", "json", "Lorg/json/JSONObject;", "app"}, m445k = 1, m446mv = {2, 2, 0}, m448xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -168,7 +169,7 @@ public final /* data */ class WeChatAppPayment {
         private Companion() {
         }
 
-        public final WeChatAppPayment parse(JSONObject json) {
+        public final WeChatAppPayment parse(JSONObject json) throws JSONException {
             Intrinsics.checkNotNullParameter(json, "json");
             String string = json.getString("appId");
             Intrinsics.checkNotNullExpressionValue(string, "getString(...)");
@@ -188,8 +189,8 @@ public final /* data */ class WeChatAppPayment {
             if (new Regex("wx[A-Za-z0-9]{16}").matches(weChatAppPayment.getAppId()) && new Regex("[0-9]{6,32}").matches(weChatAppPayment.getPartnerId()) && new Regex("[A-Za-z0-9_=-]{1,128}").matches(weChatAppPayment.getPrepayId()) && Intrinsics.areEqual(weChatAppPayment.getPackageValue(), "Sign=WXPay") && new Regex("[A-Za-z0-9]{1,32}").matches(weChatAppPayment.getNonceStr()) && new Regex("[0-9]{10}").matches(weChatAppPayment.getTimeStamp()) && new Regex("[A-Fa-f0-9]{32}").matches(weChatAppPayment.getSign())) {
                 long epochSecond = Instant.now().getEpochSecond() - 1800;
                 long epochSecond2 = Instant.now().getEpochSecond() + 300;
-                long parseLong = Long.parseLong(weChatAppPayment.getTimeStamp());
-                if (epochSecond <= parseLong && parseLong <= epochSecond2) {
+                long j = Long.parseLong(weChatAppPayment.getTimeStamp());
+                if (epochSecond <= j && j <= epochSecond2) {
                     return weChatAppPayment;
                 }
             }

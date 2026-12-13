@@ -5,9 +5,9 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: GrblProtocol.kt */
+/* JADX INFO: compiled from: GrblProtocol.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class GrblReadGateway$recoverStoppedResetAlarm$2$firmware$1 extends FunctionReferenceImpl implements Function0<Boolean> {
     final /* synthetic */ long $generation;
     final /* synthetic */ MotionPlan $parent;
@@ -26,8 +26,6 @@ final /* synthetic */ class GrblReadGateway$recoverStoppedResetAlarm$2$firmware$
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // kotlin.jvm.functions.Function0
     public final Boolean invoke() {
-        boolean recoverStoppedResetAlarm$lambda$254$current$234;
-        recoverStoppedResetAlarm$lambda$254$current$234 = GrblReadGateway.recoverStoppedResetAlarm$lambda$254$current$234(this.$stillCurrent, this.this$0, this.$generation, this.$parent);
-        return Boolean.valueOf(recoverStoppedResetAlarm$lambda$254$current$234);
+        return Boolean.valueOf(GrblReadGateway.recoverStoppedResetAlarm$lambda$254$current$234(this.$stillCurrent, this.this$0, this.$generation, this.$parent));
     }
 }

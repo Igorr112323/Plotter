@@ -7,20 +7,20 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: AiCaptureDialogs.kt */
+/* JADX INFO: compiled from: AiCaptureDialogs.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class AiCaptureDialogsKt$AiCaptureMethods$2$1 extends FunctionReferenceImpl implements Function0<Unit> {
     final /* synthetic */ AiCaptureMethod $method;
     final /* synthetic */ MutableState<String> $opened$delegate;
 
-    /* renamed from: $w */
-    final /* synthetic */ FontWorkspace f245$w;
+    /* JADX INFO: renamed from: $w */
+    final /* synthetic */ FontWorkspace f247$w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     AiCaptureDialogsKt$AiCaptureMethods$2$1(FontWorkspace fontWorkspace, AiCaptureMethod aiCaptureMethod, MutableState<String> mutableState) {
         super(0, Intrinsics.Kotlin.class, "close", "AiCaptureMethods$close(Lcom/example/xie/workbench/fonts/FontWorkspace;Lcom/example/xie/workbench/fonts/AiCaptureMethod;Landroidx/compose/runtime/MutableState;)V", 0);
-        this.f245$w = fontWorkspace;
+        this.f247$w = fontWorkspace;
         this.$method = aiCaptureMethod;
         this.$opened$delegate = mutableState;
     }
@@ -31,8 +31,8 @@ final /* synthetic */ class AiCaptureDialogsKt$AiCaptureMethods$2$1 extends Func
         return Unit.INSTANCE;
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final void invoke2() {
-        AiCaptureDialogsKt.AiCaptureMethods$close(this.f245$w, this.$method, this.$opened$delegate);
+        AiCaptureDialogsKt.AiCaptureMethods$close(this.f247$w, this.$method, this.$opened$delegate);
     }
 }

@@ -13,10 +13,10 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* compiled from: AiGenerationVisuals.kt */
+/* JADX INFO: compiled from: AiGenerationVisuals.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
 @DebugMetadata(m454c = "com.example.xie.workbench.fonts.AiGenerationVisualsKt$AiGenerationProgress$2$1", m455f = "AiGenerationVisuals.kt", m456i = {}, m457l = {71}, m458m = "invokeSuspend", m459n = {}, m460s = {})
-/* loaded from: classes2.dex */
 final class AiGenerationVisualsKt$AiGenerationProgress$2$1 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
     final /* synthetic */ MutableState<Boolean> $animationsEnabled$delegate;
     final /* synthetic */ boolean $cancelling;
@@ -43,18 +43,18 @@ final class AiGenerationVisualsKt$AiGenerationProgress$2$1 extends SuspendLambda
         return ((AiGenerationVisualsKt$AiGenerationProgress$2$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* compiled from: AiGenerationVisuals.kt */
+    /* JADX INFO: renamed from: com.example.xie.workbench.fonts.AiGenerationVisualsKt$AiGenerationProgress$2$1$1 */
+    /* JADX INFO: compiled from: AiGenerationVisuals.kt */
     @Metadata(m443d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\u0010\u0000\u001a\u00020\u0001*\u00020\u0002H\n"}, m444d2 = {"<anonymous>", "", "Lkotlinx/coroutines/CoroutineScope;"}, m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
     @DebugMetadata(m454c = "com.example.xie.workbench.fonts.AiGenerationVisualsKt$AiGenerationProgress$2$1$1", m455f = "AiGenerationVisuals.kt", m456i = {0, 1, 1}, m457l = {72, 74}, m458m = "invokeSuspend", m459n = {"$this$repeatOnLifecycle", "$this$repeatOnLifecycle", "previous"}, m460s = {"L$0", "L$0", "J$0"})
-    /* renamed from: com.example.xie.workbench.fonts.AiGenerationVisualsKt$AiGenerationProgress$2$1$1 */
-    static final class C12541 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
+    static final class C19701 extends SuspendLambda implements Function2<CoroutineScope, Continuation<? super Unit>, Object> {
         final /* synthetic */ AiGenerationVisualState $visual;
         long J$0;
         private /* synthetic */ Object L$0;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C12541(AiGenerationVisualState aiGenerationVisualState, Continuation<? super C12541> continuation) {
+        C19701(AiGenerationVisualState aiGenerationVisualState, Continuation<? super C19701> continuation) {
             super(2, continuation);
             this.$visual = aiGenerationVisualState;
         }
@@ -69,31 +69,31 @@ final class AiGenerationVisualsKt$AiGenerationProgress$2$1 extends SuspendLambda
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation<Unit> create(Object obj, Continuation<?> continuation) {
-            C12541 c12541 = new C12541(this.$visual, continuation);
-            c12541.L$0 = obj;
-            return c12541;
+            C19701 c19701 = new C19701(this.$visual, continuation);
+            c19701.L$0 = obj;
+            return c19701;
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation<? super Unit> continuation) {
-            return ((C12541) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C19701) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
-        /* JADX WARN: Code restructure failed: missing block: B:10:0x0058, code lost:
+        /* JADX WARN: Code duplicated, block: B:16:0x0046  */
+        /* JADX WARN: Code duplicated, block: B:20:0x006a  */
+        /* JADX WARN: Code restructure failed: missing block: B:11:0x0037, code lost:
         
             if (r9 == r1) goto L18;
          */
-        /* JADX WARN: Code restructure failed: missing block: B:11:0x005a, code lost:
+        /* JADX WARN: Code restructure failed: missing block: B:17:0x0058, code lost:
+        
+            if (r9 == r1) goto L18;
+         */
+        /* JADX WARN: Code restructure failed: missing block: B:18:0x005a, code lost:
         
             return r1;
          */
-        /* JADX WARN: Code restructure failed: missing block: B:20:0x0037, code lost:
-        
-            if (r9 == r1) goto L18;
-         */
-        /* JADX WARN: Removed duplicated region for block: B:13:0x006a  */
-        /* JADX WARN: Removed duplicated region for block: B:9:0x0046  */
-        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:10:0x0058 -> B:6:0x005b). Please report as a decompilation issue!!! */
+        /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:17:0x0058 -> B:19:0x005b). Please report as a decompilation issue!!! */
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         /*
             Code decompiled incorrectly, please refer to instructions dump.
@@ -162,21 +162,19 @@ final class AiGenerationVisualsKt$AiGenerationProgress$2$1 extends SuspendLambda
                 kotlin.Unit r8 = kotlin.Unit.INSTANCE
                 return r8
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.fonts.AiGenerationVisualsKt$AiGenerationProgress$2$1.C12541.invokeSuspend(java.lang.Object):java.lang.Object");
+            throw new UnsupportedOperationException("Method not decompiled: com.example.xie.workbench.fonts.AiGenerationVisualsKt$AiGenerationProgress$2$1.C19701.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        boolean AiGenerationProgress$lambda$1;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
-            AiGenerationProgress$lambda$1 = AiGenerationVisualsKt.AiGenerationProgress$lambda$1(this.$animationsEnabled$delegate);
-            if (AiGenerationProgress$lambda$1 && !this.$cancelling) {
+            if (AiGenerationVisualsKt.AiGenerationProgress$lambda$1(this.$animationsEnabled$delegate) && !this.$cancelling) {
                 this.label = 1;
-                if (RepeatOnLifecycleKt.repeatOnLifecycle(this.$lifecycle, Lifecycle.State.RESUMED, new C12541(this.$visual, null), this) == coroutine_suspended) {
+                if (RepeatOnLifecycleKt.repeatOnLifecycle(this.$lifecycle, Lifecycle.State.RESUMED, new C19701(this.$visual, null), this) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             }

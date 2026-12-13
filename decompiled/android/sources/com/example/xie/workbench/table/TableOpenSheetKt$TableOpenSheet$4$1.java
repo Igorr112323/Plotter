@@ -11,9 +11,9 @@ import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.Job;
 
-/* compiled from: TableOpenSheet.kt */
+/* JADX INFO: compiled from: TableOpenSheet.kt */
+/* JADX INFO: loaded from: classes2.dex */
 @Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
-/* loaded from: classes2.dex */
 final /* synthetic */ class TableOpenSheetKt$TableOpenSheet$4$1 extends FunctionReferenceImpl implements Function0<Unit> {
     final /* synthetic */ MutableState<Job> $job$delegate;
     final /* synthetic */ State<Function2<String, String, Unit>> $rememberRecovery$delegate;
@@ -34,7 +34,7 @@ final /* synthetic */ class TableOpenSheetKt$TableOpenSheet$4$1 extends Function
         return Unit.INSTANCE;
     }
 
-    /* renamed from: invoke, reason: avoid collision after fix types in other method */
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
     public final void invoke2() {
         TableOpenSheetKt.TableOpenSheet$dismiss(this.$state, this.$job$delegate, this.$rememberRecovery$delegate);
     }
