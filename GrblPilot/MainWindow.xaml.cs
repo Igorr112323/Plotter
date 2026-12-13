@@ -210,9 +210,12 @@ public partial class MainWindow : Window
             _lastResult = result;
             _strokes = result.Strokes;
 
-            PreviewTitle.Text = text.Trim().Length == 0
-                ? "Предпросмотр"
-                : $"Предпросмотр · страниц: {result.Pages}";
+            PreviewTitle.Text = text.Trim().Length switch
+            {
+                0 => "Предпросмотр",
+                _ when result.Pages > 1 => $"Предпросмотр · текст не влез: страниц {result.Pages}, пишется первая",
+                _ => "Предпросмотр"
+            };
             PreviewImage.Source = FitPreview(result);
 
             if (result.Error is not null) Status(result.Error);
