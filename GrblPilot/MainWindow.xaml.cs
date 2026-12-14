@@ -492,17 +492,17 @@ public partial class MainWindow : Window
 
             // Перед письмом станок должен стоять в Idle; Z пера задаётся через G92 Z<PenUpZ>
             // (смещение рабочей СК, настройки платы не меняются). Повторяется при каждом старте.
-            var stateLine = await ReadStateLineAsync();
-            if (stateLine is not null && stateLine.StartsWith("<Hold", StringComparison.Ordinal))
+            var state = await ReadCurrentStateAsync();
+            if (state?.State == GrblState.Hold)
             {
                 // Остаток от старой паузы (Стоп старой версии слал «!»): снимаем её один раз.
                 _client.Resume();
                 await Task.Delay(500);
-                stateLine = await ReadStateLineAsync();
+                state = await ReadCurrentStateAsync();
             }
-            if (stateLine is null || !stateLine.StartsWith("<Idle", StringComparison.Ordinal))
+            if (state?.State != GrblState.Idle)
             {
-                Status("Запись отменена: станок не в Idle. Ответ платы: " + (stateLine ?? "нет ответа на «?»")
+                Status("Запись отменена: станок не в Idle. Ответ платы: " + (state?.RawState ?? "нет данных о состоянии")
                        + ". Alarm — разблокируйте станок; Run — дождитесь остановки.");
                 return;
             }
@@ -580,11 +580,14 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>Одна строка состояния GRBL вида «&lt;Idle|…&gt;» или null, если ответа нет.</summary>
-    private async Task<string?> ReadStateLineAsync()
+    /// <summary>
+    /// Текущее состояние станка. Строки «&lt;…&gt;» клиент сам разбирает в Status (фоновый опрос «?»
+    /// раз в 400 мс), поэтому берём последнее значение, дав опросу время обновиться.
+    /// </summary>
+    private async Task<GrblStatus?> ReadCurrentStateAsync()
     {
-        var lines = await _client.QueryAsync("?");
-        return lines.FirstOrDefault(l => l.StartsWith("<", StringComparison.Ordinal));
+        await Task.Delay(600);
+        return _client.Status;
     }
 
     /// <summary>После «Стоп»: поднять перо и при включённой опции вернуться в ноль задания.</summary>
