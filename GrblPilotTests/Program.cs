@@ -200,6 +200,10 @@ internal static class Program
         Check("каретка сдвинулась на 1 мм", Math.Abs(fake.X - 1) < 1e-9);
         Check("команда джога в нужном формате", fake.Received.Contains("$J=G91 G21 X1 F500"));
 
+        // $$ приходит пачкой: все строки должны дойти до запроса (раньше часть терялась).
+        var settingLines = client.QueryAsync("$$").GetAwaiter().GetResult();
+        Check("$$: все 10 строк ответа приняты пачкой", settingLines.Count(l => l.StartsWith("$")) == 10);
+        Check("$$: строка $1 доступна для проверки перед записью", settingLines.Contains("$1=25"));
         var (okPen, _) = client.SendAsync("G90 G21 G1 Z-0.5 F300").GetAwaiter().GetResult();
         Check("команда по Z принята", okPen);
         Check("Z = -0.5", Math.Abs(fake.Z + 0.5) < 1e-9);

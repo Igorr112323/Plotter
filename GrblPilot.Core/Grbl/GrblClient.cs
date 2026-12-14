@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.IO.Ports;
+using System.Threading.Channels;
 
 namespace GrblPilot.Grbl;
 
@@ -14,7 +15,8 @@ public sealed class GrblClient : IDisposable
     private readonly Func<string, int, GrblTransport> _transportFactory;
     private GrblTransport? _transport;
     private CancellationTokenSource? _pollerCts;
-    private TaskCompletionSource<string?>? _ack;
+    // Очередь ответов на текущий запрос: строки не теряются, даже если приходят пачкой.
+    private Channel<string?>? _ackChannel;
     private StreamState? _stream;
 
     /// <summary>Буфер приёма GRBL — 128 байт; держим запас, чтобы не переполнить его.</summary>
@@ -114,7 +116,8 @@ public sealed class GrblClient : IDisposable
         {
             if (_transport is not { IsOpen: true }) throw new InvalidOperationException("Порт не открыт");
 
-            _ack = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var channel = Channel.CreateUnbounded<string?>(new UnboundedChannelOptions { SingleReader = true });
+            _ackChannel = channel;
             _transport.WriteLine(command);
 
             using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -123,11 +126,9 @@ public sealed class GrblClient : IDisposable
             {
                 while (true)
                 {
-                    var result = await _ack.Task.WaitAsync(timeoutCts.Token).ConfigureAwait(false);
+                    var result = await channel.Reader.ReadAsync(timeoutCts.Token).ConfigureAwait(false);
                     if (result is null) break; // ok
                     collected.Add(result);
-                    _ack = new TaskCompletionSource<string?>(
-                        TaskCreationOptions.RunContinuationsAsynchronously);
                 }
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
@@ -141,7 +142,7 @@ public sealed class GrblClient : IDisposable
         }
         finally
         {
-            _ack = null;
+            _ackChannel = null;
             _sendLock.Release();
         }
         return collected;
@@ -334,19 +335,19 @@ public sealed class GrblClient : IDisposable
         // ok / error / alarm — закрывают ожидание
         if (line.StartsWith("ok", StringComparison.OrdinalIgnoreCase))
         {
-            _ack?.TrySetResult(null);
+            _ackChannel?.Writer.TryWrite(null);
             return;
         }
 
         if (line.StartsWith("error", StringComparison.OrdinalIgnoreCase) ||
             line.StartsWith("ALARM", StringComparison.OrdinalIgnoreCase))
         {
-            _ack?.TrySetResult(line);
+            _ackChannel?.Writer.TryWrite(line);
             return;
         }
 
         // всё остальное (данные $$/$I/…) отдаём ожидающему запросу
-        _ack?.TrySetResult(line);
+        _ackChannel?.Writer.TryWrite(line);
     }
 
     private void OnFault(string message)
