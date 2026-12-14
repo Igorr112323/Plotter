@@ -67,7 +67,7 @@ static wchar_t g_ini[MAX_PATH];
 typedef struct {
     char  port[32];
     char  text[4096];
-    double size, z_down, z_up, zfeed, feed, x0, y0;
+    double size, z_down, z_up, zfeed, zfeed_down, feed, x0, y0;
     int    pen_mode;      /* 0 = Z-ось, 1 = M3 вниз / M5 вверх, 2 = наоборот */
     double spin;          /* S для M3/M4 */
     double settle;        /* пауза после подъёма/опускания пера, с */
@@ -454,7 +454,7 @@ static void pen_cmd(int up)
 {
     if (J.pen_mode == 0) {
         /* подъём — быстрый ход (G0), опускание — по подаче (G1), как в оригинале */
-        emitf("G1 Z%.3f F%.0f", up ? J.z_up : J.z_down, J.zfeed);
+        emitf("G1 Z%.3f F%.0f", up ? J.z_up : J.z_down, up ? J.zfeed : J.zfeed_down);
         return;
     }
     if (J.pen_mode == 1) {                 /* вниз: M3 S.., вверх: M5 */
@@ -661,8 +661,8 @@ static DWORD WINAPI worker(LPVOID param)
            L"пружинный подъём пера не сработает.");
 
     if (J.pen_mode == 0)
-        logmsg(L"Перо: осью Z, вверх %.2f / вниз %.2f, пауза %.2f с, G92 Z после подъёма: %ls",
-               J.z_up, J.z_down, J.settle, J.spring ? L"да" : L"нет");
+        logmsg(L"Перо: осью Z. Вверх Z%.2f (F%.0f), вниз Z%.2f (F%.0f), пауза %.2f с, G92 Z после подъёма: %ls",
+               J.z_up, J.zfeed, J.z_down, J.zfeed_down, J.settle, J.spring ? L"да" : L"нет");
     else
         logmsg(L"Перо: соленоид, S%.0f, %ls", J.spin,
                J.pen_mode == 1 ? L"вниз M3 / вверх M5" : L"вниз M5 / вверх M3");
@@ -672,57 +672,31 @@ static DWORD WINAPI worker(LPVOID param)
         emit_line("$X");
         emit_line("G21");
         emit_line("G90");
-        logmsg(L"=== ПРОВЕРКА ПЕРА. Смотрите на перо и запомните НОМЕР, на котором оно шевельнулось.");
+        logmsg(L"=== ПРОВЕРКА ПЕРА. Значения: вверх Z%.2f, вниз Z%.2f.",
+               J.z_up, J.z_down);
         emit_line("G92 Z0");
-        logmsg(L"Сейчас Z=0 — это точка отсчёта.");
-
-        {
-            struct { const char *cmd; int ms; const wchar_t *what; } steps[] = {
-                { "G1 Z5 F1000",   1600, L"пункт 1: Z=+5  (небольшой ход в плюс)" },
-                { "G1 Z0 F1000",   1200, L"пункт 2: Z=0   (возврат)" },
-                { "G1 Z20 F1000",  2200, L"пункт 3: Z=+20 (большой ход в плюс)" },
-                { "G1 Z0 F1000",   1200, L"пункт 4: Z=0   (возврат)" },
-                { "G1 Z-20 F1000", 2200, L"пункт 5: Z=-20 (ход в минус)" },
-                { "G1 Z0 F1000",   1500, L"пункт 6: Z=0   (возврат)" },
-            };
-            for (int i = 0; i < 6 && !g_stop; i++) {
-                logmsg(L"%ls", steps[i].what);
-                emit_line(steps[i].cmd);
-                Sleep(steps[i].ms);
-            }
+        logmsg(L"Сейчас Z=0 (точка отсчёта). Дальше три раза: вверх — пауза — вниз — пауза.");
+        for (int i = 1; i <= 3 && !g_stop; i++) {
+            logmsg(L"%d) ВВЕРХ: G1 Z%.2f F%.0f — перо должно оторваться от бумаги на 2 секунды",
+                   i, J.z_up, J.zfeed);
+            emitf("G1 Z%.2f F%.0f", J.z_up, J.zfeed);
+            Sleep(2000);
+            if (g_stop) break;
+            logmsg(L"%d) ВНИЗ: G1 Z%.2f F%.0f", i, J.z_down, J.zfeed_down);
+            emitf("G1 Z%.2f F%.0f", J.z_down, J.zfeed_down);
+            Sleep(1000);
         }
-
         if (!g_stop) {
-            logmsg(L"пункт 7: M3 S%.0f — 2 секунды, потом M5 (соленоид/шпиндель)", J.spin);
+            logmsg(L"Дополнительно: M3 S%.0f (2 с) и M5 — если перо реагирует только на это, "
+                   L"значит оно на соленоиде", J.spin);
             emitf("M3 S%.0f", J.spin);
             Sleep(2000);
             emit_line("M5");
-            Sleep(800);
+            Sleep(600);
         }
-        if (!g_stop) {
-            logmsg(L"пункт 8: M4 S%.0f — 2 секунды, потом M5", J.spin);
-            emitf("M4 S%.0f", J.spin);
-            Sleep(2000);
-            emit_line("M5");
-            Sleep(800);
-        }
-        if (!g_stop) {
-            logmsg(L"пункт 9: M3 S500 затем M3 S0 — плавное положение (сервопривод)");
-            emit_line("M3 S500");
-            Sleep(1500);
-            emit_line("M3 S0");
-            Sleep(800);
-        }
-        if (!g_stop) {
-            logmsg(L"пункт 10: M17 (включить моторы), через 2 с M18 (отпустить)");
-            emit_line("M17");
-            Sleep(2000);
-            emit_line("M18");
-            Sleep(800);
-        }
-
-        logmsg(L"Конец проверки. Напишите, на каком пункте перо ПОДНЯЛОСЬ и на каком ОПУСТИЛОСЬ. "
-               L"Журнал целиком сохранён в файл WordPlotter2.log рядом с программой.");
+        logmsg(L"Конец проверки. Журнал сохранён в файл WordPlotter2.log рядом с программой.");
+        logmsg(L"Если перо поднимается, но мало — увеличьте lift в ini (например -25) "
+               L"или уменьшите press (например -5).");
         goto finish;
     }
 
@@ -733,6 +707,8 @@ static DWORD WINAPI worker(LPVOID param)
     emit_line("G90");           /* абсолютные координаты */
     if (g_stop) goto finish;
     emit_line("G92 X0 Y0");     /* текущая точка = ноль программы */
+    if (g_stop) goto finish;
+    emit_line("G92 Z0");        /* перо сейчас на бумаге — считаем это Z0 */
     if (g_stop) goto finish;
     /* поднять перо тем способом, который выбран, и дать ему реально подняться */
     g_px = J.x0;
@@ -777,6 +753,14 @@ static double ini_get_double(const wchar_t *key, const wchar_t *def)
     return _wtof(buf);
 }
 
+static void ini_ensure(const wchar_t *key, const wchar_t *val)
+{
+    wchar_t buf[64];
+    GetPrivateProfileStringW(L"plotter2", key, L"\x01", buf, 64, g_ini);
+    if (!wcscmp(buf, L"\x01"))                       /* ключа ещё нет — записываем */
+        WritePrivateProfileStringW(L"plotter2", key, val, g_ini);
+}
+
 static void load_settings(void)
 {
     wchar_t buf[64];
@@ -785,9 +769,10 @@ static void load_settings(void)
     w_to_u8(buf, J.port, sizeof J.port);
 
     J.size = ini_get_double(L"size", L"11.5");   /* 10 мм + 15% */
-    J.z_down = ini_get_double(L"zd", L"5");     /* перо опущено: прижимаем вниз (+5) */
-    J.z_up = ini_get_double(L"zu", L"0");       /* перо поднято: свободное положение (0) */
-    J.zfeed = ini_get_double(L"zfeed", L"1000"); /* подача по Z, мм/мин */
+    J.z_up = ini_get_double(L"lift", L"-15");    /* куда уводим Z, чтобы перо встало над бумагой */
+    J.z_down = ini_get_double(L"press", L"0");   /* где перо касается бумаги */
+    J.zfeed = ini_get_double(L"zfeedup", L"3000");   /* подача вверх, мм/мин */
+    J.zfeed_down = ini_get_double(L"zfeeddown", L"1000"); /* подача вниз */
     J.feed = ini_get_double(L"feed", L"1500");
     J.x0 = ini_get_double(L"x0", L"10");
     J.y0 = ini_get_double(L"y0", L"10");
@@ -796,7 +781,19 @@ static void load_settings(void)
     J.settle = ini_get_double(L"settle", L"0.35");
     J.spring = (int)ini_get_double(L"spring", L"1");
     if (J.settle < 0 || J.settle > 5) J.settle = 0.35;
-    if (J.zfeed <= 0) J.zfeed = 1000;
+    if (J.zfeed <= 0) J.zfeed = 3000;
+    if (J.zfeed_down <= 0) J.zfeed_down = 1000;
+
+    /* показать в ini то, чем можно подкрутить перо, не пересобирая программу */
+    ini_ensure(L"lift", L"-15");
+    ini_ensure(L"press", L"0");
+    ini_ensure(L"zfeedup", L"3000");
+    ini_ensure(L"zfeeddown", L"1000");
+    ini_ensure(L"settle", L"0.35");
+    ini_ensure(L"spring", L"1");
+    ini_ensure(L"penmode", L"0");
+    ini_ensure(L"size", L"11.5");
+    ini_ensure(L"feed", L"1500");
     if (J.pen_mode < 0 || J.pen_mode > 2) J.pen_mode = 0;
     if (J.spin <= 0) J.spin = 1000;
 
@@ -907,7 +904,7 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 2.7 — введите текст и нажмите «Печать»", 16, 12, 580);
+    HWND t = mk_label(L"WordPlotter 2.8 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
     mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
@@ -943,9 +940,9 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
             logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
-        logmsg(L"WordPlotter 2.7. Кириллица — теми же однолинейными штрихами, что и латиница.");
-        logmsg(L"Подъём пера: G1 Z%.2f F%.0f, пауза %.2f с, затем G92 Z%.2f. Опускание: G1 Z%.2f F%.0f.",
-               J.z_up, J.zfeed, J.settle, J.z_up, J.z_down, J.zfeed);
+        logmsg(L"WordPlotter 2.8. Кириллица — теми же однолинейными штрихами, что и латиница.");
+        logmsg(L"Перо вверх: G1 Z%.2f F%.0f, пауза %.2f с, затем G92 Z%.2f. Перо вниз: G1 Z%.2f F%.0f.",
+               J.z_up, J.zfeed, J.settle, J.z_up, J.z_down, J.zfeed_down);
         logmsg(L"Проверить перо без бумаги: оставьте поле текста пустым и нажмите «Печать».");
         return 0;
 
@@ -1003,7 +1000,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.7 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.8 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
