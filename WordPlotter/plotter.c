@@ -44,7 +44,7 @@ typedef struct {
     int    verbose;
 } Options;
 
-static Options opt = { NULL, 10.0, 10.0, 10.0, 1500.0, 4000.0, 0.0, 5.0, 3000.0, 0.35, 1, 180.0, 0, 1 };
+static Options opt = { NULL, 10.0, 10.0, 10.0, 1500.0, 4000.0, 0.0, 5.0, 1000.0, 0.35, 1, 180.0, 0, 1 };
 
 /* ------------------------------------------------------------------ порт */
 
@@ -235,7 +235,7 @@ static int g_pen_down = 0;
 static void pen_up(void)
 {
     if (g_pen_down) {
-        emitf("G0 Z%.3f F%.0f", opt.z_up, opt.zfeed);
+        emitf("G1 Z%.3f F%.0f", opt.z_up, opt.zfeed);
         if (opt.settle > 0) emitf("G4 P%.2f", opt.settle);
         if (opt.spring)     emitf("G92 Z%.3f", opt.z_up);
         g_pen_down = 0;
@@ -371,9 +371,9 @@ static void usage(void)
         "  -y 10      начало по Y, мм (по умолчанию 10)\n"
         "  -f 1500    подача при письме, мм/мин\n"
         "  -t 4000    подача при перемещении пера\n"
-        "  -u 0       Z поднятого пера\n"
-        "  -d 5       Z опущенного пера\n"
-        "  -z 3000    подача по Z\n"
+        "  -u 0       Z поднятого пера (0)\n"
+        "  -d 5       Z опущенного пера (+5 прижимает вниз)\n"
+        "  -z 1000    подача по Z\n"
         "  -s 0.35    пауза после подъёма/опускания пера, с (0 = без паузы)\n"
         "  -w 180     ширина строки до переноса, мм\n"
         "  --gcode    только напечатать G-код, порт не трогать\n"
@@ -463,7 +463,7 @@ int main(int argc, char **argv)
     emit("G21");
     emit("G90");
     emitf("G92 X0 Y0");
-    emitf("G0 Z%.3f F%.0f", opt.z_up, opt.zfeed);
+    emitf("G1 Z%.3f F%.0f", opt.z_up, opt.zfeed);
     if (opt.settle > 0) emitf("G4 P%.2f", opt.settle);
     if (opt.spring)     emitf("G92 Z%.3f", opt.z_up);
     g_pen_down = 0;
