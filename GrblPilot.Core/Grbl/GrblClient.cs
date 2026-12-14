@@ -15,6 +15,23 @@ public sealed class GrblClient : IDisposable
     private GrblTransport? _transport;
     private CancellationTokenSource? _pollerCts;
     private TaskCompletionSource<string?>? _ack;
+    private StreamState? _stream;
+
+    /// <summary>Буфер приёма GRBL — 128 байт; держим запас, чтобы не переполнить его.</summary>
+    public const int StreamRxBudgetBytes = 120;
+
+    /// <summary>Сколько ждать ok на строку потока (длинные движения могут занимать секунды).</summary>
+    private const int StreamAckTimeoutMs = 60000;
+
+    /// <summary>Состояние потоковой отправки: строки в полёте и первая ошибка.</summary>
+    private sealed class StreamState
+    {
+        public readonly object Sync = new();
+        public readonly Queue<int> Pending = new();
+        public readonly SemaphoreSlim Signal = new(0);
+        public int InFlightBytes;
+        public string? Fault;
+    }
 
     public GrblClient() : this((port, baud) => new GrblTransport(port, baud)) { }
 
@@ -152,6 +169,92 @@ public sealed class GrblClient : IDisposable
         return (true, null);
     }
 
+    /// <summary>
+    /// Потоковая отправка программы (как «sendBuffered» в оригинале): строки уходят, пока
+    /// в буфере станка есть место, а не по одной с ожиданием ok. Так движение идёт
+    /// непрерывно, без остановок между точками (меньше рывков и скрипа моторов).
+    /// Возвращает число принятых строк и первую ошибку (или null).
+    /// </summary>
+    public async Task<(int Sent, string? Error)> StreamAsync(IReadOnlyList<string> lines,
+        IProgress<int>? progress = null, CancellationToken ct = default)
+    {
+        await _sendLock.WaitAsync(ct).ConfigureAwait(false);
+        var state = new StreamState();
+        try
+        {
+            if (_transport is not { IsOpen: true }) return (0, "Порт не открыт");
+            _stream = state;
+
+            var sent = 0;
+            foreach (var line in lines)
+            {
+                if (line.Length == 0 || line.StartsWith(';')) continue;
+                var cost = line.Length + 1;   // + перевод строки
+
+                // Ждём место в буфере станка.
+                while (true)
+                {
+                    string? fault;
+                    bool fits;
+                    lock (state.Sync)
+                    {
+                        fault = state.Fault;
+                        fits = state.InFlightBytes + cost <= StreamRxBudgetBytes;
+                    }
+                    if (fault is not null) return (sent, fault);
+                    if (fits) break;
+
+                    if (!await WaitSignalAsync(state, ct).ConfigureAwait(false))
+                        return (sent, "(таймаут ожидания ok во время письма)");
+                }
+
+                lock (state.Sync)
+                {
+                    state.Pending.Enqueue(cost);
+                    state.InFlightBytes += cost;
+                }
+                _transport.WriteLine(line);
+                sent++;
+                progress?.Report(sent);
+            }
+
+            // Ждём ok на все строки (станок доиграл программу до конца буфера).
+            while (true)
+            {
+                string? fault;
+                bool drained;
+                lock (state.Sync)
+                {
+                    fault = state.Fault;
+                    drained = state.InFlightBytes == 0;
+                }
+                if (fault is not null) return (sent, fault);
+                if (drained) return (sent, null);
+
+                if (!await WaitSignalAsync(state, ct).ConfigureAwait(false))
+                    return (sent, "(таймаут ожидания ok в конце письма)");
+            }
+        }
+        finally
+        {
+            _stream = null;
+            state.Signal.Dispose();
+            _sendLock.Release();
+        }
+    }
+
+    private static async Task<bool> WaitSignalAsync(StreamState state, CancellationToken ct)
+    {
+        try
+        {
+            return await state.Signal.WaitAsync(StreamAckTimeoutMs, ct).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            return false;
+        }
+    }
+
     /// <summary>Джог по одной оси. Использует $J= (GRBL 1.1) с явным G91.</summary>
     public Task<(bool Accepted, string? Error)> JogAsync(char axis, double distanceMm,
         double feedMmPerMin, CancellationToken ct = default)
@@ -201,6 +304,28 @@ public sealed class GrblClient : IDisposable
         if (line.StartsWith('['))
         {
             return; // [OPT:…] — для программы не нужно
+        }
+
+        // Потоковая отправка: каждый ok освобождает место в буфере станка.
+        if (_stream is { } stream
+            && (line.StartsWith("ok", StringComparison.OrdinalIgnoreCase)
+                || line.StartsWith("error", StringComparison.OrdinalIgnoreCase)
+                || line.StartsWith("ALARM", StringComparison.OrdinalIgnoreCase)))
+        {
+            lock (stream.Sync)
+            {
+                if (line.StartsWith("ok", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (stream.Pending.Count > 0)
+                        stream.InFlightBytes -= stream.Pending.Dequeue();
+                }
+                else
+                {
+                    stream.Fault ??= line;
+                }
+            }
+            stream.Signal.Release();
+            return;
         }
 
         // ok / error / alarm — закрывают ожидание

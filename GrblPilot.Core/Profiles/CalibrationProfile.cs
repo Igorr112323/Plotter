@@ -31,11 +31,26 @@ public sealed class CalibrationProfile
     /// <summary>Подача письма, мм/мин.</summary>
     public double WriteFeedMmPerMin { get; set; } = 1200;
 
-    /// <summary>Команда опускания пера (например M3 S1000). Пусто — перо опущено всегда.</summary>
+    /// <summary>
+    /// Свои команды пера (не шпиндельные). Если пусто или M3/M4/M5 — перо на оси Z
+    /// по значениям ниже (как в оригинальном приложении: «G1 Z… F…»).
+    /// </summary>
     public string? PenDownCommand { get; set; }
 
-    /// <summary>Команда подъёма пера (например M5).</summary>
+    /// <summary>Свои команды подъёма пера (см. PenDownCommand).</summary>
     public string? PenUpCommand { get; set; }
+
+    /// <summary>Z пера в поднятом положении, мм (оригинал: penUp).</summary>
+    public double PenUpZ { get; set; } = 0;
+
+    /// <summary>Z пера в опущенном положении, мм (оригинал: dropHeight = 5.0).</summary>
+    public double PenDownZ { get; set; } = 5;
+
+    /// <summary>Подача оси Z при подъёме и опускании, мм/мин (оригинал: dropSpeed = 8000).</summary>
+    public double ZFeedMmPerMin { get; set; } = 8000;
+
+    /// <summary>Подача переходов с поднятым пером, мм/мин (оригинал: travelSpeed = 5000).</summary>
+    public double TravelFeedMmPerMin { get; set; } = 5000;
 
     /// <summary>Перо опущено постоянно (нет подъёма между штрихами).</summary>
     public bool PenAlwaysDown { get; set; }

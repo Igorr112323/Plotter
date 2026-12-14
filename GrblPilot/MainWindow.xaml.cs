@@ -480,6 +480,15 @@ public partial class MainWindow : Window
             // После «Стоп» станок стоит на паузе: снимаем её перед письмом.
             _client.Resume();
 
+            // Моторы Z не должны отключаться между штрихами: иначе пружина опускает перо.
+            // $1=255 — не отключать моторы по простою (GRBL: 255 = моторы всегда включены).
+            var (holdOk, holdError) = await _client.SendAsync("$1=255");
+            if (!holdOk)
+            {
+                Status($"Не удалось включить удержание моторов: {holdError}");
+                return;
+            }
+
             for (var page = startPage; page < pages; page++)
             {
                 _nextWritePage = page;
@@ -499,25 +508,16 @@ public partial class MainWindow : Window
                     lines = built;
                 }
 
-                var sent = 0;
-                foreach (var line in lines)
+                var progress = new Progress<int>(n =>
                 {
-                    if (writing.IsCancellationRequested)
-                    {
-                        Status("Остановлено.");
-                        return;
-                    }
-                    if (line.StartsWith(';')) continue;
-
-                    var (ok, err) = await _client.SendAsync(line);
-                    sent++;
-                    if (!ok)
-                    {
-                        Status($"Станок остановился на «{line}»: {err}");
-                        return;
-                    }
-                    if (sent % 25 == 0)
-                        Status($"Лист {page + 1} из {pages}: отправлено {sent} из {lines.Count}");
+                    if (n % 25 == 0)
+                        Status($"Лист {page + 1} из {pages}: отправлено {n} из {lines.Count}");
+                });
+                var (_, streamError) = await _client.StreamAsync(lines, progress, writing.Token);
+                if (streamError is not null)
+                {
+                    Status($"Станок остановился: {streamError}");
+                    return;
                 }
 
                 if (writing.IsCancellationRequested)

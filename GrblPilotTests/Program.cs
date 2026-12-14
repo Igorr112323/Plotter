@@ -203,6 +203,15 @@ internal static class Program
         Check("команда по Z принята", okPen);
         Check("Z = -0.5", Math.Abs(fake.Z + 0.5) < 1e-9);
 
+        // Потоковая отправка: строки уходят пачкой, без ожидания ok на каждую строку.
+        var program = new List<string> { "G21", "G90" };
+        for (var i = 0; i < 60; i++) program.Add($"G1 X{i * 0.5:0.000} Y1.000");
+        var (streamed, streamError) = client.StreamAsync(program).GetAwaiter().GetResult();
+        Check("потоковая отправка без ошибок", streamError is null, streamError);
+        Check("потоковая отправка: все строки приняты станком",
+            streamed == program.Count && fake.Received.Count(c => c.StartsWith("G1 X")) >= 60);
+        Check("потоковая отправка: последняя точка доиграна", Math.Abs(fake.X - 29.5) < 1e-6);
+
         var (badOk, badError) = client.SendAsync("$Z").GetAwaiter().GetResult();
         Check("ошибка станка распознана", !badOk && badError == "error:3");
 
@@ -242,9 +251,14 @@ internal static class Program
             lines.Contains("G1 X110.000 Y217.000"));
         Check("подача в программе", lines.Any(l => l.StartsWith("F")));
 
-        var (withPen, _) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
-        Check("команды пера вставлены",
-            withPen.Contains("M3 S1000") && withPen.Contains("M5"));
+        // Шпиндельные команды (M3/M4/M5) перо не двигают: перо едет по оси Z.
+        var (withPen, withPenError) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
+        Check("перо по Z вместо M3/M5",
+            withPenError is null && withPen.Any(l => l.StartsWith("G1 Z"))
+            && !withPen.Any(l => l.StartsWith("M3") || l.StartsWith("M5")));
+        Check("перо опускается по Z на dropHeight 5 мм", withPen.Contains("G1 Z5.000 F8000"));
+        Check("перо поднимается по Z", withPen.Contains("G1 Z0.000 F8000"));
+        CheckPenSequence("перо по Z: состояние пера", withPen);
 
         // Граница жёсткая: лист 200×297 мм. Внутренний нижний правый угол пишется
         // и совпадает со снятым углом станка; точка за пределами листа не выводится.
@@ -267,6 +281,45 @@ internal static class Program
         var broken = new CalibrationProfile();
         var (_, brokenError) = GCodeWriter.Build(broken, strokes, 800, "M3", "M5", false);
         Check("без калибровки письмо не строится", brokenError is not null);
+
+        // Последовательность пера: G0 только при поднятом пере, опускание только перед
+        // письмом, после каждого движения Z — задержка, подъём не «висит» без удержания.
+        var (penLines, penError) = GCodeWriter.Build(profile, strokes, 1200, null, null, false);
+        Check("перо по Z: программа строится", penError is null, penError);
+        CheckPenSequence("перо по Z: G0 только с поднятым пером", penLines);
+        Check("после каждого движения Z есть задержка G4",
+            PenZMovesFollowedByDwell(penLines));
+        Check("подъём перед первым G0",
+            penLines.IndexOf("G1 Z0.000 F8000") is var up && up >= 0 && up < penLines.FindIndex(l => l.StartsWith("G0 ")));
+        Check("опускание только перед штрихом (G1 Z5 идёт непосредственно перед G1 XY)",
+            penLines.Select((l, i) => (l, i)).Where(t => t.l == "G1 Z5.000 F8000")
+                .All(t => t.i + 2 < penLines.Count && penLines[t.i + 2].StartsWith("G1 X")));
+    }
+
+    /// <summary>Проверяет по программе: G0 не выполняется с опущенным пером, не бывает двойного подъёма без опускания.</summary>
+    private static void CheckPenSequence(string name, IReadOnlyList<string> lines)
+    {
+        var penDown = false;
+        var ok = true;
+        foreach (var raw in lines)
+        {
+            var line = raw.Split(';')[0].Trim();
+            if (line == "G1 Z5.000 F8000") { penDown = true; continue; }
+            if (line == "G1 Z0.000 F8000") { penDown = false; continue; }
+            if (line.StartsWith("G0 ") && penDown) ok = false;
+        }
+        Check(name + " (нет G0 с опущенным пером)", ok && !penDown);
+    }
+
+    /// <summary>Каждое движение Z сразу сопровождается G4 (удержание на месте).</summary>
+    private static bool PenZMovesFollowedByDwell(IReadOnlyList<string> lines)
+    {
+        for (var i = 0; i < lines.Count; i++)
+        {
+            if (!lines[i].StartsWith("G1 Z")) continue;
+            if (i + 1 >= lines.Count || !lines[i + 1].StartsWith("G4 P")) return false;
+        }
+        return true;
     }
 
     /// <summary>
@@ -306,7 +359,7 @@ internal static class Program
                     Check($"G-code внутри калибровки: {label}", outside.Count == 0,
                         outside.Count > 0 ? string.Join("; ", outside.Take(3)) : null);
                     Check($"G-code без ошибок или пустой: {label}",
-                        error is null || lines.All(l => !l.StartsWith("G1 ")));
+                        error is null || lines.All(l => !l.StartsWith("G1 X")));
                 }
             }
         }
@@ -319,7 +372,7 @@ internal static class Program
         var (edgeLines, edgeError) = GCodeWriter.Build(BoundaryProfiles()[0].Profile,
             new List<PenStroke> { edge }, 1000, null, null, true);
         Check("ребро листа допустимо",
-            edgeError is null && edgeLines.Any(l => l.StartsWith("G1 ")) && OutsideCoordinates(edgeLines, BoundaryProfiles()[0].Profile).Count == 0);
+            edgeError is null && edgeLines.Any(l => l.StartsWith("G1 X")) && OutsideCoordinates(edgeLines, BoundaryProfiles()[0].Profile).Count == 0);
 
         var past = new PenStroke();
         past.Points.Add(new StrokePoint(0, 0));
@@ -327,7 +380,7 @@ internal static class Program
         var (pastLines, _) = GCodeWriter.Build(BoundaryProfiles()[0].Profile,
             new List<PenStroke> { past }, 1000, null, null, true);
         Check("точка за ребром на 0.001 мм не выводится",
-            pastLines.All(l => !l.StartsWith("G1 ")) && OutsideCoordinates(pastLines, BoundaryProfiles()[0].Profile).Count == 0);
+            pastLines.All(l => !l.StartsWith("G1 X")) && OutsideCoordinates(pastLines, BoundaryProfiles()[0].Profile).Count == 0);
 
         var edgeStroke = SheetBounds.ClipToRect(new List<PenStroke> { Line(0, 10, 200, 10) }, 200, 297);
         Check("штрих по самому краю листа сохраняется целиком",
@@ -404,7 +457,8 @@ internal static class Program
             var m = rx.Match(line);
             if (!m.Success)
             {
-                if (line.StartsWith("G0 ") || line.StartsWith("G1 ")) bad.Add("неразобранная строка: " + line);
+                // Строки оси Z (перо) — не координаты листа, их проверяет CheckPenSequence.
+                if (line.StartsWith("G0 ") || line.StartsWith("G1 X")) bad.Add("неразобранная строка: " + line);
                 continue;
             }
             var x = double.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);

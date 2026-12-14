@@ -12,7 +12,15 @@ namespace GrblPilot.Writing;
 /// </summary>
 public static class GCodeWriter
 {
-    /// <summary>Программа письма. Поля листа берутся из калибровки.</summary>
+    /// <summary>Пауза после движения пера по Z, чтобы перо успело сесть/подняться до XY-движения.</summary>
+    public const string PenSettleDwell = "G4 P0.2";
+
+    /// <summary>
+    /// Программа письма. Поля листа берутся из калибровки.
+    /// Перо: по умолчанию — ось Z (как в оригинале: «G1 Z… F…»). Команды шпинделя
+    /// (M3/M4/M5) перо не двигают, поэтому такие команды из профиля не используются.
+    /// Свои команды (не шпиндельные) — выводятся как есть.
+    /// </summary>
     public static (List<string> Lines, string? Error) Build(
         CalibrationProfile profile,
         IReadOnlyList<PenStroke> strokes,
@@ -39,6 +47,7 @@ public static class GCodeWriter
         // Четырёхугольник калибровки в координатах станка (обход по часовой стрелке).
         var quad = new[] { geometry.TopLeft, geometry.TopRight, geometry.BottomRight, geometry.BottomLeft };
 
+        var pen = PenCommands.From(profile, penAlwaysDown, penDownCommand, penUpCommand);
         var lines = new List<string>
         {
             "G21 ; миллиметры",
@@ -46,14 +55,8 @@ public static class GCodeWriter
             $"F{feedMmPerMin.ToString("0", CultureInfo.InvariantCulture)} ; подача письма"
         };
 
-        if (!penAlwaysDown && string.IsNullOrWhiteSpace(penDownCommand))
-            return (lines, "Укажите команду опускания пера или включите «перо опущено постоянно».");
-
-        if (!penAlwaysDown && string.IsNullOrWhiteSpace(penUpCommand))
-            return (lines, "Укажите команду подъёма пера или включите «перо опущено постоянно».");
-
-        if (!penAlwaysDown)
-            lines.Add(penUpCommand!.Trim());
+        var writer = new Emitter(lines, pen);
+        writer.PenUp();
 
         var placed = false;
         foreach (var stroke in strokes)
@@ -71,11 +74,13 @@ public static class GCodeWriter
                         continue;
                     }
                 }
-                placed |= EmitSegment(lines, segment, penAlwaysDown, penDownCommand, penUpCommand);
+                placed |= writer.Segment(segment);
                 segment.Clear();
             }
-            placed |= EmitSegment(lines, segment, penAlwaysDown, penDownCommand, penUpCommand);
+            placed |= writer.Segment(segment);
         }
+
+        writer.PenUp();
 
         if (!placed)
             return (new List<string>(), "Нет текста для письма.");
@@ -92,23 +97,102 @@ public static class GCodeWriter
         }
     }
 
-    private static bool EmitSegment(List<string> lines, List<(double X, double Y)> segment,
-        bool penAlwaysDown, string? penDownCommand, string? penUpCommand)
+    /// <summary>Перо — ось Z (как в оригинале), пользовательские команды или всегда опущено.</summary>
+    internal enum PenMode { AlwaysDown, ZAxis, Custom }
+
+    internal sealed record PenCommands(PenMode Mode, string Down, string Up, double DownZ, double UpZ, double ZFeed)
     {
-        if (segment.Count < 2) return false;
+        public static PenCommands From(CalibrationProfile profile, bool penAlwaysDown, string? down, string? up)
+        {
+            if (penAlwaysDown)
+                return new PenCommands(PenMode.AlwaysDown, "", "", 0, 0, profile.ZFeedMmPerMin);
 
-        var first = segment[0];
-        lines.Add($"G0 X{F(first.X)} Y{F(first.Y)}");
-        if (!penAlwaysDown) lines.Add(penDownCommand!.Trim());
+            var customDown = down?.Trim() ?? "";
+            var customUp = up?.Trim() ?? "";
+            if (customDown.Length > 0 && customUp.Length > 0 && !IsSpindle(customDown) && !IsSpindle(customUp))
+                return new PenCommands(PenMode.Custom, customDown, customUp, 0, 0, profile.ZFeedMmPerMin);
 
-        // Точки подряд: непрерывное движение пера.
-        for (var i = 1; i < segment.Count; i++)
-            lines.Add($"G1 X{F(segment[i].X)} Y{F(segment[i].Y)}");
+            return new PenCommands(PenMode.ZAxis, "", "", profile.PenDownZ, profile.PenUpZ, profile.ZFeedMmPerMin);
+        }
 
-        if (!penAlwaysDown) lines.Add(penUpCommand!.Trim());
-        return true;
+        /// <summary>M3/M4/M5 — команды шпинделя/лазера: перо на оси Z ими не двигается.</summary>
+        private static bool IsSpindle(string command) =>
+            command.StartsWith("M3", StringComparison.OrdinalIgnoreCase)
+            || command.StartsWith("M4", StringComparison.OrdinalIgnoreCase)
+            || command.StartsWith("M5", StringComparison.OrdinalIgnoreCase);
     }
 
-    private static string F(double value) =>
-        value.ToString("0.000", CultureInfo.InvariantCulture);
+    /// <summary>Выводит движения: перо поднято на переходах, опущено только на штрихе.</summary>
+    private sealed class Emitter
+    {
+        private readonly List<string> _lines;
+        private readonly PenCommands _pen;
+        private bool _penDown;
+        private bool _penStateKnown;
+
+        public Emitter(List<string> lines, PenCommands pen)
+        {
+            _lines = lines;
+            _pen = pen;
+        }
+
+        /// <summary>Подъём пера. Повторный подъём не выводится, если перо уже поднято.</summary>
+        public void PenUp()
+        {
+            if (_pen.Mode == PenMode.AlwaysDown) return;
+            if (_penStateKnown && !_penDown) return;
+
+            if (_pen.Mode == PenMode.ZAxis)
+            {
+                _lines.Add($"G1 Z{F(_pen.UpZ)} F{Feed(_pen.ZFeed)}");
+                _lines.Add(PenSettleDwell);
+            }
+            else
+            {
+                _lines.Add(_pen.Up);
+            }
+            _penDown = false;
+            _penStateKnown = true;
+        }
+
+        private void PenDown()
+        {
+            if (_pen.Mode == PenMode.AlwaysDown) return;
+
+            if (_pen.Mode == PenMode.ZAxis)
+            {
+                _lines.Add($"G1 Z{F(_pen.DownZ)} F{Feed(_pen.ZFeed)}");
+                _lines.Add(PenSettleDwell);
+            }
+            else
+            {
+                _lines.Add(_pen.Down);
+            }
+            _penDown = true;
+            _penStateKnown = true;
+        }
+
+        /// <summary>Один штрих: переход к началу (перо поднято), опускание, точки, подъём.</summary>
+        public bool Segment(List<(double X, double Y)> segment)
+        {
+            if (segment.Count < 2) return false;
+
+            var first = segment[0];
+            PenUp();
+            _lines.Add($"G0 X{F(first.X)} Y{F(first.Y)}");
+            PenDown();
+
+            for (var i = 1; i < segment.Count; i++)
+                _lines.Add($"G1 X{F(segment[i].X)} Y{F(segment[i].Y)}");
+
+            PenUp();
+            return true;
+        }
+
+        private static string Feed(double value) =>
+            value.ToString("0", CultureInfo.InvariantCulture);
+
+        private static string F(double value) =>
+            value.ToString("0.000", CultureInfo.InvariantCulture);
+    }
 }
