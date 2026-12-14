@@ -96,10 +96,10 @@ internal static class Program
         Check("плата годна к записи", good.CanWrite, good.FirstBlocking);
 
         fake.StepIdleDelay = 255;
-        var blocked = client.CheckBoardAsync().GetAwaiter().GetResult();
-        Check("$1=255 запрещает запись", !blocked.CanWrite);
-        Check("в отказе назван $1=255",
-            blocked.BlockingMessages.Any(m => m.Contains("$1=255", StringComparison.Ordinal)));
+        var alwaysOn = client.CheckBoardAsync().GetAwaiter().GetResult();
+        Check("$1=255 больше не блокирует письмо", alwaysOn.CanWrite, alwaysOn.FirstBlocking);
+        Check("про $1=255 есть пояснение",
+            alwaysOn.Problems.Any(p => p.Message.Contains("$1=255", StringComparison.Ordinal)));
 
         fake.StepIdleDelay = 25;
         fake.LaserMode = 1;
@@ -264,6 +264,9 @@ internal static class Program
 
         var (lines, error) = GCodeWriter.Build(profile, strokes, 1200, null, null, penAlwaysDown: true);
         Check("G-code построен", error is null, error);
+        Check("перо опущено один раз в начале (penAlwaysDown)",
+            lines.Count(l => l.Contains("; перо вниз")) == 1 &&
+            lines.Count(l => l.Contains("; перо вверх")) == 0);
         Check("есть команда движения", lines.Any(l => l.StartsWith("G1 ")));
         Check("начало письма — верхний левый угол",
             lines.Contains("G0 X10.000 Y20.000"));
@@ -273,8 +276,14 @@ internal static class Program
         Check("подача в программе", lines.Any(l => l.StartsWith("F")));
 
         var (withPen, _) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
-        Check("команды пера вставлены",
-            withPen.Contains("M3 S1000") && withPen.Contains("M5"));
+        Check("перо: удержание моторов в начале", withPen.Contains("$1=255"));
+        Check("перо: ноль Z — верхний упор", withPen.Contains("G92 Z0 ; верхний упор = перо свободно"));
+        Check("перо: прижим на 5 мм от упора",
+            withPen.Any(l => l.StartsWith("G1 Z5.000 F1000", StringComparison.Ordinal)));
+        Check("перо: подъём в ноль",
+            withPen.Any(l => l.StartsWith("G1 Z0.000 F3000", StringComparison.Ordinal)));
+        Check("перо: шпиндельные команды больше не используются",
+            !withPen.Contains("M3 S1000") && !withPen.Contains("M5"));
 
         // G-code строится только из точек внутри листа: клип делается в движке,
         // а здесь проверяем, что точка ровно в правом нижнем углу листа не выходит за него.

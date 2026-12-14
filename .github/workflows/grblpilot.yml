@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - arena/8dec4eae-plotter
+      - arena/c8c861b5-plotter
     paths:
       - 'GrblPilot/**'
       - 'GrblPilot.Core/**'
