@@ -2,7 +2,9 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -11,6 +13,14 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GrblPilot.Core\GrblPilot.Core.csproj" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- Движок «Рукописи» проверяется теми же исходниками, что и в GrblPilot. -->
+  <ItemGroup>
+    <Compile Include="..\GrblPilot\Handwriting\*.cs" Link="Engine\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\GrblPilot\Resources\ScribblerDefaultFont.zip"
+                      LogicalName="GrblPilot.Resources.ScribblerDefaultFont.zip" />
   </ItemGroup>
 
 </Project>

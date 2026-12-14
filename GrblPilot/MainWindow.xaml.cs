@@ -55,8 +55,8 @@ public partial class MainWindow : Window
     /// <summary>Короткая подпись для выпадающего списка.</summary>
     private sealed record ProfileItem(CalibrationProfile Profile)
     {
-        public string Title => Profile.WidthMm is { } w && Profile.HeightMm is { } h
-            ? $"{Profile.Name} — {w:0.#}×{h:0.#} мм"
+        public string Title => SheetGeometry.Landscape(Profile) is { } g
+            ? $"{Profile.Name} — {g.WidthMm:0.#}×{g.HeightMm:0.#} мм"
             : Profile.Name;
     }
 

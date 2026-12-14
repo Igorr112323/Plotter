@@ -90,7 +90,7 @@
 
                     <Border x:Name="PreviewHost" Grid.Row="1" Background="#F7F7F9"
                             CornerRadius="10" Padding="12">
-                        <Image x:Name="PreviewImage" Stretch="Uniform" StretchDirection="DownOnly" />
+                        <Image x:Name="PreviewImage" Stretch="Uniform" StretchDirection="Both" />
                     </Border>
 
                     <!-- Листание страниц предпросмотра: «< 1 / 3 >» -->

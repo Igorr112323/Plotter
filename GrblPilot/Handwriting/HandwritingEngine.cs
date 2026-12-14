@@ -56,12 +56,12 @@ public sealed class HandwritingEngine
     {
         if (document is null && text.Trim().Length == 0) return new Result();
 
-        // Размер листа — только из калибровки. Без снятых углов размеров нет.
-        if (profile.WidthMm is not > 0 || profile.HeightMm is not > 0)
-            return new Result { Error = "Сначала откалибруйте лист: нет размеров." };
+        // Лист — фактический прямоугольник калибровки, длинная сторона горизонтально и сверху.
+        if (SheetGeometry.Landscape(profile) is not { WidthMm: > 0, HeightMm: > 0 } geometry)
+            return new Result { Error = "Сначала откалибруйте лист: нужны четыре угла." };
 
-        var widthMm = profile.WidthMm!.Value;
-        var heightMm = profile.HeightMm!.Value;
+        var widthMm = geometry.WidthMm;
+        var heightMm = geometry.HeightMm;
 
         // Шрифт и перо — как в «Рукописи»; отступов и случайного сдвига строк нет.
         var fontSizeMm = TextRenderer.DefaultFontSizeMm;

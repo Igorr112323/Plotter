@@ -5,11 +5,10 @@ namespace GrblPilot.Writing;
 
 /// <summary>
 /// Переводит штрихи (мм от левого верхнего угла листа) в G-code станка.
-/// Лист может стоять криво и под любым углом: положение считается по четырём
-/// снятым при калибровке углам, а не по предположению «X — вправо, Y — вверх».
-/// Граница жёсткая: каждая выводимая координата (уже округлённая до 0.001 мм,
-/// как в тексте G-code) должна лежать внутри четырёхугольника калибровки.
-/// Точки, которые выходят за него, в программу не попадают.
+/// Лист — фактический прямоугольник калибровки, длинной стороной вправо
+/// (см. <see cref="SheetGeometry"/>). Граница жёсткая: каждая выводимая координата
+/// (уже округлённая до 0.001 мм, как в тексте G-code) должна лежать внутри
+/// четырёхугольника калибровки. Точки, которые выходят за него, в программу не попадают.
 /// </summary>
 public static class GCodeWriter
 {
@@ -22,30 +21,23 @@ public static class GCodeWriter
         string? penUpCommand,
         bool penAlwaysDown)
     {
-        if (profile.Corners.Count < 4)
+        var geometry = SheetGeometry.Landscape(profile);
+        if (geometry is null)
             return (new List<string>(), "Сначала откалибруйте лист: нужны четыре угла.");
 
-        var c1 = profile.Corners[0];   // верхний левый
-        var c2 = profile.Corners[1];   // верхний правый
-        var c4 = profile.Corners[2];   // нижний правый
-        var c3 = profile.Corners[3];   // нижний левый
-
-        // Векторы «вправо по листу» и «вниз по листу» в координатах станка.
-        var rightX = c2.X - c1.X;
-        var rightY = c2.Y - c1.Y;
-        var downX = c3.X - c1.X;
-        var downY = c3.Y - c1.Y;
-
-        var width = Math.Sqrt(rightX * rightX + rightY * rightY);
-        var height = Math.Sqrt(downX * downX + downY * downY);
+        var width = geometry.WidthMm;
+        var height = geometry.HeightMm;
         if (width < 10 || height < 10)
             return (new List<string>(), "Снятые углы слишком близко друг к другу — откалибруйте лист заново.");
 
+        var (x0, y0) = geometry.TopLeft;
+        var rightX = geometry.TopRight.X - x0;     // «вправо по листу» в координатах станка
+        var rightY = geometry.TopRight.Y - y0;
+        var downX = geometry.BottomLeft.X - x0;    // «вниз по листу» в координатах станка
+        var downY = geometry.BottomLeft.Y - y0;
+
         // Четырёхугольник калибровки в координатах станка (обход по часовой стрелке).
-        var quad = new (double X, double Y)[]
-        {
-            (c1.X, c1.Y), (c2.X, c2.Y), (c4.X, c4.Y), (c3.X, c3.Y)
-        };
+        var quad = new[] { geometry.TopLeft, geometry.TopRight, geometry.BottomRight, geometry.BottomLeft };
 
         var lines = new List<string>
         {
@@ -95,8 +87,8 @@ public static class GCodeWriter
             var u = point.X / width;    // 0..1 вправо по листу
             var v = point.Y / height;   // 0..1 вниз по листу
             return (
-                Math.Round(c1.X + rightX * u + downX * v, 3),
-                Math.Round(c1.Y + rightY * u + downY * v, 3));
+                Math.Round(x0 + rightX * u + downX * v, 3),
+                Math.Round(y0 + rightY * u + downY * v, 3));
         }
     }
 

@@ -1,5 +1,6 @@
 using System.Globalization;
 using GrblPilot.Grbl;
+using GrblPilot.Handwriting;
 using GrblPilot.Profiles;
 using GrblPilot.Writing;
 
@@ -25,6 +26,7 @@ internal static class Program
         EndToEnd();
         TestGCode();
         TestSheetBoundary();
+        TestEnginePages();
 
         Console.WriteLine();
         Console.WriteLine(_failed == 0
@@ -230,11 +232,12 @@ internal static class Program
         var (lines, error) = GCodeWriter.Build(profile, strokes, 1200, null, null, penAlwaysDown: true);
         Check("G-code построен", error is null, error);
         Check("есть команда движения", lines.Any(l => l.StartsWith("G1 ")));
-        Check("начало письма — верхний левый угол",
-            lines.Contains("G0 X10.000 Y20.000"));
-        // Лист 210×297 от угла (10;20): точка (100;100) от угла = (110;120) на станке.
+        Check("начало письма — верхний левый угол листа (длинная сторона сверху)",
+            lines.Contains("G0 X10.000 Y317.000"));
+        // Калибровка 200×297 снята портретно: лист 297×200 длинной стороной вправо.
+        // Точка (100;100) от угла листа = (110;217) на станке.
         Check("точка листа переводится в координаты станка",
-            lines.Contains("G1 X110.000 Y120.000"));
+            lines.Contains("G1 X110.000 Y217.000"));
         Check("подача в программе", lines.Any(l => l.StartsWith("F")));
 
         var (withPen, _) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
@@ -244,16 +247,16 @@ internal static class Program
         // Граница жёсткая: лист 200×297 мм. Внутренний нижний правый угол пишется
         // и совпадает со снятым углом станка; точка за пределами листа не выводится.
         var corner = new PenStroke();
-        corner.Points.Add(new StrokePoint(150, 250));
-        corner.Points.Add(new StrokePoint(200, 297));
+        corner.Points.Add(new StrokePoint(150, 100));
+        corner.Points.Add(new StrokePoint(297, 200));
         var (cornerCode, cornerError) = GCodeWriter.Build(profile, new List<PenStroke> { corner },
             800, null, null, true);
         Check("правый нижний угол листа = правый нижний снятый угол",
-            cornerError is null && cornerCode.Contains("G1 X210.000 Y317.000"));
+            cornerError is null && cornerCode.Contains("G1 X210.000 Y20.000"));
 
         var outside = new PenStroke();
-        outside.Points.Add(new StrokePoint(210, 297));
-        outside.Points.Add(new StrokePoint(215, 300));
+        outside.Points.Add(new StrokePoint(300, 210));
+        outside.Points.Add(new StrokePoint(305, 215));
         var (outsideCode, outsideError) = GCodeWriter.Build(profile, new List<PenStroke> { outside },
             800, null, null, true);
         Check("точка за пределами листа не попадает в G-code",
@@ -307,20 +310,22 @@ internal static class Program
         }
 
         // Точка ровно на ребре допустима; точка на 0.001 мм за ребром — нет.
+        var sheet = SheetGeometry.Landscape(BoundaryProfiles()[0].Profile)!;
         var edge = new PenStroke();
         edge.Points.Add(new StrokePoint(0, 0));
-        edge.Points.Add(new StrokePoint(200, 0));
+        edge.Points.Add(new StrokePoint(sheet.WidthMm, 0));
         var (edgeLines, edgeError) = GCodeWriter.Build(BoundaryProfiles()[0].Profile,
             new List<PenStroke> { edge }, 1000, null, null, true);
-        Check("ребро листа допустимо", edgeError is null && edgeLines.Contains("G1 X210.000 Y20.000"));
+        Check("ребро листа допустимо",
+            edgeError is null && edgeLines.Any(l => l.StartsWith("G1 ")) && OutsideCoordinates(edgeLines, BoundaryProfiles()[0].Profile).Count == 0);
 
         var past = new PenStroke();
         past.Points.Add(new StrokePoint(0, 0));
-        past.Points.Add(new StrokePoint(200.001, 0));
+        past.Points.Add(new StrokePoint(sheet.WidthMm + 0.001, 0));
         var (pastLines, _) = GCodeWriter.Build(BoundaryProfiles()[0].Profile,
             new List<PenStroke> { past }, 1000, null, null, true);
         Check("точка за ребром на 0.001 мм не выводится",
-            pastLines.All(l => !l.Contains("X210.001")) && OutsideCoordinates(pastLines, BoundaryProfiles()[0].Profile).Count == 0);
+            pastLines.All(l => !l.StartsWith("G1 ")) && OutsideCoordinates(pastLines, BoundaryProfiles()[0].Profile).Count == 0);
 
         var edgeStroke = SheetBounds.ClipToRect(new List<PenStroke> { Line(0, 10, 200, 10) }, 200, 297);
         Check("штрих по самому краю листа сохраняется целиком",
@@ -512,5 +517,51 @@ internal static class Program
             list.Add(stroke);
         }
         return list;
+    }
+
+    /// <summary>
+    /// Движок «Рукописи» на фактическом прямоугольнике: bitmap страницы имеет пропорции
+    /// листа, весь лист целиком (без обрезки), а все штрихи всех страниц лежат внутри листа.
+    /// </summary>
+    private static void TestEnginePages()
+    {
+        Console.WriteLine("\n[движок: страницы и предпросмотр]");
+        const string sample = "Конец первого листа. Начало второго листа. Эта строка должна появиться только после замены листа и нажатия кнопки «Продолжить».";
+        var engine = new HandwritingEngine();
+
+        foreach (var (name, profile) in BoundaryProfiles())
+        {
+            var sheet = SheetGeometry.Landscape(profile)!;
+            var result = engine.Build(profile, sample, 8);
+            Check($"{name}: раскладка построена", result.Error is null && result.PageCount >= 1, result.Error);
+            Check($"{name}: лист длинной стороной горизонтально", sheet.WidthMm >= sheet.HeightMm);
+
+            var bitmap = result.Renderer!.GetPage(0);
+            Check($"{name}: bitmap страницы создан", bitmap is not null);
+            if (bitmap is null) continue;
+
+            var expectedRatio = sheet.WidthMm / sheet.HeightMm;
+            var actualRatio = (double)bitmap.Width / bitmap.Height;
+            Check($"{name}: пропорции bitmap = пропорции листа",
+                Math.Abs(actualRatio - expectedRatio) / expectedRatio < 0.01,
+                $"{actualRatio:0.000} против {expectedRatio:0.000}");
+            Check($"{name}: bitmap охватывает весь лист",
+                Math.Abs(bitmap.Width - sheet.WidthMm / 10.0 * FontMetrics.PixelsPerCmH) < 2
+                && Math.Abs(bitmap.Height - sheet.HeightMm / 10.0 * FontMetrics.PixelsPerCmV) < 2);
+
+            var outsidePoints = 0;
+            var strokesTotal = 0;
+            for (var p = 0; p < result.PageCount; p++)
+            {
+                var strokes = result.StrokesFor(p);
+                strokesTotal += strokes.Count;
+                foreach (var stroke in strokes)
+                    foreach (var point in stroke.Points)
+                        if (!SheetBounds.InsideRect(point.X, point.Y, sheet.WidthMm, sheet.HeightMm))
+                            outsidePoints++;
+            }
+            Check($"{name}: все штрихи всех страниц внутри листа", outsidePoints == 0);
+            Check($"{name}: на листе есть штрихи", strokesTotal > 0);
+        }
     }
 }
