@@ -67,11 +67,12 @@ static wchar_t g_ini[MAX_PATH];
 typedef struct {
     char  port[32];
     char  text[4096];
-    double size, z_down, z_up, zfeed, zfeed_down, feed, x0, y0;
+    double size, lift, press, zfeed, zfeed_down, feed, x0, y0;
     int    pen_mode;      /* 0 = Z-ось, 1 = M3 вниз / M5 вверх, 2 = наоборот */
     double spin;          /* S для M3/M4 */
     double settle;        /* пауза после подъёма/опускания пера, с */
-    int    spring;        /* 1 = G92 Z после подъёма (пружинный возврат) */
+    int    spring;        /* (оставлено для совместимости ini) */
+    int    invert;        /* 1 = направление хода Z поменять местами */
 } Job;
 
 static Job J;
@@ -450,11 +451,20 @@ static int cyr_glyph(unsigned cp)
 static double g_px, g_py;
 static int g_pen_down;
 
+/* Ход по Z делаем ОТНОСИТЕЛЬНЫМ: сколько мм вверх — столько же вниз.
+ * Так не важно, в какой абсолютной координате стоит станок: перо каждый раз
+ * возвращается ровно в ту точку, где его поставил пользователь.
+ * invert=1 меняет направление местами (если «вверх» у станка — это минус). */
+static double pen_dir(void) { return J.invert ? -1.0 : 1.0; }
+
 static void pen_cmd(int up)
 {
     if (J.pen_mode == 0) {
-        /* подъём — быстрый ход (G0), опускание — по подаче (G1), как в оригинале */
-        emitf("G1 Z%.3f F%.0f", up ? J.z_up : J.z_down, up ? J.zfeed : J.zfeed_down);
+        double L = fabs(J.lift);                 /* значение из ini может быть с любым знаком */
+        double d = up ? L : -(L + J.press);
+        emit_line("G91");
+        emitf("G1 Z%.3f F%.0f", d * pen_dir(), up ? J.zfeed : J.zfeed_down);
+        emit_line("G90");
         return;
     }
     if (J.pen_mode == 1) {                 /* вниз: M3 S.., вверх: M5 */
@@ -480,8 +490,6 @@ static void pen_up(void)
     if (!g_pen_down) return;
     pen_cmd(1);
     pen_settle(J.settle);
-    if (J.pen_mode == 0 && J.spring)
-        emitf("G92 Z%.3f", J.z_up);   /* пружина вернула перо в упор — знакомим плату */
     g_pen_down = 0;
 }
 
@@ -661,8 +669,9 @@ static DWORD WINAPI worker(LPVOID param)
            L"пружинный подъём пера не сработает.");
 
     if (J.pen_mode == 0)
-        logmsg(L"Перо: осью Z. Вверх Z%.2f (F%.0f), вниз Z%.2f (F%.0f), пауза %.2f с, G92 Z после подъёма: %ls",
-               J.z_up, J.zfeed, J.z_down, J.zfeed_down, J.settle, J.spring ? L"да" : L"нет");
+        logmsg(L"Перо: относительный ход. Вверх %.1f мм по %ls (F%.0f), вниз %.1f мм (F%.0f), пауза %.2f с",
+               fabs(J.lift), pen_dir() > 0 ? L"плюсу" : L"минусу", J.zfeed,
+               fabs(J.lift) + J.press, J.zfeed_down, J.settle);
     else
         logmsg(L"Перо: соленоид, S%.0f, %ls", J.spin,
                J.pen_mode == 1 ? L"вниз M3 / вверх M5" : L"вниз M5 / вверх M3");
@@ -672,18 +681,18 @@ static DWORD WINAPI worker(LPVOID param)
         emit_line("$X");
         emit_line("G21");
         emit_line("G90");
-        logmsg(L"=== ПРОВЕРКА ПЕРА. Значения: вверх Z%.2f, вниз Z%.2f.",
-               J.z_up, J.z_down);
-        emit_line("G92 Z0");
-        logmsg(L"Сейчас Z=0 (точка отсчёта). Дальше три раза: вверх — пауза — вниз — пауза.");
+        logmsg(L"=== ПРОВЕРКА ПЕРА: вверх %.1f мм по %ls, вниз %.1f мм",
+               fabs(J.lift), pen_dir() > 0 ? L"плюсу" : L"минусу", fabs(J.lift) + J.press);
         for (int i = 1; i <= 3 && !g_stop; i++) {
-            logmsg(L"%d) ВВЕРХ: G1 Z%.2f F%.0f — перо должно оторваться от бумаги на 2 секунды",
-                   i, J.z_up, J.zfeed);
-            emitf("G1 Z%.2f F%.0f", J.z_up, J.zfeed);
+            logmsg(L"%d) ВВЕРХ (%ls) — перо должно оторваться от бумаги на 2 секунды",
+                   i, pen_dir() > 0 ? L"Z+" : L"Z-");
+            pen_cmd(1);
+            pen_settle(J.settle);
             Sleep(2000);
             if (g_stop) break;
-            logmsg(L"%d) ВНИЗ: G1 Z%.2f F%.0f", i, J.z_down, J.zfeed_down);
-            emitf("G1 Z%.2f F%.0f", J.z_down, J.zfeed_down);
+            logmsg(L"%d) ВНИЗ — перо возвращается на место", i);
+            pen_cmd(0);
+            pen_settle(J.settle * 0.6);
             Sleep(1000);
         }
         if (!g_stop) {
@@ -694,9 +703,8 @@ static DWORD WINAPI worker(LPVOID param)
             emit_line("M5");
             Sleep(600);
         }
-        logmsg(L"Конец проверки. Журнал сохранён в файл WordPlotter2.log рядом с программой.");
-        logmsg(L"Если перо поднимается, но мало — увеличьте lift в ini (например -25) "
-               L"или уменьшите press (например -5).");
+        logmsg(L"Конец проверки. Если перо не оторвалось — поменяйте invert на 0 (или на 1) "
+               L"в WordPlotter2.ini: направление хода Z на разных станках разное.");
         goto finish;
     }
 
@@ -707,8 +715,6 @@ static DWORD WINAPI worker(LPVOID param)
     emit_line("G90");           /* абсолютные координаты */
     if (g_stop) goto finish;
     emit_line("G92 X0 Y0");     /* текущая точка = ноль программы */
-    if (g_stop) goto finish;
-    emit_line("G92 Z0");        /* перо сейчас на бумаге — считаем это Z0 */
     if (g_stop) goto finish;
     /* поднять перо тем способом, который выбран, и дать ему реально подняться */
     g_px = J.x0;
@@ -769,9 +775,10 @@ static void load_settings(void)
     w_to_u8(buf, J.port, sizeof J.port);
 
     J.size = ini_get_double(L"size", L"11.5");   /* 10 мм + 15% */
-    J.z_up = ini_get_double(L"lift", L"-15");    /* куда уводим Z, чтобы перо встало над бумагой */
-    J.z_down = ini_get_double(L"press", L"0");   /* где перо касается бумаги */
-    J.zfeed = ini_get_double(L"zfeedup", L"3000");   /* подача вверх, мм/мин */
+    J.lift = ini_get_double(L"lift", L"15");        /* на сколько мм уводим перо вверх */
+    J.press = ini_get_double(L"press", L"0");       /* дополнительный прижим вниз, мм */
+    J.invert = (int)ini_get_double(L"invert", L"1");/* 1 = «вверх» по минусу (как просили) */
+    J.zfeed = ini_get_double(L"zfeedup", L"3000");  /* подача вверх, мм/мин */
     J.zfeed_down = ini_get_double(L"zfeeddown", L"1000"); /* подача вниз */
     J.feed = ini_get_double(L"feed", L"1500");
     J.x0 = ini_get_double(L"x0", L"10");
@@ -785,8 +792,9 @@ static void load_settings(void)
     if (J.zfeed_down <= 0) J.zfeed_down = 1000;
 
     /* показать в ini то, чем можно подкрутить перо, не пересобирая программу */
-    ini_ensure(L"lift", L"-15");
+    ini_ensure(L"lift", L"15");
     ini_ensure(L"press", L"0");
+    ini_ensure(L"invert", L"1");
     ini_ensure(L"zfeedup", L"3000");
     ini_ensure(L"zfeeddown", L"1000");
     ini_ensure(L"settle", L"0.35");
@@ -904,7 +912,7 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 2.8 — введите текст и нажмите «Печать»", 16, 12, 580);
+    HWND t = mk_label(L"WordPlotter 2.9 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
     mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
@@ -940,9 +948,11 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
             logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
-        logmsg(L"WordPlotter 2.8. Кириллица — теми же однолинейными штрихами, что и латиница.");
-        logmsg(L"Перо вверх: G1 Z%.2f F%.0f, пауза %.2f с, затем G92 Z%.2f. Перо вниз: G1 Z%.2f F%.0f.",
-               J.z_up, J.zfeed, J.settle, J.z_up, J.z_down, J.zfeed_down);
+        logmsg(L"WordPlotter 2.9. Кириллица — теми же однолинейными штрихами, что и латиница.");
+        logmsg(L"Перо: вверх G91 + G1 Z%.1f (F%.0f), вниз G1 Z%.1f (F%.0f), пауза %.2f с",
+               fabs(J.lift) * pen_dir(), J.zfeed, -(fabs(J.lift) + J.press) * pen_dir(), J.zfeed_down, J.settle);
+        logmsg(L"Если направление не то — поставьте invert=0 (или 1) в WordPlotter2.ini, "
+               L"пересобирать не нужно.");
         logmsg(L"Проверить перо без бумаги: оставьте поле текста пустым и нажмите «Печать».");
         return 0;
 
@@ -1000,7 +1010,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.8 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.9 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
