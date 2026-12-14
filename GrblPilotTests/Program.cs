@@ -24,6 +24,7 @@ internal static class Program
         TestAxisMapping();
         EndToEnd();
         TestGCode();
+        TestSheetBoundary();
 
         Console.WriteLine();
         Console.WriteLine(_failed == 0
@@ -240,17 +241,276 @@ internal static class Program
         Check("команды пера вставлены",
             withPen.Contains("M3 S1000") && withPen.Contains("M5"));
 
-        // G-code строится только из точек внутри листа: клип делается в движке,
-        // а здесь проверяем, что точка ровно в правом нижнем углу листа не выходит за него.
+        // Граница жёсткая: лист 200×297 мм. Внутренний нижний правый угол пишется
+        // и совпадает со снятым углом станка; точка за пределами листа не выводится.
         var corner = new PenStroke();
-        corner.Points.Add(new StrokePoint(210, 297));
+        corner.Points.Add(new StrokePoint(150, 250));
+        corner.Points.Add(new StrokePoint(200, 297));
         var (cornerCode, cornerError) = GCodeWriter.Build(profile, new List<PenStroke> { corner },
             800, null, null, true);
         Check("правый нижний угол листа = правый нижний снятый угол",
-            cornerError is null && cornerCode.Contains("G0 X220.000 Y317.000"));
+            cornerError is null && cornerCode.Contains("G1 X210.000 Y317.000"));
+
+        var outside = new PenStroke();
+        outside.Points.Add(new StrokePoint(210, 297));
+        outside.Points.Add(new StrokePoint(215, 300));
+        var (outsideCode, outsideError) = GCodeWriter.Build(profile, new List<PenStroke> { outside },
+            800, null, null, true);
+        Check("точка за пределами листа не попадает в G-code",
+            outsideError is not null && !outsideCode.Any(l => l.StartsWith("G0 ") || l.StartsWith("G1 ")));
 
         var broken = new CalibrationProfile();
         var (_, brokenError) = GCodeWriter.Build(broken, strokes, 800, "M3", "M5", false);
         Check("без калибровки письмо не строится", brokenError is not null);
+    }
+
+    /// <summary>
+    /// Перо не выходит за прямоугольник калибровки: ни одна точка штрихов и ни одна
+    /// координата строки G-code не лежит вне четырёхугольника (включая округление до 0.001).
+    /// Проверяется на прямоугольниках в разном положении, на кривом четырёхугольнике,
+    /// на штрихах у самых краёв, на штрихах, пересекающих границу, и на длинных наборах.
+    /// </summary>
+    private static void TestSheetBoundary()
+    {
+        Console.WriteLine("\n[граница листа: перо не выходит за калибровку]");
+
+        var profiles = BoundaryProfiles();
+        var rnd = new Random(20261214);
+        var strokeSets = new (string Name, List<PenStroke> Strokes)[]
+        {
+            ("случайные штрихи вокруг листа", RandomStrokes(rnd, 300, -20, 220, -20, 320)),
+            ("штрихи у правого и нижнего краёв", EdgeStrokes(rnd, 200, 200, 297)),
+            ("точки на углах и рёбрах", CornerAndEdgeStrokes()),
+            ("точки в 0.001 мм за краем", JustOutsideStrokes()),
+            ("длинный зигзаг через весь лист", ZigzagStrokes(200, 297)),
+            ("пустые и однородные штрихи", DegenerateStrokes()),
+            ("строка по нижнему краю (ё, у, ц, щ, д)", BottomLineStrokes(rnd, 200, 297)),
+        };
+
+        foreach (var (profileName, profile) in profiles)
+        {
+            foreach (var (setName, strokes) in strokeSets)
+            {
+                foreach (var penAlways in new[] { true, false })
+                {
+                    var (lines, error) = penAlways
+                        ? GCodeWriter.Build(profile, strokes, 1000, null, null, true)
+                        : GCodeWriter.Build(profile, strokes, 1000, "M3 S1000", "M5", false);
+                    var outside = OutsideCoordinates(lines, profile);
+                    var label = $"{profileName} · {setName} · {(penAlways ? "перо всегда опущено" : "перо поднимается")}";
+                    Check($"G-code внутри калибровки: {label}", outside.Count == 0,
+                        outside.Count > 0 ? string.Join("; ", outside.Take(3)) : null);
+                    Check($"G-code без ошибок или пустой: {label}",
+                        error is null || lines.All(l => !l.StartsWith("G1 ")));
+                }
+            }
+        }
+
+        // Точка ровно на ребре допустима; точка на 0.001 мм за ребром — нет.
+        var edge = new PenStroke();
+        edge.Points.Add(new StrokePoint(0, 0));
+        edge.Points.Add(new StrokePoint(200, 0));
+        var (edgeLines, edgeError) = GCodeWriter.Build(BoundaryProfiles()[0].Profile,
+            new List<PenStroke> { edge }, 1000, null, null, true);
+        Check("ребро листа допустимо", edgeError is null && edgeLines.Contains("G1 X210.000 Y20.000"));
+
+        var past = new PenStroke();
+        past.Points.Add(new StrokePoint(0, 0));
+        past.Points.Add(new StrokePoint(200.001, 0));
+        var (pastLines, _) = GCodeWriter.Build(BoundaryProfiles()[0].Profile,
+            new List<PenStroke> { past }, 1000, null, null, true);
+        Check("точка за ребром на 0.001 мм не выводится",
+            pastLines.All(l => !l.Contains("X210.001")) && OutsideCoordinates(pastLines, BoundaryProfiles()[0].Profile).Count == 0);
+
+        var edgeStroke = SheetBounds.ClipToRect(new List<PenStroke> { Line(0, 10, 200, 10) }, 200, 297);
+        Check("штрих по самому краю листа сохраняется целиком",
+            edgeStroke.Count == 1 && edgeStroke[0].Points.Count == 2);
+
+        var leaving = new PenStroke();
+        leaving.Points.Add(new StrokePoint(-5, 10));
+        leaving.Points.Add(new StrokePoint(50, 10));
+        leaving.Points.Add(new StrokePoint(150, 10));
+        var trimmed = SheetBounds.ClipToRect(new List<PenStroke> { leaving }, 200, 297);
+        Check("точка за левым краем отбрасывается, остаток штриха сохраняется",
+            trimmed.Count == 1 && trimmed[0].Points.Min(p => p.X) >= 0);
+
+        var crossing = new PenStroke();
+        foreach (var x in new[] { 10.0, 100.0, 300.0, 150.0, 160.0 })
+            crossing.Points.Add(new StrokePoint(x, 10));
+        var pieces = SheetBounds.ClipToRect(new List<PenStroke> { crossing }, 200, 297);
+        Check("штрих, пересекающий правый край, делится на куски внутри листа",
+            pieces.Count == 2 && pieces.All(p => p.Points.All(q => q.X <= 200)));
+
+        Check("внутренний прямоугольник допускает точку на углу",
+            SheetBounds.InsideRect(200, 297, 200, 297) && !SheetBounds.InsideRect(200.001, 297, 200, 297));
+    }
+
+    private static (string Name, CalibrationProfile Profile)[] BoundaryProfiles()
+    {
+        CalibrationProfile Make(params (double X, double Y)[] corners)
+        {
+            var profile = new CalibrationProfile { Name = "граница" };
+            profile.Corners = corners.Select(c => new CornerPoint { X = c.X, Y = c.Y }).ToList();
+            profile.UpdateBounds();
+            return profile;
+        }
+
+        (double X, double Y) Rotate((double X, double Y) p, double degrees)
+        {
+            var a = degrees * Math.PI / 180.0;
+            return (p.X * Math.Cos(a) - p.Y * Math.Sin(a), p.X * Math.Sin(a) + p.Y * Math.Cos(a));
+        }
+
+        (double X, double Y)[] Rotated(double w, double h, double degrees, (double X, double Y) origin)
+        {
+            var local = new[] { (0.0, 0.0), (w, 0.0), (w, h), (0.0, h) };
+            return local.Select(p =>
+            {
+                var r = Rotate(p, degrees);
+                return (r.X + origin.X, r.Y + origin.Y);
+            }).ToArray();
+        }
+
+        return new (string, CalibrationProfile)[]
+        {
+            ("прямой лист 200×297", Make((10, 20), (210, 20), (210, 317), (10, 317))),
+            ("повёрнут на 30°", Make(Rotated(160, 240, 30, (50, 40)))),
+            ("повёрнут на 135°", Make(Rotated(120, 90, 135, (300, 200)))),
+            ("кривой четырёхугольник", Make((12, 22), (209.6, 19.4), (211.2, 316.5), (9.1, 317.8))),
+        };
+    }
+
+    /// <summary>Независимая проверка строк G-code: возвращает строки с координатами вне листа.</summary>
+    private static List<string> OutsideCoordinates(List<string> lines, CalibrationProfile profile)
+    {
+        var bad = new List<string>();
+        var quad = new[]
+        {
+            (profile.Corners[0].X, profile.Corners[0].Y),
+            (profile.Corners[1].X, profile.Corners[1].Y),
+            (profile.Corners[2].X, profile.Corners[2].Y),
+            (profile.Corners[3].X, profile.Corners[3].Y)
+        };
+        var rx = new System.Text.RegularExpressions.Regex(@"^G[01] X(-?\d+\.\d{3}) Y(-?\d+\.\d{3})$");
+        foreach (var line in lines)
+        {
+            var m = rx.Match(line);
+            if (!m.Success)
+            {
+                if (line.StartsWith("G0 ") || line.StartsWith("G1 ")) bad.Add("неразобранная строка: " + line);
+                continue;
+            }
+            var x = double.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);
+            var y = double.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture);
+            if (!InsideQuad(x, y, quad)) bad.Add(line);
+        }
+        return bad;
+    }
+
+    private static bool InsideQuad(double x, double y, (double X, double Y)[] quad)
+    {
+        var positive = false;
+        var negative = false;
+        for (var i = 0; i < quad.Length; i++)
+        {
+            var a = quad[i];
+            var b = quad[(i + 1) % quad.Length];
+            var cross = (b.X - a.X) * (y - a.Y) - (b.Y - a.Y) * (x - a.X);
+            if (cross > 0) positive = true;
+            if (cross < 0) negative = true;
+        }
+        return !(positive && negative);
+    }
+
+    private static PenStroke Line(double x1, double y1, double x2, double y2)
+    {
+        var stroke = new PenStroke();
+        stroke.Points.Add(new StrokePoint(x1, y1));
+        stroke.Points.Add(new StrokePoint(x2, y2));
+        return stroke;
+    }
+
+    private static List<PenStroke> RandomStrokes(Random rnd, int count, double x0, double x1, double y0, double y1)
+    {
+        var list = new List<PenStroke>();
+        for (var i = 0; i < count; i++)
+        {
+            var stroke = new PenStroke();
+            var n = rnd.Next(2, 9);
+            for (var k = 0; k < n; k++)
+                stroke.Points.Add(new StrokePoint(x0 + rnd.NextDouble() * (x1 - x0), y0 + rnd.NextDouble() * (y1 - y0)));
+            list.Add(stroke);
+        }
+        return list;
+    }
+
+    private static List<PenStroke> EdgeStrokes(Random rnd, double w, double h, double _)
+    {
+        var list = new List<PenStroke>();
+        for (var i = 0; i < 200; i++)
+        {
+            var stroke = new PenStroke();
+            var baseX = w - 1 + rnd.NextDouble() * 2;   // около правого края
+            var baseY = h - 1 + rnd.NextDouble() * 2;   // около нижнего края
+            for (var k = 0; k < 6; k++)
+                stroke.Points.Add(new StrokePoint(baseX + rnd.NextDouble() - 0.3, baseY + rnd.NextDouble() - 0.3));
+            list.Add(stroke);
+        }
+        return list;
+    }
+
+    private static List<PenStroke> CornerAndEdgeStrokes()
+    {
+        var list = new List<PenStroke>();
+        var pts = new[] { (0.0, 0.0), (200.0, 0.0), (200.0, 297.0), (0.0, 297.0), (100.0, 0.0), (200.0, 148.5) };
+        foreach (var (x, y) in pts)
+            list.Add(Line(x, y, x, y));
+        list.Add(Line(0, 0, 200, 297));
+        list.Add(Line(200, 0, 0, 297));
+        return list;
+    }
+
+    private static List<PenStroke> JustOutsideStrokes()
+    {
+        return new List<PenStroke>
+        {
+            Line(-0.001, 10, 50, 10),
+            Line(10, 297.001, 60, 297.001),
+            Line(199.999, 100, 200.001, 100),
+            Line(100, -0.001, 150, 50)
+        };
+    }
+
+    private static List<PenStroke> ZigzagStrokes(double w, double h)
+    {
+        var stroke = new PenStroke();
+        for (var i = 0; i <= 80; i++)
+        {
+            var y = (i % 2 == 0) ? -2.0 : h + 2.0;
+            stroke.Points.Add(new StrokePoint(w * i / 80.0, y));
+        }
+        return new List<PenStroke> { stroke };
+    }
+
+    private static List<PenStroke> DegenerateStrokes()
+    {
+        var single = new PenStroke();
+        single.Points.Add(new StrokePoint(50, 50));
+        var empty = new PenStroke();
+        var same = Line(100, 100, 100, 100);
+        return new List<PenStroke> { single, empty, same };
+    }
+
+    private static List<PenStroke> BottomLineStrokes(Random rnd, double w, double h)
+    {
+        var list = new List<PenStroke>();
+        for (var x = 0.0; x < w; x += 4.5)
+        {
+            var stroke = new PenStroke();
+            for (var k = 0; k < 5; k++)
+                stroke.Points.Add(new StrokePoint(x + k * 0.8, h - 0.4 + rnd.NextDouble() * 1.2));
+            list.Add(stroke);
+        }
+        return list;
     }
 }

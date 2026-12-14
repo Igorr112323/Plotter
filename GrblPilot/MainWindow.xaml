@@ -39,6 +39,9 @@
             <Button x:Name="StopWriteButton" DockPanel.Dock="Left" Content="Стоп"
                     Style="{StaticResource DangerButton}" Height="38" Width="88"
                     Margin="8,0,0,0" IsEnabled="False" Click="OnStopWrite" />
+            <Button x:Name="ContinueWriteButton" DockPanel.Dock="Left" Content="Продолжить"
+                    Style="{StaticResource PrimaryButton}" Height="38" Width="126"
+                    Margin="8,0,0,0" IsEnabled="False" Click="OnContinueWrite" />
 
             <!-- Справа: лист и калибровка -->
             <Button DockPanel.Dock="Right" Content="Калибровка" Style="{StaticResource BaseButton}"
@@ -79,17 +82,27 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
                     <TextBlock Grid.Row="0" x:Name="PreviewTitle" Text="Предпросмотр"
                                Style="{StaticResource H2}" Margin="0,0,0,10" />
 
                     <Border x:Name="PreviewHost" Grid.Row="1" Background="#F7F7F9"
-                            CornerRadius="10" Padding="12" SizeChanged="OnPreviewSizeChanged">
+                            CornerRadius="10" Padding="12">
                         <Image x:Name="PreviewImage" Stretch="Uniform" StretchDirection="DownOnly" />
                     </Border>
 
-
+                    <!-- Листание страниц предпросмотра: «< 1 / 3 >» -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center"
+                                Margin="0,10,0,0">
+                        <Button x:Name="PrevPageButton" Content="&lt;" Style="{StaticResource BaseButton}"
+                                Height="32" Width="40" IsEnabled="False" Click="OnPrevPage" />
+                        <TextBlock x:Name="PageNumberText" Text="— / —" Style="{StaticResource Caption}"
+                                   VerticalAlignment="Center" Margin="14,0" />
+                        <Button x:Name="NextPageButton" Content="&gt;" Style="{StaticResource BaseButton}"
+                                Height="32" Width="40" IsEnabled="False" Click="OnNextPage" />
+                    </StackPanel>
                 </Grid>
             </Border>
         </Grid>

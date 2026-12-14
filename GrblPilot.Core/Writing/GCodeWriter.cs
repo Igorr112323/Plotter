@@ -7,6 +7,9 @@ namespace GrblPilot.Writing;
 /// Переводит штрихи (мм от левого верхнего угла листа) в G-code станка.
 /// Лист может стоять криво и под любым углом: положение считается по четырём
 /// снятым при калибровке углам, а не по предположению «X — вправо, Y — вверх».
+/// Граница жёсткая: каждая выводимая координата (уже округлённая до 0.001 мм,
+/// как в тексте G-code) должна лежать внутри четырёхугольника калибровки.
+/// Точки, которые выходят за него, в программу не попадают.
 /// </summary>
 public static class GCodeWriter
 {
@@ -24,8 +27,8 @@ public static class GCodeWriter
 
         var c1 = profile.Corners[0];   // верхний левый
         var c2 = profile.Corners[1];   // верхний правый
+        var c4 = profile.Corners[2];   // нижний правый
         var c3 = profile.Corners[3];   // нижний левый
-        _ = profile.Corners[2];
 
         // Векторы «вправо по листу» и «вниз по листу» в координатах станка.
         var rightX = c2.X - c1.X;
@@ -38,6 +41,12 @@ public static class GCodeWriter
         if (width < 10 || height < 10)
             return (new List<string>(), "Снятые углы слишком близко друг к другу — откалибруйте лист заново.");
 
+        // Четырёхугольник калибровки в координатах станка (обход по часовой стрелке).
+        var quad = new (double X, double Y)[]
+        {
+            (c1.X, c1.Y), (c2.X, c2.Y), (c4.X, c4.Y), (c3.X, c3.Y)
+        };
+
         var lines = new List<string>
         {
             "G21 ; миллиметры",
@@ -48,27 +57,32 @@ public static class GCodeWriter
         if (!penAlwaysDown && string.IsNullOrWhiteSpace(penDownCommand))
             return (lines, "Укажите команду опускания пера или включите «перо опущено постоянно».");
 
+        if (!penAlwaysDown && string.IsNullOrWhiteSpace(penUpCommand))
+            return (lines, "Укажите команду подъёма пера или включите «перо опущено постоянно».");
+
         if (!penAlwaysDown)
             lines.Add(penUpCommand!.Trim());
 
         var placed = false;
         foreach (var stroke in strokes)
         {
-            if (stroke.Points.Count == 0) continue;
-
-            var first = Map(stroke.Points[0]);
-            lines.Add($"G0 X{F(first.X)} Y{F(first.Y)}");
-            if (!penAlwaysDown) lines.Add(penDownCommand!.Trim());
-
-            // Точки подряд: непрерывное движение пера.
-            for (var i = 1; i < stroke.Points.Count; i++)
+            var segment = new List<(double X, double Y)>();
+            foreach (var point in stroke.Points)
             {
-                var p = Map(stroke.Points[i]);
-                lines.Add($"G1 X{F(p.X)} Y{F(p.Y)}");
+                if (SheetBounds.InsideRect(point.X, point.Y, width, height))
+                {
+                    var m = Map(point);
+                    // Проверяем именно то, что уйдёт в G-code: значения после округления.
+                    if (SheetBounds.InsideConvex(m.X, m.Y, quad))
+                    {
+                        segment.Add(m);
+                        continue;
+                    }
+                }
+                placed |= EmitSegment(lines, segment, penAlwaysDown, penDownCommand, penUpCommand);
+                segment.Clear();
             }
-
-            if (!penAlwaysDown) lines.Add(penUpCommand!.Trim());
-            placed = true;
+            placed |= EmitSegment(lines, segment, penAlwaysDown, penDownCommand, penUpCommand);
         }
 
         if (!placed)
@@ -76,14 +90,31 @@ public static class GCodeWriter
 
         return (lines, null);
 
-        StrokePoint Map(StrokePoint page)
+        (double X, double Y) Map(StrokePoint point)
         {
-            var u = page.X / width;    // 0..1 вправо по листу
-            var v = page.Y / height;   // 0..1 вниз по листу
-            return new StrokePoint(
-                c1.X + rightX * u + downX * v,
-                c1.Y + rightY * u + downY * v);
+            var u = point.X / width;    // 0..1 вправо по листу
+            var v = point.Y / height;   // 0..1 вниз по листу
+            return (
+                Math.Round(c1.X + rightX * u + downX * v, 3),
+                Math.Round(c1.Y + rightY * u + downY * v, 3));
         }
+    }
+
+    private static bool EmitSegment(List<string> lines, List<(double X, double Y)> segment,
+        bool penAlwaysDown, string? penDownCommand, string? penUpCommand)
+    {
+        if (segment.Count < 2) return false;
+
+        var first = segment[0];
+        lines.Add($"G0 X{F(first.X)} Y{F(first.Y)}");
+        if (!penAlwaysDown) lines.Add(penDownCommand!.Trim());
+
+        // Точки подряд: непрерывное движение пера.
+        for (var i = 1; i < segment.Count; i++)
+            lines.Add($"G1 X{F(segment[i].X)} Y{F(segment[i].Y)}");
+
+        if (!penAlwaysDown) lines.Add(penUpCommand!.Trim());
+        return true;
     }
 
     private static string F(double value) =>

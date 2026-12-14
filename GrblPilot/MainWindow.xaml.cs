@@ -21,11 +21,14 @@ public partial class MainWindow : Window
     private readonly GrblClient _client = new();
     private readonly ProfileStore _store = new();
     private readonly DispatcherTimer _portRefreshTimer;
-    private List<PenStroke> _strokes = new();
     private readonly HandwritingEngine _engine = new();
     private CancellationTokenSource? _writing;
     private DispatcherTimer? _previewTimer;
     private HandwritingEngine.Result? _lastResult;
+    private int _previewPage;
+    private int _nextWritePage;
+    private ImportedWordDocument? _importedWord;
+    private string? _importedWordText;
 
 
     public MainWindow()
@@ -145,6 +148,7 @@ public partial class MainWindow : Window
             ? Color.FromRgb(0x1D, 0x1D, 0x1F)
             : Color.FromRgb(0x9A, 0x9A, 0x9F));
         PortCombo.IsEnabled = !connected;
+        UpdateWriteButtons();
     }
 
     // ---------- калибровки ----------
@@ -202,21 +206,29 @@ public partial class MainWindow : Window
                 PreviewImage.Source = null;
                 _lastResult = null;
                 PreviewTitle.Text = "Предпросмотр";
+                UpdatePageNavigation();
+                UpdateWriteButtons();
                 return;
             }
 
             var step = profile.LineStepMm > 0 ? profile.LineStepMm : 8;
             var text = PlainText.Text;
-            var result = _engine.Build(profile, text, step);
+            // Абзацы, выравнивание и разрывы страниц сохраняются, пока текст не правили.
+            var document = _importedWord is not null && text == _importedWordText ? _importedWord : null;
+            var result = _engine.Build(profile, text, step, document);
             _lastResult = result;
-            _strokes = result.Strokes;
 
-            PreviewTitle.Text = result.RemainingText.Length switch
+            var pages = result.PageCount;
+            _previewPage = Math.Clamp(_previewPage, 0, Math.Max(0, pages - 1));
+            PreviewTitle.Text = pages switch
             {
-                0 => "Лист · весь текст влез",
-                _ => "Лист · остаток перенесётся на следующий"
+                0 => "Предпросмотр",
+                1 => "Лист · весь текст влез",
+                _ => $"Листов: {pages}"
             };
-            PreviewImage.Source = FitPreview(result);
+            ShowPreviewPage();
+            UpdatePageNavigation();
+            UpdateWriteButtons();
 
             if (result.Error is not null) Status(result.Error);
         }
@@ -226,22 +238,44 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>Предпросмотр подгоняется под панель: лист вписан целиком, без каши в углу.</summary>
-    private BitmapSource? FitPreview(HandwritingEngine.Result result)
+    private void ShowPreviewPage()
     {
-        var width = PreviewHost.ActualWidth - 24;
-        var height = PreviewHost.ActualHeight - 24;
-        return result.RenderPreview(width, height);
+        PreviewImage.Source = _lastResult?.Preview(_previewPage);
     }
 
-    private void OnPreviewSizeChanged(object sender, SizeChangedEventArgs e)
+    private void UpdatePageNavigation()
     {
-        if (_lastResult is null) return;
-        PreviewImage.Source = FitPreview(_lastResult);
+        var pages = _lastResult?.PageCount ?? 0;
+        PrevPageButton.IsEnabled = pages > 1 && _previewPage > 0;
+        NextPageButton.IsEnabled = pages > 1 && _previewPage < pages - 1;
+        PageNumberText.Text = pages == 0
+            ? "— / —"
+            : $"{_previewPage + 1} / {pages}";
+    }
+
+    private void OnPrevPage(object sender, RoutedEventArgs e)
+    {
+        if (_previewPage <= 0) return;
+        _previewPage--;
+        ShowPreviewPage();
+        UpdatePageNavigation();
+    }
+
+    private void OnNextPage(object sender, RoutedEventArgs e)
+    {
+        if (_lastResult is null || _previewPage >= _lastResult.PageCount - 1) return;
+        _previewPage++;
+        ShowPreviewPage();
+        UpdatePageNavigation();
     }
 
     private void OnTextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
     {
+        // Текст изменён — документ Word больше не действует, письмо начнётся с первого листа.
+        if (_importedWord is not null && PlainText.Text != _importedWordText)
+            _importedWord = null;
+        if (_writing is null) _nextWritePage = 0;
+
         if (_previewTimer is null)
         {
             _previewTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
@@ -266,11 +300,16 @@ public partial class MainWindow : Window
 
         try
         {
-            PlainText.Text = WordImporter.ReadText(dialog.FileName);
+            var document = WordDocumentImporter.Load(dialog.FileName);
+            _importedWord = document;
+            _importedWordText = document.Text;
+            _nextWritePage = 0;
+            PlainText.Text = document.Text;
             UpdatePreview();
         }
         catch (Exception ex)
         {
+            _importedWord = null;
             Status("Не удалось прочитать документ: " + ex.Message);
         }
     }
@@ -296,77 +335,115 @@ public partial class MainWindow : Window
             Status("Нет связи со станком.");
             return;
         }
-        if (_strokes.Count == 0)
+        if (_lastResult is not { PageCount: > 0 } result)
         {
             Status("Нет текста для письма.");
             return;
         }
 
-        var (lines, error) = GCodeWriter.Build(profile, _strokes,
-            profile.WriteFeedMmPerMin, profile.PenDownCommand, profile.PenUpCommand,
-            profile.PenAlwaysDown);
-        if (error is not null)
-        {
-            Status(error);
-            return;
-        }
-
-        var written = PlainText.Text;
-        var remaining = _lastResult?.RemainingText ?? string.Empty;
-
         if (MessageBox.Show(
-                "Пишется один лист — потом станок остановится."
-                + (remaining.Length > 0
-                    ? "\n\nОстаток текста останется в поле «Текст»: положите следующий лист и нажмите «Писать» ещё раз."
-                    : string.Empty)
-                + "\n\nНачать?",
+                $"Текст займёт листов: {result.PageCount}.\n\n"
+                + "Каждый лист пишется отдельно: после листа станок останавливается. "
+                + "Замените лист и нажмите «Продолжить».\n\nНачать?",
                 "Письмо", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return;
 
-        _writing = new CancellationTokenSource();
+        await WriteFromAsync(profile, _nextWritePage);
+    }
+
+    private async void OnContinueWrite(object sender, RoutedEventArgs e)
+    {
+        if (Selected is not { } profile)
+        {
+            Status("Нет калибровки листа.");
+            return;
+        }
+        if (!_client.IsConnected)
+        {
+            Status("Нет связи со станком.");
+            return;
+        }
+        await WriteFromAsync(profile, _nextWritePage);
+    }
+
+    /// <summary>
+    /// Пишет листы, начиная с startPage. После каждого листа станок стоит, и программа
+    /// ждёт «Продолжить», пока пользователь не заменит лист.
+    /// </summary>
+    private async Task WriteFromAsync(CalibrationProfile profile, int startPage)
+    {
+        var result = _lastResult;
+        if (result is null || result.PageCount == 0) return;
+
+        var pages = result.PageCount;
+        var writing = new CancellationTokenSource();
+        _writing = writing;
         WriteButton.IsEnabled = false;
+        ContinueWriteButton.IsEnabled = false;
         StopWriteButton.IsEnabled = true;
         PlainText.IsEnabled = false;
 
         try
         {
-            var sent = 0;
-            foreach (var line in lines)
-            {
-                if (_writing.IsCancellationRequested) break;
-                if (line.StartsWith(';')) continue;
+            // После «Стоп» станок стоит на паузе: снимаем её перед письмом.
+            _client.Resume();
 
-                var (ok, err) = await _client.SendAsync(line);
-                sent++;
-                if (!ok)
-                {
-                    Status($"Станок остановился на «{line}»: {err}");
-                    break;
-                }
-                if (sent % 25 == 0)
-                    Status($"Пишу… отправлено {sent} из {lines.Count}");
-            }
-
-            if (!_writing.IsCancellationRequested && sent >= lines.Count)
+            for (var page = startPage; page < pages; page++)
             {
-                if (remaining.Length > 0)
+                _nextWritePage = page;
+
+                var lines = new List<string>();
+                var strokes = result.StrokesFor(page);
+                if (strokes.Count > 0)
                 {
-                    // Пока писали, текст могли править — тогда поле не трогаем.
-                    if (PlainText.Text == written)
+                    var (built, error) = GCodeWriter.Build(profile, strokes,
+                        profile.WriteFeedMmPerMin, profile.PenDownCommand, profile.PenUpCommand,
+                        profile.PenAlwaysDown);
+                    if (error is not null)
                     {
-                        // Написанное убираем из поля: остаток встанет на следующий лист
-                        // ровно с того символа, где оборвался этот.
-                        PlainText.Text = remaining;
-                        _lastResult = null;
-                        UpdatePreview();
+                        Status(error);
+                        return;
                     }
-                    Status("Лист написан. В поле «Текст» — остаток для следующего листа.");
+                    lines = built;
                 }
-                else
+
+                var sent = 0;
+                foreach (var line in lines)
                 {
-                    Status("Готово: текст написан.");
+                    if (writing.IsCancellationRequested)
+                    {
+                        Status("Остановлено.");
+                        return;
+                    }
+                    if (line.StartsWith(';')) continue;
+
+                    var (ok, err) = await _client.SendAsync(line);
+                    sent++;
+                    if (!ok)
+                    {
+                        Status($"Станок остановился на «{line}»: {err}");
+                        return;
+                    }
+                    if (sent % 25 == 0)
+                        Status($"Лист {page + 1} из {pages}: отправлено {sent} из {lines.Count}");
+                }
+
+                if (writing.IsCancellationRequested)
+                {
+                    Status("Остановлено.");
+                    return;
+                }
+
+                if (page + 1 < pages)
+                {
+                    _nextWritePage = page + 1;
+                    Status($"Лист {page + 1} из {pages} написан. Замените лист и нажмите «Продолжить».");
+                    return;
                 }
             }
+
+            _nextWritePage = 0;
+            Status($"Готово: текст написан на {pages} листах.");
         }
         catch (Exception ex)
         {
@@ -378,7 +455,14 @@ public partial class MainWindow : Window
             WriteButton.IsEnabled = true;
             StopWriteButton.IsEnabled = false;
             PlainText.IsEnabled = true;
+            UpdateWriteButtons();
         }
+    }
+
+    private void UpdateWriteButtons()
+    {
+        var pending = _lastResult is { } r && _nextWritePage > 0 && _nextWritePage < r.PageCount;
+        ContinueWriteButton.IsEnabled = _writing is null && pending && _client.IsConnected;
     }
 
     private void OnStopWrite(object sender, RoutedEventArgs e)
