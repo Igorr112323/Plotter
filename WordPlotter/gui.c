@@ -21,7 +21,7 @@
 #include <math.h>
 
 #include "font_futural.h"
-#include "font_cyrillic.h"
+#include "font_cyr_simplex.h"
 
 /* ------------------------------------------------------------------ id контролов */
 
@@ -55,10 +55,8 @@
 
 /* ------------------------------------------------------------------ состояние */
 
-static HWND hMain, hText, hPort, hSize, hZu, hZd, hFeed, hX0, hY0, hLog;
-static HWND bPrint, bTest, bRefresh, bStop, bSwapZ, bTestUp, bTestDown;
-static HWND hPenMode, hSpin;
-static HWND bRaw[5];
+static HWND hMain, hText, hPort, hLog;
+static HWND bPrint;
 static HFONT hFont, hTitle;
 
 static HANDLE g_thread = NULL;
@@ -72,10 +70,9 @@ typedef struct {
     double size, z_down, z_up, feed, x0, y0;
     int    pen_mode;      /* 0 = Z-ось, 1 = M3 вниз / M5 вверх, 2 = наоборот */
     double spin;          /* S для M3/M4 */
+    double settle;        /* пауза после подъёма/опускания пера, с */
+    int    spring;        /* 1 = G92 Z после подъёма (пружинный возврат) */
 } Job;
-
-/* произвольная команда для диагностики (режим 4) */
-static char g_raw[64];
 
 static Job J;
 
@@ -390,19 +387,11 @@ static unsigned cp1251_to_uni(unsigned char b)
     return b;
 }
 
-/* Юникод кириллицы -> код глифа в кириллическом шрифте Hershey; -1 = нет глифа */
+/* Юникод кириллицы -> индекс глифа в однолинейном шрифте; -1 = нет глифа */
 static int cyr_glyph(unsigned cp)
 {
-    static const signed char map[64] = {
-        65, 66, 86, 71, 68, 91, 72, 90, 69, 73, 75, 76, 77, 78, 79, 80,   /* А..П */
-        82, 83, 84, 89, 70, 88, 37, 74, 81, 87, 93, 36, 95, 67, 85, 94,   /* Р..Я */
-        97, 98, 118, 103, 100, 123, 104, 122, 105, 101, 107, 108, 109, 110, 111, 112, /* а..п */
-        114, 115, 116, 121, 102, 120, 96, 106, 113, 119, 124, 38, 126, 99, 117, 125  /* р..я */
-    };
-    if (cp >= 0x410 && cp <= 0x44F) return map[cp - 0x410];
-    if (cp == 0x401) return 91;    /* Ё — как Е, точки дорисуем */
-    if (cp == 0x451) return 123;   /* ё — как е */
-    return -1;
+    if (cp < CYR_FIRST || cp > CYR_LAST) return -1;
+    return CYR_WIDTHS[cp - CYR_FIRST] ? (int)(cp - CYR_FIRST) : -1;
 }
 
 /* ------------------------------------------------------------------ рисование */
@@ -413,7 +402,9 @@ static int g_pen_down;
 static void pen_cmd(int up)
 {
     if (J.pen_mode == 0) {
-        emitf("G1 Z%.3f F%.0f", up ? J.z_up : J.z_down, 3000.0);
+        /* подъём — быстрый ход (G0), опускание — по подаче (G1), как в оригинале */
+        if (up) emitf("G0 Z%.3f F%.0f", J.z_up, 3000.0);
+        else    emitf("G1 Z%.3f F%.0f", J.z_down, 3000.0);
         return;
     }
     if (J.pen_mode == 1) {                 /* вниз: M3 S.., вверх: M5 */
@@ -426,14 +417,30 @@ static void pen_cmd(int up)
     else    emit_line("M5");
 }
 
+/* Пауза после команды пера: плата отвечает «ok» сразу, а перо (мотор/пружина)
+ * поднимается дольше. Без паузы каретка уезжает с ещё опущенным пером и все
+ * буквы соединяются в одну черту — именно так было в 2.1–2.4. */
+static void pen_settle(double sec)
+{
+    if (sec > 0.0) emitf("G4 P%.2f", sec);
+}
+
 static void pen_up(void)
 {
-    if (g_pen_down) { pen_cmd(1); g_pen_down = 0; }
+    if (!g_pen_down) return;
+    pen_cmd(1);
+    pen_settle(J.settle);
+    if (J.pen_mode == 0 && J.spring)
+        emitf("G92 Z%.3f", J.z_up);   /* пружина вернула перо в упор — знакомим плату */
+    g_pen_down = 0;
 }
 
 static void pen_down(void)
 {
-    if (!g_pen_down) { pen_cmd(0); g_pen_down = 1; }
+    if (g_pen_down) return;
+    pen_cmd(0);
+    pen_settle(J.settle * 0.6);
+    g_pen_down = 1;
 }
 
 static void travel(double x, double y)
@@ -453,9 +460,9 @@ static void draw_to(double x, double y)
 }
 
 static double draw_glyph(const signed char *widths, const unsigned short *offsets,
-                         const signed char *data, int code, double x, double y)
+                         const signed char *data, int first, int code, double x, double y)
 {
-    int idx = code - FONT_FIRST;                  /* оба шрифта: 32..126 */
+    int idx = code - first;                  /* оба шрифта: 32..126 */
     double scale = J.size / (double)FONT_CAP;
     int off = offsets[idx];
     int npaths = data[off];
@@ -485,7 +492,7 @@ static double adv_cp(unsigned cp, double unit, double gap)
     if (cp >= FONT_FIRST && cp <= FONT_LAST)
         return FONT_WIDTHS[cp - FONT_FIRST] * unit + gap;
     int g = cyr_glyph(cp);
-    if (g >= 0) return CYR_WIDTHS[g - FONT_FIRST] * unit + gap;
+    if (g >= 0) return CYR_WIDTHS[g] * unit + gap;
     return 0;
 }
 
@@ -495,21 +502,11 @@ static double draw_cp(unsigned cp, double x, double y)
     double gap = 0.12 * J.size;
 
     if (cp >= FONT_FIRST && cp <= FONT_LAST)
-        return draw_glyph(FONT_WIDTHS, FONT_OFFSETS, FONT_DATA, (int)cp, x, y) + gap;
+        return draw_glyph(FONT_WIDTHS, FONT_OFFSETS, FONT_DATA, FONT_FIRST, (int)cp, x, y) + gap;
 
     int g = cyr_glyph(cp);
     if (g < 0) return 0;
-    double w = draw_glyph(CYR_WIDTHS, CYR_OFFSETS, CYR_DATA, g, x, y);
-
-    if (cp == 0x401 || cp == 0x451) {          /* точки над Ё/ё */
-        double scale = J.size / (double)FONT_CAP;
-        double top = y + (0 - FONT_BASE) * scale;   /* выше заглавной */
-        double yy = top - 0.35 * J.size;
-        double x1 = x + w * 0.3, x2 = x + w * 0.65;
-        double d = 0.06 * J.size + 0.15;
-        travel(x1 - d, yy); draw_to(x1 + d, yy);
-        travel(x2 - d, yy); draw_to(x2 + d, yy);
-    }
+    double w = draw_glyph(CYR_WIDTHS, CYR_OFFSETS, CYR_DATA, 0, g, x, y);
     return w + gap;
 }
 
@@ -560,12 +557,13 @@ static void plot_text(const char *utf8)
 
 static DWORD WINAPI worker(LPVOID param)
 {
-    int mode = (int)(INT_PTR)param;   /* 0 = печать, 1 = проверка связи, 2 = перо вверх, 3 = перо вниз */
+    int mode = (int)(INT_PTR)param;   /* всегда 0 = печать */
     char port[32];
+    (void)mode;
 
     snprintf(port, sizeof port, "%s", J.port);
     if (!port[0]) {
-        logmsg(L"Не выбран COM-порт. Подключите плоттер и нажмите «Обновить».");
+        logmsg(L"Не выбран COM-порт. Подключите плоттер USB и перезапустите программу.");
         PostMessageW(hMain, WM_APP_DONE, 0, 0);
         return 0;
     }
@@ -605,45 +603,20 @@ static DWORD WINAPI worker(LPVOID param)
             logmsg(L"Плата ответила.");
     }
 
-    if (mode == 1) {
-        logmsg(L"Проверка связи пройдена. Читаю настройки платы ($$, только чтение):");
-        if (emit_capture("$$") >= 0)
-            log_settings_from_last();
-        logmsg(L"Подсказка: перо на соленоиде требует $32=0 (режим шпинделя). "
-               L"Если перо не двигается от Z — выберите режим соленоида и проверьте M3/M5.");
-        port_close();
-        PostMessageW(hMain, WM_APP_DONE, 0, 0);
-        return 0;
-    }
-    if (mode == 2 || mode == 3) {
-        int up = (mode == 2);
-        emit_line("G21");
-        emit_line("G90");
-        if (J.pen_mode == 0)
-            logmsg(L"Перо %ls: G1 Z%.2f", up ? L"вверх" : L"вниз", up ? J.z_up : J.z_down);
-        else if (J.pen_mode == 1)
-            logmsg(L"Перо %ls: %ls", up ? L"вверх" : L"вниз", up ? L"M5" : L"M3 S..");
-        else
-            logmsg(L"Перо %ls: %ls", up ? L"вверх" : L"вниз", up ? L"M3 S.." : L"M5");
-        pen_cmd(up);
-        port_close();
-        PostMessageW(hMain, WM_APP_DONE, 0, 0);
-        return 0;
-    }
-    if (mode == 4) {
-        emit_line("G21");
-        emit_line("G90");
-        {
-            wchar_t wraw[64];
-            u8_to_w(g_raw, wraw, 64);
-            logmsg(L"Диагностика: отправляю «%ls»", wraw);
-        }
-        emit_line(g_raw);
-        logmsg(L"Отправлено. Посмотрите, что сделало перо.");
-        port_close();
-        PostMessageW(hMain, WM_APP_DONE, 0, 0);
-        return 0;
-    }
+    /* $$ — только чтение. $1 (step idle delay) решает, отпускает ли плата моторы:
+     * при 255 перо держится током и пружина его не поднимет. */
+    if (emit_capture("$$") >= 0)
+        log_settings_from_last();
+    logmsg(L"Подсказка: если в списке выше $1=255 — плата не отпускает моторы, "
+           L"пружинный подъём пера не сработает.");
+
+    if (J.pen_mode == 0)
+        logmsg(L"Перо: осью Z, вверх %.2f / вниз %.2f, пауза %.2f с, G92 Z после подъёма: %ls",
+               J.z_up, J.z_down, J.settle, J.spring ? L"да" : L"нет");
+    else
+        logmsg(L"Перо: соленоид, S%.0f, %ls", J.spin,
+               J.pen_mode == 1 ? L"вниз M3 / вверх M5" : L"вниз M5 / вверх M3");
+
 
     emit_line("$X");            /* снять блокировку после сброса */
     if (g_stop) goto finish;
@@ -653,23 +626,14 @@ static DWORD WINAPI worker(LPVOID param)
     if (g_stop) goto finish;
     emit_line("G92 X0 Y0");     /* текущая точка = ноль программы */
     if (g_stop) goto finish;
-    /* поднять перо тем способом, который выбран */
-    if (J.pen_mode == 0) {
-        if (emitf("G0 Z%.3f F3000", J.z_up) != 1)
-            logmsg(L"Внимание: подъём пера (Z %.2f) не подтверждён платой — "
-                   L"перо может чертить между буквами.", J.z_up);
-    } else if (J.pen_mode == 1) {
-        emit_line("M5");
-    } else {
-        emitf("M3 S%.0f", J.spin);
-    }
+    /* поднять перо тем способом, который выбран, и дать ему реально подняться */
+    g_px = J.x0;
+    g_py = J.y0;
+    g_pen_down = 1;          /* «перо опущено» — чтобы pen_up() отправил подъём */
+    pen_up();
     if (g_stop) goto finish;
     emitf("G0 X%.3f Y%.3f F4000", J.x0, J.y0);
     if (g_stop) goto finish;
-
-    g_px = J.x0;
-    g_py = J.y0;
-    g_pen_down = 0;
 
     {
         wchar_t wtext[4096];
@@ -692,16 +656,6 @@ finish:
 }
 
 /* ------------------------------------------------------------------ настройки */
-
-static double get_double(HWND h, double def)
-{
-    wchar_t buf[64];
-    GetWindowTextW(h, buf, 64);
-    wchar_t *end = NULL;
-    double v = wcstod(buf, &end);
-    if (end == buf) return def;
-    return v;
-}
 
 static void ini_get(const wchar_t *key, const wchar_t *def, wchar_t *out, DWORD n)
 {
@@ -730,18 +684,14 @@ static void load_settings(void)
     J.y0 = ini_get_double(L"y0", L"10");
     J.pen_mode = (int)ini_get_double(L"penmode", L"0");
     J.spin = ini_get_double(L"spin", L"1000");
+    J.settle = ini_get_double(L"settle", L"0.35");
+    J.spring = (int)ini_get_double(L"spring", L"1");
+    if (J.settle < 0 || J.settle > 5) J.settle = 0.35;
     if (J.pen_mode < 0 || J.pen_mode > 2) J.pen_mode = 0;
     if (J.spin <= 0) J.spin = 1000;
 
     if (J.size <= 0) J.size = 10;
     if (J.feed <= 0) J.feed = 1500;
-}
-
-static void ini_put_double(const wchar_t *key, double v)
-{
-    wchar_t buf[64];
-    swprintf(buf, 64, L"%.2f", v);
-    WritePrivateProfileStringW(L"plotter2", key, buf, g_ini);
 }
 
 static void save_settings(void)
@@ -752,21 +702,18 @@ static void save_settings(void)
     port_name_from_ui(port, sizeof port);
     u8_to_w(port, wport, 64);
     WritePrivateProfileStringW(L"plotter2", L"port", wport, g_ini);
-    ini_put_double(L"size", get_double(hSize, 11.5));
-    ini_put_double(L"zd", get_double(hZd, 0));
-    ini_put_double(L"zu", get_double(hZu, -5));
-    ini_put_double(L"feed", get_double(hFeed, 1500));
-    ini_put_double(L"x0", get_double(hX0, 10));
-    ini_put_double(L"penmode", (double)SendMessageW(hPenMode, CB_GETCURSEL, 0, 0));
-    ini_put_double(L"spin", get_double(hSpin, 1000));
-    ini_put_double(L"y0", get_double(hY0, 10));
 }
 
 /* ------------------------------------------------------------------ запуск задания */
 
 static void start_job(int mode)
 {
-    if (g_thread) return;
+    (void)mode;
+    if (g_thread) {                       /* уже печатаем — это «Стоп» */
+        InterlockedExchange(&g_stop, 1);
+        logmsg(L"Стоп… (текущая строка доедет)");
+        return;
+    }
 
     {
         int len = GetWindowTextLengthW(hText);
@@ -776,7 +723,7 @@ static void start_job(int mode)
         w_to_u8(w, J.text, sizeof J.text);
         free(w);
     }
-    if (mode == 0 && !J.text[0]) {
+    if (!J.text[0]) {
         MessageBoxW(hMain, L"Сначала введите текст.", L"WordPlotter",
                     MB_OK | MB_ICONINFORMATION);
         SetFocus(hText);
@@ -784,24 +731,8 @@ static void start_job(int mode)
     }
 
     port_name_from_ui(J.port, sizeof J.port);
-    J.size = get_double(hSize, 11.5);
-    J.z_up = get_double(hZu, -5);
-    J.z_down = get_double(hZd, 0);
-    J.feed = get_double(hFeed, 1500);
-    J.x0 = get_double(hX0, 10);
-    J.y0 = get_double(hY0, 10);
-    {
-        int sel = (int)SendMessageW(hPenMode, CB_GETCURSEL, 0, 0);
-        if (sel >= 0) J.pen_mode = sel;
-    }
-    J.spin = get_double(hSpin, 1000);
-    if (J.size <= 0 || J.feed <= 0) {
-        MessageBoxW(hMain, L"Проверьте «Высота» и «Подача» — числа должны быть больше нуля.",
-                    L"WordPlotter", MB_OK | MB_ICONWARNING);
-        return;
-    }
     if (!J.port[0]) {
-        MessageBoxW(hMain, L"Не выбран COM-порт. Подключите плоттер и нажмите «Обновить».",
+        MessageBoxW(hMain, L"Не выбран COM-порт. Подключите плоттер и перезапустите программу.",
                     L"WordPlotter", MB_OK | MB_ICONWARNING);
         return;
     }
@@ -809,26 +740,16 @@ static void start_job(int mode)
     save_settings();
 
     g_stop = 0;
-    EnableWindow(bPrint, FALSE);
-    EnableWindow(bTest, FALSE);
-    EnableWindow(bRefresh, FALSE);
-    EnableWindow(bTestUp, FALSE);
-    EnableWindow(bTestDown, FALSE);
-    EnableWindow(hPenMode, FALSE);
-    for (int i = 0; i < 5; i++) EnableWindow(bRaw[i], FALSE);
-    EnableWindow(bStop, TRUE);
+    SetWindowTextW(bPrint, L"Стоп");
+    EnableWindow(hText, FALSE);
+    EnableWindow(hPort, FALSE);
     log_append_w(L"\r\n");
     g_thread = CreateThread(NULL, 0, worker, (LPVOID)(INT_PTR)mode, 0, NULL);
     if (!g_thread) {
         logmsg(L"Не удалось создать рабочий поток.");
-        EnableWindow(bPrint, TRUE);
-        EnableWindow(bTest, TRUE);
-        EnableWindow(bRefresh, TRUE);
-        EnableWindow(bTestUp, TRUE);
-        EnableWindow(bTestDown, TRUE);
-        EnableWindow(hPenMode, TRUE);
-        for (int i = 0; i < 5; i++) EnableWindow(bRaw[i], TRUE);
-        EnableWindow(bStop, FALSE);
+        SetWindowTextW(bPrint, L"Печать");
+        EnableWindow(hText, TRUE);
+        EnableWindow(hPort, TRUE);
     }
 }
 
@@ -858,86 +779,21 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 2.4 — введите текст и нажмите «Печать»", 16, 12, 560);
+    HWND t = mk_label(L"WordPlotter 2.5 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
-    mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 600);
+    mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
     hText = mk(L"EDIT", L"", WS_BORDER | ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL | ES_WANTRETURN,
-               16, 74, 660, 84, ID_TEXT, WS_EX_CLIENTEDGE);
+               16, 72, 588, 88, ID_TEXT, WS_EX_CLIENTEDGE);
 
-    /* --- порт и кнопки --- */
-    mk_label(L"Порт:", 16, 176, 48);
-    hPort = mk(L"COMBOBOX", L"", CBS_DROPDOWNLIST | WS_VSCROLL, 70, 172, 150, 240, ID_PORT, 0);
-    bRefresh = mk(L"BUTTON", L"Обновить", BS_PUSHBUTTON, 232, 171, 96, 30, ID_REFRESH, 0);
-    bTest = mk(L"BUTTON", L"Проверить связь", BS_PUSHBUTTON, 336, 171, 142, 30, ID_TEST, 0);
-    bPrint = mk(L"BUTTON", L"Печать", BS_DEFPUSHBUTTON, 490, 171, 186, 44, ID_PRINT, 0);
-    bStop = mk(L"BUTTON", L"Стоп", BS_PUSHBUTTON, 490, 221, 186, 28, ID_STOP, 0);
+    mk_label(L"Порт:", 16, 178, 44);
+    hPort = mk(L"COMBOBOX", L"", CBS_DROPDOWNLIST | WS_VSCROLL, 64, 174, 140, 320, ID_PORT, 0);
 
-    /* --- высоты пера --- */
-    mk_label(L"Высота, мм:", 16, 226, 100);
-    hSize = mk(L"EDIT", L"11", WS_BORDER | ES_RIGHT, 120, 223, 62, 28, ID_SIZE, WS_EX_CLIENTEDGE);
-    mk_label(L"Перо вверх:", 196, 226, 96);
-    hZu = mk(L"EDIT", L"-5", WS_BORDER | ES_RIGHT, 296, 223, 56, 28, ID_ZU, WS_EX_CLIENTEDGE);
-    mk_label(L"Перо вниз:", 364, 226, 90);
-    hZd = mk(L"EDIT", L"0", WS_BORDER | ES_RIGHT, 458, 223, 56, 28, ID_ZD, WS_EX_CLIENTEDGE);
-    bSwapZ = mk(L"BUTTON", L"Z ↑↓", BS_PUSHBUTTON, 522, 223, 60, 28, ID_SWAPZ, 0);
+    bPrint = mk(L"BUTTON", L"Печать", BS_DEFPUSHBUTTON, 300, 170, 304, 48, ID_PRINT, 0);
 
-    /* --- чем управляется перо --- */
-    mk_label(L"Перо управляется:", 16, 262, 130);
-    hPenMode = mk(L"COMBOBOX", L"", CBS_DROPDOWNLIST | WS_VSCROLL, 152, 258, 380, 240, ID_PENMODE, 0);
-    SendMessageW(hPenMode, CB_ADDSTRING, 0, (LPARAM)L"осью Z — G0/G1 Z (как в оригинале)");
-    SendMessageW(hPenMode, CB_ADDSTRING, 0, (LPARAM)L"соленоид: вниз M3 S…, вверх M5");
-    SendMessageW(hPenMode, CB_ADDSTRING, 0, (LPARAM)L"соленоид наоборот: вниз M5, вверх M3 S…");
-    mk_label(L"S:", 542, 262, 24);
-    hSpin = mk(L"EDIT", L"1000", WS_BORDER | ES_RIGHT, 566, 258, 110, 28, ID_SPIN, WS_EX_CLIENTEDGE);
-
-    /* --- проверка пера --- */
-    bTestUp = mk(L"BUTTON", L"▲ Перо вверх (проверить)", BS_PUSHBUTTON, 16, 294, 216, 32, ID_TESTUP, 0);
-    bTestDown = mk(L"BUTTON", L"▼ Перо вниз (проверить)", BS_PUSHBUTTON, 240, 294, 216, 32, ID_TESTDOWN, 0);
-    mk_label(L"нажмите по очереди — перо должно подняться и опуститься", 16, 330, 480);
-
-    /* --- подача и начало --- */
-    mk_label(L"Подача:", 16, 362, 70);
-    hFeed = mk(L"EDIT", L"1500", WS_BORDER | ES_RIGHT, 92, 359, 70, 28, ID_FEED, WS_EX_CLIENTEDGE);
-    mk_label(L"Начало X:", 180, 362, 84);
-    hX0 = mk(L"EDIT", L"10", WS_BORDER | ES_RIGHT, 268, 359, 70, 28, ID_X0, WS_EX_CLIENTEDGE);
-    mk_label(L"Начало Y:", 352, 362, 84);
-    hY0 = mk(L"EDIT", L"10", WS_BORDER | ES_RIGHT, 440, 359, 70, 28, ID_Y0, WS_EX_CLIENTEDGE);
-
-    /* --- диагностика: одиночные команды --- */
-    mk_label(L"Диагностика пера — нажмите по одной и смотрите на перо:", 16, 396, 520);
-    bRaw[0] = mk(L"BUTTON", L"M3 S1000", BS_PUSHBUTTON, 16, 420, 120, 30, ID_RAW1, 0);
-    bRaw[1] = mk(L"BUTTON", L"M5", BS_PUSHBUTTON, 144, 420, 80, 30, ID_RAW2, 0);
-    bRaw[2] = mk(L"BUTTON", L"M4 S1000", BS_PUSHBUTTON, 232, 420, 120, 30, ID_RAW3, 0);
-    bRaw[3] = mk(L"BUTTON", L"G0 Z-5", BS_PUSHBUTTON, 360, 420, 110, 30, ID_RAW4, 0);
-    bRaw[4] = mk(L"BUTTON", L"G0 Z0", BS_PUSHBUTTON, 478, 420, 110, 30, ID_RAW5, 0);
-
-    /* --- журнал --- */
-    mk_label(L"Журнал:", 16, 458, 90);
+    mk_label(L"Журнал:", 16, 232, 90);
     hLog = mk(L"EDIT", L"", WS_BORDER | ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL | ES_READONLY,
-              16, 482, 660, 250, ID_LOG, WS_EX_CLIENTEDGE);
-
-    EnableWindow(bStop, FALSE);
-}
-
-static void set_initial_values(void)
-{
-    wchar_t tmp[64];
-    swprintf(tmp, 64, L"%.2f", J.size);
-    SetWindowTextW(hSize, tmp);
-    swprintf(tmp, 64, L"%.2f", J.z_up);
-    SetWindowTextW(hZu, tmp);
-    swprintf(tmp, 64, L"%.2f", J.z_down);
-    SetWindowTextW(hZd, tmp);
-    swprintf(tmp, 64, L"%.0f", J.feed);
-    SetWindowTextW(hFeed, tmp);
-    swprintf(tmp, 64, L"%.2f", J.x0);
-    SetWindowTextW(hX0, tmp);
-    swprintf(tmp, 64, L"%.2f", J.y0);
-    SetWindowTextW(hY0, tmp);
-    swprintf(tmp, 64, L"%.0f", J.spin);
-    SetWindowTextW(hSpin, tmp);
-    SendMessageW(hPenMode, CB_SETCURSEL, J.pen_mode, 0);
+              16, 254, 588, 340, ID_LOG, WS_EX_CLIENTEDGE);
 }
 
 static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
@@ -954,44 +810,19 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
         }
         load_settings();
         build_ui();
-        set_initial_values();
         refresh_ports();
         if ((int)SendMessageW(hPort, CB_GETCOUNT, 0, 0) == 0)
-            logmsg(L"Портов не видно. Подключите плоттер USB и нажмите «Обновить».");
+            logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
-            logmsg(L"Порты найдены. Выберите нужный (обычно CH340 — старший COM) "
-                   L"и нажмите «Проверить связь».");
-        logmsg(L"WordPlotter 2.4 (Unicode). Русский и латинский текст пишутся настоящими буквами. "
-                   L"Если перо не отрывается от бумаги — переключите «Перо управляется» "
-                   L"на соленоид (M3/M5) и проверьте кнопками.");
+            logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
+        logmsg(L"WordPlotter 2.5. Кириллица — теми же однолинейными штрихами, что и латиница.");
+        logmsg(L"Подъём пера: G0 Z%.2f, пауза %.2f с, затем G92 Z%.2f (как в оригинальной программе).",
+               J.z_up, J.settle, J.z_up);
         return 0;
 
     case WM_COMMAND:
         switch (LOWORD(wParam)) {
         case ID_PRINT:   start_job(0); return 0;
-        case ID_TEST:    start_job(1); return 0;
-        case ID_TESTUP:  start_job(2); return 0;
-        case ID_TESTDOWN:start_job(3); return 0;
-        case ID_RAW1: snprintf(g_raw, sizeof g_raw, "M3 S%.0f", get_double(hSpin, 1000)); start_job(4); return 0;
-        case ID_RAW2: snprintf(g_raw, sizeof g_raw, "M5"); start_job(4); return 0;
-        case ID_RAW3: snprintf(g_raw, sizeof g_raw, "M4 S%.0f", get_double(hSpin, 1000)); start_job(4); return 0;
-        case ID_RAW4: snprintf(g_raw, sizeof g_raw, "G0 Z%.2f", J.z_up); start_job(4); return 0;
-        case ID_RAW5: snprintf(g_raw, sizeof g_raw, "G0 Z%.2f", J.z_down); start_job(4); return 0;
-        case ID_STOP:
-            if (g_thread) {
-                InterlockedExchange(&g_stop, 1);
-                logmsg(L"Стоп… (текущая строка доедет)");
-            }
-            return 0;
-        case ID_REFRESH: refresh_ports(); return 0;
-        case ID_SWAPZ: {
-            wchar_t zu[32], zd[32];
-            GetWindowTextW(hZu, zu, 32);
-            GetWindowTextW(hZd, zd, 32);
-            SetWindowTextW(hZu, zd);
-            SetWindowTextW(hZd, zu);
-            return 0;
-        }
         }
         return 0;
 
@@ -1001,14 +832,9 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             CloseHandle(g_thread);
             g_thread = NULL;
         }
-        EnableWindow(bPrint, TRUE);
-        EnableWindow(bTest, TRUE);
-        EnableWindow(bRefresh, TRUE);
-        EnableWindow(bTestUp, TRUE);
-        EnableWindow(bTestDown, TRUE);
-        EnableWindow(hPenMode, TRUE);
-        for (int i = 0; i < 5; i++) EnableWindow(bRaw[i], TRUE);
-        EnableWindow(bStop, FALSE);
+        SetWindowTextW(bPrint, L"Печать");
+        EnableWindow(hText, TRUE);
+        EnableWindow(hPort, TRUE);
         return 0;
 
     case WM_CLOSE:
@@ -1048,9 +874,9 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.4 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.5 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
-                            CW_USEDEFAULT, CW_USEDEFAULT, 720, 800,
+                            CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
     if (!hMain) return 1;
 

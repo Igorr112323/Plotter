@@ -21,7 +21,7 @@
 #include <math.h>
 
 #include "font_futural.h"
-#include "font_cyrillic.h"
+#include "font_cyr_simplex.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -37,12 +37,14 @@ typedef struct {
     double tfeed;       /* подача при перемещении без письма */
     double z_up, z_down;/* Z пера */
     double zfeed;       /* подача по Z */
+    double settle;      /* пауза после подъёма/опускания пера, с */
+    int    spring;      /* 1 = синхронизировать G92 Z после подъёма (пружина) */
     double width;       /* ширина строки до переноса, мм */
     int    gcode;       /* только печатать G-код */
     int    verbose;
 } Options;
 
-static Options opt = { NULL, 10.0, 10.0, 10.0, 1500.0, 4000.0, 0.0, 5.0, 3000.0, 180.0, 0, 1 };
+static Options opt = { NULL, 10.0, 10.0, 10.0, 1500.0, 4000.0, 0.0, 5.0, 3000.0, 0.35, 1, 180.0, 0, 1 };
 
 /* ------------------------------------------------------------------ порт */
 
@@ -212,19 +214,11 @@ static unsigned cp1251_to_uni(unsigned char b)
     return b;
 }
 
-/* Юникод кириллицы -> код глифа в кириллическом шрифте; -1 = нет глифа */
+/* Юникод кириллицы -> индекс глифа в однолинейном шрифте; -1 = нет глифа */
 static int cyr_glyph(unsigned cp)
 {
-    static const signed char map[64] = {
-        65, 66, 86, 71, 68, 91, 72, 90, 69, 73, 75, 76, 77, 78, 79, 80,
-        82, 83, 84, 89, 70, 88, 37, 74, 81, 87, 93, 36, 95, 67, 85, 94,
-        97, 98, 118, 103, 100, 123, 104, 122, 105, 101, 107, 108, 109, 110, 111, 112,
-        114, 115, 116, 121, 102, 120, 96, 106, 113, 119, 124, 38, 126, 99, 117, 125
-    };
-    if (cp >= 0x410 && cp <= 0x44F) return map[cp - 0x410];
-    if (cp == 0x401) return 91;
-    if (cp == 0x451) return 123;
-    return -1;
+    if (cp < CYR_FIRST || cp > CYR_LAST) return -1;
+    return CYR_WIDTHS[cp - CYR_FIRST] ? (int)(cp - CYR_FIRST) : -1;
 }
 
 /* ------------------------------------------------------------------ рисование */
@@ -232,10 +226,18 @@ static int cyr_glyph(unsigned cp)
 static double g_pen_x, g_pen_y;
 static int g_pen_down = 0;
 
+/* Подъём пера — как в вендорской программе:
+ *   G0 Z<вверх>            отвести Z (ход на подъём)
+ *   G4 P<пауза>            дать механике/пружине реально поднять перо
+ *   G92 Z<вверх>           объявить положение (пружина вернула перо в упор)
+ * Без паузы каретка уезжает раньше, чем перо оторвалось от бумаги, и все
+ * буквы соединяются в одну линию. */
 static void pen_up(void)
 {
     if (g_pen_down) {
-        emitf("G1 Z%.3f F%.0f", opt.z_up, opt.zfeed);
+        emitf("G0 Z%.3f F%.0f", opt.z_up, opt.zfeed);
+        if (opt.settle > 0) emitf("G4 P%.2f", opt.settle);
+        if (opt.spring)     emitf("G92 Z%.3f", opt.z_up);
         g_pen_down = 0;
     }
 }
@@ -244,6 +246,7 @@ static void pen_down(void)
 {
     if (!g_pen_down) {
         emitf("G1 Z%.3f F%.0f", opt.z_down, opt.zfeed);
+        if (opt.settle > 0) emitf("G4 P%.2f", opt.settle * 0.6);
         g_pen_down = 1;
     }
 }
@@ -265,9 +268,9 @@ static void draw_to(double x, double y)
 }
 
 static double draw_glyph(const signed char *widths, const unsigned short *offsets,
-                         const signed char *data, int code, double x, double y)
+                         const signed char *data, int first, int code, double x, double y)
 {
-    int idx = code - FONT_FIRST;
+    int idx = code - first;
     double scale = opt.size / (double)FONT_CAP;
     int off = offsets[idx];
     int npaths = data[off];
@@ -296,7 +299,7 @@ static double adv_cp(unsigned cp, double unit, double gap)
     if (cp >= FONT_FIRST && cp <= FONT_LAST)
         return FONT_WIDTHS[cp - FONT_FIRST] * unit + gap;
     int g = cyr_glyph(cp);
-    if (g >= 0) return CYR_WIDTHS[g - FONT_FIRST] * unit + gap;
+    if (g >= 0) return CYR_WIDTHS[g] * unit + gap;
     return 0;
 }
 
@@ -305,21 +308,11 @@ static double draw_cp(unsigned cp, double x, double y)
     double gap = 0.12 * opt.size;
 
     if (cp >= FONT_FIRST && cp <= FONT_LAST)
-        return draw_glyph(FONT_WIDTHS, FONT_OFFSETS, FONT_DATA, (int)cp, x, y) + gap;
+        return draw_glyph(FONT_WIDTHS, FONT_OFFSETS, FONT_DATA, FONT_FIRST, (int)cp, x, y) + gap;
 
     int g = cyr_glyph(cp);
     if (g < 0) return 0;
-    double w = draw_glyph(CYR_WIDTHS, CYR_OFFSETS, CYR_DATA, g, x, y);
-
-    if (cp == 0x401 || cp == 0x451) {
-        double scale = opt.size / (double)FONT_CAP;
-        double top = y + (0 - FONT_BASE) * scale;
-        double yy = top - 0.35 * opt.size;
-        double x1 = x + w * 0.3, x2 = x + w * 0.65;
-        double d = 0.06 * opt.size + 0.15;
-        travel(x1 - d, yy); draw_to(x1 + d, yy);
-        travel(x2 - d, yy); draw_to(x2 + d, yy);
-    }
+    double w = draw_glyph(CYR_WIDTHS, CYR_OFFSETS, CYR_DATA, 0, g, x, y);
     return w + gap;
 }
 
@@ -381,11 +374,12 @@ static void usage(void)
         "  -u 0       Z поднятого пера\n"
         "  -d 5       Z опущенного пера\n"
         "  -z 3000    подача по Z\n"
+        "  -s 0.35    пауза после подъёма/опускания пера, с (0 = без паузы)\n"
         "  -w 180     ширина строки до переноса, мм\n"
         "  --gcode    только напечатать G-код, порт не трогать\n"
         "  -q         тихий режим (без подсказок)\n"
         "\n"
-        "Кириллица автоматически транслитерируется (Privet), шрифт — латиница.\n"
+        "Кириллица и латиница пишутся настоящими буквами, одним штрихом.\n"
         "Программа ничего не пишет в $настройки платы.\n");
 }
 
@@ -470,6 +464,9 @@ int main(int argc, char **argv)
     emit("G90");
     emitf("G92 X0 Y0");
     emitf("G0 Z%.3f F%.0f", opt.z_up, opt.zfeed);
+    if (opt.settle > 0) emitf("G4 P%.2f", opt.settle);
+    if (opt.spring)     emitf("G92 Z%.3f", opt.z_up);
+    g_pen_down = 0;
     emitf("G0 X%.3f Y%.3f F%.0f", opt.x0, opt.y0, opt.tfeed);
 
     plot_text(text);

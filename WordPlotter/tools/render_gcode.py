@@ -16,6 +16,8 @@ for line in open(gcode):
     if not m:
         continue
     code, rest = m.group(1), m.group(2)
+    if code in ('4', '92'):
+        continue
     vals = {k: float(v) for k, v in re.findall(r'([XYZ])(-?\d+(?:\.\d+)?)', rest)}
     if 'Z' in vals:
         pen = vals['Z'] >= ZDOWN - 0.001
