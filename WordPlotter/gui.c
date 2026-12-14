@@ -75,7 +75,7 @@ typedef struct {
     int    invert;        /* 1 = направление хода Z поменять местами */
     int    spring_mode;   /* 1 = пружинный возврат: вверх = отпустить моторы + G92 Z0 */
     int    force_release; /* 1 = гасить моторы через M18 при подъёме (если $1=255) */
-    double home;          /* мм «доводки» до верхнего упора при поиске нуля Z */
+    double home;          /* мм «доводки» до упора при поиске нуля Z; 0 = не искать */
 } Job;
 
 static Job J;
@@ -775,6 +775,58 @@ static int calibrate_pen(void)
 
 /* ------------------------------------------------------------------ рабочий поток */
 
+/* Шаг 0.5 мм в относительных координатах: так неважно, где стоит Z сейчас. */
+static void z_step(double d)
+{
+    emit_line("G91");
+    emitf("G1 Z%.3f F300", d);
+    emit_line("G90");
+    emit_line("G4 P0.7");
+}
+
+/* Диагностика привода пера: медленно водим Z туда-обратно и пишем в журнал
+ * каждый шаг. Нужно, чтобы глазами увидеть поведение язычка-рычага. */
+static void sweep_z(void)
+{
+    char buf[160];
+    int i;
+
+    logmsg(L"=== Диагностика привода Z (язычок) ===");
+    logmsg(L"Восемь шагов по +0.5 мм, затем шестнадцать по -0.5 мм, затем восемь по +0.5 мм.");
+    logmsg(L"Смотрите на язычок и на перо. В журнале номера шагов — запомните, на каком "
+           L"шаге язычок трогается, где он упирается, и на каком шаге перо отрывается "
+           L"от бумаги или касается её.");
+
+    for (i = 1; i <= 8; i++) {
+        if (g_stop) return;
+        z_step(0.5);
+        snprintf(buf, sizeof buf, "шаг +%d: Z +0.5 мм (накоплено +%.1f мм)", i, i * 0.5);
+        logmsg_u8(L"  ", buf);
+    }
+    emit_line("G4 P1.0");
+    for (i = 1; i <= 16; i++) {
+        if (g_stop) return;
+        z_step(-0.5);
+        snprintf(buf, sizeof buf, "шаг -%d: Z -0.5 мм (накоплено %+.1f мм)", i, 4.0 - i * 0.5);
+        logmsg_u8(L"  ", buf);
+    }
+    emit_line("G4 P1.0");
+    for (i = 1; i <= 8; i++) {
+        if (g_stop) return;
+        z_step(0.5);
+        snprintf(buf, sizeof buf, "шаг возврат %d: Z +0.5 мм (накоплено %+.1f мм)", i, -4.0 + i * 0.5);
+        logmsg_u8(L"  ", buf);
+    }
+    logmsg(L"=== Диагностика закончена. Z вернулся в исходную точку ===");
+}
+
+static int is_sweep_word(const char *t)
+{
+    while (*t == ' ') t++;
+    return !strcmp(t, "тест") || !strcmp(t, "test") || !strcmp(t, "z") ||
+           !strcmp(t, "zz") || !strcmp(t, "язычок");
+}
+
 static DWORD WINAPI worker(LPVOID param)
 {
     int mode = (int)(INT_PTR)param;   /* всегда 0 = печать */
@@ -844,6 +896,14 @@ static DWORD WINAPI worker(LPVOID param)
                J.pen_mode == 1 ? L"вниз M3 / вверх M5" : L"вниз M5 / вверх M3");
 
 
+    if (mode == 6) {            /* текст «тест» = диагностика привода Z */
+        emit_line("$X");
+        emit_line("G21");
+        emit_line("G90");
+        sweep_z();
+        goto finish;
+    }
+
     if (mode == 5) {            /* пустое поле + «Печать» = калибровка пера */
         emit_line("$X");
         emit_line("G21");
@@ -861,7 +921,7 @@ static DWORD WINAPI worker(LPVOID param)
     emit_line("G92 X0 Y0");     /* текущая точка = ноль программы */
     if (g_stop) goto finish;
 
-    if (J.spring_mode == 1) {
+    if (J.spring_mode == 1 && J.home > 0.2) {
         /* Ищем верхний упор: отпускаем моторы (рессора ставит каретку наверх),
          * затем медленно доводим мотором до упора и объявляем это Z=0.
          * Совпадение «шаги = физика» — то, без чего перо не держится наверху. */
@@ -877,6 +937,13 @@ static DWORD WINAPI worker(LPVOID param)
             logmsg(L"ВНИМАНИЕ: $1=%.0f — плата отпускает моторы в паузах, рессора будет "
                    L"поддёргивать перо. Для стабильного подъёма выставьте в плате $1=255 "
                    L"(или springmode=2).", g_idle_ms);
+        if (g_stop) goto finish;
+    } else if (J.spring_mode == 1) {
+        /* Без поиска упора: Z0 — то положение, в котором перо было в момент запуска.
+         * Так программа не трогает язычок до первой буквы. */
+        logmsg(L"Ноль Z = текущее положение (поиск упора выключен, zhome=0). "
+               L"Перед запуском перо должно быть ПОДНЯТО.");
+        emit_line("G92 Z0");
         if (g_stop) goto finish;
     } else if (J.spring_mode == 2) {
         logmsg(L"Синхронизация: отпускаю моторы, рессора ставит перо в верхний упор, это Z0");
@@ -966,7 +1033,7 @@ static void load_settings(void)
     J.pen_mode = (int)ini_get_double(L"penmode", L"0");
     J.spin = ini_get_double(L"spin", L"1000");
     J.settle = ini_get_double(L"settle", L"0.40");
-    J.home = ini_get_double(L"home", L"2");          /* мм доводки до верхнего упора */
+    J.home = ini_get_double(L"zhome", L"0");         /* 0 = не искать упор в начале */
     J.spring = (int)ini_get_double(L"spring", L"1");
     if (J.settle < 0 || J.settle > 5) J.settle = 0.35;
     if (J.zfeed <= 0) J.zfeed = 3000;
@@ -975,7 +1042,7 @@ static void load_settings(void)
     /* показать в ini то, чем можно подкрутить перо, не пересобирая программу */
     ini_ensure(L"lift", L"15");
     ini_ensure(L"press", L"5");
-    ini_ensure(L"home", L"2");
+    ini_ensure(L"zhome", L"0");
     ini_ensure(L"invert", L"1");
     ini_ensure(L"springmode", L"1");
     ini_ensure(L"release", L"0");
@@ -1022,6 +1089,26 @@ static void start_job(int mode)
         w_to_u8(w, J.text, sizeof J.text);
         free(w);
     }
+    {
+        char t[32];
+        size_t k = 0;
+        while (J.text[k] && k + 1 < sizeof t) { t[k] = J.text[k]; k++; }
+        t[k] = 0;
+        if (is_sweep_word(t)) {
+            port_name_from_ui(J.port, sizeof J.port);
+            if (!J.port[0]) { MessageBoxW(hMain, L"Не видно ни одного COM-порта.", L"WordPlotter", MB_OK|MB_ICONWARNING); return; }
+            save_settings();
+            g_stop = 0;
+            SetWindowTextW(bPrint, L"Стоп");
+            EnableWindow(hText, FALSE);
+            EnableWindow(hPort, FALSE);
+            log_append_w(L"\r\n");
+            g_thread = CreateThread(NULL, 0, worker, (LPVOID)(INT_PTR)6, 0, NULL);
+            if (!g_thread) { SetWindowTextW(bPrint, L"Печать"); EnableWindow(hText, TRUE); EnableWindow(hPort, TRUE); }
+            return;
+        }
+    }
+
     if (!J.text[0]) {
         port_name_from_ui(J.port, sizeof J.port);
         if (!J.port[0]) {
@@ -1099,7 +1186,7 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 5.2 — введите текст и нажмите «Печать»", 16, 12, 580);
+    HWND t = mk_label(L"WordPlotter 5.3 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
     mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
@@ -1135,7 +1222,7 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
             logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
-        logmsg(L"WordPlotter 5.2. Перо: пружинный возврат (вниз G1 Z5; вверх — G1 Z0, отпустить моторы, G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
+        logmsg(L"WordPlotter 5.3. Перо: пружинный возврат (вниз G1 Z5; вверх — G1 Z0, отпустить моторы, G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
         if (J.spring_mode)
             logmsg(L"Перо: вниз G1 Z%.1f F%.0f; вверх — G1 Z0, пауза %.2f с, G92 Z0. "
                    L"Если перо поднимается не полностью — увеличьте settle (0.6) и проверьте, "
@@ -1202,7 +1289,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 5.2 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 5.3 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
