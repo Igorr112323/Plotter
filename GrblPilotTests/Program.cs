@@ -276,7 +276,8 @@ internal static class Program
         Check("подача в программе", lines.Any(l => l.StartsWith("F")));
 
         var (withPen, _) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
-        Check("перо: удержание моторов в начале", withPen.Contains("$1=255"));
+        Check("перо: удержание моторов в начале",
+            withPen.Any(l => l.StartsWith("$1=255", StringComparison.Ordinal)));
         Check("перо: ноль Z — верхний упор", withPen.Contains("G92 Z0 ; верхний упор = перо свободно"));
         Check("перо: прижим на 5 мм от упора",
             withPen.Any(l => l.StartsWith("G1 Z5.000 F1000", StringComparison.Ordinal)));
