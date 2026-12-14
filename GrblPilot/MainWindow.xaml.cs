@@ -492,10 +492,18 @@ public partial class MainWindow : Window
 
             // Перед письмом станок должен стоять в Idle; Z пера задаётся через G92 Z<PenUpZ>
             // (смещение рабочей СК, настройки платы не меняются). Повторяется при каждом старте.
-            var statusLines = await _client.QueryAsync("?");
-            if (!statusLines.Any(l => l.StartsWith("<Idle", StringComparison.Ordinal)))
+            var stateLine = await ReadStateLineAsync();
+            if (stateLine is not null && stateLine.StartsWith("<Hold", StringComparison.Ordinal))
             {
-                Status("Станок не в состоянии Idle — запись отменена. Проверьте станок и повторите.");
+                // Остаток от старой паузы (Стоп старой версии слал «!»): снимаем её один раз.
+                _client.Resume();
+                await Task.Delay(500);
+                stateLine = await ReadStateLineAsync();
+            }
+            if (stateLine is null || !stateLine.StartsWith("<Idle", StringComparison.Ordinal))
+            {
+                Status("Запись отменена: станок не в Idle. Ответ платы: " + (stateLine ?? "нет ответа на «?»")
+                       + ". Alarm — разблокируйте станок; Run — дождитесь остановки.");
                 return;
             }
             var upZText = profile.PenUpZ.ToString("0.000", CultureInfo.InvariantCulture);
@@ -570,6 +578,13 @@ public partial class MainWindow : Window
             PlainText.IsEnabled = true;
             UpdateWriteButtons();
         }
+    }
+
+    /// <summary>Одна строка состояния GRBL вида «&lt;Idle|…&gt;» или null, если ответа нет.</summary>
+    private async Task<string?> ReadStateLineAsync()
+    {
+        var lines = await _client.QueryAsync("?");
+        return lines.FirstOrDefault(l => l.StartsWith("<", StringComparison.Ordinal));
     }
 
     /// <summary>После «Стоп»: поднять перо и при включённой опции вернуться в ноль задания.</summary>
