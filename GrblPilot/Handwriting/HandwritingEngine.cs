@@ -77,7 +77,6 @@ public sealed class HandwritingEngine
         TextRenderer.PenWidthMm = PenWidthMm;
         // Случайный сдвиг строки вправо убран: именно он выносил строки за край.
         TextRenderer.LeftMarginRandomMm = 0.0;
-        ScribblerFont.StrokeOnly = true;
 
         // Столько строк, чтобы низ последней строки был ещё на листе: иначе движок
         // разложил бы текст за край, и он бы молча пропал при обрезке.
@@ -176,7 +175,10 @@ public sealed class HandwritingEngine
     /// </summary>
     public const double TopInsetMm = 6.0;
 
-    /// <summary>Толщина штриха для плоттера, мм: одна линия, без заливки пятен.</summary>
+    /// <summary>
+    /// Толщина штриха на экране, мм. Перо плоттера оставляет линию ~0.3 мм, поэтому
+    /// в предпросмотре — та же толщина, без заливки и пятен.
+    /// </summary>
     private const double PenWidthMm = 0.3;
 
     /// <summary>

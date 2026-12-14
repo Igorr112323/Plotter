@@ -31,6 +31,9 @@ namespace GrblPilot.Handwriting
 
     internal sealed class ScribblerGlyph
     {
+        /// <summary>Минимальная толщина штриха: нулевую WPF не рисует.</summary>
+        private const double HairlineThickness = 0.05;
+
         private readonly Lazy<ScribblerSvgGraphic> graphic;
 
         public char Character { get; private set; }
@@ -106,8 +109,9 @@ namespace GrblPilot.Handwriting
             // scene-space width back to the SVG's local coordinates; passing the
             // final pixel width directly would make the rendered stroke far too thin.
             double localStrokeWidth = strokeWidth * source.ViewBox.Height * Bounds.Height / fontHeight;
-            if (ScribblerFont.StrokeOnly)
-                localStrokeWidth = 0.0;
+            // Тонкая линия — ровно то, что оставляет перо плоттера.
+            if (localStrokeWidth < HairlineThickness)
+                localStrokeWidth = HairlineThickness;
             var pen = new Pen(brush, localStrokeWidth)
             {
                 StartLineCap = PenLineCap.Round,
@@ -138,13 +142,6 @@ namespace GrblPilot.Handwriting
     /// </summary>
     internal sealed class ScribblerFont
     {
-        /// <summary>
-        /// Рисовать только контур линии, без заливки. Иначе у плоттера перекрывающиеся
-        /// штрихи (соединения букв, «заливка» толстого пера) превращались в чёрные
-        /// пятна вместо тонкой линии — предпросмотр расходился с тем, что пишет перо.
-        /// </summary>
-        public static bool StrokeOnly { get; set; }
-
         private const string FontResourceName = "GrblPilot.Resources.ScribblerDefaultFont.zip";
         private const uint SymbolDataListType = 127;
         private const string SymbolDataListTypeName = "QList<SymbolData>";
