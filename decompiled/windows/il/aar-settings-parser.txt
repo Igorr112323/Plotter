@@ -1,0 +1,126 @@
+=== a.ar
+  [5800] Astring[] (bool a0)
+    .locals (void, int32, ?, ?, ?, ?, ?)
+    IL_0D94CC: ldarg.0      
+    IL_0D94CD: brtrue.s     890078
+    IL_0D94CF: ldc.i4.1     
+    IL_0D94D0: newarr       System.String
+    IL_0D94D5: dup          
+    IL_0D94D6: ldc.i4.0     
+    IL_0D94D7: call         ldstr '$32=0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adw */
+    IL_0D94DC: stelem.ref   
+    IL_0D94DD: ret          
+    IL_0D94DE: ldc.i4.3     
+    IL_0D94DF: newarr       System.String
+    IL_0D94E4: dup          
+    IL_0D94E5: ldc.i4.0     
+    IL_0D94E6: call         ldstr 'M5 S0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBh */
+    IL_0D94EB: stelem.ref   
+    IL_0D94EC: dup          
+    IL_0D94ED: ldc.i4.1     
+    IL_0D94EE: call         ldstr '$32=1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adX */
+    IL_0D94F3: stelem.ref   
+    IL_0D94F4: dup          
+    IL_0D94F5: ldc.i4.2     
+    IL_0D94F6: call         ldstr '$Laser/FullPower='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adx */
+    IL_0D94FB: ldc.i4       1000
+    IL_0D9500: stloc.0      
+    IL_0D9501: ldloca.s     local(0x0000)
+    IL_0D9503: call         System.Globalization.CultureInfo::get_InvariantCulture
+    IL_0D9508: call         System.Int32::ToString
+    IL_0D950D: call         System.String::Concat
+    IL_0D9512: stelem.ref   
+    IL_0D9513: ret          
+  [5801] get_ScaleFallbackCommandsstring[] ()
+    .locals (void, int32, ?, ?, ?, ?, ?)
+    IL_0D9520: ldc.i4.2     
+    IL_0D9521: newarr       System.String
+    IL_0D9526: dup          
+    IL_0D9527: ldc.i4.0     
+    IL_0D9528: call         ldstr '$30='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adY */
+    IL_0D952D: ldc.i4       1000
+    IL_0D9532: stloc.0      
+    IL_0D9533: ldloca.s     local(0x0000)
+    IL_0D9535: call         System.Globalization.CultureInfo::get_InvariantCulture
+    IL_0D953A: call         System.Int32::ToString
+    IL_0D953F: call         System.String::Concat
+    IL_0D9544: stelem.ref   
+    IL_0D9545: dup          
+    IL_0D9546: ldc.i4.1     
+    IL_0D9547: call         ldstr '$31=0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ady */
+    IL_0D954C: stelem.ref   
+    IL_0D954D: ret          
+  [5802] ASystem.Threading.Tasks.Task (bool a0, System.Func`3<string, System.Threading.CancellationToken, System.Threading.Tasks.Task`1<string>> a1, System.Threading.CancellationToken a2)
+    .locals (void, a.ar.A, ?, ?, ?, ?, ?)
+    IL_0D955C: ldloca.s     local(0x0000)
+    IL_0D955E: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D9563: stfld        BtG : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D9568: ldloca.s     local(0x0000)
+    IL_0D956A: ldarg.0      
+    IL_0D956B: stfld        Btg : bool
+    IL_0D9570: ldloca.s     local(0x0000)
+    IL_0D9572: ldarg.1      
+    IL_0D9573: stfld        Bth : System.Func`3<string, System.Threading.CancellationToken, System.Threading.Tasks.Task`1<string>>
+    IL_0D9578: ldloca.s     local(0x0000)
+    IL_0D957A: ldarg.2      
+    IL_0D957B: stfld        BtH : System.Threading.CancellationToken
+    IL_0D9580: ldloca.s     local(0x0000)
+    IL_0D9582: ldc.i4.m1    
+    IL_0D9583: stfld        Btf : int32
+    IL_0D9588: ldloca.s     local(0x0000)
+    IL_0D958A: ldflda       BtG : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D958F: ldloca.s     local(0x0000)
+    IL_0D9591: call         MethodSpec[857]
+    IL_0D9596: ldloca.s     local(0x0000)
+    IL_0D9598: ldflda       BtG : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D959D: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D95A2: ret          
+  [5803] ASystem.Threading.Tasks.Task (string a0, System.Func`3<string, System.Threading.CancellationToken, System.Threading.Tasks.Task`1<string>> a1, System.Threading.CancellationToken a2)
+    .locals (void, a.ar.a, ?, ?, ?, ?, ?)
+    IL_0D95B0: ldloca.s     local(0x0000)
+    IL_0D95B2: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D95B7: stfld        BtM : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D95BC: ldloca.s     local(0x0000)
+    IL_0D95BE: ldarg.0      
+    IL_0D95BF: stfld        Btn : string
+    IL_0D95C4: ldloca.s     local(0x0000)
+    IL_0D95C6: ldarg.1      
+    IL_0D95C7: stfld        BtN : System.Func`3<string, System.Threading.CancellationToken, System.Threading.Tasks.Task`1<string>>
+    IL_0D95CC: ldloca.s     local(0x0000)
+    IL_0D95CE: ldarg.2      
+    IL_0D95CF: stfld        Btm : System.Threading.CancellationToken
+    IL_0D95D4: ldloca.s     local(0x0000)
+    IL_0D95D6: ldc.i4.m1    
+    IL_0D95D7: stfld        Btl : int32
+    IL_0D95DC: ldloca.s     local(0x0000)
+    IL_0D95DE: ldflda       BtM : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D95E3: ldloca.s     local(0x0000)
+    IL_0D95E5: call         MethodSpec[858]
+    IL_0D95EA: ldloca.s     local(0x0000)
+    IL_0D95EC: ldflda       BtM : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D95F1: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D95F6: ret          
+  [5804] Avoid (string a0, string a1)
+    IL_0D9604: ldarg.1      
+    IL_0D9605: brtrue.s     890378
+    IL_0D9607: ldnull       
+    IL_0D9608: br.s         890384
+    IL_0D960A: ldarg.1      
+    IL_0D960B: call         System.String::Trim
+    IL_0D9610: call         ldstr 'ok'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::LS */
+    IL_0D9615: ldc.i4.5     
+    IL_0D9616: call         System.String::Equals
+    IL_0D961B: brtrue.s     890435
+    IL_0D961D: call         ldstr '主板未接受 '   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adZ */
+    IL_0D9622: ldarg.0      
+    IL_0D9623: call         ldstr '：'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ao */
+    IL_0D9628: ldarg.1      
+    IL_0D9629: call         System.String::IsNullOrWhiteSpace
+    IL_0D962E: brtrue.s     890419
+    IL_0D9630: ldarg.1      
+    IL_0D9631: br.s         890424
+    IL_0D9633: call         ldstr '无有效应答'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adz */
+    IL_0D9638: call         System.String::Concat
+    IL_0D963D: newobj       System.InvalidOperationException::.ctor
+    IL_0D9642: throw        
+    IL_0D9643: ret          

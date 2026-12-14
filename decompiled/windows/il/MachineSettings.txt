@@ -1,0 +1,661 @@
+=== WindowsFormsApp1.Models.MachineSettings
+  field [4608] DoubleLineSpacingMaximumMm : float32
+  field [4609] FormulaBaselineOffsetMinimumMm : float32
+  field [4610] FormulaBaselineOffsetMaximumMm : float32
+  field [4611] LaserPowerMinimum : int32
+  field [4612] LaserPowerMaximum : int32
+  field [4613] LaserSettingMinimum : int32
+  field [4614] BoundaryPreviewPowerMaximum : int32
+  field [4615] pT : System.Collections.Generic.IReadOnlyList`1<int32>
+  field [4616] pt : System.Collections.Generic.IReadOnlyList`1<int32>
+  field [4617] pU : float32
+  field [4618] pu : float32
+  field [4619] pV : float32
+  field [4620] pv : float32
+  field [4621] pW : float32
+  field [4622] pw : float32
+  field [4623] pX : int32
+  field [4624] px : float32
+  field [4625] pY : int32
+  field [4626] py : bool
+  field [4627] pZ : float32
+  field [4628] pz : bool
+  field [4629] QA : int32
+  field [4630] Qa : int32
+  field [4631] QB : WindowsFormsApp1.Models.NoteTextDirection
+  field [4632] Qb : float32
+  field [4633] QC : bool
+  field [4634] Qc : float32[]
+  field [4635] QD : float32[]
+  field [4636] Qd : WindowsFormsApp1.Models.LineAlignment[]
+  field [4637] QE : bool
+  field [4638] Qe : int32
+  field [4639] QF : WindowsFormsApp1.Models.FirstLineFormat
+  field [4640] Qf : float32
+  field [4641] QG : float32
+  field [4642] Qg : float32
+  field [4643] QH : float32
+  field [4644] Qh : float32
+  field [4645] QI : bool
+  field [4646] Qi : WindowsFormsApp1.Models.StrokeDynamicsSettings
+  field [4647] QJ : float32
+  field [4648] Qj : float32
+  field [4649] QK : WindowsFormsApp1.Models.MotionSpeedMode
+  field [4650] Qk : float32
+  field [4651] QL : float32
+  field [4652] Ql : float32
+  field [4653] QM : float32
+  field [4654] Qm : bool
+  field [4655] QN : bool
+  field [4656] Qn : bool
+  field [4657] QO : WindowsFormsApp1.Models.PenOriginCorner
+  field [4658] Qo : int32
+  field [4659] QP : WindowsFormsApp1.Models.MachineOperationMode
+  field [4660] Qp : int32
+  field [4661] QQ : int32
+  [6131] get_EngravingPowerOptionsSystem.Collections.Generic.IReadOnlyList`1<int32> ()
+    IL_0DBE95: ldsfld       pT : System.Collections.Generic.IReadOnlyList`1<int32>
+    IL_0DBE9A: ret          
+  [6132] get_BoundaryPreviewPowerOptionsSystem.Collections.Generic.IReadOnlyList`1<int32> ()
+    IL_0DBE9C: ldsfld       pt : System.Collections.Generic.IReadOnlyList`1<int32>
+    IL_0DBEA1: ret          
+  [6133] get_PaperWidthMmfloat32 ()
+    IL_0DBEA3: ldarg.0      
+    IL_0DBEA4: ldfld        pv : float32
+    IL_0DBEA9: ret          
+  [6134] set_PaperWidthMmvoid (float32 value)
+    IL_0DBEAB: ldarg.0      
+    IL_0DBEAC: ldarg.1      
+    IL_0DBEAD: stfld        pv : float32
+    IL_0DBEB2: ret          
+  [6135] get_PaperHeightMmfloat32 ()
+    IL_0DBEB4: ldarg.0      
+    IL_0DBEB5: ldfld        pW : float32
+    IL_0DBEBA: ret          
+  [6136] set_PaperHeightMmvoid (float32 value)
+    IL_0DBEBC: ldarg.0      
+    IL_0DBEBD: ldarg.1      
+    IL_0DBEBE: stfld        pW : float32
+    IL_0DBEC3: ret          
+  [6137] get_TextSizeMmfloat32 ()
+    IL_0DBEC5: ldarg.0      
+    IL_0DBEC6: ldfld        pw : float32
+    IL_0DBECB: ret          
+  [6138] set_TextSizeMmvoid (float32 value)
+    IL_0DBECD: ldarg.0      
+    IL_0DBECE: ldarg.1      
+    IL_0DBECF: stfld        pw : float32
+    IL_0DBED4: ret          
+  [6139] get_TextSizePercentint32 ()
+    IL_0DBED6: ldarg.0      
+    IL_0DBED7: ldfld        pX : int32
+    IL_0DBEDC: ret          
+  [6140] set_TextSizePercentvoid (int32 value)
+    IL_0DBEDE: ldarg.0      
+    IL_0DBEDF: ldarg.1      
+    IL_0DBEE0: stfld        pX : int32
+    IL_0DBEE5: ret          
+  [6141] get_LineSpacingMmfloat32 ()
+    IL_0DBEE7: ldarg.0      
+    IL_0DBEE8: ldfld        px : float32
+    IL_0DBEED: ret          
+  [6142] set_LineSpacingMmvoid (float32 value)
+    IL_0DBEEF: ldarg.0      
+    IL_0DBEF0: ldarg.1      
+    IL_0DBEF1: stfld        px : float32
+    IL_0DBEF6: ret          
+  [6143] get_LayoutLineCountint32 ()
+    IL_0DBEF8: ldarg.0      
+    IL_0DBEF9: ldfld        pY : int32
+    IL_0DBEFE: ret          
+  [6144] set_LayoutLineCountvoid (int32 value)
+    IL_0DBF00: ldarg.0      
+    IL_0DBF01: ldarg.1      
+    IL_0DBF02: stfld        pY : int32
+    IL_0DBF07: ret          
+  [6145] get_DoublePageEnabledbool ()
+    IL_0DBF09: ldarg.0      
+    IL_0DBF0A: ldfld        py : bool
+    IL_0DBF0F: ret          
+  [6146] set_DoublePageEnabledvoid (bool value)
+    IL_0DBF11: ldarg.0      
+    IL_0DBF12: ldarg.1      
+    IL_0DBF13: stfld        py : bool
+    IL_0DBF18: ret          
+  [6147] get_PageGapMmfloat32 ()
+    IL_0DBF1A: ldarg.0      
+    IL_0DBF1B: ldfld        pZ : float32
+    IL_0DBF20: ret          
+  [6148] set_PageGapMmvoid (float32 value)
+    IL_0DBF22: ldarg.0      
+    IL_0DBF23: ldarg.1      
+    IL_0DBF24: call         System.Single::IsNaN
+    IL_0DBF29: brtrue.s     900946
+    IL_0DBF2B: ldarg.1      
+    IL_0DBF2C: call         System.Single::IsInfinity
+    IL_0DBF31: brtrue.s     900946
+    IL_0DBF33: ldc.r4       0.0
+    IL_0DBF38: ldc.r4       1000.0
+    IL_0DBF3D: ldarg.1      
+    IL_0DBF3E: call         System.Math::Min
+    IL_0DBF43: call         System.Math::Max
+    IL_0DBF48: conv.r8      
+    IL_0DBF49: ldc.i4.1     
+    IL_0DBF4A: call         System.Math::Round
+    IL_0DBF4F: conv.r4      
+    IL_0DBF50: br.s         900951
+    IL_0DBF52: ldc.r4       0.0
+    IL_0DBF57: stfld        pZ : float32
+    IL_0DBF5C: ret          
+  [6149] get_MixedPageLineCountsbool ()
+    IL_0DBF5E: ldarg.0      
+    IL_0DBF5F: ldfld        pz : bool
+    IL_0DBF64: ret          
+  [6150] set_MixedPageLineCountsvoid (bool value)
+    IL_0DBF66: ldarg.0      
+    IL_0DBF67: ldarg.1      
+    IL_0DBF68: stfld        pz : bool
+    IL_0DBF6D: ret          
+  [6151] get_LeftPageLineCountint32 ()
+    IL_0DBF6F: ldarg.0      
+    IL_0DBF70: ldfld        QA : int32
+    IL_0DBF75: ret          
+  [6152] set_LeftPageLineCountvoid (int32 value)
+    IL_0DBF77: ldarg.0      
+    IL_0DBF78: ldarg.1      
+    IL_0DBF79: call         MachineSettings::ClampNotePageLineCountint32 (int32 value)
+    IL_0DBF7E: stfld        QA : int32
+    IL_0DBF83: ret          
+  [6153] get_RightPageLineCountint32 ()
+    IL_0DBF85: ldarg.0      
+    IL_0DBF86: ldfld        Qa : int32
+    IL_0DBF8B: ret          
+  [6154] set_RightPageLineCountvoid (int32 value)
+    IL_0DBF8D: ldarg.0      
+    IL_0DBF8E: ldarg.1      
+    IL_0DBF8F: call         MachineSettings::ClampNotePageLineCountint32 (int32 value)
+    IL_0DBF94: stfld        Qa : int32
+    IL_0DBF99: ret          
+  [6155] ClampNotePageLineCountint32 (int32 value)
+    IL_0DBF9B: ldc.i4.1     
+    IL_0DBF9C: ldc.i4       200
+    IL_0DBFA1: ldarg.0      
+    IL_0DBFA2: call         System.Math::Min
+    IL_0DBFA7: call         System.Math::Max
+    IL_0DBFAC: ret          
+  [6156] get_TextDirectionWindowsFormsApp1.Models.NoteTextDirection ()
+    IL_0DBFAE: ldarg.0      
+    IL_0DBFAF: ldfld        QB : WindowsFormsApp1.Models.NoteTextDirection
+    IL_0DBFB4: ret          
+  [6157] set_TextDirectionvoid (WindowsFormsApp1.Models.NoteTextDirection value)
+    IL_0DBFB6: ldarg.0      
+    IL_0DBFB7: ldarg.1      
+    IL_0DBFB8: stfld        QB : WindowsFormsApp1.Models.NoteTextDirection
+    IL_0DBFBD: ret          
+  [6158] get_DoubleLineSpacingMmfloat32 ()
+    IL_0DBFBF: ldarg.0      
+    IL_0DBFC0: ldfld        Qb : float32
+    IL_0DBFC5: ret          
+  [6159] set_DoubleLineSpacingMmvoid (float32 value)
+    IL_0DBFC7: ldarg.0      
+    IL_0DBFC8: ldarg.1      
+    IL_0DBFC9: call         MachineSettings::ClampDoubleLineSpacingMmfloat32 (float32 value)
+    IL_0DBFCE: stfld        Qb : float32
+    IL_0DBFD3: ret          
+  [6160] ClampDoubleLineSpacingMmfloat32 (float32 value)
+    IL_0DBFD5: ldarg.0      
+    IL_0DBFD6: call         System.Single::IsNaN
+    IL_0DBFDB: brtrue.s     901093
+    IL_0DBFDD: ldarg.0      
+    IL_0DBFDE: call         System.Single::IsInfinity
+    IL_0DBFE3: brfalse.s    901099
+    IL_0DBFE5: ldc.r4       0.0
+    IL_0DBFEA: ret          
+    IL_0DBFEB: ldc.r4       0.0
+    IL_0DBFF0: ldc.r4       50.0
+    IL_0DBFF5: ldarg.0      
+    IL_0DBFF6: call         System.Math::Min
+    IL_0DBFFB: call         System.Math::Max
+    IL_0DC000: starg        argument(0x0000)
+    IL_0DC004: ldarg.0      
+    IL_0DC005: conv.r8      
+    IL_0DC006: ldc.i4.1     
+    IL_0DC007: ldc.i4.1     
+    IL_0DC008: call         System.Math::Round
+    IL_0DC00D: conv.r4      
+    IL_0DC00E: ret          
+  [6161] get_NormalizeGfontVisibleHeightbool ()
+    IL_0DC010: ldarg.0      
+    IL_0DC011: ldfld        QC : bool
+    IL_0DC016: ret          
+  [6162] set_NormalizeGfontVisibleHeightvoid (bool value)
+    IL_0DC018: ldarg.0      
+    IL_0DC019: ldarg.1      
+    IL_0DC01A: stfld        QC : bool
+    IL_0DC01F: ret          
+  [6163] get_LineOffsetXMmfloat32[] ()
+    IL_0DC021: ldarg.0      
+    IL_0DC022: ldfld        Qc : float32[]
+    IL_0DC027: ret          
+  [6164] set_LineOffsetXMmvoid (float32[] value)
+    IL_0DC029: ldarg.0      
+    IL_0DC02A: ldarg.1      
+    IL_0DC02B: stfld        Qc : float32[]
+    IL_0DC030: ret          
+  [6165] get_LineEndOffsetXMmfloat32[] ()
+    IL_0DC032: ldarg.0      
+    IL_0DC033: ldfld        QD : float32[]
+    IL_0DC038: ret          
+  [6166] set_LineEndOffsetXMmvoid (float32[] value)
+    IL_0DC03A: ldarg.0      
+    IL_0DC03B: ldarg.1      
+    IL_0DC03C: stfld        QD : float32[]
+    IL_0DC041: ret          
+  [6167] get_LineAlignmentsWindowsFormsApp1.Models.LineAlignment[] ()
+    IL_0DC043: ldarg.0      
+    IL_0DC044: ldfld        Qd : WindowsFormsApp1.Models.LineAlignment[]
+    IL_0DC049: ret          
+  [6168] set_LineAlignmentsvoid (WindowsFormsApp1.Models.LineAlignment[] value)
+    IL_0DC04B: ldarg.0      
+    IL_0DC04C: ldarg.1      
+    IL_0DC04D: stfld        Qd : WindowsFormsApp1.Models.LineAlignment[]
+    IL_0DC052: ret          
+  [6169] get_ParagraphIndentEnabledbool ()
+    IL_0DC054: ldarg.0      
+    IL_0DC055: ldfld        QE : bool
+    IL_0DC05A: ret          
+  [6170] set_ParagraphIndentEnabledvoid (bool value)
+    IL_0DC05C: ldarg.0      
+    IL_0DC05D: ldarg.1      
+    IL_0DC05E: stfld        QE : bool
+    IL_0DC063: ret          
+  [6171] get_ParagraphIndentCharsint32 ()
+    IL_0DC065: ldarg.0      
+    IL_0DC066: ldfld        Qe : int32
+    IL_0DC06B: ret          
+  [6172] set_ParagraphIndentCharsvoid (int32 value)
+    IL_0DC06D: ldarg.0      
+    IL_0DC06E: ldarg.1      
+    IL_0DC06F: stfld        Qe : int32
+    IL_0DC074: ret          
+  [6173] get_FirstLineFormatWindowsFormsApp1.Models.FirstLineFormat ()
+    IL_0DC076: ldarg.0      
+    IL_0DC077: ldfld        QF : WindowsFormsApp1.Models.FirstLineFormat
+    IL_0DC07C: ret          
+  [6174] set_FirstLineFormatvoid (WindowsFormsApp1.Models.FirstLineFormat value)
+    IL_0DC07E: ldarg.0      
+    IL_0DC07F: ldarg.1      
+    IL_0DC080: stfld        QF : WindowsFormsApp1.Models.FirstLineFormat
+    IL_0DC085: ret          
+  [6175] get_ContentMarginLeftMmfloat32 ()
+    IL_0DC087: ldarg.0      
+    IL_0DC088: ldfld        Qf : float32
+    IL_0DC08D: ret          
+  [6176] set_ContentMarginLeftMmvoid (float32 value)
+    IL_0DC08F: ldarg.0      
+    IL_0DC090: ldarg.1      
+    IL_0DC091: stfld        Qf : float32
+    IL_0DC096: ret          
+  [6177] get_ContentMarginRightMmfloat32 ()
+    IL_0DC098: ldarg.0      
+    IL_0DC099: ldfld        QG : float32
+    IL_0DC09E: ret          
+  [6178] set_ContentMarginRightMmvoid (float32 value)
+    IL_0DC0A0: ldarg.0      
+    IL_0DC0A1: ldarg.1      
+    IL_0DC0A2: stfld        QG : float32
+    IL_0DC0A7: ret          
+  [6179] get_LetterSpacingMmfloat32 ()
+    IL_0DC0A9: ldarg.0      
+    IL_0DC0AA: ldfld        Qg : float32
+    IL_0DC0AF: ret          
+  [6180] set_LetterSpacingMmvoid (float32 value)
+    IL_0DC0B1: ldarg.0      
+    IL_0DC0B2: ldarg.1      
+    IL_0DC0B3: stfld        Qg : float32
+    IL_0DC0B8: ret          
+  [6181] get_FormulaNormalBaselineOffsetMmfloat32 ()
+    IL_0DC0BA: ldarg.0      
+    IL_0DC0BB: ldfld        pU : float32
+    IL_0DC0C0: ret          
+  [6182] set_FormulaNormalBaselineOffsetMmvoid (float32 value)
+    IL_0DC0C2: ldarg.0      
+    IL_0DC0C3: ldarg.1      
+    IL_0DC0C4: call         MachineSettings::ClampFormulaBaselineOffsetMmfloat32 (float32 value)
+    IL_0DC0C9: stfld        pU : float32
+    IL_0DC0CE: ret          
+  [6183] get_FormulaSuperscriptBaselineOffsetMmfloat32 ()
+    IL_0DC0D0: ldarg.0      
+    IL_0DC0D1: ldfld        pu : float32
+    IL_0DC0D6: ret          
+  [6184] set_FormulaSuperscriptBaselineOffsetMmvoid (float32 value)
+    IL_0DC0D8: ldarg.0      
+    IL_0DC0D9: ldarg.1      
+    IL_0DC0DA: call         MachineSettings::ClampFormulaBaselineOffsetMmfloat32 (float32 value)
+    IL_0DC0DF: stfld        pu : float32
+    IL_0DC0E4: ret          
+  [6185] get_FormulaSubscriptBaselineOffsetMmfloat32 ()
+    IL_0DC0E6: ldarg.0      
+    IL_0DC0E7: ldfld        pV : float32
+    IL_0DC0EC: ret          
+  [6186] set_FormulaSubscriptBaselineOffsetMmvoid (float32 value)
+    IL_0DC0EE: ldarg.0      
+    IL_0DC0EF: ldarg.1      
+    IL_0DC0F0: call         MachineSettings::ClampFormulaBaselineOffsetMmfloat32 (float32 value)
+    IL_0DC0F5: stfld        pV : float32
+    IL_0DC0FA: ret          
+  [6187] ClampFormulaBaselineOffsetMmfloat32 (float32 value)
+    IL_0DC0FC: ldarg.0      
+    IL_0DC0FD: call         System.Single::IsNaN
+    IL_0DC102: brtrue.s     901388
+    IL_0DC104: ldarg.0      
+    IL_0DC105: call         System.Single::IsInfinity
+    IL_0DC10A: brfalse.s    901394
+    IL_0DC10C: ldc.r4       0.0
+    IL_0DC111: ret          
+    IL_0DC112: ldc.r4       -10.0
+    IL_0DC117: ldc.r4       10.0
+    IL_0DC11C: ldarg.0      
+    IL_0DC11D: call         System.Math::Min
+    IL_0DC122: call         System.Math::Max
+    IL_0DC127: starg        argument(0x0000)
+    IL_0DC12B: ldarg.0      
+    IL_0DC12C: conv.r8      
+    IL_0DC12D: ldc.i4.1     
+    IL_0DC12E: ldc.i4.1     
+    IL_0DC12F: call         System.Math::Round
+    IL_0DC134: conv.r4      
+    IL_0DC135: ret          
+  [6188] get_PenUpZfloat32 ()
+    IL_0DC137: ldarg.0      
+    IL_0DC138: ldfld        QH : float32
+    IL_0DC13D: ret          
+  [6189] set_PenUpZvoid (float32 value)
+    IL_0DC13F: ldarg.0      
+    IL_0DC140: ldarg.1      
+    IL_0DC141: stfld        QH : float32
+    IL_0DC146: ret          
+  [6190] get_PenDownZfloat32 ()
+    IL_0DC148: ldarg.0      
+    IL_0DC149: ldfld        Qh : float32
+    IL_0DC14E: ret          
+  [6191] set_PenDownZvoid (float32 value)
+    IL_0DC150: ldarg.0      
+    IL_0DC151: ldarg.1      
+    IL_0DC152: stfld        Qh : float32
+    IL_0DC157: ret          
+  [6192] get_PenDownVariationEnabledbool ()
+    IL_0DC159: ldarg.0      
+    IL_0DC15A: ldfld        QI : bool
+    IL_0DC15F: ret          
+  [6193] set_PenDownVariationEnabledvoid (bool value)
+    IL_0DC161: ldarg.0      
+    IL_0DC162: ldarg.1      
+    IL_0DC163: stfld        QI : bool
+    IL_0DC168: ret          
+  [6194] get_StrokeDynamicsWindowsFormsApp1.Models.StrokeDynamicsSettings ()
+    IL_0DC16A: ldarg.0      
+    IL_0DC16B: ldfld        Qi : WindowsFormsApp1.Models.StrokeDynamicsSettings
+    IL_0DC170: ret          
+  [6195] set_StrokeDynamicsvoid (WindowsFormsApp1.Models.StrokeDynamicsSettings value)
+    IL_0DC172: ldarg.0      
+    IL_0DC173: ldarg.1      
+    IL_0DC174: stfld        Qi : WindowsFormsApp1.Models.StrokeDynamicsSettings
+    IL_0DC179: ret          
+  [6196] get_PenDownStartZfloat32 ()
+    IL_0DC17B: ldarg.0      
+    IL_0DC17C: ldfld        QJ : float32
+    IL_0DC181: ret          
+  [6197] set_PenDownStartZvoid (float32 value)
+    IL_0DC183: ldarg.0      
+    IL_0DC184: ldarg.1      
+    IL_0DC185: stfld        QJ : float32
+    IL_0DC18A: ret          
+  [6198] get_PenDownEndZfloat32 ()
+    IL_0DC18C: ldarg.0      
+    IL_0DC18D: ldfld        Qj : float32
+    IL_0DC192: ret          
+  [6199] set_PenDownEndZvoid (float32 value)
+    IL_0DC194: ldarg.0      
+    IL_0DC195: ldarg.1      
+    IL_0DC196: stfld        Qj : float32
+    IL_0DC19B: ret          
+  [6200] get_SpeedModeWindowsFormsApp1.Models.MotionSpeedMode ()
+    IL_0DC19D: ldarg.0      
+    IL_0DC19E: ldfld        QK : WindowsFormsApp1.Models.MotionSpeedMode
+    IL_0DC1A3: ret          
+  [6201] set_SpeedModevoid (WindowsFormsApp1.Models.MotionSpeedMode value)
+    IL_0DC1A5: ldarg.0      
+    IL_0DC1A6: ldarg.1      
+    IL_0DC1A7: stfld        QK : WindowsFormsApp1.Models.MotionSpeedMode
+    IL_0DC1AC: ret          
+  [6202] get_TravelFeedRatefloat32 ()
+    IL_0DC1AE: ldarg.0      
+    IL_0DC1AF: ldfld        Qk : float32
+    IL_0DC1B4: ret          
+  [6203] set_TravelFeedRatevoid (float32 value)
+    IL_0DC1B6: ldarg.0      
+    IL_0DC1B7: ldarg.1      
+    IL_0DC1B8: stfld        Qk : float32
+    IL_0DC1BD: ret          
+  [6204] get_WriteFeedRatefloat32 ()
+    IL_0DC1BF: ldarg.0      
+    IL_0DC1C0: ldfld        QL : float32
+    IL_0DC1C5: ret          
+  [6205] set_WriteFeedRatevoid (float32 value)
+    IL_0DC1C7: ldarg.0      
+    IL_0DC1C8: ldarg.1      
+    IL_0DC1C9: stfld        QL : float32
+    IL_0DC1CE: ret          
+  [6206] get_ZFeedRatefloat32 ()
+    IL_0DC1D0: ldarg.0      
+    IL_0DC1D1: ldfld        Ql : float32
+    IL_0DC1D6: ret          
+  [6207] set_ZFeedRatevoid (float32 value)
+    IL_0DC1D8: ldarg.0      
+    IL_0DC1D9: ldarg.1      
+    IL_0DC1DA: stfld        Ql : float32
+    IL_0DC1DF: ret          
+  [6208] get_FlattenToleranceMmfloat32 ()
+    IL_0DC1E1: ldarg.0      
+    IL_0DC1E2: ldfld        QM : float32
+    IL_0DC1E7: ret          
+  [6209] set_FlattenToleranceMmvoid (float32 value)
+    IL_0DC1E9: ldarg.0      
+    IL_0DC1EA: ldarg.1      
+    IL_0DC1EB: stfld        QM : float32
+    IL_0DC1F0: ret          
+  [6210] get_InvertXbool ()
+    IL_0DC1F2: ldarg.0      
+    IL_0DC1F3: ldfld        Qm : bool
+    IL_0DC1F8: ret          
+  [6211] set_InvertXvoid (bool value)
+    IL_0DC1FA: ldarg.0      
+    IL_0DC1FB: ldarg.1      
+    IL_0DC1FC: stfld        Qm : bool
+    IL_0DC201: ret          
+  [6212] get_InvertYbool ()
+    IL_0DC203: ldarg.0      
+    IL_0DC204: ldfld        QN : bool
+    IL_0DC209: ret          
+  [6213] set_InvertYvoid (bool value)
+    IL_0DC20B: ldarg.0      
+    IL_0DC20C: ldarg.1      
+    IL_0DC20D: stfld        QN : bool
+    IL_0DC212: ret          
+  [6214] get_SwapXYbool ()
+    IL_0DC214: ldarg.0      
+    IL_0DC215: ldfld        Qn : bool
+    IL_0DC21A: ret          
+  [6215] set_SwapXYvoid (bool value)
+    IL_0DC21C: ldarg.0      
+    IL_0DC21D: ldarg.1      
+    IL_0DC21E: stfld        Qn : bool
+    IL_0DC223: ret          
+  [6216] get_PenOriginWindowsFormsApp1.Models.PenOriginCorner ()
+    IL_0DC225: ldarg.0      
+    IL_0DC226: ldfld        QO : WindowsFormsApp1.Models.PenOriginCorner
+    IL_0DC22B: ret          
+  [6217] set_PenOriginvoid (WindowsFormsApp1.Models.PenOriginCorner value)
+    IL_0DC22D: ldarg.0      
+    IL_0DC22E: ldarg.1      
+    IL_0DC22F: stfld        QO : WindowsFormsApp1.Models.PenOriginCorner
+    IL_0DC234: ret          
+  [6218] get_ContentRotationDegreesint32 ()
+    IL_0DC236: ldarg.0      
+    IL_0DC237: ldfld        Qo : int32
+    IL_0DC23C: ret          
+  [6219] set_ContentRotationDegreesvoid (int32 value)
+    IL_0DC23E: ldarg.0      
+    IL_0DC23F: ldarg.1      
+    IL_0DC240: stfld        Qo : int32
+    IL_0DC245: ret          
+  [6220] get_OperationModeWindowsFormsApp1.Models.MachineOperationMode ()
+    IL_0DC247: ldarg.0      
+    IL_0DC248: ldfld        QP : WindowsFormsApp1.Models.MachineOperationMode
+    IL_0DC24D: ret          
+  [6221] set_OperationModevoid (WindowsFormsApp1.Models.MachineOperationMode value)
+    IL_0DC24F: ldarg.0      
+    IL_0DC250: ldarg.1      
+    IL_0DC251: stfld        QP : WindowsFormsApp1.Models.MachineOperationMode
+    IL_0DC256: ret          
+  [6222] get_EngravingPowerint32 ()
+    IL_0DC258: ldarg.0      
+    IL_0DC259: ldfld        Qp : int32
+    IL_0DC25E: ret          
+  [6223] set_EngravingPowervoid (int32 value)
+    IL_0DC260: ldarg.0      
+    IL_0DC261: ldarg.1      
+    IL_0DC262: call         MachineSettings::NormalizeEngravingPowerint32 (int32 value)
+    IL_0DC267: stfld        Qp : int32
+    IL_0DC26C: ret          
+  [6224] get_BoundaryPreviewPowerint32 ()
+    IL_0DC26E: ldarg.0      
+    IL_0DC26F: ldfld        QQ : int32
+    IL_0DC274: ret          
+  [6225] set_BoundaryPreviewPowervoid (int32 value)
+    IL_0DC276: ldarg.0      
+    IL_0DC277: ldarg.1      
+    IL_0DC278: call         MachineSettings::NormalizeBoundaryPreviewPowerint32 (int32 value)
+    IL_0DC27D: stfld        QQ : int32
+    IL_0DC282: ret          
+  [6226] NormalizeEngravingPowerint32 (int32 value)
+    IL_0DC284: ldarg.0      
+    IL_0DC285: call         MachineSettings::get_EngravingPowerOptionsSystem.Collections.Generic.IReadOnlyList`1<int32> ()
+    IL_0DC28A: call         MachineSettings::Aint32 (int32 a0, System.Collections.Generic.IReadOnlyList`1<int32> a1)
+    IL_0DC28F: ret          
+  [6227] NormalizeBoundaryPreviewPowerint32 (int32 value)
+    IL_0DC291: ldarg.0      
+    IL_0DC292: call         MachineSettings::get_BoundaryPreviewPowerOptionsSystem.Collections.Generic.IReadOnlyList`1<int32> ()
+    IL_0DC297: call         MachineSettings::Aint32 (int32 a0, System.Collections.Generic.IReadOnlyList`1<int32> a1)
+    IL_0DC29C: ret          
+  [6228] Aint32 (int32 a0, System.Collections.Generic.IReadOnlyList`1<int32> a1)
+    .locals (void, int32, ?, ?, ?, ?, ?)
+    IL_0DC2AC: ldarg.1      
+    IL_0DC2AD: callvirt     TypeSpec[514]::get_Count
+    IL_0DC2B2: ldc.i4.1     
+    IL_0DC2B3: sub          
+    IL_0DC2B4: stloc.0      
+    IL_0DC2B5: br.s         901837
+    IL_0DC2B7: ldarg.0      
+    IL_0DC2B8: ldarg.1      
+    IL_0DC2B9: ldloc.0      
+    IL_0DC2BA: callvirt     TypeSpec[814]::get_Item
+    IL_0DC2BF: blt.s        901833
+    IL_0DC2C1: ldarg.1      
+    IL_0DC2C2: ldloc.0      
+    IL_0DC2C3: callvirt     TypeSpec[814]::get_Item
+    IL_0DC2C8: ret          
+    IL_0DC2C9: ldloc.0      
+    IL_0DC2CA: ldc.i4.1     
+    IL_0DC2CB: sub          
+    IL_0DC2CC: stloc.0      
+    IL_0DC2CD: ldloc.0      
+    IL_0DC2CE: ldc.i4.0     
+    IL_0DC2CF: bge.s        901815
+    IL_0DC2D1: ldc.i4.s     10
+    IL_0DC2D3: ret          
+  [6229] ClampLaserPowerint32 (int32 value)
+    IL_0DC2D5: ldc.i4.0     
+    IL_0DC2D6: ldc.i4       1000
+    IL_0DC2DB: ldarg.0      
+    IL_0DC2DC: call         System.Math::Min
+    IL_0DC2E1: call         System.Math::Max
+    IL_0DC2E6: ret          
+  [6230] .ctorvoid ()
+    IL_0DC2F4: ldarg.0      
+    IL_0DC2F5: ldc.r4       210.0
+    IL_0DC2FA: stfld        pv : float32
+    IL_0DC2FF: ldarg.0      
+    IL_0DC300: ldc.r4       297.0
+    IL_0DC305: stfld        pW : float32
+    IL_0DC30A: ldarg.0      
+    IL_0DC30B: ldc.r4       20.0
+    IL_0DC310: stfld        pw : float32
+    IL_0DC315: ldarg.0      
+    IL_0DC316: ldc.i4.s     100
+    IL_0DC318: stfld        pX : int32
+    IL_0DC31D: ldarg.0      
+    IL_0DC31E: ldc.r4       8.0
+    IL_0DC323: stfld        px : float32
+    IL_0DC328: ldarg.0      
+    IL_0DC329: ldc.i4.s     15
+    IL_0DC32B: stfld        QA : int32
+    IL_0DC330: ldarg.0      
+    IL_0DC331: ldc.i4.s     15
+    IL_0DC333: stfld        Qa : int32
+    IL_0DC338: ldarg.0      
+    IL_0DC339: ldc.i4.1     
+    IL_0DC33A: stfld        QE : bool
+    IL_0DC33F: ldarg.0      
+    IL_0DC340: ldc.r4       5.0
+    IL_0DC345: stfld        Qh : float32
+    IL_0DC34A: ldarg.0      
+    IL_0DC34B: newobj       StrokeDynamicsSettings::.ctorvoid ()
+    IL_0DC350: stfld        Qi : WindowsFormsApp1.Models.StrokeDynamicsSettings
+    IL_0DC355: ldarg.0      
+    IL_0DC356: ldc.r4       3.0
+    IL_0DC35B: stfld        QJ : float32
+    IL_0DC360: ldarg.0      
+    IL_0DC361: ldc.r4       4.0
+    IL_0DC366: stfld        Qj : float32
+    IL_0DC36B: ldarg.0      
+    IL_0DC36C: ldc.i4.1     
+    IL_0DC36D: stfld        QK : WindowsFormsApp1.Models.MotionSpeedMode
+    IL_0DC372: ldarg.0      
+    IL_0DC373: ldc.r4       5000.0
+    IL_0DC378: stfld        Qk : float32
+    IL_0DC37D: ldarg.0      
+    IL_0DC37E: ldc.r4       5000.0
+    IL_0DC383: stfld        QL : float32
+    IL_0DC388: ldarg.0      
+    IL_0DC389: ldc.r4       8000.0
+    IL_0DC38E: stfld        Ql : float32
+    IL_0DC393: ldarg.0      
+    IL_0DC394: ldc.r4       0.4000000059604645
+    IL_0DC399: stfld        QM : float32
+    IL_0DC39E: ldarg.0      
+    IL_0DC39F: ldc.i4       1000
+    IL_0DC3A4: stfld        Qp : int32
+    IL_0DC3A9: ldarg.0      
+    IL_0DC3AA: ldc.i4.s     100
+    IL_0DC3AC: stfld        QQ : int32
+    IL_0DC3B1: ldarg.0      
+    IL_0DC3B2: call         System.Object::.ctor
+    IL_0DC3B7: ret          
+  [6231] .cctorvoid ()
+    IL_0DC3B9: ldc.i4.s     11
+    IL_0DC3BB: newarr       System.Int32
+    IL_0DC3C0: dup          
+    IL_0DC3C1: ldtoken      aTy : B.BZ.F
+    IL_0DC3C6: call         System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+    IL_0DC3CB: call         MethodSpec[883]
+    IL_0DC3D0: stsfld       pT : System.Collections.Generic.IReadOnlyList`1<int32>
+    IL_0DC3D5: ldc.i4.s     10
+    IL_0DC3D7: newarr       System.Int32
+    IL_0DC3DC: dup          
+    IL_0DC3DD: ldtoken      aqq : B.BZ.e
+    IL_0DC3E2: call         System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+    IL_0DC3E7: call         MethodSpec[883]
+    IL_0DC3EC: stsfld       pt : System.Collections.Generic.IReadOnlyList`1<int32>
+    IL_0DC3F1: ret          

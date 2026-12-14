@@ -1,0 +1,189 @@
+=== a.aO
+  [5613] ASystem.Threading.Tasks.Task (System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>>> a0, System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task> a1, System.Threading.CancellationToken a2)
+    .locals (void, a.aO.b, ?, ?, ?, ?, ?)
+    IL_0D2E20: ldloca.s     local(0x0000)
+    IL_0D2E22: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D2E27: stfld        BRx : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D2E2C: ldloca.s     local(0x0000)
+    IL_0D2E2E: ldarg.0      
+    IL_0D2E2F: stfld        BRy : System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>>>
+    IL_0D2E34: ldloca.s     local(0x0000)
+    IL_0D2E36: ldarg.1      
+    IL_0D2E37: stfld        BRZ : System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task>
+    IL_0D2E3C: ldloca.s     local(0x0000)
+    IL_0D2E3E: ldarg.2      
+    IL_0D2E3F: stfld        BRY : System.Threading.CancellationToken
+    IL_0D2E44: ldloca.s     local(0x0000)
+    IL_0D2E46: ldc.i4.m1    
+    IL_0D2E47: stfld        BRX : int32
+    IL_0D2E4C: ldloca.s     local(0x0000)
+    IL_0D2E4E: ldflda       BRx : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D2E53: ldloca.s     local(0x0000)
+    IL_0D2E55: call         MethodSpec[789]
+    IL_0D2E5A: ldloca.s     local(0x0000)
+    IL_0D2E5C: ldflda       BRx : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D2E61: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D2E66: ret          
+  [5614] ASystem.Threading.Tasks.Task`1<string> (System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>>> a0, System.Threading.CancellationToken a1)
+    .locals (void, a.aO.C, ?, ?, ?, ?, ?)
+    IL_0D2E74: ldloca.s     local(0x0000)
+    IL_0D2E76: call         TypeSpec[189]::Create
+    IL_0D2E7B: stfld        Brc : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<string>
+    IL_0D2E80: ldloca.s     local(0x0000)
+    IL_0D2E82: ldarg.0      
+    IL_0D2E83: stfld        Brd : System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>>>
+    IL_0D2E88: ldloca.s     local(0x0000)
+    IL_0D2E8A: ldarg.1      
+    IL_0D2E8B: stfld        BrD : System.Threading.CancellationToken
+    IL_0D2E90: ldloca.s     local(0x0000)
+    IL_0D2E92: ldc.i4.m1    
+    IL_0D2E93: stfld        BrC : int32
+    IL_0D2E98: ldloca.s     local(0x0000)
+    IL_0D2E9A: ldflda       Brc : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<string>
+    IL_0D2E9F: ldloca.s     local(0x0000)
+    IL_0D2EA1: call         MethodSpec[790]
+    IL_0D2EA6: ldloca.s     local(0x0000)
+    IL_0D2EA8: ldflda       Brc : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<string>
+    IL_0D2EAD: call         TypeSpec[189]::get_Task
+    IL_0D2EB2: ret          
+  [5615] Avoid (string a0, bool a1)
+    .locals (bool, a.aO.a, string[], ?, ?, ?, ?)
+    IL_0D2EC0: newobj       a::.ctorvoid ()
+    IL_0D2EC5: stloc.0      
+    IL_0D2EC6: ldarg.0      
+    IL_0D2EC7: ldc.i4.1     
+    IL_0D2EC8: ldarg.0      
+    IL_0D2EC9: callvirt     System.String::get_Length
+    IL_0D2ECE: ldc.i4.2     
+    IL_0D2ECF: sub          
+    IL_0D2ED0: callvirt     System.String::Substring
+    IL_0D2ED5: ldc.i4.1     
+    IL_0D2ED6: newarr       System.Char
+    IL_0D2EDB: dup          
+    IL_0D2EDC: ldc.i4.0     
+    IL_0D2EDD: ldc.i4.s     124
+    IL_0D2EDF: stelem.i2    
+    IL_0D2EE0: callvirt     System.String::Split
+    IL_0D2EE5: stloc.1      
+    IL_0D2EE6: ldloc.0      
+    IL_0D2EE7: ldloc.1      
+    IL_0D2EE8: ldc.i4.0     
+    IL_0D2EE9: ldelem.ref   
+    IL_0D2EEA: stfld        BRW : string
+    IL_0D2EEF: ldloc.0      
+    IL_0D2EF0: ldfld        BRW : string
+    IL_0D2EF5: call         ldstr 'StopLock'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::DT */
+    IL_0D2EFA: ldc.i4.5     
+    IL_0D2EFB: call         System.String::Equals
+    IL_0D2F00: brtrue.s     864015
+    IL_0D2F02: ldloc.1      
+    IL_0D2F03: call         ldstr 'StopLock'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::DT */
+    IL_0D2F08: call         aO::Abool (string[] a0, string a1)
+    IL_0D2F0D: brfalse.s    864026
+    IL_0D2F0F: call         ldstr '设备急停锁定。请断开 USB 和电源，重新连接并设置起点。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDG */
+    IL_0D2F14: newobj       System.InvalidOperationException::.ctor
+    IL_0D2F19: throw        
+    IL_0D2F1A: ldloc.1      
+    IL_0D2F1B: call         ldstr 'RXFault'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDg */
+    IL_0D2F20: call         aO::Abool (string[] a0, string a1)
+    IL_0D2F25: brfalse.s    864050
+    IL_0D2F27: call         ldstr '设备通信故障锁定。请断开 USB 和电源，重新连接并设置起点。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDH */
+    IL_0D2F2C: newobj       System.InvalidOperationException::.ctor
+    IL_0D2F31: throw        
+    IL_0D2F32: ldloc.0      
+    IL_0D2F33: ldfld        BRW : string
+    IL_0D2F38: call         ldstr 'Sleep'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDh */
+    IL_0D2F3D: ldc.i4.5     
+    IL_0D2F3E: call         System.String::Equals
+    IL_0D2F43: brfalse.s    864080
+    IL_0D2F45: call         ldstr '设备处于休眠状态，请唤醒并重新设置起点。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDI */
+    IL_0D2F4A: newobj       System.InvalidOperationException::.ctor
+    IL_0D2F4F: throw        
+    IL_0D2F50: ldloc.1      
+    IL_0D2F51: call         ldstr 'SleepWake'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDi */
+    IL_0D2F56: call         aO::Abool (string[] a0, string a1)
+    IL_0D2F5B: brtrue.s     864138
+    IL_0D2F5D: ldloc.1      
+    IL_0D2F5E: ldc.i4.1     
+    IL_0D2F5F: call         MethodSpec[120]
+    IL_0D2F64: ldsfld       BRv : System.Func`2<string, bool>
+    IL_0D2F69: dup          
+    IL_0D2F6A: brtrue.s     864131
+    IL_0D2F6C: pop          
+    IL_0D2F6D: ldsfld       BRU : a.aO.A
+    IL_0D2F72: ldftn        A::Bbool (string a0)
+    IL_0D2F78: newobj       TypeSpec[180]::.ctor
+    IL_0D2F7D: dup          
+    IL_0D2F7E: stsfld       BRv : System.Func`2<string, bool>
+    IL_0D2F83: call         MethodSpec[87]
+    IL_0D2F88: brfalse.s    864149
+    IL_0D2F8A: call         ldstr '设备位置未确认，请重新设置起点后再预览。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDJ */
+    IL_0D2F8F: newobj       System.InvalidOperationException::.ctor
+    IL_0D2F94: throw        
+    IL_0D2F95: ldloc.0      
+    IL_0D2F96: ldfld        BRW : string
+    IL_0D2F9B: call         ldstr 'Idle'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDj */
+    IL_0D2FA0: ldc.i4.5     
+    IL_0D2FA1: call         System.String::Equals
+    IL_0D2FA6: brfalse.s    864169
+    IL_0D2FA8: ret          
+    IL_0D2FA9: ldloc.0      
+    IL_0D2FAA: ldfld        BRW : string
+    IL_0D2FAF: call         ldstr 'Alarm'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Ds */
+    IL_0D2FB4: ldc.i4.5     
+    IL_0D2FB5: call         System.String::Equals
+    IL_0D2FBA: brfalse.s    864203
+    IL_0D2FBC: ldarg.1      
+    IL_0D2FBD: brfalse.s    864192
+    IL_0D2FBF: ret          
+    IL_0D2FC0: call         ldstr '设备仍处于报警状态，请检查设备。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDK */
+    IL_0D2FC5: newobj       System.InvalidOperationException::.ctor
+    IL_0D2FCA: throw        
+    IL_0D2FCB: ldc.i4.5     
+    IL_0D2FCC: newarr       System.String
+    IL_0D2FD1: dup          
+    IL_0D2FD2: ldc.i4.0     
+    IL_0D2FD3: call         ldstr 'Run'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDk */
+    IL_0D2FD8: stelem.ref   
+    IL_0D2FD9: dup          
+    IL_0D2FDA: ldc.i4.1     
+    IL_0D2FDB: call         ldstr 'Jog'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDL */
+    IL_0D2FE0: stelem.ref   
+    IL_0D2FE1: dup          
+    IL_0D2FE2: ldc.i4.2     
+    IL_0D2FE3: call         ldstr 'Home'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDl */
+    IL_0D2FE8: stelem.ref   
+    IL_0D2FE9: dup          
+    IL_0D2FEA: ldc.i4.3     
+    IL_0D2FEB: call         ldstr 'Hold'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDM */
+    IL_0D2FF0: stelem.ref   
+    IL_0D2FF1: dup          
+    IL_0D2FF2: ldc.i4.4     
+    IL_0D2FF3: call         ldstr 'Door'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Dt */
+    IL_0D2FF8: stelem.ref   
+    IL_0D2FF9: ldloc.0      
+    IL_0D2FFA: ldftn        a::Abool (string a0)
+    IL_0D3000: newobj       TypeSpec[180]::.ctor
+    IL_0D3005: call         MethodSpec[87]
+    IL_0D300A: brfalse.s    864279
+    IL_0D300C: call         ldstr '设备尚未空闲，请结束当前操作后再预览。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDm */
+    IL_0D3011: newobj       System.InvalidOperationException::.ctor
+    IL_0D3016: throw        
+    IL_0D3017: call         ldstr '设备状态不支持预览，请检查设备。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDN */
+    IL_0D301C: newobj       System.InvalidOperationException::.ctor
+    IL_0D3021: throw        
+  [5616] Abool (string[] a0, string a1)
+    .locals (void, a.aO.B, ?, ?, ?, ?, ?)
+    IL_0D3030: newobj       B::.ctorvoid ()
+    IL_0D3035: stloc.0      
+    IL_0D3036: ldloc.0      
+    IL_0D3037: ldarg.1      
+    IL_0D3038: stfld        BRw : string
+    IL_0D303D: ldarg.0      
+    IL_0D303E: ldc.i4.1     
+    IL_0D303F: call         MethodSpec[120]
+    IL_0D3044: ldloc.0      
+    IL_0D3045: ldftn        B::Abool (string a0)
+    IL_0D304B: newobj       TypeSpec[180]::.ctor
+    IL_0D3050: call         MethodSpec[87]
+    IL_0D3055: ret          

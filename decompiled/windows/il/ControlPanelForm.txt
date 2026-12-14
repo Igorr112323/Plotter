@@ -1,0 +1,1720 @@
+=== WindowsFormsApp1.ControlPanelForm
+  field [2351] gU : System.Windows.Forms.Label
+  field [2352] gu : bool
+  field [2353] gV : System.Windows.Forms.CheckBox
+  field [2354] gv : System.Windows.Forms.ComboBox
+  field [2355] gW : System.Windows.Forms.Button
+  field [2356] gw : System.Windows.Forms.Button
+  field [2357] gX : System.Windows.Forms.Button
+  field [2358] gx : System.Windows.Forms.Button
+  field [2359] gY : System.Windows.Forms.ComboBox
+  field [2360] gy : System.Windows.Forms.Button
+  field [2361] gZ : System.Windows.Forms.Button
+  field [2362] gz : System.Windows.Forms.Button
+  field [2363] HA : System.Windows.Forms.Button
+  field [2364] Ha : System.Windows.Forms.Button
+  field [2365] HB : System.Windows.Forms.Button
+  field [2366] Hb : System.Windows.Forms.Button
+  [2790] .ctorvoid ()
+    .locals (string, System.Windows.Forms.TableLayoutPanel, WindowsFormsApp1.Controls.FlatGroupBox, System.Windows.Forms.TableLayoutPanel, System.Windows.Forms.Label, WindowsFormsApp1.Controls.FlatGroupBox, System.Windows.Forms.TableLayoutPanel)
+    IL_065F20: ldarg.0      
+    IL_065F21: call         System.Windows.Forms.Form::.ctor
+    IL_065F26: ldarg.0      
+    IL_065F27: call         ldstr '连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::jA */
+    IL_065F2C: callvirt     System.Windows.Forms.Control::set_Text
+    IL_065F31: ldarg.0      
+    IL_065F32: ldc.i4.3     
+    IL_065F33: call         System.Windows.Forms.Form::set_FormBorderStyle
+    IL_065F38: ldarg.0      
+    IL_065F39: ldc.i4.0     
+    IL_065F3A: call         System.Windows.Forms.Form::set_MaximizeBox
+    IL_065F3F: ldarg.0      
+    IL_065F40: ldc.i4.0     
+    IL_065F41: call         System.Windows.Forms.Form::set_MinimizeBox
+    IL_065F46: ldarg.0      
+    IL_065F47: ldc.i4.0     
+    IL_065F48: call         System.Windows.Forms.Form::set_ShowInTaskbar
+    IL_065F4D: ldarg.0      
+    IL_065F4E: ldc.i4.4     
+    IL_065F4F: call         System.Windows.Forms.Form::set_StartPosition
+    IL_065F54: ldarg.0      
+    IL_065F55: ldc.i4       420
+    IL_065F5A: ldc.i4       458
+    IL_065F5F: newobj       System.Drawing.Size::.ctor
+    IL_065F64: call         System.Windows.Forms.Form::set_ClientSize
+    IL_065F69: ldarg.0      
+    IL_065F6A: ldc.i4       420
+    IL_065F6F: ldc.i4       458
+    IL_065F74: newobj       System.Drawing.Size::.ctor
+    IL_065F79: callvirt     System.Windows.Forms.Control::set_MinimumSize
+    IL_065F7E: ldarg.0      
+    IL_065F7F: call         BS::get_MainUiFontFamilySystem.Drawing.FontFamily ()
+    IL_065F84: ldc.r4       9.5
+    IL_065F89: newobj       System.Drawing.Font::.ctor
+    IL_065F8E: callvirt     System.Windows.Forms.Control::set_Font
+    IL_065F93: ldarg.0      
+    IL_065F94: ldc.i4.1     
+    IL_065F95: call         System.Windows.Forms.Form::set_KeyPreview
+    IL_065F9A: newobj       System.Windows.Forms.TableLayoutPanel::.ctor
+    IL_065F9F: dup          
+    IL_065FA0: ldc.i4.5     
+    IL_065FA1: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_065FA6: dup          
+    IL_065FA7: ldc.i4.1     
+    IL_065FA8: callvirt     System.Windows.Forms.TableLayoutPanel::set_ColumnCount
+    IL_065FAD: dup          
+    IL_065FAE: ldc.i4.3     
+    IL_065FAF: callvirt     System.Windows.Forms.TableLayoutPanel::set_RowCount
+    IL_065FB4: dup          
+    IL_065FB5: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_065FBA: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_065FBF: dup          
+    IL_065FC0: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_065FC5: callvirt     System.Windows.Forms.Control::set_Padding
+    IL_065FCA: dup          
+    IL_065FCB: call         ldstr '连接设置布局'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oO */
+    IL_065FD0: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_065FD5: stloc.0      
+    IL_065FD6: ldloc.0      
+    IL_065FD7: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_065FDC: ldc.i4.2     
+    IL_065FDD: ldc.r4       100.0
+    IL_065FE2: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_065FE7: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_065FEC: pop          
+    IL_065FED: ldloc.0      
+    IL_065FEE: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_065FF3: ldc.i4.1     
+    IL_065FF4: ldc.r4       166.0
+    IL_065FF9: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_065FFE: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_066003: pop          
+    IL_066004: ldloc.0      
+    IL_066005: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_06600A: ldc.i4.1     
+    IL_06600B: ldc.r4       12.0
+    IL_066010: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_066015: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_06601A: pop          
+    IL_06601B: ldloc.0      
+    IL_06601C: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_066021: ldc.i4.2     
+    IL_066022: ldc.r4       100.0
+    IL_066027: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_06602C: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_066031: pop          
+    IL_066032: newobj       FlatGroupBox::.ctorvoid ()
+    IL_066037: dup          
+    IL_066038: call         ldstr '设备连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oo */
+    IL_06603D: callvirt     System.Windows.Forms.Control::set_Text
+    IL_066042: dup          
+    IL_066043: ldc.i4.5     
+    IL_066044: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_066049: dup          
+    IL_06604A: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_06604F: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_066054: dup          
+    IL_066055: ldc.i4.1     
+    IL_066056: callvirt     FlatGroupBox::set_HelpIconAtTopRightvoid (bool value)
+    IL_06605B: dup          
+    IL_06605C: call         ldstr '设备连接区'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oP */
+    IL_066061: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_066066: stloc.1      
+    IL_066067: ldloc.1      
+    IL_066068: call         ldstr '先接通写字机电源并连接 USB，选择设备端口后点击“连接”。\r\n找不到端口时点击“刷新端口”，也可用“自动连接”搜索 CH340 设备。\r\n勾选“启动时自动连接”后，软件下次启动时会自动尝试连接。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::op */
+    IL_06606D: call         ldstr '设备连接说明'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oQ */
+    IL_066072: callvirt     FlatGroupBox::SetHelpTextvoid (string helpText, string toolTipTitle)
+    IL_066077: newobj       System.Windows.Forms.TableLayoutPanel::.ctor
+    IL_06607C: dup          
+    IL_06607D: ldc.i4.5     
+    IL_06607E: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_066083: dup          
+    IL_066084: ldc.i4.3     
+    IL_066085: callvirt     System.Windows.Forms.TableLayoutPanel::set_ColumnCount
+    IL_06608A: dup          
+    IL_06608B: ldc.i4.3     
+    IL_06608C: callvirt     System.Windows.Forms.TableLayoutPanel::set_RowCount
+    IL_066091: dup          
+    IL_066092: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_066097: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_06609C: dup          
+    IL_06609D: ldc.i4.s     16
+    IL_06609F: ldc.i4.s     26
+    IL_0660A1: ldc.i4.s     16
+    IL_0660A3: ldc.i4.s     12
+    IL_0660A5: newobj       System.Windows.Forms.Padding::.ctor
+    IL_0660AA: callvirt     System.Windows.Forms.Control::set_Padding
+    IL_0660AF: stloc.2      
+    IL_0660B0: ldloc.2      
+    IL_0660B1: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_0660B6: ldc.i4.1     
+    IL_0660B7: ldc.r4       72.0
+    IL_0660BC: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_0660C1: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_0660C6: pop          
+    IL_0660C7: ldloc.2      
+    IL_0660C8: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_0660CD: ldc.i4.2     
+    IL_0660CE: ldc.r4       100.0
+    IL_0660D3: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_0660D8: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_0660DD: pop          
+    IL_0660DE: ldloc.2      
+    IL_0660DF: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_0660E4: ldc.i4.1     
+    IL_0660E5: ldc.r4       100.0
+    IL_0660EA: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_0660EF: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_0660F4: pop          
+    IL_0660F5: ldloc.2      
+    IL_0660F6: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_0660FB: ldc.i4.1     
+    IL_0660FC: ldc.r4       38.0
+    IL_066101: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_066106: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_06610B: pop          
+    IL_06610C: ldloc.2      
+    IL_06610D: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_066112: ldc.i4.1     
+    IL_066113: ldc.r4       36.0
+    IL_066118: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_06611D: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_066122: pop          
+    IL_066123: ldloc.2      
+    IL_066124: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_066129: ldc.i4.1     
+    IL_06612A: ldc.r4       42.0
+    IL_06612F: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_066134: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_066139: pop          
+    IL_06613A: newobj       System.Windows.Forms.Label::.ctor
+    IL_06613F: dup          
+    IL_066140: call         ldstr '设备端口'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oq */
+    IL_066145: callvirt     System.Windows.Forms.Control::set_Text
+    IL_06614A: dup          
+    IL_06614B: ldc.i4.5     
+    IL_06614C: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_066151: dup          
+    IL_066152: ldc.i4.0     
+    IL_066153: callvirt     System.Windows.Forms.Control::set_AutoSize
+    IL_066158: dup          
+    IL_066159: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_06615E: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_066163: dup          
+    IL_066164: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_066169: callvirt     System.Windows.Forms.Control::set_Padding
+    IL_06616E: dup          
+    IL_06616F: ldc.i4.s     16
+    IL_066171: callvirt     System.Windows.Forms.Label::set_TextAlign
+    IL_066176: dup          
+    IL_066177: call         ldstr '设备端口标签'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oR */
+    IL_06617C: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_066181: stloc.3      
+    IL_066182: ldarg.0      
+    IL_066183: newobj       System.Windows.Forms.ComboBox::.ctor
+    IL_066188: dup          
+    IL_066189: ldc.i4.2     
+    IL_06618A: callvirt     System.Windows.Forms.ComboBox::set_DropDownStyle
+    IL_06618F: dup          
+    IL_066190: ldc.i4.3     
+    IL_066191: callvirt     System.Windows.Forms.Control::set_ImeMode
+    IL_066196: dup          
+    IL_066197: ldc.i4.5     
+    IL_066198: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_06619D: dup          
+    IL_06619E: ldc.i4.0     
+    IL_06619F: ldc.i4.5     
+    IL_0661A0: ldc.i4.8     
+    IL_0661A1: ldc.i4.5     
+    IL_0661A2: newobj       System.Windows.Forms.Padding::.ctor
+    IL_0661A7: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_0661AC: dup          
+    IL_0661AD: call         ldstr '设备端口'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oq */
+    IL_0661B2: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_0661B7: call         ControlPanelForm::set_ComboPortsvoid (System.Windows.Forms.ComboBox a0)
+    IL_0661BC: ldarg.0      
+    IL_0661BD: newobj       System.Windows.Forms.CheckBox::.ctor
+    IL_0661C2: dup          
+    IL_0661C3: call         ldstr '启动时自动连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::or */
+    IL_0661C8: callvirt     System.Windows.Forms.Control::set_Text
+    IL_0661CD: dup          
+    IL_0661CE: ldc.i4.5     
+    IL_0661CF: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_0661D4: dup          
+    IL_0661D5: ldc.i4.0     
+    IL_0661D6: callvirt     System.Windows.Forms.Control::set_AutoSize
+    IL_0661DB: dup          
+    IL_0661DC: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_0661E1: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_0661E6: dup          
+    IL_0661E7: ldc.i4.s     16
+    IL_0661E9: callvirt     System.Windows.Forms.ButtonBase::set_TextAlign
+    IL_0661EE: dup          
+    IL_0661EF: call         ldstr '启动自动连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oS */
+    IL_0661F4: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_0661F9: call         ControlPanelForm::set_CheckAutoConnectvoid (System.Windows.Forms.CheckBox a0)
+    IL_0661FE: ldarg.0      
+    IL_0661FF: call         ldstr '刷新端口'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::os */
+    IL_066204: ldc.i4.0     
+    IL_066205: ldc.i4.2     
+    IL_066206: ldc.i4.0     
+    IL_066207: ldc.i4.2     
+    IL_066208: newobj       System.Windows.Forms.Padding::.ctor
+    IL_06620D: call         ControlPanelForm::ASystem.Windows.Forms.Button (string a0, System.Windows.Forms.Padding a1)
+    IL_066212: call         ControlPanelForm::set_ButtonRefreshPortsvoid (System.Windows.Forms.Button a0)
+    IL_066217: ldarg.0      
+    IL_066218: call         ControlPanelForm::get_ButtonRefreshPortsSystem.Windows.Forms.Button ()
+    IL_06621D: call         ldstr '刷新设备端口'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oT */
+    IL_066222: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_066227: ldarg.0      
+    IL_066228: call         ldstr '连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::jA */
+    IL_06622D: ldc.i4.0     
+    IL_06622E: ldc.i4.3     
+    IL_06622F: ldc.i4.0     
+    IL_066230: ldc.i4.3     
+    IL_066231: newobj       System.Windows.Forms.Padding::.ctor
+    IL_066236: call         ControlPanelForm::ASystem.Windows.Forms.Button (string a0, System.Windows.Forms.Padding a1)
+    IL_06623B: call         ControlPanelForm::set_ButtonConnectvoid (System.Windows.Forms.Button a0)
+    IL_066240: ldarg.0      
+    IL_066241: call         ControlPanelForm::get_ButtonConnectSystem.Windows.Forms.Button ()
+    IL_066246: call         ldstr '主要操作按钮'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::LY */
+    IL_06624B: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_066250: ldarg.0      
+    IL_066251: call         ldstr '自动连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::bk */
+    IL_066256: ldc.i4.0     
+    IL_066257: ldc.i4.3     
+    IL_066258: ldc.i4.8     
+    IL_066259: ldc.i4.3     
+    IL_06625A: newobj       System.Windows.Forms.Padding::.ctor
+    IL_06625F: call         ControlPanelForm::ASystem.Windows.Forms.Button (string a0, System.Windows.Forms.Padding a1)
+    IL_066264: call         ControlPanelForm::set_ButtonAutoConnectvoid (System.Windows.Forms.Button a0)
+    IL_066269: ldarg.0      
+    IL_06626A: call         ControlPanelForm::get_ButtonAutoConnectSystem.Windows.Forms.Button ()
+    IL_06626F: ldc.i4.0     
+    IL_066270: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_066275: ldarg.0      
+    IL_066276: call         ControlPanelForm::get_ButtonAutoConnectSystem.Windows.Forms.Button ()
+    IL_06627B: ldc.i4.8     
+    IL_06627C: callvirt     System.Windows.Forms.Control::set_Anchor
+    IL_066281: ldarg.0      
+    IL_066282: call         ControlPanelForm::get_ButtonAutoConnectSystem.Windows.Forms.Button ()
+    IL_066287: ldc.i4.s     100
+    IL_066289: ldc.i4.s     36
+    IL_06628B: newobj       System.Drawing.Size::.ctor
+    IL_066290: callvirt     System.Windows.Forms.Control::set_Size
+    IL_066295: ldarg.0      
+    IL_066296: call         ControlPanelForm::get_ButtonAutoConnectSystem.Windows.Forms.Button ()
+    IL_06629B: call         ldstr '自动连接 CH340'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ot */
+    IL_0662A0: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_0662A5: ldarg.0      
+    IL_0662A6: call         ControlPanelForm::get_ButtonAutoConnectSystem.Windows.Forms.Button ()
+    IL_0662AB: call         ldstr '立即搜索 CH340 设备端口并连接，不改变启动时自动连接设置'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oU */
+    IL_0662B0: callvirt     System.Windows.Forms.Control::set_AccessibleDescription
+    IL_0662B5: ldarg.0      
+    IL_0662B6: call         ldstr '解除锁定'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ou */
+    IL_0662BB: ldc.i4.8     
+    IL_0662BC: ldc.i4.3     
+    IL_0662BD: ldc.i4.0     
+    IL_0662BE: ldc.i4.3     
+    IL_0662BF: newobj       System.Windows.Forms.Padding::.ctor
+    IL_0662C4: call         ControlPanelForm::ASystem.Windows.Forms.Button (string a0, System.Windows.Forms.Padding a1)
+    IL_0662C9: call         ControlPanelForm::set_ButtonUnlockvoid (System.Windows.Forms.Button a0)
+    IL_0662CE: ldarg.0      
+    IL_0662CF: call         ControlPanelForm::get_ButtonUnlockSystem.Windows.Forms.Button ()
+    IL_0662D4: call         ldstr '解除设备锁定'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oV */
+    IL_0662D9: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_0662DE: ldarg.0      
+    IL_0662DF: newobj       System.Windows.Forms.Label::.ctor
+    IL_0662E4: dup          
+    IL_0662E5: call         ldstr '状态：未连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ov */
+    IL_0662EA: callvirt     System.Windows.Forms.Control::set_Text
+    IL_0662EF: dup          
+    IL_0662F0: ldc.i4.5     
+    IL_0662F1: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_0662F6: dup          
+    IL_0662F7: ldc.i4.0     
+    IL_0662F8: callvirt     System.Windows.Forms.Control::set_AutoSize
+    IL_0662FD: dup          
+    IL_0662FE: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_066303: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_066308: dup          
+    IL_066309: ldc.i4.s     64
+    IL_06630B: callvirt     System.Windows.Forms.Label::set_TextAlign
+    IL_066310: dup          
+    IL_066311: call         ldstr '设备连接状态'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oW */
+    IL_066316: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_06631B: dup          
+    IL_06631C: call         ldstr '显示写字机当前是否已经连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ow */
+    IL_066321: callvirt     System.Windows.Forms.Control::set_AccessibleDescription
+    IL_066326: stfld        gU : System.Windows.Forms.Label
+    IL_06632B: ldloc.2      
+    IL_06632C: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_066331: ldloc.3      
+    IL_066332: ldc.i4.0     
+    IL_066333: ldc.i4.0     
+    IL_066334: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_066339: ldloc.2      
+    IL_06633A: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_06633F: ldarg.0      
+    IL_066340: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066345: ldc.i4.1     
+    IL_066346: ldc.i4.0     
+    IL_066347: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_06634C: ldloc.2      
+    IL_06634D: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_066352: ldarg.0      
+    IL_066353: call         ControlPanelForm::get_ButtonRefreshPortsSystem.Windows.Forms.Button ()
+    IL_066358: ldc.i4.2     
+    IL_066359: ldc.i4.0     
+    IL_06635A: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_06635F: ldloc.2      
+    IL_066360: ldarg.0      
+    IL_066361: call         ControlPanelForm::get_CheckAutoConnectSystem.Windows.Forms.CheckBox ()
+    IL_066366: ldc.i4.2     
+    IL_066367: callvirt     System.Windows.Forms.TableLayoutPanel::SetColumnSpan
+    IL_06636C: ldloc.2      
+    IL_06636D: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_066372: ldarg.0      
+    IL_066373: call         ControlPanelForm::get_CheckAutoConnectSystem.Windows.Forms.CheckBox ()
+    IL_066378: ldc.i4.0     
+    IL_066379: ldc.i4.1     
+    IL_06637A: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_06637F: ldloc.2      
+    IL_066380: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_066385: ldarg.0      
+    IL_066386: ldfld        gU : System.Windows.Forms.Label
+    IL_06638B: ldc.i4.2     
+    IL_06638C: ldc.i4.1     
+    IL_06638D: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_066392: ldloc.2      
+    IL_066393: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_066398: ldarg.0      
+    IL_066399: call         ControlPanelForm::get_ButtonAutoConnectSystem.Windows.Forms.Button ()
+    IL_06639E: ldc.i4.1     
+    IL_06639F: ldc.i4.2     
+    IL_0663A0: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_0663A5: ldloc.2      
+    IL_0663A6: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_0663AB: ldarg.0      
+    IL_0663AC: call         ControlPanelForm::get_ButtonConnectSystem.Windows.Forms.Button ()
+    IL_0663B1: ldc.i4.2     
+    IL_0663B2: ldc.i4.2     
+    IL_0663B3: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_0663B8: ldloc.1      
+    IL_0663B9: callvirt     System.Windows.Forms.Control::get_Controls
+    IL_0663BE: ldloc.2      
+    IL_0663BF: callvirt     ControlCollection::Add
+    IL_0663C4: ldloc.0      
+    IL_0663C5: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_0663CA: ldloc.1      
+    IL_0663CB: ldc.i4.0     
+    IL_0663CC: ldc.i4.0     
+    IL_0663CD: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_0663D2: newobj       FlatGroupBox::.ctorvoid ()
+    IL_0663D7: dup          
+    IL_0663D8: call         ldstr '控制设备'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oX */
+    IL_0663DD: callvirt     System.Windows.Forms.Control::set_Text
+    IL_0663E2: dup          
+    IL_0663E3: ldc.i4.5     
+    IL_0663E4: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_0663E9: dup          
+    IL_0663EA: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_0663EF: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_0663F4: dup          
+    IL_0663F5: ldc.i4.1     
+    IL_0663F6: callvirt     FlatGroupBox::set_HelpIconAtTopRightvoid (bool value)
+    IL_0663FB: dup          
+    IL_0663FC: call         ldstr '设备控制区'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ox */
+    IL_066401: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_066406: stloc.s      local(0x0004)
+    IL_066408: ldloc.s      local(0x0004)
+    IL_06640A: call         ldstr '连接后，方向键每次按“点动距离”移动，单位为毫米。\r\n“抬笔”“落笔”控制笔尖升降；设备锁定时可点击“解除锁定”。\r\n“书写区域测量”可测量并设置当前页面的书写范围。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oY */
+    IL_06640F: call         ldstr '控制设备说明'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oy */
+    IL_066414: callvirt     FlatGroupBox::SetHelpTextvoid (string helpText, string toolTipTitle)
+    IL_066419: newobj       System.Windows.Forms.TableLayoutPanel::.ctor
+    IL_06641E: dup          
+    IL_06641F: ldc.i4.5     
+    IL_066420: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_066425: dup          
+    IL_066426: ldc.i4.2     
+    IL_066427: callvirt     System.Windows.Forms.TableLayoutPanel::set_ColumnCount
+    IL_06642C: dup          
+    IL_06642D: ldc.i4.4     
+    IL_06642E: callvirt     System.Windows.Forms.TableLayoutPanel::set_RowCount
+    IL_066433: dup          
+    IL_066434: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_066439: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_06643E: dup          
+    IL_06643F: ldc.i4.s     16
+    IL_066441: ldc.i4.s     26
+    IL_066443: ldc.i4.s     16
+    IL_066445: ldc.i4.s     14
+    IL_066447: newobj       System.Windows.Forms.Padding::.ctor
+    IL_06644C: callvirt     System.Windows.Forms.Control::set_Padding
+    IL_066451: stloc.s      local(0x0005)
+    IL_066453: ldloc.s      local(0x0005)
+    IL_066455: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_06645A: ldc.i4.2     
+    IL_06645B: ldc.r4       50.0
+    IL_066460: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_066465: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_06646A: pop          
+    IL_06646B: ldloc.s      local(0x0005)
+    IL_06646D: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_066472: ldc.i4.2     
+    IL_066473: ldc.r4       50.0
+    IL_066478: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_06647D: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_066482: pop          
+    IL_066483: ldloc.s      local(0x0005)
+    IL_066485: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_06648A: ldc.i4.1     
+    IL_06648B: ldc.r4       38.0
+    IL_066490: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_066495: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_06649A: pop          
+    IL_06649B: ldloc.s      local(0x0005)
+    IL_06649D: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_0664A2: ldc.i4.1     
+    IL_0664A3: ldc.r4       26.0
+    IL_0664A8: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_0664AD: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_0664B2: pop          
+    IL_0664B3: ldloc.s      local(0x0005)
+    IL_0664B5: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_0664BA: ldc.i4.2     
+    IL_0664BB: ldc.r4       100.0
+    IL_0664C0: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_0664C5: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_0664CA: pop          
+    IL_0664CB: ldloc.s      local(0x0005)
+    IL_0664CD: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_0664D2: ldc.i4.1     
+    IL_0664D3: ldc.r4       44.0
+    IL_0664D8: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_0664DD: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_0664E2: pop          
+    IL_0664E3: newobj       System.Windows.Forms.Label::.ctor
+    IL_0664E8: dup          
+    IL_0664E9: call         ldstr '点动距离'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Dh */
+    IL_0664EE: callvirt     System.Windows.Forms.Control::set_Text
+    IL_0664F3: dup          
+    IL_0664F4: ldc.i4.s     16
+    IL_0664F6: callvirt     System.Windows.Forms.Label::set_TextAlign
+    IL_0664FB: dup          
+    IL_0664FC: ldc.i4.5     
+    IL_0664FD: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_066502: dup          
+    IL_066503: ldc.i4.0     
+    IL_066504: callvirt     System.Windows.Forms.Control::set_AutoSize
+    IL_066509: dup          
+    IL_06650A: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_06650F: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_066514: dup          
+    IL_066515: call         ldstr '点动距离标签'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oZ */
+    IL_06651A: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_06651F: stloc.s      local(0x0006)
+    IL_066521: ldarg.0      
+    IL_066522: newobj       System.Windows.Forms.ComboBox::.ctor
+    IL_066527: dup          
+    IL_066528: ldc.i4.5     
+    IL_066529: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_06652E: dup          
+    IL_06652F: ldc.i4.3     
+    IL_066530: callvirt     System.Windows.Forms.Control::set_ImeMode
+    IL_066535: dup          
+    IL_066536: ldc.i4.0     
+    IL_066537: ldc.i4.5     
+    IL_066538: ldc.i4.8     
+    IL_066539: ldc.i4.5     
+    IL_06653A: newobj       System.Windows.Forms.Padding::.ctor
+    IL_06653F: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_066544: dup          
+    IL_066545: call         ldstr '点动距离'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Dh */
+    IL_06654A: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_06654F: call         ControlPanelForm::set_ComboJogDistancevoid (System.Windows.Forms.ComboBox a0)
+    IL_066554: newobj       System.Windows.Forms.Label::.ctor
+    IL_066559: dup          
+    IL_06655A: call         ldstr 'mm / 次'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::oz */
+    IL_06655F: callvirt     System.Windows.Forms.Control::set_Text
+    IL_066564: dup          
+    IL_066565: ldc.i4.s     16
+    IL_066567: callvirt     System.Windows.Forms.Label::set_TextAlign
+    IL_06656C: dup          
+    IL_06656D: ldc.i4.5     
+    IL_06656E: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_066573: dup          
+    IL_066574: ldc.i4.0     
+    IL_066575: callvirt     System.Windows.Forms.Control::set_AutoSize
+    IL_06657A: dup          
+    IL_06657B: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_066580: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_066585: dup          
+    IL_066586: call         ldstr '连接辅助文字'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PA */
+    IL_06658B: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_066590: stloc.s      local(0x0007)
+    IL_066592: newobj       System.Windows.Forms.TableLayoutPanel::.ctor
+    IL_066597: dup          
+    IL_066598: ldc.i4.5     
+    IL_066599: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_06659E: dup          
+    IL_06659F: ldc.i4.3     
+    IL_0665A0: callvirt     System.Windows.Forms.TableLayoutPanel::set_ColumnCount
+    IL_0665A5: dup          
+    IL_0665A6: ldc.i4.1     
+    IL_0665A7: callvirt     System.Windows.Forms.TableLayoutPanel::set_RowCount
+    IL_0665AC: dup          
+    IL_0665AD: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_0665B2: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_0665B7: dup          
+    IL_0665B8: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_0665BD: callvirt     System.Windows.Forms.Control::set_Padding
+    IL_0665C2: stloc.s      local(0x0008)
+    IL_0665C4: ldloc.s      local(0x0008)
+    IL_0665C6: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_0665CB: ldc.i4.1     
+    IL_0665CC: ldc.r4       72.0
+    IL_0665D1: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_0665D6: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_0665DB: pop          
+    IL_0665DC: ldloc.s      local(0x0008)
+    IL_0665DE: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_0665E3: ldc.i4.1     
+    IL_0665E4: ldc.r4       116.0
+    IL_0665E9: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_0665EE: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_0665F3: pop          
+    IL_0665F4: ldloc.s      local(0x0008)
+    IL_0665F6: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_0665FB: ldc.i4.2     
+    IL_0665FC: ldc.r4       100.0
+    IL_066601: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_066606: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_06660B: pop          
+    IL_06660C: ldloc.s      local(0x0008)
+    IL_06660E: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_066613: ldc.i4.2     
+    IL_066614: ldc.r4       100.0
+    IL_066619: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_06661E: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_066623: pop          
+    IL_066624: ldloc.s      local(0x0008)
+    IL_066626: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_06662B: ldloc.s      local(0x0006)
+    IL_06662D: ldc.i4.0     
+    IL_06662E: ldc.i4.0     
+    IL_06662F: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_066634: ldloc.s      local(0x0008)
+    IL_066636: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_06663B: ldarg.0      
+    IL_06663C: call         ControlPanelForm::get_ComboJogDistanceSystem.Windows.Forms.ComboBox ()
+    IL_066641: ldc.i4.1     
+    IL_066642: ldc.i4.0     
+    IL_066643: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_066648: ldloc.s      local(0x0008)
+    IL_06664A: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_06664F: ldloc.s      local(0x0007)
+    IL_066651: ldc.i4.2     
+    IL_066652: ldc.i4.0     
+    IL_066653: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_066658: ldloc.s      local(0x0005)
+    IL_06665A: ldloc.s      local(0x0008)
+    IL_06665C: ldc.i4.2     
+    IL_06665D: callvirt     System.Windows.Forms.TableLayoutPanel::SetColumnSpan
+    IL_066662: ldloc.s      local(0x0005)
+    IL_066664: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_066669: ldloc.s      local(0x0008)
+    IL_06666B: ldc.i4.0     
+    IL_06666C: ldc.i4.0     
+    IL_06666D: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_066672: call         ldstr '方向移动'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pa */
+    IL_066677: call         ControlPanelForm::BSystem.Windows.Forms.Label (string a0)
+    IL_06667C: stloc.s      local(0x0009)
+    IL_06667E: ldloc.s      local(0x0009)
+    IL_066680: ldc.i4.0     
+    IL_066681: ldc.i4.0     
+    IL_066682: ldc.i4.8     
+    IL_066683: ldc.i4.0     
+    IL_066684: newobj       System.Windows.Forms.Padding::.ctor
+    IL_066689: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_06668E: call         ldstr '设备操作'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PB */
+    IL_066693: call         ControlPanelForm::BSystem.Windows.Forms.Label (string a0)
+    IL_066698: stloc.s      local(0x000A)
+    IL_06669A: ldloc.s      local(0x000A)
+    IL_06669C: ldc.i4.8     
+    IL_06669D: ldc.i4.0     
+    IL_06669E: ldc.i4.0     
+    IL_06669F: ldc.i4.0     
+    IL_0666A0: newobj       System.Windows.Forms.Padding::.ctor
+    IL_0666A5: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_0666AA: ldloc.s      local(0x0005)
+    IL_0666AC: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_0666B1: ldloc.s      local(0x0009)
+    IL_0666B3: ldc.i4.0     
+    IL_0666B4: ldc.i4.1     
+    IL_0666B5: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_0666BA: ldloc.s      local(0x0005)
+    IL_0666BC: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_0666C1: ldloc.s      local(0x000A)
+    IL_0666C3: ldc.i4.1     
+    IL_0666C4: ldc.i4.1     
+    IL_0666C5: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_0666CA: ldarg.0      
+    IL_0666CB: call         ldstr '↑'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::OF */
+    IL_0666D0: call         ControlPanelForm::aSystem.Windows.Forms.Button (string a0)
+    IL_0666D5: call         ControlPanelForm::set_ButtonJogUpvoid (System.Windows.Forms.Button a0)
+    IL_0666DA: ldarg.0      
+    IL_0666DB: call         ldstr '←'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::OG */
+    IL_0666E0: call         ControlPanelForm::aSystem.Windows.Forms.Button (string a0)
+    IL_0666E5: call         ControlPanelForm::set_ButtonJogLeftvoid (System.Windows.Forms.Button a0)
+    IL_0666EA: ldarg.0      
+    IL_0666EB: call         ldstr '→'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Og */
+    IL_0666F0: call         ControlPanelForm::aSystem.Windows.Forms.Button (string a0)
+    IL_0666F5: call         ControlPanelForm::set_ButtonJogRightvoid (System.Windows.Forms.Button a0)
+    IL_0666FA: ldarg.0      
+    IL_0666FB: call         ldstr '↓'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Of */
+    IL_066700: call         ControlPanelForm::aSystem.Windows.Forms.Button (string a0)
+    IL_066705: call         ControlPanelForm::set_ButtonJogDownvoid (System.Windows.Forms.Button a0)
+    IL_06670A: ldarg.0      
+    IL_06670B: call         ldstr '抬笔'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pb */
+    IL_066710: ldc.i4.8     
+    IL_066711: ldc.i4.2     
+    IL_066712: ldc.i4.0     
+    IL_066713: ldc.i4.3     
+    IL_066714: newobj       System.Windows.Forms.Padding::.ctor
+    IL_066719: call         ControlPanelForm::ASystem.Windows.Forms.Button (string a0, System.Windows.Forms.Padding a1)
+    IL_06671E: call         ControlPanelForm::set_ButtonPenUpvoid (System.Windows.Forms.Button a0)
+    IL_066723: ldarg.0      
+    IL_066724: call         ldstr '落笔'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PC */
+    IL_066729: ldc.i4.8     
+    IL_06672A: ldc.i4.3     
+    IL_06672B: ldc.i4.0     
+    IL_06672C: ldc.i4.2     
+    IL_06672D: newobj       System.Windows.Forms.Padding::.ctor
+    IL_066732: call         ControlPanelForm::ASystem.Windows.Forms.Button (string a0, System.Windows.Forms.Padding a1)
+    IL_066737: call         ControlPanelForm::set_ButtonPenDownvoid (System.Windows.Forms.Button a0)
+    IL_06673C: ldarg.0      
+    IL_06673D: call         ControlPanelForm::get_ButtonPenUpSystem.Windows.Forms.Button ()
+    IL_066742: call         ldstr '抬起笔头'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pc */
+    IL_066747: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_06674C: ldarg.0      
+    IL_06674D: call         ControlPanelForm::get_ButtonPenDownSystem.Windows.Forms.Button ()
+    IL_066752: call         ldstr '落下笔头'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PD */
+    IL_066757: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_06675C: newobj       System.Windows.Forms.TableLayoutPanel::.ctor
+    IL_066761: dup          
+    IL_066762: ldc.i4.5     
+    IL_066763: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_066768: dup          
+    IL_066769: ldc.i4.3     
+    IL_06676A: callvirt     System.Windows.Forms.TableLayoutPanel::set_ColumnCount
+    IL_06676F: dup          
+    IL_066770: ldc.i4.3     
+    IL_066771: callvirt     System.Windows.Forms.TableLayoutPanel::set_RowCount
+    IL_066776: dup          
+    IL_066777: ldc.i4.0     
+    IL_066778: ldc.i4.0     
+    IL_066779: ldc.i4.8     
+    IL_06677A: ldc.i4.0     
+    IL_06677B: newobj       System.Windows.Forms.Padding::.ctor
+    IL_066780: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_066785: dup          
+    IL_066786: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_06678B: callvirt     System.Windows.Forms.Control::set_Padding
+    IL_066790: stloc.s      local(0x000B)
+    IL_066792: ldc.i4.0     
+    IL_066793: stloc.s      local(0x000D)
+    IL_066795: br.s         419789
+    IL_066797: ldloc.s      local(0x000B)
+    IL_066799: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_06679E: ldc.i4.2     
+    IL_06679F: ldc.r4       33.33332824707031
+    IL_0667A4: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_0667A9: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_0667AE: pop          
+    IL_0667AF: ldloc.s      local(0x000B)
+    IL_0667B1: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_0667B6: ldc.i4.2     
+    IL_0667B7: ldc.r4       33.33332824707031
+    IL_0667BC: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_0667C1: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_0667C6: pop          
+    IL_0667C7: ldloc.s      local(0x000D)
+    IL_0667C9: ldc.i4.1     
+    IL_0667CA: add          
+    IL_0667CB: stloc.s      local(0x000D)
+    IL_0667CD: ldloc.s      local(0x000D)
+    IL_0667CF: ldc.i4.3     
+    IL_0667D0: blt.s        419735
+    IL_0667D2: ldloc.s      local(0x000B)
+    IL_0667D4: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_0667D9: ldarg.0      
+    IL_0667DA: call         ControlPanelForm::get_ButtonJogUpSystem.Windows.Forms.Button ()
+    IL_0667DF: ldc.i4.1     
+    IL_0667E0: ldc.i4.0     
+    IL_0667E1: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_0667E6: ldloc.s      local(0x000B)
+    IL_0667E8: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_0667ED: ldarg.0      
+    IL_0667EE: call         ControlPanelForm::get_ButtonJogLeftSystem.Windows.Forms.Button ()
+    IL_0667F3: ldc.i4.0     
+    IL_0667F4: ldc.i4.1     
+    IL_0667F5: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_0667FA: ldloc.s      local(0x000B)
+    IL_0667FC: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_066801: ldarg.0      
+    IL_066802: call         ControlPanelForm::get_ButtonJogRightSystem.Windows.Forms.Button ()
+    IL_066807: ldc.i4.2     
+    IL_066808: ldc.i4.1     
+    IL_066809: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_06680E: ldloc.s      local(0x000B)
+    IL_066810: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_066815: ldarg.0      
+    IL_066816: call         ControlPanelForm::get_ButtonJogDownSystem.Windows.Forms.Button ()
+    IL_06681B: ldc.i4.1     
+    IL_06681C: ldc.i4.2     
+    IL_06681D: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_066822: newobj       System.Windows.Forms.TableLayoutPanel::.ctor
+    IL_066827: dup          
+    IL_066828: ldc.i4.5     
+    IL_066829: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_06682E: dup          
+    IL_06682F: ldc.i4.1     
+    IL_066830: callvirt     System.Windows.Forms.TableLayoutPanel::set_ColumnCount
+    IL_066835: dup          
+    IL_066836: ldc.i4.3     
+    IL_066837: callvirt     System.Windows.Forms.TableLayoutPanel::set_RowCount
+    IL_06683C: dup          
+    IL_06683D: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_066842: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_066847: dup          
+    IL_066848: ldsfld       System.Windows.Forms.Padding::Empty
+    IL_06684D: callvirt     System.Windows.Forms.Control::set_Padding
+    IL_066852: stloc.s      local(0x000C)
+    IL_066854: ldloc.s      local(0x000C)
+    IL_066856: callvirt     System.Windows.Forms.TableLayoutPanel::get_ColumnStyles
+    IL_06685B: ldc.i4.2     
+    IL_06685C: ldc.r4       100.0
+    IL_066861: newobj       System.Windows.Forms.ColumnStyle::.ctor
+    IL_066866: callvirt     System.Windows.Forms.TableLayoutColumnStyleCollection::Add
+    IL_06686B: pop          
+    IL_06686C: ldloc.s      local(0x000C)
+    IL_06686E: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_066873: ldc.i4.2     
+    IL_066874: ldc.r4       33.33332824707031
+    IL_066879: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_06687E: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_066883: pop          
+    IL_066884: ldloc.s      local(0x000C)
+    IL_066886: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_06688B: ldc.i4.2     
+    IL_06688C: ldc.r4       33.33332824707031
+    IL_066891: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_066896: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_06689B: pop          
+    IL_06689C: ldloc.s      local(0x000C)
+    IL_06689E: callvirt     System.Windows.Forms.TableLayoutPanel::get_RowStyles
+    IL_0668A3: ldc.i4.2     
+    IL_0668A4: ldc.r4       33.33332824707031
+    IL_0668A9: newobj       System.Windows.Forms.RowStyle::.ctor
+    IL_0668AE: callvirt     System.Windows.Forms.TableLayoutRowStyleCollection::Add
+    IL_0668B3: pop          
+    IL_0668B4: ldloc.s      local(0x000C)
+    IL_0668B6: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_0668BB: ldarg.0      
+    IL_0668BC: call         ControlPanelForm::get_ButtonUnlockSystem.Windows.Forms.Button ()
+    IL_0668C1: ldc.i4.0     
+    IL_0668C2: ldc.i4.0     
+    IL_0668C3: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_0668C8: ldloc.s      local(0x000C)
+    IL_0668CA: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_0668CF: ldarg.0      
+    IL_0668D0: call         ControlPanelForm::get_ButtonPenUpSystem.Windows.Forms.Button ()
+    IL_0668D5: ldc.i4.0     
+    IL_0668D6: ldc.i4.1     
+    IL_0668D7: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_0668DC: ldloc.s      local(0x000C)
+    IL_0668DE: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_0668E3: ldarg.0      
+    IL_0668E4: call         ControlPanelForm::get_ButtonPenDownSystem.Windows.Forms.Button ()
+    IL_0668E9: ldc.i4.0     
+    IL_0668EA: ldc.i4.2     
+    IL_0668EB: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_0668F0: ldloc.s      local(0x0005)
+    IL_0668F2: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_0668F7: ldloc.s      local(0x000B)
+    IL_0668F9: ldc.i4.0     
+    IL_0668FA: ldc.i4.2     
+    IL_0668FB: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_066900: ldloc.s      local(0x0005)
+    IL_066902: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_066907: ldloc.s      local(0x000C)
+    IL_066909: ldc.i4.1     
+    IL_06690A: ldc.i4.2     
+    IL_06690B: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_066910: ldarg.0      
+    IL_066911: call         ldstr '书写区域测量'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pd */
+    IL_066916: ldc.i4.0     
+    IL_066917: ldc.i4.6     
+    IL_066918: ldc.i4.0     
+    IL_066919: ldc.i4.0     
+    IL_06691A: newobj       System.Windows.Forms.Padding::.ctor
+    IL_06691F: call         ControlPanelForm::ASystem.Windows.Forms.Button (string a0, System.Windows.Forms.Padding a1)
+    IL_066924: call         ControlPanelForm::set_ButtonRecordWritingAreavoid (System.Windows.Forms.Button a0)
+    IL_066929: ldarg.0      
+    IL_06692A: call         ControlPanelForm::get_ButtonRecordWritingAreaSystem.Windows.Forms.Button ()
+    IL_06692F: call         ldstr '书写区域测量'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pd */
+    IL_066934: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_066939: ldloc.s      local(0x0005)
+    IL_06693B: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_066940: ldarg.0      
+    IL_066941: call         ControlPanelForm::get_ButtonRecordWritingAreaSystem.Windows.Forms.Button ()
+    IL_066946: ldc.i4.0     
+    IL_066947: ldc.i4.3     
+    IL_066948: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_06694D: ldloc.s      local(0x0005)
+    IL_06694F: ldarg.0      
+    IL_066950: call         ControlPanelForm::get_ButtonRecordWritingAreaSystem.Windows.Forms.Button ()
+    IL_066955: ldc.i4.2     
+    IL_066956: callvirt     System.Windows.Forms.TableLayoutPanel::SetColumnSpan
+    IL_06695B: ldloc.s      local(0x0004)
+    IL_06695D: callvirt     System.Windows.Forms.Control::get_Controls
+    IL_066962: ldloc.s      local(0x0005)
+    IL_066964: callvirt     ControlCollection::Add
+    IL_066969: ldloc.0      
+    IL_06696A: callvirt     System.Windows.Forms.TableLayoutPanel::get_Controls
+    IL_06696F: ldloc.s      local(0x0004)
+    IL_066971: ldc.i4.0     
+    IL_066972: ldc.i4.2     
+    IL_066973: callvirt     System.Windows.Forms.TableLayoutControlCollection::Add
+    IL_066978: ldarg.0      
+    IL_066979: call         System.Windows.Forms.Control::get_Controls
+    IL_06697E: ldloc.0      
+    IL_06697F: callvirt     ControlCollection::Add
+    IL_066984: ldarg.0      
+    IL_066985: call         ControlPanelForm::LoadJogDistancesvoid ()
+    IL_06698A: ldarg.0      
+    IL_06698B: call         ControlPanelForm::RefreshPortsvoid ()
+    IL_066990: ldarg.0      
+    IL_066991: call         Ba::Avoid (System.Windows.Forms.Control a0)
+    IL_066996: ldarg.0      
+    IL_066997: ldarg.0      
+    IL_066998: ldftn        ControlPanelForm::Avoid (object a0, System.Windows.Forms.FormClosingEventArgs a1)
+    IL_06699E: newobj       System.Windows.Forms.FormClosingEventHandler::.ctor
+    IL_0669A3: call         System.Windows.Forms.Form::add_FormClosing
+    IL_0669A8: ldarg.0      
+    IL_0669A9: ldarg.0      
+    IL_0669AA: ldftn        ControlPanelForm::Avoid (object a0, System.Windows.Forms.KeyEventArgs a1)
+    IL_0669B0: newobj       System.Windows.Forms.KeyEventHandler::.ctor
+    IL_0669B5: call         System.Windows.Forms.Control::add_KeyDown
+    IL_0669BA: ldarg.0      
+    IL_0669BB: call         ldstr '连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::jA */
+    IL_0669C0: ldc.i4.0     
+    IL_0669C1: ldnull       
+    IL_0669C2: call         Bn::Avoid (System.Windows.Forms.Form , string , bool a2, System.Windows.Forms.Control a3)
+    IL_0669C7: ldarg.0      
+    IL_0669C8: ldc.i4.0     
+    IL_0669C9: call         ControlPanelForm::Avoid (bool a0)
+    IL_0669CE: ret          
+  [2791] Avoid (object a0, System.Windows.Forms.FormClosingEventArgs a1)
+    IL_0669D0: ldarg.2      
+    IL_0669D1: callvirt     System.Windows.Forms.FormClosingEventArgs::get_CloseReason
+    IL_0669D6: ldc.i4.3     
+    IL_0669D7: bne.un.s     420326
+    IL_0669D9: ldarg.2      
+    IL_0669DA: ldc.i4.1     
+    IL_0669DB: callvirt     System.ComponentModel.CancelEventArgs::set_Cancel
+    IL_0669E0: ldarg.0      
+    IL_0669E1: call         System.Windows.Forms.Control::Hide
+    IL_0669E6: ret          
+  [2792] Avoid (object a0, System.Windows.Forms.KeyEventArgs a1)
+    IL_0669E8: ldarg.2      
+    IL_0669E9: callvirt     System.Windows.Forms.KeyEventArgs::get_KeyCode
+    IL_0669EE: ldc.i4.s     27
+    IL_0669F0: beq.s        420339
+    IL_0669F2: ret          
+    IL_0669F3: ldarg.0      
+    IL_0669F4: call         System.Windows.Forms.Form::Close
+    IL_0669F9: ldarg.2      
+    IL_0669FA: ldc.i4.1     
+    IL_0669FB: callvirt     System.Windows.Forms.KeyEventArgs::set_Handled
+    IL_066A00: ldarg.2      
+    IL_066A01: ldc.i4.1     
+    IL_066A02: callvirt     System.Windows.Forms.KeyEventArgs::set_SuppressKeyPress
+    IL_066A07: ret          
+  [2793] get_CheckAutoConnectSystem.Windows.Forms.CheckBox ()
+    IL_066A09: ldarg.0      
+    IL_066A0A: ldfld        gV : System.Windows.Forms.CheckBox
+    IL_066A0F: ret          
+  [2794] set_CheckAutoConnectvoid (System.Windows.Forms.CheckBox a0)
+    IL_066A11: ldarg.0      
+    IL_066A12: ldarg.1      
+    IL_066A13: stfld        gV : System.Windows.Forms.CheckBox
+    IL_066A18: ret          
+  [2795] get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066A1A: ldarg.0      
+    IL_066A1B: ldfld        gv : System.Windows.Forms.ComboBox
+    IL_066A20: ret          
+  [2796] set_ComboPortsvoid (System.Windows.Forms.ComboBox a0)
+    IL_066A22: ldarg.0      
+    IL_066A23: ldarg.1      
+    IL_066A24: stfld        gv : System.Windows.Forms.ComboBox
+    IL_066A29: ret          
+  [2797] get_ButtonRefreshPortsSystem.Windows.Forms.Button ()
+    IL_066A2B: ldarg.0      
+    IL_066A2C: ldfld        gW : System.Windows.Forms.Button
+    IL_066A31: ret          
+  [2798] set_ButtonRefreshPortsvoid (System.Windows.Forms.Button a0)
+    IL_066A33: ldarg.0      
+    IL_066A34: ldarg.1      
+    IL_066A35: stfld        gW : System.Windows.Forms.Button
+    IL_066A3A: ret          
+  [2799] get_ButtonConnectSystem.Windows.Forms.Button ()
+    IL_066A3C: ldarg.0      
+    IL_066A3D: ldfld        gw : System.Windows.Forms.Button
+    IL_066A42: ret          
+  [2800] set_ButtonConnectvoid (System.Windows.Forms.Button a0)
+    IL_066A44: ldarg.0      
+    IL_066A45: ldarg.1      
+    IL_066A46: stfld        gw : System.Windows.Forms.Button
+    IL_066A4B: ret          
+  [2801] get_ButtonAutoConnectSystem.Windows.Forms.Button ()
+    IL_066A4D: ldarg.0      
+    IL_066A4E: ldfld        gX : System.Windows.Forms.Button
+    IL_066A53: ret          
+  [2802] set_ButtonAutoConnectvoid (System.Windows.Forms.Button a0)
+    IL_066A55: ldarg.0      
+    IL_066A56: ldarg.1      
+    IL_066A57: stfld        gX : System.Windows.Forms.Button
+    IL_066A5C: ret          
+  [2803] get_ButtonUnlockSystem.Windows.Forms.Button ()
+    IL_066A5E: ldarg.0      
+    IL_066A5F: ldfld        gx : System.Windows.Forms.Button
+    IL_066A64: ret          
+  [2804] set_ButtonUnlockvoid (System.Windows.Forms.Button a0)
+    IL_066A66: ldarg.0      
+    IL_066A67: ldarg.1      
+    IL_066A68: stfld        gx : System.Windows.Forms.Button
+    IL_066A6D: ret          
+  [2805] get_ComboJogDistanceSystem.Windows.Forms.ComboBox ()
+    IL_066A6F: ldarg.0      
+    IL_066A70: ldfld        gY : System.Windows.Forms.ComboBox
+    IL_066A75: ret          
+  [2806] set_ComboJogDistancevoid (System.Windows.Forms.ComboBox a0)
+    IL_066A77: ldarg.0      
+    IL_066A78: ldarg.1      
+    IL_066A79: stfld        gY : System.Windows.Forms.ComboBox
+    IL_066A7E: ret          
+  [2807] get_ButtonJogUpSystem.Windows.Forms.Button ()
+    IL_066A80: ldarg.0      
+    IL_066A81: ldfld        gy : System.Windows.Forms.Button
+    IL_066A86: ret          
+  [2808] set_ButtonJogUpvoid (System.Windows.Forms.Button a0)
+    IL_066A88: ldarg.0      
+    IL_066A89: ldarg.1      
+    IL_066A8A: stfld        gy : System.Windows.Forms.Button
+    IL_066A8F: ret          
+  [2809] get_ButtonJogDownSystem.Windows.Forms.Button ()
+    IL_066A91: ldarg.0      
+    IL_066A92: ldfld        gZ : System.Windows.Forms.Button
+    IL_066A97: ret          
+  [2810] set_ButtonJogDownvoid (System.Windows.Forms.Button a0)
+    IL_066A99: ldarg.0      
+    IL_066A9A: ldarg.1      
+    IL_066A9B: stfld        gZ : System.Windows.Forms.Button
+    IL_066AA0: ret          
+  [2811] get_ButtonJogLeftSystem.Windows.Forms.Button ()
+    IL_066AA2: ldarg.0      
+    IL_066AA3: ldfld        gz : System.Windows.Forms.Button
+    IL_066AA8: ret          
+  [2812] set_ButtonJogLeftvoid (System.Windows.Forms.Button a0)
+    IL_066AAA: ldarg.0      
+    IL_066AAB: ldarg.1      
+    IL_066AAC: stfld        gz : System.Windows.Forms.Button
+    IL_066AB1: ret          
+  [2813] get_ButtonJogRightSystem.Windows.Forms.Button ()
+    IL_066AB3: ldarg.0      
+    IL_066AB4: ldfld        HA : System.Windows.Forms.Button
+    IL_066AB9: ret          
+  [2814] set_ButtonJogRightvoid (System.Windows.Forms.Button a0)
+    IL_066ABB: ldarg.0      
+    IL_066ABC: ldarg.1      
+    IL_066ABD: stfld        HA : System.Windows.Forms.Button
+    IL_066AC2: ret          
+  [2815] get_ButtonPenUpSystem.Windows.Forms.Button ()
+    IL_066AC4: ldarg.0      
+    IL_066AC5: ldfld        Ha : System.Windows.Forms.Button
+    IL_066ACA: ret          
+  [2816] set_ButtonPenUpvoid (System.Windows.Forms.Button a0)
+    IL_066ACC: ldarg.0      
+    IL_066ACD: ldarg.1      
+    IL_066ACE: stfld        Ha : System.Windows.Forms.Button
+    IL_066AD3: ret          
+  [2817] get_ButtonPenDownSystem.Windows.Forms.Button ()
+    IL_066AD5: ldarg.0      
+    IL_066AD6: ldfld        HB : System.Windows.Forms.Button
+    IL_066ADB: ret          
+  [2818] set_ButtonPenDownvoid (System.Windows.Forms.Button a0)
+    IL_066ADD: ldarg.0      
+    IL_066ADE: ldarg.1      
+    IL_066ADF: stfld        HB : System.Windows.Forms.Button
+    IL_066AE4: ret          
+  [2819] get_ButtonRecordWritingAreaSystem.Windows.Forms.Button ()
+    IL_066AE6: ldarg.0      
+    IL_066AE7: ldfld        Hb : System.Windows.Forms.Button
+    IL_066AEC: ret          
+  [2820] set_ButtonRecordWritingAreavoid (System.Windows.Forms.Button a0)
+    IL_066AEE: ldarg.0      
+    IL_066AEF: ldarg.1      
+    IL_066AF0: stfld        Hb : System.Windows.Forms.Button
+    IL_066AF5: ret          
+  [2821] ASystem.Windows.Forms.Control[] (string a0)
+    .locals (char, bool, int32, char, ?, ?, ?)
+    IL_066B04: ldarg.0      
+    IL_066B05: ldc.i4.1     
+    IL_066B06: newarr       System.String
+    IL_066B0B: dup          
+    IL_066B0C: ldc.i4.0     
+    IL_066B0D: call         ldstr '演示端口（非真实连接）'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Ma */
+    IL_066B12: call         LocalizationService::Translatestring (string source)
+    IL_066B17: stelem.ref   
+    IL_066B18: call         ControlPanelForm::ShowDetectedPortsvoid (string[] ports)
+    IL_066B1D: ldarg.0      
+    IL_066B1E: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066B23: ldc.i4.0     
+    IL_066B24: callvirt     System.Windows.Forms.ListControl::set_SelectedIndex
+    IL_066B29: ldarg.1      
+    IL_066B2A: call         ldstr 'status'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::af */
+    IL_066B2F: call         System.String::op_Equality
+    IL_066B34: brtrue.s     420753
+    IL_066B36: ldarg.1      
+    IL_066B37: call         ldstr 'distance'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Oq */
+    IL_066B3C: call         System.String::op_Equality
+    IL_066B41: brtrue.s     420753
+    IL_066B43: ldarg.1      
+    IL_066B44: call         ldstr 'jog'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Or */
+    IL_066B49: call         System.String::op_Equality
+    IL_066B4E: brtrue.s     420753
+    IL_066B50: ldarg.1      
+    IL_066B51: call         ldstr 'pen'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PE */
+    IL_066B56: call         System.String::op_Equality
+    IL_066B5B: brtrue.s     420753
+    IL_066B5D: ldarg.1      
+    IL_066B5E: call         ldstr 'unlock'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pe */
+    IL_066B63: call         System.String::op_Equality
+    IL_066B68: brtrue.s     420753
+    IL_066B6A: ldarg.1      
+    IL_066B6B: call         ldstr 'area'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::dU */
+    IL_066B70: call         System.String::op_Equality
+    IL_066B75: brtrue.s     420753
+    IL_066B77: ldarg.1      
+    IL_066B78: call         ldstr 'disconnect'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PF */
+    IL_066B7D: call         System.String::op_Equality
+    IL_066B82: brtrue.s     420753
+    IL_066B84: ldarg.1      
+    IL_066B85: call         ldstr 'complete'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Op */
+    IL_066B8A: call         System.String::op_Equality
+    IL_066B8F: br.s         420754
+    IL_066B91: ldc.i4.1     
+    IL_066B92: stloc.0      
+    IL_066B93: ldarg.0      
+    IL_066B94: call         ControlPanelForm::get_CheckAutoConnectSystem.Windows.Forms.CheckBox ()
+    IL_066B99: ldarg.1      
+    IL_066B9A: call         ldstr 'startup'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pf */
+    IL_066B9F: call         System.String::op_Equality
+    IL_066BA4: ldloc.0      
+    IL_066BA5: or           
+    IL_066BA6: callvirt     System.Windows.Forms.CheckBox::set_Checked
+    IL_066BAB: ldarg.0      
+    IL_066BAC: ldloc.0      
+    IL_066BAD: call         ControlPanelForm::SetConnectedStatevoid (bool connected)
+    IL_066BB2: ldarg.0      
+    IL_066BB3: ldloc.0      
+    IL_066BB4: call         ControlPanelForm::SetButtonsEnabledvoid (bool enabled)
+    IL_066BB9: ldarg.1      
+    IL_066BBA: brfalse      421455
+    IL_066BBF: ldarg.1      
+    IL_066BC0: call         System.String::get_Length
+    IL_066BC5: stloc.1      
+    IL_066BC6: ldloc.1      
+    IL_066BC7: ldc.i4.3     
+    IL_066BC8: sub          
+    IL_066BC9: switch       (420951, 420885, 421455, 420922, 420851, 421169, 421455, 421106)
+    IL_066BEE: br           421455
+    IL_066BF3: ldarg.1      
+    IL_066BF4: ldc.i4.0     
+    IL_066BF5: call         System.String::get_Chars
+    IL_066BFA: stloc.2      
+    IL_066BFB: ldloc.2      
+    IL_066BFC: ldc.i4.s     99
+    IL_066BFE: beq          421001
+    IL_066C03: ldloc.2      
+    IL_066C04: ldc.i4.s     114
+    IL_066C06: beq.s        420980
+    IL_066C08: ldloc.2      
+    IL_066C09: ldc.i4.s     115
+    IL_066C0B: beq          421022
+    IL_066C10: br           421455
+    IL_066C15: ldarg.1      
+    IL_066C16: ldc.i4.1     
+    IL_066C17: call         System.String::get_Chars
+    IL_066C1C: stloc.2      
+    IL_066C1D: ldloc.2      
+    IL_066C1E: ldc.i4.s     111
+    IL_066C20: beq          421043
+    IL_066C25: ldloc.2      
+    IL_066C26: ldc.i4.s     114
+    IL_066C28: beq          421085
+    IL_066C2D: ldloc.2      
+    IL_066C2E: ldc.i4.s     117
+    IL_066C30: beq          421064
+    IL_066C35: br           421455
+    IL_066C3A: ldarg.1      
+    IL_066C3B: ldc.i4.0     
+    IL_066C3C: call         System.String::get_Chars
+    IL_066C41: stloc.2      
+    IL_066C42: ldloc.2      
+    IL_066C43: ldc.i4.s     115
+    IL_066C45: beq          421127
+    IL_066C4A: ldloc.2      
+    IL_066C4B: ldc.i4.s     117
+    IL_066C4D: beq          421148
+    IL_066C52: br           421455
+    IL_066C57: ldarg.1      
+    IL_066C58: ldc.i4.0     
+    IL_066C59: call         System.String::get_Chars
+    IL_066C5E: stloc.2      
+    IL_066C5F: ldloc.2      
+    IL_066C60: ldc.i4.s     106
+    IL_066C62: beq          421190
+    IL_066C67: ldloc.2      
+    IL_066C68: ldc.i4.s     112
+    IL_066C6A: beq          421211
+    IL_066C6F: br           421455
+    IL_066C74: ldarg.1      
+    IL_066C75: call         ldstr 'refresh'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PG */
+    IL_066C7A: call         System.String::op_Equality
+    IL_066C7F: brtrue       421232
+    IL_066C84: br           421455
+    IL_066C89: ldarg.1      
+    IL_066C8A: call         ldstr 'connect'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::LC */
+    IL_066C8F: call         System.String::op_Equality
+    IL_066C94: brtrue       421264
+    IL_066C99: br           421455
+    IL_066C9E: ldarg.1      
+    IL_066C9F: call         ldstr 'startup'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pf */
+    IL_066CA4: call         System.String::op_Equality
+    IL_066CA9: brtrue       421296
+    IL_066CAE: br           421455
+    IL_066CB3: ldarg.1      
+    IL_066CB4: call         ldstr 'port'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::bS */
+    IL_066CB9: call         System.String::op_Equality
+    IL_066CBE: brtrue       421248
+    IL_066CC3: br           421455
+    IL_066CC8: ldarg.1      
+    IL_066CC9: call         ldstr 'auto'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pg */
+    IL_066CCE: call         System.String::op_Equality
+    IL_066CD3: brtrue       421280
+    IL_066CD8: br           421455
+    IL_066CDD: ldarg.1      
+    IL_066CDE: call         ldstr 'area'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::dU */
+    IL_066CE3: call         System.String::op_Equality
+    IL_066CE8: brtrue       421430
+    IL_066CED: br           421455
+    IL_066CF2: ldarg.1      
+    IL_066CF3: call         ldstr 'disconnect'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PF */
+    IL_066CF8: call         System.String::op_Equality
+    IL_066CFD: brtrue       421264
+    IL_066D02: br           421455
+    IL_066D07: ldarg.1      
+    IL_066D08: call         ldstr 'status'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::af */
+    IL_066D0D: call         System.String::op_Equality
+    IL_066D12: brtrue       421312
+    IL_066D17: br           421455
+    IL_066D1C: ldarg.1      
+    IL_066D1D: call         ldstr 'unlock'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pe */
+    IL_066D22: call         System.String::op_Equality
+    IL_066D27: brtrue       421414
+    IL_066D2C: br           421455
+    IL_066D31: ldarg.1      
+    IL_066D32: call         ldstr 'distance'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Oq */
+    IL_066D37: call         System.String::op_Equality
+    IL_066D3C: brtrue       421347
+    IL_066D41: br           421455
+    IL_066D46: ldarg.1      
+    IL_066D47: call         ldstr 'jog'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Or */
+    IL_066D4C: call         System.String::op_Equality
+    IL_066D51: brtrue       421368
+    IL_066D56: br           421455
+    IL_066D5B: ldarg.1      
+    IL_066D5C: call         ldstr 'pen'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PE */
+    IL_066D61: call         System.String::op_Equality
+    IL_066D66: brtrue       421389
+    IL_066D6B: br           421455
+    IL_066D70: ldc.i4.1     
+    IL_066D71: newarr       System.Windows.Forms.Control
+    IL_066D76: dup          
+    IL_066D77: ldc.i4.0     
+    IL_066D78: ldarg.0      
+    IL_066D79: call         ControlPanelForm::get_ButtonRefreshPortsSystem.Windows.Forms.Button ()
+    IL_066D7E: stelem.ref   
+    IL_066D7F: ret          
+    IL_066D80: ldc.i4.1     
+    IL_066D81: newarr       System.Windows.Forms.Control
+    IL_066D86: dup          
+    IL_066D87: ldc.i4.0     
+    IL_066D88: ldarg.0      
+    IL_066D89: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066D8E: stelem.ref   
+    IL_066D8F: ret          
+    IL_066D90: ldc.i4.1     
+    IL_066D91: newarr       System.Windows.Forms.Control
+    IL_066D96: dup          
+    IL_066D97: ldc.i4.0     
+    IL_066D98: ldarg.0      
+    IL_066D99: call         ControlPanelForm::get_ButtonConnectSystem.Windows.Forms.Button ()
+    IL_066D9E: stelem.ref   
+    IL_066D9F: ret          
+    IL_066DA0: ldc.i4.1     
+    IL_066DA1: newarr       System.Windows.Forms.Control
+    IL_066DA6: dup          
+    IL_066DA7: ldc.i4.0     
+    IL_066DA8: ldarg.0      
+    IL_066DA9: call         ControlPanelForm::get_ButtonAutoConnectSystem.Windows.Forms.Button ()
+    IL_066DAE: stelem.ref   
+    IL_066DAF: ret          
+    IL_066DB0: ldc.i4.1     
+    IL_066DB1: newarr       System.Windows.Forms.Control
+    IL_066DB6: dup          
+    IL_066DB7: ldc.i4.0     
+    IL_066DB8: ldarg.0      
+    IL_066DB9: call         ControlPanelForm::get_CheckAutoConnectSystem.Windows.Forms.CheckBox ()
+    IL_066DBE: stelem.ref   
+    IL_066DBF: ret          
+    IL_066DC0: ldc.i4.2     
+    IL_066DC1: newarr       System.Windows.Forms.Control
+    IL_066DC6: dup          
+    IL_066DC7: ldc.i4.0     
+    IL_066DC8: ldarg.0      
+    IL_066DC9: ldfld        gU : System.Windows.Forms.Label
+    IL_066DCE: stelem.ref   
+    IL_066DCF: dup          
+    IL_066DD0: ldc.i4.1     
+    IL_066DD1: ldarg.0      
+    IL_066DD2: call         ControlPanelForm::get_ButtonRecordWritingAreaSystem.Windows.Forms.Button ()
+    IL_066DD7: callvirt     System.Windows.Forms.Control::get_Parent
+    IL_066DDC: callvirt     System.Windows.Forms.Control::get_Parent
+    IL_066DE1: stelem.ref   
+    IL_066DE2: ret          
+    IL_066DE3: ldc.i4.1     
+    IL_066DE4: newarr       System.Windows.Forms.Control
+    IL_066DE9: dup          
+    IL_066DEA: ldc.i4.0     
+    IL_066DEB: ldarg.0      
+    IL_066DEC: call         ControlPanelForm::get_ComboJogDistanceSystem.Windows.Forms.ComboBox ()
+    IL_066DF1: callvirt     System.Windows.Forms.Control::get_Parent
+    IL_066DF6: stelem.ref   
+    IL_066DF7: ret          
+    IL_066DF8: ldc.i4.1     
+    IL_066DF9: newarr       System.Windows.Forms.Control
+    IL_066DFE: dup          
+    IL_066DFF: ldc.i4.0     
+    IL_066E00: ldarg.0      
+    IL_066E01: call         ControlPanelForm::get_ButtonJogUpSystem.Windows.Forms.Button ()
+    IL_066E06: callvirt     System.Windows.Forms.Control::get_Parent
+    IL_066E0B: stelem.ref   
+    IL_066E0C: ret          
+    IL_066E0D: ldc.i4.2     
+    IL_066E0E: newarr       System.Windows.Forms.Control
+    IL_066E13: dup          
+    IL_066E14: ldc.i4.0     
+    IL_066E15: ldarg.0      
+    IL_066E16: call         ControlPanelForm::get_ButtonPenUpSystem.Windows.Forms.Button ()
+    IL_066E1B: stelem.ref   
+    IL_066E1C: dup          
+    IL_066E1D: ldc.i4.1     
+    IL_066E1E: ldarg.0      
+    IL_066E1F: call         ControlPanelForm::get_ButtonPenDownSystem.Windows.Forms.Button ()
+    IL_066E24: stelem.ref   
+    IL_066E25: ret          
+    IL_066E26: ldc.i4.1     
+    IL_066E27: newarr       System.Windows.Forms.Control
+    IL_066E2C: dup          
+    IL_066E2D: ldc.i4.0     
+    IL_066E2E: ldarg.0      
+    IL_066E2F: call         ControlPanelForm::get_ButtonUnlockSystem.Windows.Forms.Button ()
+    IL_066E34: stelem.ref   
+    IL_066E35: ret          
+    IL_066E36: ldc.i4.2     
+    IL_066E37: newarr       System.Windows.Forms.Control
+    IL_066E3C: dup          
+    IL_066E3D: ldc.i4.0     
+    IL_066E3E: ldarg.0      
+    IL_066E3F: ldfld        gU : System.Windows.Forms.Label
+    IL_066E44: stelem.ref   
+    IL_066E45: dup          
+    IL_066E46: ldc.i4.1     
+    IL_066E47: ldarg.0      
+    IL_066E48: call         ControlPanelForm::get_ButtonRecordWritingAreaSystem.Windows.Forms.Button ()
+    IL_066E4D: stelem.ref   
+    IL_066E4E: ret          
+    IL_066E4F: ldc.i4.1     
+    IL_066E50: newarr       System.Windows.Forms.Control
+    IL_066E55: dup          
+    IL_066E56: ldc.i4.0     
+    IL_066E57: ldarg.0      
+    IL_066E58: stelem.ref   
+    IL_066E59: ret          
+  [2822] RefreshPortsvoid ()
+    .locals (char, string, string[], object[], ?, ?, ?)
+    IL_066E68: ldarg.0      
+    IL_066E69: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066E6E: callvirt     System.Windows.Forms.ComboBox::get_SelectedItem
+    IL_066E73: isinst       System.String
+    IL_066E78: stloc.0      
+    IL_066E79: ldarg.0      
+    IL_066E7A: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066E7F: callvirt     System.Windows.Forms.ComboBox::get_Items
+    IL_066E84: callvirt     ObjectCollection::Clear
+    IL_066E89: call         SerialCommandGateway::GetPortNamesstring[] ()
+    IL_066E8E: stloc.1      
+    IL_066E8F: ldarg.0      
+    IL_066E90: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066E95: callvirt     System.Windows.Forms.ComboBox::get_Items
+    IL_066E9A: ldloc.1      
+    IL_066E9B: stloc.2      
+    IL_066E9C: ldloc.2      
+    IL_066E9D: callvirt     ObjectCollection::AddRange
+    IL_066EA2: ldloc.0      
+    IL_066EA3: call         System.String::IsNullOrEmpty
+    IL_066EA8: brtrue.s     421578
+    IL_066EAA: ldarg.0      
+    IL_066EAB: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066EB0: callvirt     System.Windows.Forms.ComboBox::get_Items
+    IL_066EB5: ldloc.0      
+    IL_066EB6: callvirt     ObjectCollection::Contains
+    IL_066EBB: brfalse.s    421578
+    IL_066EBD: ldarg.0      
+    IL_066EBE: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066EC3: ldloc.0      
+    IL_066EC4: callvirt     System.Windows.Forms.ComboBox::set_SelectedItem
+    IL_066EC9: ret          
+    IL_066ECA: ldarg.0      
+    IL_066ECB: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066ED0: callvirt     System.Windows.Forms.ComboBox::get_Items
+    IL_066ED5: callvirt     ObjectCollection::get_Count
+    IL_066EDA: ldc.i4.0     
+    IL_066EDB: ble.s        421609
+    IL_066EDD: ldarg.0      
+    IL_066EDE: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066EE3: ldc.i4.0     
+    IL_066EE4: callvirt     System.Windows.Forms.ListControl::set_SelectedIndex
+    IL_066EE9: ret          
+  [2823] LoadJogDistancesvoid ()
+    IL_066EF8: ldarg.0      
+    IL_066EF9: call         ControlPanelForm::get_ComboJogDistanceSystem.Windows.Forms.ComboBox ()
+    IL_066EFE: callvirt     System.Windows.Forms.ComboBox::get_Items
+    IL_066F03: callvirt     ObjectCollection::Clear
+    IL_066F08: ldarg.0      
+    IL_066F09: call         ControlPanelForm::get_ComboJogDistanceSystem.Windows.Forms.ComboBox ()
+    IL_066F0E: callvirt     System.Windows.Forms.ComboBox::get_Items
+    IL_066F13: ldc.i4.6     
+    IL_066F14: newarr       System.Object
+    IL_066F19: dup          
+    IL_066F1A: ldc.i4.0     
+    IL_066F1B: call         ldstr '1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PH */
+    IL_066F20: stelem.ref   
+    IL_066F21: dup          
+    IL_066F22: ldc.i4.1     
+    IL_066F23: call         ldstr '5'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Ph */
+    IL_066F28: stelem.ref   
+    IL_066F29: dup          
+    IL_066F2A: ldc.i4.2     
+    IL_066F2B: call         ldstr '10'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::jJ */
+    IL_066F30: stelem.ref   
+    IL_066F31: dup          
+    IL_066F32: ldc.i4.3     
+    IL_066F33: call         ldstr '20'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::jj */
+    IL_066F38: stelem.ref   
+    IL_066F39: dup          
+    IL_066F3A: ldc.i4.4     
+    IL_066F3B: call         ldstr '50'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::jL */
+    IL_066F40: stelem.ref   
+    IL_066F41: dup          
+    IL_066F42: ldc.i4.5     
+    IL_066F43: call         ldstr '100'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::O */
+    IL_066F48: stelem.ref   
+    IL_066F49: callvirt     ObjectCollection::AddRange
+    IL_066F4E: ldarg.0      
+    IL_066F4F: call         ControlPanelForm::get_ComboJogDistanceSystem.Windows.Forms.ComboBox ()
+    IL_066F54: call         ldstr '10'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::jJ */
+    IL_066F59: callvirt     System.Windows.Forms.Control::set_Text
+    IL_066F5E: ret          
+  [2824] SetConnectedStatevoid (bool connected)
+    IL_066F60: ldarg.0      
+    IL_066F61: call         ControlPanelForm::get_ButtonConnectSystem.Windows.Forms.Button ()
+    IL_066F66: ldarg.1      
+    IL_066F67: brtrue.s     421744
+    IL_066F69: call         ldstr '连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::jA */
+    IL_066F6E: br.s         421749
+    IL_066F70: call         ldstr '断开'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PI */
+    IL_066F75: callvirt     System.Windows.Forms.Control::set_Text
+    IL_066F7A: ldarg.0      
+    IL_066F7B: ldarg.1      
+    IL_066F7C: call         ControlPanelForm::Avoid (bool a0)
+    IL_066F81: ldarg.0      
+    IL_066F82: call         ControlPanelForm::Avoid ()
+    IL_066F87: ret          
+  [2825] SetAutoConnectBusyvoid (bool busy)
+    IL_066F89: ldarg.0      
+    IL_066F8A: ldarg.1      
+    IL_066F8B: stfld        gu : bool
+    IL_066F90: ldarg.0      
+    IL_066F91: call         ControlPanelForm::get_ButtonAutoConnectSystem.Windows.Forms.Button ()
+    IL_066F96: ldarg.1      
+    IL_066F97: brtrue.s     421792
+    IL_066F99: call         ldstr '自动连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::bk */
+    IL_066F9E: br.s         421797
+    IL_066FA0: call         ldstr '连接中…'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pi */
+    IL_066FA5: callvirt     System.Windows.Forms.Control::set_Text
+    IL_066FAA: ldarg.0      
+    IL_066FAB: call         ControlPanelForm::Avoid ()
+    IL_066FB0: ret          
+  [2826] ShowDetectedPortsvoid (string[] ports)
+    .locals (void, object[], ?, ?, ?, ?, ?)
+    IL_066FC0: ldarg.0      
+    IL_066FC1: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066FC6: callvirt     System.Windows.Forms.ComboBox::get_Items
+    IL_066FCB: callvirt     ObjectCollection::Clear
+    IL_066FD0: ldarg.0      
+    IL_066FD1: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066FD6: callvirt     System.Windows.Forms.ComboBox::get_Items
+    IL_066FDB: ldarg.1      
+    IL_066FDC: stloc.0      
+    IL_066FDD: ldloc.0      
+    IL_066FDE: callvirt     ObjectCollection::AddRange
+    IL_066FE3: ldarg.0      
+    IL_066FE4: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_066FE9: ldc.i4.m1    
+    IL_066FEA: callvirt     System.Windows.Forms.ListControl::set_SelectedIndex
+    IL_066FEF: ret          
+  [2827] Avoid ()
+    .locals (void, bool, ?, ?, ?, ?, ?)
+    IL_066FFC: ldarg.0      
+    IL_066FFD: ldfld        gU : System.Windows.Forms.Label
+    IL_067002: callvirt     System.Windows.Forms.Control::get_Tag
+    IL_067007: isinst       System.Boolean
+    IL_06700C: brfalse.s    421920
+    IL_06700E: ldarg.0      
+    IL_06700F: ldfld        gU : System.Windows.Forms.Label
+    IL_067014: callvirt     System.Windows.Forms.Control::get_Tag
+    IL_067019: unbox.any    System.Boolean
+    IL_06701E: br.s         421921
+    IL_067020: ldc.i4.0     
+    IL_067021: stloc.0      
+    IL_067022: ldarg.0      
+    IL_067023: call         ControlPanelForm::get_ButtonAutoConnectSystem.Windows.Forms.Button ()
+    IL_067028: ldarg.0      
+    IL_067029: ldfld        gu : bool
+    IL_06702E: brtrue.s     421942
+    IL_067030: ldloc.0      
+    IL_067031: ldc.i4.0     
+    IL_067032: ceq          
+    IL_067034: br.s         421943
+    IL_067036: ldc.i4.0     
+    IL_067037: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_06703C: ldarg.0      
+    IL_06703D: call         ControlPanelForm::get_ButtonConnectSystem.Windows.Forms.Button ()
+    IL_067042: ldarg.0      
+    IL_067043: ldfld        gu : bool
+    IL_067048: ldc.i4.0     
+    IL_067049: ceq          
+    IL_06704B: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_067050: ldarg.0      
+    IL_067051: call         ControlPanelForm::get_ButtonRefreshPortsSystem.Windows.Forms.Button ()
+    IL_067056: ldarg.0      
+    IL_067057: ldfld        gu : bool
+    IL_06705C: ldc.i4.0     
+    IL_06705D: ceq          
+    IL_06705F: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_067064: ldarg.0      
+    IL_067065: call         ControlPanelForm::get_ComboPortsSystem.Windows.Forms.ComboBox ()
+    IL_06706A: ldarg.0      
+    IL_06706B: ldfld        gu : bool
+    IL_067070: ldc.i4.0     
+    IL_067071: ceq          
+    IL_067073: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_067078: ret          
+  [2828] SetButtonsEnabledvoid (bool enabled)
+    IL_067088: ldarg.0      
+    IL_067089: call         ControlPanelForm::get_ButtonJogUpSystem.Windows.Forms.Button ()
+    IL_06708E: ldarg.1      
+    IL_06708F: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_067094: ldarg.0      
+    IL_067095: call         ControlPanelForm::get_ButtonJogDownSystem.Windows.Forms.Button ()
+    IL_06709A: ldarg.1      
+    IL_06709B: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_0670A0: ldarg.0      
+    IL_0670A1: call         ControlPanelForm::get_ButtonJogLeftSystem.Windows.Forms.Button ()
+    IL_0670A6: ldarg.1      
+    IL_0670A7: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_0670AC: ldarg.0      
+    IL_0670AD: call         ControlPanelForm::get_ButtonJogRightSystem.Windows.Forms.Button ()
+    IL_0670B2: ldarg.1      
+    IL_0670B3: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_0670B8: ldarg.0      
+    IL_0670B9: call         ControlPanelForm::get_ButtonPenUpSystem.Windows.Forms.Button ()
+    IL_0670BE: ldarg.1      
+    IL_0670BF: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_0670C4: ldarg.0      
+    IL_0670C5: call         ControlPanelForm::get_ButtonPenDownSystem.Windows.Forms.Button ()
+    IL_0670CA: ldarg.1      
+    IL_0670CB: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_0670D0: ldarg.0      
+    IL_0670D1: call         ControlPanelForm::get_ComboJogDistanceSystem.Windows.Forms.ComboBox ()
+    IL_0670D6: ldarg.1      
+    IL_0670D7: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_0670DC: ldarg.0      
+    IL_0670DD: call         ControlPanelForm::get_ButtonRecordWritingAreaSystem.Windows.Forms.Button ()
+    IL_0670E2: ldarg.1      
+    IL_0670E3: callvirt     System.Windows.Forms.Control::set_Enabled
+    IL_0670E8: ret          
+  [2829] Avoid (bool a0)
+    IL_0670F8: ldarg.0      
+    IL_0670F9: ldfld        gU : System.Windows.Forms.Label
+    IL_0670FE: brfalse.s    422224
+    IL_067100: ldarg.0      
+    IL_067101: ldfld        gU : System.Windows.Forms.Label
+    IL_067106: ldarg.1      
+    IL_067107: brtrue.s     422160
+    IL_067109: call         ldstr '状态：未连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ov */
+    IL_06710E: br.s         422165
+    IL_067110: call         ldstr '状态：已连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PJ */
+    IL_067115: callvirt     System.Windows.Forms.Control::set_Text
+    IL_06711A: ldarg.0      
+    IL_06711B: ldfld        gU : System.Windows.Forms.Label
+    IL_067120: ldarg.1      
+    IL_067121: box          System.Boolean
+    IL_067126: callvirt     System.Windows.Forms.Control::set_Tag
+    IL_06712B: ldarg.0      
+    IL_06712C: ldfld        gU : System.Windows.Forms.Label
+    IL_067131: ldarg.1      
+    IL_067132: brtrue.s     422203
+    IL_067134: call         BS::get_DeviceDisconnectedSystem.Drawing.Color ()
+    IL_067139: br.s         422208
+    IL_06713B: call         BS::get_DeviceReadySystem.Drawing.Color ()
+    IL_067140: callvirt     System.Windows.Forms.Control::set_ForeColor
+    IL_067145: ldarg.0      
+    IL_067146: ldfld        gU : System.Windows.Forms.Label
+    IL_06714B: callvirt     System.Windows.Forms.Control::Invalidate
+    IL_067150: ldarg.0      
+    IL_067151: call         ControlPanelForm::get_ButtonConnectSystem.Windows.Forms.Button ()
+    IL_067156: ldarg.1      
+    IL_067157: brtrue.s     422240
+    IL_067159: call         ldstr '主要操作按钮'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::LY */
+    IL_06715E: br.s         422245
+    IL_067160: call         ldstr '断开设备'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::bO */
+    IL_067165: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_06716A: ldarg.0      
+    IL_06716B: call         ControlPanelForm::get_ButtonConnectSystem.Windows.Forms.Button ()
+    IL_067170: ldarg.1      
+    IL_067171: brtrue.s     422266
+    IL_067173: call         ldstr '连接当前选择的设备端口'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pj */
+    IL_067178: br.s         422271
+    IL_06717A: call         ldstr '断开当前设备连接'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PK */
+    IL_06717F: callvirt     System.Windows.Forms.Control::set_AccessibleDescription
+    IL_067184: ldarg.0      
+    IL_067185: call         ControlPanelForm::get_ButtonConnectSystem.Windows.Forms.Button ()
+    IL_06718A: call         Bn::avoid (System.Windows.Forms.Button a0)
+    IL_06718F: ldarg.0      
+    IL_067190: call         ControlPanelForm::get_ButtonConnectSystem.Windows.Forms.Button ()
+    IL_067195: callvirt     System.Windows.Forms.Control::Invalidate
+    IL_06719A: ret          
+  [2830] aSystem.Windows.Forms.Button (string a0)
+    IL_0671A8: ldarg.0      
+    IL_0671A9: newobj       A::.ctorvoid (string a0)
+    IL_0671AE: dup          
+    IL_0671AF: ldsfld       System.String::Empty
+    IL_0671B4: callvirt     System.Windows.Forms.Control::set_Text
+    IL_0671B9: dup          
+    IL_0671BA: ldc.i4.5     
+    IL_0671BB: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_0671C0: dup          
+    IL_0671C1: ldc.i4.3     
+    IL_0671C2: newobj       System.Windows.Forms.Padding::.ctor
+    IL_0671C7: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_0671CC: dup          
+    IL_0671CD: ldc.i4.1     
+    IL_0671CE: callvirt     System.Windows.Forms.ButtonBase::set_UseVisualStyleBackColor
+    IL_0671D3: dup          
+    IL_0671D4: call         BS::get_MainUiFontFamilySystem.Drawing.FontFamily ()
+    IL_0671D9: ldc.r4       12.0
+    IL_0671DE: ldc.i4.0     
+    IL_0671DF: newobj       System.Drawing.Font::.ctor
+    IL_0671E4: callvirt     System.Windows.Forms.Control::set_Font
+    IL_0671E9: dup          
+    IL_0671EA: ldarg.0      
+    IL_0671EB: call         ControlPanelForm::bstring (string a0)
+    IL_0671F0: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_0671F5: ret          
+  [2831] ASystem.Windows.Forms.Button (string a0, System.Windows.Forms.Padding a1)
+    IL_0671F7: newobj       System.Windows.Forms.Button::.ctor
+    IL_0671FC: dup          
+    IL_0671FD: ldarg.0      
+    IL_0671FE: callvirt     System.Windows.Forms.Control::set_Text
+    IL_067203: dup          
+    IL_067204: ldc.i4.5     
+    IL_067205: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_06720A: dup          
+    IL_06720B: ldarg.1      
+    IL_06720C: callvirt     System.Windows.Forms.Control::set_Margin
+    IL_067211: dup          
+    IL_067212: ldc.i4.1     
+    IL_067213: callvirt     System.Windows.Forms.ButtonBase::set_UseVisualStyleBackColor
+    IL_067218: ret          
+  [2832] BSystem.Windows.Forms.Label (string a0)
+    IL_06721A: newobj       System.Windows.Forms.Label::.ctor
+    IL_06721F: dup          
+    IL_067220: ldarg.0      
+    IL_067221: callvirt     System.Windows.Forms.Control::set_Text
+    IL_067226: dup          
+    IL_067227: ldc.i4.5     
+    IL_067228: callvirt     System.Windows.Forms.Control::set_Dock
+    IL_06722D: dup          
+    IL_06722E: ldc.i4.0     
+    IL_06722F: callvirt     System.Windows.Forms.Control::set_AutoSize
+    IL_067234: dup          
+    IL_067235: ldc.i4.s     16
+    IL_067237: callvirt     System.Windows.Forms.Label::set_TextAlign
+    IL_06723C: dup          
+    IL_06723D: call         ldstr '连接辅助文字'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::PA */
+    IL_067242: callvirt     System.Windows.Forms.Control::set_AccessibleName
+    IL_067247: ret          
+  [2833] bstring (string a0)
+    IL_067254: ldarg.0      
+    IL_067255: call         ldstr '↑'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::OF */
+    IL_06725A: call         System.String::op_Equality
+    IL_06725F: brtrue.s     422538
+    IL_067261: ldarg.0      
+    IL_067262: call         ldstr '↓'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Of */
+    IL_067267: call         System.String::op_Equality
+    IL_06726C: brtrue.s     422544
+    IL_06726E: ldarg.0      
+    IL_06726F: call         ldstr '←'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::OG */
+    IL_067274: call         System.String::op_Equality
+    IL_067279: brtrue.s     422550
+    IL_06727B: ldarg.0      
+    IL_06727C: call         ldstr '→'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Og */
+    IL_067281: call         System.String::op_Equality
+    IL_067286: brtrue.s     422556
+    IL_067288: br.s         422562
+    IL_06728A: call         ldstr '向上移动'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::OH */
+    IL_06728F: ret          
+    IL_067290: call         ldstr '向下移动'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Oh */
+    IL_067295: ret          
+    IL_067296: call         ldstr '向左移动'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::OI */
+    IL_06729B: ret          
+    IL_06729C: call         ldstr '向右移动'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Oi */
+    IL_0672A1: ret          
+    IL_0672A2: call         ldstr '移动设备'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Pk */
+    IL_0672A7: ret          

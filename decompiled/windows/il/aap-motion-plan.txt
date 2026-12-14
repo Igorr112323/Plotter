@@ -1,0 +1,311 @@
+=== a.ap
+  field [4217] Or : float64
+  field [4218] OS : float64
+  field [4219] Os : float64
+  field [4220] OT : string
+  [5652] get_Xfloat64 ()
+    IL_0D4BEB: ldarg.0      
+    IL_0D4BEC: ldfld        Or : float64
+    IL_0D4BF1: ret          
+  [5653] get_Yfloat64 ()
+    IL_0D4BF3: ldarg.0      
+    IL_0D4BF4: ldfld        OS : float64
+    IL_0D4BF9: ret          
+  [5654] get_Zfloat64 ()
+    IL_0D4BFB: ldarg.0      
+    IL_0D4BFC: ldfld        Os : float64
+    IL_0D4C01: ret          
+  [5655] get_Basisstring ()
+    IL_0D4C03: ldarg.0      
+    IL_0D4C04: ldfld        OT : string
+    IL_0D4C09: ret          
+  [5656] .ctorvoid (float64 , float64 a1, float64 a2, string a3)
+    IL_0D4C0B: ldarg.0      
+    IL_0D4C0C: call         System.Object::.ctor
+    IL_0D4C11: ldarg.0      
+    IL_0D4C12: ldarg.1      
+    IL_0D4C13: stfld        Or : float64
+    IL_0D4C18: ldarg.0      
+    IL_0D4C19: ldarg.2      
+    IL_0D4C1A: stfld        OS : float64
+    IL_0D4C1F: ldarg.0      
+    IL_0D4C20: ldarg.3      
+    IL_0D4C21: stfld        Os : float64
+    IL_0D4C26: ldarg.0      
+    IL_0D4C27: ldarg.s      argument(0x0004)
+    IL_0D4C29: stfld        OT : string
+    IL_0D4C2E: ret          
+  [5657] Abool (a.ap a0)
+    IL_0D4C3C: ldarg.1      
+    IL_0D4C3D: brfalse.s    871597
+    IL_0D4C3F: ldarg.0      
+    IL_0D4C40: call         ap::get_Basisstring ()
+    IL_0D4C45: ldarg.1      
+    IL_0D4C46: callvirt     ap::get_Basisstring ()
+    IL_0D4C4B: call         System.String::op_Equality
+    IL_0D4C50: brfalse.s    871597
+    IL_0D4C52: ldarg.0      
+    IL_0D4C53: call         ap::get_Xfloat64 ()
+    IL_0D4C58: ldarg.1      
+    IL_0D4C59: callvirt     ap::get_Xfloat64 ()
+    IL_0D4C5E: sub          
+    IL_0D4C5F: call         System.Math::Abs
+    IL_0D4C64: ldc.r8       0.001
+    IL_0D4C6D: bgt.un.s     871597
+    IL_0D4C6F: ldarg.0      
+    IL_0D4C70: call         ap::get_Yfloat64 ()
+    IL_0D4C75: ldarg.1      
+    IL_0D4C76: callvirt     ap::get_Yfloat64 ()
+    IL_0D4C7B: sub          
+    IL_0D4C7C: call         System.Math::Abs
+    IL_0D4C81: ldc.r8       0.001
+    IL_0D4C8A: bgt.un.s     871597
+    IL_0D4C8C: ldarg.0      
+    IL_0D4C8D: call         ap::get_Zfloat64 ()
+    IL_0D4C92: ldarg.1      
+    IL_0D4C93: callvirt     ap::get_Zfloat64 ()
+    IL_0D4C98: sub          
+    IL_0D4C99: call         System.Math::Abs
+    IL_0D4C9E: ldc.r8       0.001
+    IL_0D4CA7: cgt.un       
+    IL_0D4CA9: ldc.i4.0     
+    IL_0D4CAA: ceq          
+    IL_0D4CAC: ret          
+    IL_0D4CAD: ldc.i4.0     
+    IL_0D4CAE: ret          
+  [5658] Aa.ap (string a0)
+    .locals (uint16, string[], string, string, string, float64[], float64[])
+    IL_0D4CBC: ldarg.0      
+    IL_0D4CBD: call         System.String::IsNullOrWhiteSpace
+    IL_0D4CC2: brtrue.s     871648
+    IL_0D4CC4: ldarg.0      
+    IL_0D4CC5: call         ldstr '<'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Dr */
+    IL_0D4CCA: ldc.i4.4     
+    IL_0D4CCB: callvirt     System.String::StartsWith
+    IL_0D4CD0: brfalse.s    871648
+    IL_0D4CD2: ldarg.0      
+    IL_0D4CD3: call         ldstr '>'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::DS */
+    IL_0D4CD8: ldc.i4.4     
+    IL_0D4CD9: callvirt     System.String::EndsWith
+    IL_0D4CDE: brtrue.s     871659
+    IL_0D4CE0: call         ldstr '设备未返回有效坐标，请检查连接。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDq */
+    IL_0D4CE5: newobj       System.InvalidOperationException::.ctor
+    IL_0D4CEA: throw        
+    IL_0D4CEB: ldarg.0      
+    IL_0D4CEC: ldc.i4.1     
+    IL_0D4CED: ldarg.0      
+    IL_0D4CEE: callvirt     System.String::get_Length
+    IL_0D4CF3: ldc.i4.2     
+    IL_0D4CF4: sub          
+    IL_0D4CF5: callvirt     System.String::Substring
+    IL_0D4CFA: ldc.i4.1     
+    IL_0D4CFB: newarr       System.Char
+    IL_0D4D00: dup          
+    IL_0D4D01: ldc.i4.0     
+    IL_0D4D02: ldc.i4.s     124
+    IL_0D4D04: stelem.i2    
+    IL_0D4D05: callvirt     System.String::Split
+    IL_0D4D0A: stloc.0      
+    IL_0D4D0B: ldloc.0      
+    IL_0D4D0C: ldsfld       BSf : System.Func`2<string, bool>
+    IL_0D4D11: dup          
+    IL_0D4D12: brtrue.s     871723
+    IL_0D4D14: pop          
+    IL_0D4D15: ldsfld       BSF : a.ap.A
+    IL_0D4D1A: ldftn        A::Abool (string a0)
+    IL_0D4D20: newobj       TypeSpec[180]::.ctor
+    IL_0D4D25: dup          
+    IL_0D4D26: stsfld       BSf : System.Func`2<string, bool>
+    IL_0D4D2B: call         MethodSpec[87]
+    IL_0D4D30: brfalse.s    871741
+    IL_0D4D32: call         ldstr '设备坐标已失效，请重新连接并确定原点后再记录。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDR */
+    IL_0D4D37: newobj       System.InvalidOperationException::.ctor
+    IL_0D4D3C: throw        
+    IL_0D4D3D: ldloc.0      
+    IL_0D4D3E: ldc.i4.0     
+    IL_0D4D3F: ldelem.ref   
+    IL_0D4D40: call         ldstr 'Run'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDk */
+    IL_0D4D45: ldc.i4.5     
+    IL_0D4D46: call         System.String::Equals
+    IL_0D4D4B: brfalse.s    871759
+    IL_0D4D4D: ldnull       
+    IL_0D4D4E: ret          
+    IL_0D4D4F: ldloc.0      
+    IL_0D4D50: ldc.i4.0     
+    IL_0D4D51: ldelem.ref   
+    IL_0D4D52: call         ldstr 'Idle'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDj */
+    IL_0D4D57: ldc.i4.5     
+    IL_0D4D58: call         System.String::Equals
+    IL_0D4D5D: brtrue.s     871799
+    IL_0D4D5F: call         ldstr '设备未处于空闲状态（'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDr */
+    IL_0D4D64: ldloc.0      
+    IL_0D4D65: ldc.i4.0     
+    IL_0D4D66: ldelem.ref   
+    IL_0D4D67: call         ldstr '），不能记录尺寸。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDS */
+    IL_0D4D6C: call         System.String::Concat
+    IL_0D4D71: newobj       System.InvalidOperationException::.ctor
+    IL_0D4D76: throw        
+    IL_0D4D77: ldloc.0      
+    IL_0D4D78: call         ldstr 'MPos:'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDs */
+    IL_0D4D7D: call         ap::Astring (string[] a0, string a1)
+    IL_0D4D82: stloc.1      
+    IL_0D4D83: ldloc.0      
+    IL_0D4D84: call         ldstr 'WPos:'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDT */
+    IL_0D4D89: call         ap::Astring (string[] a0, string a1)
+    IL_0D4D8E: stloc.2      
+    IL_0D4D8F: ldloc.0      
+    IL_0D4D90: call         ldstr 'WCO:'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDt */
+    IL_0D4D95: call         ap::Astring (string[] a0, string a1)
+    IL_0D4D9A: stloc.3      
+    IL_0D4D9B: ldloc.1      
+    IL_0D4D9C: brfalse.s    871869
+    IL_0D4D9E: ldloc.1      
+    IL_0D4D9F: call         ap::afloat64[] (string a0)
+    IL_0D4DA4: stloc.s      local(0x0004)
+    IL_0D4DA6: ldloc.s      local(0x0004)
+    IL_0D4DA8: ldc.i4.0     
+    IL_0D4DA9: ldelem.r8    
+    IL_0D4DAA: ldloc.s      local(0x0004)
+    IL_0D4DAC: ldc.i4.1     
+    IL_0D4DAD: ldelem.r8    
+    IL_0D4DAE: ldloc.s      local(0x0004)
+    IL_0D4DB0: ldc.i4.2     
+    IL_0D4DB1: ldelem.r8    
+    IL_0D4DB2: call         ldstr 'MPos'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDU */
+    IL_0D4DB7: newobj       ap::.ctorvoid (float64 , float64 a1, float64 a2, string a3)
+    IL_0D4DBC: ret          
+    IL_0D4DBD: ldloc.2      
+    IL_0D4DBE: brfalse.s    871929
+    IL_0D4DC0: ldloc.3      
+    IL_0D4DC1: brfalse.s    871929
+    IL_0D4DC3: ldloc.2      
+    IL_0D4DC4: call         ap::afloat64[] (string a0)
+    IL_0D4DC9: stloc.s      local(0x0005)
+    IL_0D4DCB: ldloc.3      
+    IL_0D4DCC: call         ap::afloat64[] (string a0)
+    IL_0D4DD1: stloc.s      local(0x0006)
+    IL_0D4DD3: ldloc.s      local(0x0005)
+    IL_0D4DD5: ldc.i4.0     
+    IL_0D4DD6: ldelem.r8    
+    IL_0D4DD7: ldloc.s      local(0x0006)
+    IL_0D4DD9: ldc.i4.0     
+    IL_0D4DDA: ldelem.r8    
+    IL_0D4DDB: add          
+    IL_0D4DDC: ldloc.s      local(0x0005)
+    IL_0D4DDE: ldc.i4.1     
+    IL_0D4DDF: ldelem.r8    
+    IL_0D4DE0: ldloc.s      local(0x0006)
+    IL_0D4DE2: ldc.i4.1     
+    IL_0D4DE3: ldelem.r8    
+    IL_0D4DE4: add          
+    IL_0D4DE5: ldloc.s      local(0x0005)
+    IL_0D4DE7: ldc.i4.2     
+    IL_0D4DE8: ldelem.r8    
+    IL_0D4DE9: ldloc.s      local(0x0006)
+    IL_0D4DEB: ldc.i4.2     
+    IL_0D4DEC: ldelem.r8    
+    IL_0D4DED: add          
+    IL_0D4DEE: call         ldstr 'WPos+WCO'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDu */
+    IL_0D4DF3: newobj       ap::.ctorvoid (float64 , float64 a1, float64 a2, string a3)
+    IL_0D4DF8: ret          
+    IL_0D4DF9: call         ldstr '设备状态缺少 MPos 坐标；WPos 模式还需同时报告 WCO。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDV */
+    IL_0D4DFE: newobj       System.InvalidOperationException::.ctor
+    IL_0D4E03: throw        
+  [5659] Astring (string[] a0, string a1)
+    .locals (bool, a.ap.a, string[], ?, ?, ?, ?)
+    IL_0D4E10: newobj       a::.ctorvoid ()
+    IL_0D4E15: stloc.0      
+    IL_0D4E16: ldloc.0      
+    IL_0D4E17: ldarg.1      
+    IL_0D4E18: stfld        BSG : string
+    IL_0D4E1D: ldarg.0      
+    IL_0D4E1E: ldloc.0      
+    IL_0D4E1F: ldftn        a::Abool (string a0)
+    IL_0D4E25: newobj       TypeSpec[180]::.ctor
+    IL_0D4E2A: call         MethodSpec[35]
+    IL_0D4E2F: call         MethodSpec[36]
+    IL_0D4E34: stloc.1      
+    IL_0D4E35: ldloc.1      
+    IL_0D4E36: ldlen        
+    IL_0D4E37: conv.i4      
+    IL_0D4E38: ldc.i4.1     
+    IL_0D4E39: ble.s        872006
+    IL_0D4E3B: call         ldstr '设备重复报告坐标，不能记录。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDv */
+    IL_0D4E40: newobj       System.InvalidOperationException::.ctor
+    IL_0D4E45: throw        
+    IL_0D4E46: ldloc.1      
+    IL_0D4E47: ldlen        
+    IL_0D4E48: brfalse.s    872030
+    IL_0D4E4A: ldloc.1      
+    IL_0D4E4B: ldc.i4.0     
+    IL_0D4E4C: ldelem.ref   
+    IL_0D4E4D: ldloc.0      
+    IL_0D4E4E: ldfld        BSG : string
+    IL_0D4E53: callvirt     System.String::get_Length
+    IL_0D4E58: callvirt     System.String::Substring
+    IL_0D4E5D: ret          
+    IL_0D4E5E: ldnull       
+    IL_0D4E5F: ret          
+  [5660] afloat64[] (string a0)
+    .locals (char, string[], float64[], int32, ?, ?, ?)
+    IL_0D4E6C: ldarg.0      
+    IL_0D4E6D: ldc.i4.1     
+    IL_0D4E6E: newarr       System.Char
+    IL_0D4E73: dup          
+    IL_0D4E74: ldc.i4.0     
+    IL_0D4E75: ldc.i4.s     44
+    IL_0D4E77: stelem.i2    
+    IL_0D4E78: callvirt     System.String::Split
+    IL_0D4E7D: stloc.0      
+    IL_0D4E7E: ldc.i4.3     
+    IL_0D4E7F: newarr       System.Double
+    IL_0D4E84: stloc.1      
+    IL_0D4E85: ldloc.0      
+    IL_0D4E86: ldlen        
+    IL_0D4E87: conv.i4      
+    IL_0D4E88: ldc.i4.3     
+    IL_0D4E89: beq.s        872086
+    IL_0D4E8B: call         ldstr '设备坐标格式不正确。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDW */
+    IL_0D4E90: newobj       System.InvalidOperationException::.ctor
+    IL_0D4E95: throw        
+    IL_0D4E96: ldc.i4.0     
+    IL_0D4E97: stloc.2      
+    IL_0D4E98: br.s         872171
+    IL_0D4E9A: ldloc.0      
+    IL_0D4E9B: ldloc.2      
+    IL_0D4E9C: ldelem.ref   
+    IL_0D4E9D: ldc.i4       167
+    IL_0D4EA2: call         System.Globalization.CultureInfo::get_InvariantCulture
+    IL_0D4EA7: ldloc.1      
+    IL_0D4EA8: ldloc.2      
+    IL_0D4EA9: ldelema      System.Double
+    IL_0D4EAE: call         System.Double::TryParse
+    IL_0D4EB3: brfalse.s    872156
+    IL_0D4EB5: ldloc.1      
+    IL_0D4EB6: ldloc.2      
+    IL_0D4EB7: ldelem.r8    
+    IL_0D4EB8: call         System.Double::IsNaN
+    IL_0D4EBD: brtrue.s     872156
+    IL_0D4EBF: ldloc.1      
+    IL_0D4EC0: ldloc.2      
+    IL_0D4EC1: ldelem.r8    
+    IL_0D4EC2: call         System.Double::IsInfinity
+    IL_0D4EC7: brtrue.s     872156
+    IL_0D4EC9: ldloc.1      
+    IL_0D4ECA: ldloc.2      
+    IL_0D4ECB: ldelem.r8    
+    IL_0D4ECC: call         System.Math::Abs
+    IL_0D4ED1: ldc.r8       100000.0
+    IL_0D4EDA: ble.un.s     872167
+    IL_0D4EDC: call         ldstr '设备坐标数值无效。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDw */
+    IL_0D4EE1: newobj       System.InvalidOperationException::.ctor
+    IL_0D4EE6: throw        
+    IL_0D4EE7: ldloc.2      
+    IL_0D4EE8: ldc.i4.1     
+    IL_0D4EE9: add          
+    IL_0D4EEA: stloc.2      
+    IL_0D4EEB: ldloc.2      
+    IL_0D4EEC: ldc.i4.3     
+    IL_0D4EED: blt.s        872090
+    IL_0D4EEF: ldloc.1      
+    IL_0D4EF0: ret          

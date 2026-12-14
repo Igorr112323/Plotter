@@ -1,0 +1,1455 @@
+=== a.aq
+  field [4299] oa : System.IO.Ports.SerialPort
+  field [4300] oB : object
+  field [4301] ob : System.Threading.SemaphoreSlim
+  field [4302] oC : bool
+  field [4303] oc : bool
+  field [4304] oD : bool
+  field [4305] od : bool
+  field [4306] oE : bool
+  field [4307] oe : System.EventHandler`1<string>
+  [5717] .ctorvoid ()
+    IL_0D6658: ldarg.0      
+    IL_0D6659: newobj       System.Object::.ctor
+    IL_0D665E: stfld        oB : object
+    IL_0D6663: ldarg.0      
+    IL_0D6664: ldc.i4.1     
+    IL_0D6665: ldc.i4.1     
+    IL_0D6666: newobj       System.Threading.SemaphoreSlim::.ctor
+    IL_0D666B: stfld        ob : System.Threading.SemaphoreSlim
+    IL_0D6670: ldarg.0      
+    IL_0D6671: call         System.Object::.ctor
+    IL_0D6676: ldarg.0      
+    IL_0D6677: newobj       System.IO.Ports.SerialPort::.ctor
+    IL_0D667C: dup          
+    IL_0D667D: ldc.i4       115200
+    IL_0D6682: callvirt     System.IO.Ports.SerialPort::set_BaudRate
+    IL_0D6687: dup          
+    IL_0D6688: ldc.i4.8     
+    IL_0D6689: callvirt     System.IO.Ports.SerialPort::set_DataBits
+    IL_0D668E: dup          
+    IL_0D668F: ldc.i4.0     
+    IL_0D6690: callvirt     System.IO.Ports.SerialPort::set_Parity
+    IL_0D6695: dup          
+    IL_0D6696: ldc.i4.1     
+    IL_0D6697: callvirt     System.IO.Ports.SerialPort::set_StopBits
+    IL_0D669C: dup          
+    IL_0D669D: call         ldstr '\n'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::z */
+    IL_0D66A2: callvirt     System.IO.Ports.SerialPort::set_NewLine
+    IL_0D66A7: dup          
+    IL_0D66A8: ldc.i4       1000
+    IL_0D66AD: callvirt     System.IO.Ports.SerialPort::set_ReadTimeout
+    IL_0D66B2: dup          
+    IL_0D66B3: ldc.i4       1000
+    IL_0D66B8: callvirt     System.IO.Ports.SerialPort::set_WriteTimeout
+    IL_0D66BD: stfld        oa : System.IO.Ports.SerialPort
+    IL_0D66C2: ldarg.0      
+    IL_0D66C3: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D66C8: ldarg.0      
+    IL_0D66C9: ldftn        aq::Avoid (object a0, System.IO.Ports.SerialErrorReceivedEventArgs a1)
+    IL_0D66CF: newobj       System.IO.Ports.SerialErrorReceivedEventHandler::.ctor
+    IL_0D66D4: callvirt     System.IO.Ports.SerialPort::add_ErrorReceived
+    IL_0D66D9: ldarg.0      
+    IL_0D66DA: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D66DF: ldarg.0      
+    IL_0D66E0: ldftn        aq::Avoid (object a0, System.IO.Ports.SerialPinChangedEventArgs a1)
+    IL_0D66E6: newobj       System.IO.Ports.SerialPinChangedEventHandler::.ctor
+    IL_0D66EB: callvirt     System.IO.Ports.SerialPort::add_PinChanged
+    IL_0D66F0: ret          
+  [5718] Avoid (System.EventHandler`1<string> a0)
+    .locals (char, System.EventHandler`1<string>, System.EventHandler`1<string>, System.EventHandler`1<string>, ?, ?, ?)
+    IL_0D6700: ldarg.0      
+    IL_0D6701: ldfld        oe : System.EventHandler`1<string>
+    IL_0D6706: stloc.0      
+    IL_0D6707: ldloc.0      
+    IL_0D6708: stloc.1      
+    IL_0D6709: ldloc.1      
+    IL_0D670A: ldarg.1      
+    IL_0D670B: call         System.Delegate::Combine
+    IL_0D6710: castclass    TypeSpec[91]
+    IL_0D6715: stloc.2      
+    IL_0D6716: ldarg.0      
+    IL_0D6717: ldflda       oe : System.EventHandler`1<string>
+    IL_0D671C: ldloc.2      
+    IL_0D671D: ldloc.1      
+    IL_0D671E: call         MethodSpec[830]
+    IL_0D6723: stloc.0      
+    IL_0D6724: ldloc.0      
+    IL_0D6725: ldloc.1      
+    IL_0D6726: bne.un.s     878343
+    IL_0D6728: ret          
+  [5719] avoid (System.EventHandler`1<string> a0)
+    .locals (char, System.EventHandler`1<string>, System.EventHandler`1<string>, System.EventHandler`1<string>, ?, ?, ?)
+    IL_0D6738: ldarg.0      
+    IL_0D6739: ldfld        oe : System.EventHandler`1<string>
+    IL_0D673E: stloc.0      
+    IL_0D673F: ldloc.0      
+    IL_0D6740: stloc.1      
+    IL_0D6741: ldloc.1      
+    IL_0D6742: ldarg.1      
+    IL_0D6743: call         System.Delegate::Remove
+    IL_0D6748: castclass    TypeSpec[91]
+    IL_0D674D: stloc.2      
+    IL_0D674E: ldarg.0      
+    IL_0D674F: ldflda       oe : System.EventHandler`1<string>
+    IL_0D6754: ldloc.2      
+    IL_0D6755: ldloc.1      
+    IL_0D6756: call         MethodSpec[830]
+    IL_0D675B: stloc.0      
+    IL_0D675C: ldloc.0      
+    IL_0D675D: ldloc.1      
+    IL_0D675E: bne.un.s     878399
+    IL_0D6760: ret          
+  [5720] get_IsOpenbool ()
+    .locals (bool, bool, System.Exception, ?, ?, ?, ?)
+    IL_0D6770: ldarg.0      
+    IL_0D6771: volatile.    
+    IL_0D6773: ldfld        oD : bool
+    IL_0D6778: brfalse.s    878460
+    IL_0D677A: ldc.i4.0     
+    IL_0D677B: ret          
+    IL_0D677C: nop          
+    IL_0D677D: ldarg.0      
+    IL_0D677E: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D6783: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D6788: stloc.0      
+    IL_0D6789: leave.s      878517
+    IL_0D678B: isinst       System.Exception
+    IL_0D6790: dup          
+    IL_0D6791: brtrue.s     878487
+    IL_0D6793: pop          
+    IL_0D6794: ldc.i4.0     
+    IL_0D6795: br.s         878497
+    IL_0D6797: stloc.1      
+    IL_0D6798: ldloc.1      
+    IL_0D6799: call         aq::Abool (System.Exception a0)
+    IL_0D679E: ldc.i4.0     
+    IL_0D679F: cgt.un       
+    IL_0D67A1: endfilter    
+    IL_0D67A3: pop          
+    IL_0D67A4: ldarg.0      
+    IL_0D67A5: call         ldstr 'state'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDz */
+    IL_0D67AA: ldloc.1      
+    IL_0D67AB: ldc.i4.1     
+    IL_0D67AC: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D67B1: ldc.i4.0     
+    IL_0D67B2: stloc.0      
+    IL_0D67B3: leave.s      878517
+    IL_0D67B5: ldloc.0      
+    IL_0D67B6: ret          
+  [5721] Astring ()
+    .locals (int16, object, bool, bool, int32, System.Exception, string)
+    IL_0D67D4: ldarg.0      
+    IL_0D67D5: ldfld        oB : object
+    IL_0D67DA: stloc.0      
+    IL_0D67DB: ldc.i4.0     
+    IL_0D67DC: stloc.1      
+    IL_0D67DD: ldloc.0      
+    IL_0D67DE: ldloca.s     local(0x0001)
+    IL_0D67E0: call         System.Threading.Monitor::Enter
+    IL_0D67E5: ldc.i4.0     
+    IL_0D67E6: stloc.2      
+    IL_0D67E7: ldc.i4.0     
+    IL_0D67E8: stloc.3      
+    IL_0D67E9: ldarg.0      
+    IL_0D67EA: volatile.    
+    IL_0D67EC: ldfld        oD : bool
+    IL_0D67F1: brtrue.s     878592
+    IL_0D67F3: ldarg.0      
+    IL_0D67F4: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D67F9: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D67FE: br.s         878593
+    IL_0D6800: ldc.i4.0     
+    IL_0D6801: stloc.2      
+    IL_0D6802: ldloc.2      
+    IL_0D6803: brfalse.s    878609
+    IL_0D6805: ldarg.0      
+    IL_0D6806: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D680B: callvirt     System.IO.Ports.SerialPort::get_BytesToRead
+    IL_0D6810: stloc.3      
+    IL_0D6811: leave        878753
+    IL_0D6816: isinst       System.Exception
+    IL_0D681B: dup          
+    IL_0D681C: brtrue.s     878626
+    IL_0D681E: pop          
+    IL_0D681F: ldc.i4.0     
+    IL_0D6820: br.s         878638
+    IL_0D6822: stloc.s      local(0x0004)
+    IL_0D6824: ldloc.s      local(0x0004)
+    IL_0D6826: call         aq::Abool (System.Exception a0)
+    IL_0D682B: ldc.i4.0     
+    IL_0D682C: cgt.un       
+    IL_0D682E: endfilter    
+    IL_0D6830: pop          
+    IL_0D6831: ldc.i4.8     
+    IL_0D6832: newarr       System.String
+    IL_0D6837: dup          
+    IL_0D6838: ldc.i4.0     
+    IL_0D6839: call         ldstr 'open='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adA */
+    IL_0D683E: stelem.ref   
+    IL_0D683F: dup          
+    IL_0D6840: ldc.i4.1     
+    IL_0D6841: ldloca.s     local(0x0002)
+    IL_0D6843: call         System.Boolean::ToString
+    IL_0D6848: stelem.ref   
+    IL_0D6849: dup          
+    IL_0D684A: ldc.i4.2     
+    IL_0D684B: call         ldstr ';port='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ada */
+    IL_0D6850: stelem.ref   
+    IL_0D6851: dup          
+    IL_0D6852: ldc.i4.3     
+    IL_0D6853: ldarg.0      
+    IL_0D6854: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D6859: callvirt     System.IO.Ports.SerialPort::get_PortName
+    IL_0D685E: dup          
+    IL_0D685F: brtrue.s     878695
+    IL_0D6861: pop          
+    IL_0D6862: ldsfld       System.String::Empty
+    IL_0D6867: stelem.ref   
+    IL_0D6868: dup          
+    IL_0D6869: ldc.i4.4     
+    IL_0D686A: call         ldstr ';bytesToRead=-1;faulted='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adB */
+    IL_0D686F: stelem.ref   
+    IL_0D6870: dup          
+    IL_0D6871: ldc.i4.5     
+    IL_0D6872: ldarg.0      
+    IL_0D6873: ldflda       oD : bool
+    IL_0D6878: call         System.Boolean::ToString
+    IL_0D687D: stelem.ref   
+    IL_0D687E: dup          
+    IL_0D687F: ldc.i4.6     
+    IL_0D6880: call         ldstr ';error='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adb */
+    IL_0D6885: stelem.ref   
+    IL_0D6886: dup          
+    IL_0D6887: ldc.i4.7     
+    IL_0D6888: ldloc.s      local(0x0004)
+    IL_0D688A: callvirt     System.Exception::GetType
+    IL_0D688F: callvirt     System.Reflection.MemberInfo::get_Name
+    IL_0D6894: stelem.ref   
+    IL_0D6895: call         System.String::Concat
+    IL_0D689A: stloc.s      local(0x0005)
+    IL_0D689C: leave        878891
+    IL_0D68A1: ldc.i4.s     10
+    IL_0D68A3: newarr       System.String
+    IL_0D68A8: dup          
+    IL_0D68A9: ldc.i4.0     
+    IL_0D68AA: call         ldstr 'open='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adA */
+    IL_0D68AF: stelem.ref   
+    IL_0D68B0: dup          
+    IL_0D68B1: ldc.i4.1     
+    IL_0D68B2: ldloca.s     local(0x0002)
+    IL_0D68B4: call         System.Boolean::ToString
+    IL_0D68B9: stelem.ref   
+    IL_0D68BA: dup          
+    IL_0D68BB: ldc.i4.2     
+    IL_0D68BC: call         ldstr ';port='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ada */
+    IL_0D68C1: stelem.ref   
+    IL_0D68C2: dup          
+    IL_0D68C3: ldc.i4.3     
+    IL_0D68C4: ldarg.0      
+    IL_0D68C5: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D68CA: callvirt     System.IO.Ports.SerialPort::get_PortName
+    IL_0D68CF: dup          
+    IL_0D68D0: brtrue.s     878808
+    IL_0D68D2: pop          
+    IL_0D68D3: ldsfld       System.String::Empty
+    IL_0D68D8: stelem.ref   
+    IL_0D68D9: dup          
+    IL_0D68DA: ldc.i4.4     
+    IL_0D68DB: call         ldstr ';bytesToRead='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adC */
+    IL_0D68E0: stelem.ref   
+    IL_0D68E1: dup          
+    IL_0D68E2: ldc.i4.5     
+    IL_0D68E3: ldloca.s     local(0x0003)
+    IL_0D68E5: call         System.Int32::ToString
+    IL_0D68EA: stelem.ref   
+    IL_0D68EB: dup          
+    IL_0D68EC: ldc.i4.6     
+    IL_0D68ED: call         ldstr ';faulted='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adc */
+    IL_0D68F2: stelem.ref   
+    IL_0D68F3: dup          
+    IL_0D68F4: ldc.i4.7     
+    IL_0D68F5: ldarg.0      
+    IL_0D68F6: ldflda       oD : bool
+    IL_0D68FB: call         System.Boolean::ToString
+    IL_0D6900: stelem.ref   
+    IL_0D6901: dup          
+    IL_0D6902: ldc.i4.8     
+    IL_0D6903: call         ldstr ';immediateStop='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adD */
+    IL_0D6908: stelem.ref   
+    IL_0D6909: dup          
+    IL_0D690A: ldc.i4.s     9
+    IL_0D690C: ldarg.0      
+    IL_0D690D: ldflda       oc : bool
+    IL_0D6912: call         System.Boolean::ToString
+    IL_0D6917: stelem.ref   
+    IL_0D6918: call         System.String::Concat
+    IL_0D691D: stloc.s      local(0x0005)
+    IL_0D691F: leave.s      878891
+    IL_0D6921: ldloc.1      
+    IL_0D6922: brfalse.s    878890
+    IL_0D6924: ldloc.0      
+    IL_0D6925: call         System.Threading.Monitor::Exit
+    IL_0D692A: endfinally   
+    IL_0D692B: ldloc.s      local(0x0005)
+    IL_0D692D: ret          
+  [5722] astring[] ()
+    IL_0D6965: call         System.IO.Ports.SerialPort::GetPortNames
+    IL_0D696A: ret          
+  [5723] Avoid (string a0)
+    .locals (char, object, bool, System.Exception, ?, ?, ?)
+    IL_0D6978: ldarg.1      
+    IL_0D6979: call         System.String::IsNullOrWhiteSpace
+    IL_0D697E: brfalse.s    878992
+    IL_0D6980: call         ldstr '串口名称不能为空。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::add */
+    IL_0D6985: call         ldstr 'portName'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adE */
+    IL_0D698A: newobj       System.ArgumentException::.ctor
+    IL_0D698F: throw        
+    IL_0D6990: ldarg.0      
+    IL_0D6991: ldfld        ob : System.Threading.SemaphoreSlim
+    IL_0D6996: ldc.i4       2000
+    IL_0D699B: callvirt     System.Threading.SemaphoreSlim::Wait
+    IL_0D69A0: brtrue.s     879021
+    IL_0D69A2: call         ldstr '等待串口当前操作结束超时，未打开新串口。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ade */
+    IL_0D69A7: newobj       System.TimeoutException::.ctor
+    IL_0D69AC: throw        
+    IL_0D69AD: nop          
+    IL_0D69AE: ldarg.0      
+    IL_0D69AF: ldfld        oB : object
+    IL_0D69B4: stloc.0      
+    IL_0D69B5: ldc.i4.0     
+    IL_0D69B6: stloc.1      
+    IL_0D69B7: ldloc.0      
+    IL_0D69B8: ldloca.s     local(0x0001)
+    IL_0D69BA: call         System.Threading.Monitor::Enter
+    IL_0D69BF: ldarg.0      
+    IL_0D69C0: call         aq::Fvoid ()
+    IL_0D69C5: ldarg.0      
+    IL_0D69C6: ldc.i4.0     
+    IL_0D69C7: volatile.    
+    IL_0D69C9: stfld        oD : bool
+    IL_0D69CE: ldarg.0      
+    IL_0D69CF: ldc.i4.1     
+    IL_0D69D0: volatile.    
+    IL_0D69D2: stfld        od : bool
+    IL_0D69D7: ldarg.0      
+    IL_0D69D8: ldc.i4.0     
+    IL_0D69D9: volatile.    
+    IL_0D69DB: stfld        oE : bool
+    IL_0D69E0: ldarg.0      
+    IL_0D69E1: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D69E6: ldarg.1      
+    IL_0D69E7: callvirt     System.IO.Ports.SerialPort::set_PortName
+    IL_0D69EC: ldarg.0      
+    IL_0D69ED: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D69F2: callvirt     System.IO.Ports.SerialPort::Open
+    IL_0D69F7: ldarg.0      
+    IL_0D69F8: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D69FD: callvirt     System.IO.Ports.SerialPort::DiscardInBuffer
+    IL_0D6A02: ldarg.0      
+    IL_0D6A03: ldc.i4.0     
+    IL_0D6A04: volatile.    
+    IL_0D6A06: stfld        oc : bool
+    IL_0D6A0B: leave.s      879186
+    IL_0D6A0D: isinst       System.Exception
+    IL_0D6A12: dup          
+    IL_0D6A13: brtrue.s     879129
+    IL_0D6A15: pop          
+    IL_0D6A16: ldc.i4.0     
+    IL_0D6A17: br.s         879139
+    IL_0D6A19: stloc.2      
+    IL_0D6A1A: ldloc.2      
+    IL_0D6A1B: call         aq::Abool (System.Exception a0)
+    IL_0D6A20: ldc.i4.0     
+    IL_0D6A21: cgt.un       
+    IL_0D6A23: endfilter    
+    IL_0D6A25: pop          
+    IL_0D6A26: ldarg.0      
+    IL_0D6A27: call         ldstr 'open'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adF */
+    IL_0D6A2C: ldloc.2      
+    IL_0D6A2D: ldc.i4.1     
+    IL_0D6A2E: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D6A33: ldarg.0      
+    IL_0D6A34: call         aq::Fvoid ()
+    IL_0D6A39: rethrow      
+    IL_0D6A3B: ldloc.1      
+    IL_0D6A3C: brfalse.s    879172
+    IL_0D6A3E: ldloc.0      
+    IL_0D6A3F: call         System.Threading.Monitor::Exit
+    IL_0D6A44: endfinally   
+    IL_0D6A45: ldarg.0      
+    IL_0D6A46: ldfld        ob : System.Threading.SemaphoreSlim
+    IL_0D6A4B: callvirt     System.Threading.SemaphoreSlim::Release
+    IL_0D6A50: pop          
+    IL_0D6A51: endfinally   
+    IL_0D6A52: ldarg.0      
+    IL_0D6A53: call         ldstr 'Connected to '   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adf */
+    IL_0D6A58: ldarg.1      
+    IL_0D6A59: call         ldstr ' baud=115200 data=8 parity=None stop=One'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adG */
+    IL_0D6A5E: call         System.String::Concat
+    IL_0D6A63: call         aq::Cvoid (string a0)
+    IL_0D6A68: ret          
+  [5724] Bvoid ()
+    .locals (uint8, bool, object, bool, bool, System.Exception, ?)
+    IL_0D6AA0: ldarg.0      
+    IL_0D6AA1: ldc.i4.1     
+    IL_0D6AA2: volatile.    
+    IL_0D6AA4: stfld        oC : bool
+    IL_0D6AA9: ldc.i4.0     
+    IL_0D6AAA: stloc.0      
+    IL_0D6AAB: ldarg.0      
+    IL_0D6AAC: ldfld        ob : System.Threading.SemaphoreSlim
+    IL_0D6AB1: ldc.i4       2000
+    IL_0D6AB6: callvirt     System.Threading.SemaphoreSlim::Wait
+    IL_0D6ABB: stloc.0      
+    IL_0D6ABC: ldarg.0      
+    IL_0D6ABD: ldfld        oB : object
+    IL_0D6AC2: stloc.1      
+    IL_0D6AC3: ldc.i4.0     
+    IL_0D6AC4: stloc.2      
+    IL_0D6AC5: ldloc.1      
+    IL_0D6AC6: ldloca.s     local(0x0002)
+    IL_0D6AC8: call         System.Threading.Monitor::Enter
+    IL_0D6ACD: ldc.i4.0     
+    IL_0D6ACE: stloc.3      
+    IL_0D6ACF: ldarg.0      
+    IL_0D6AD0: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D6AD5: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D6ADA: stloc.3      
+    IL_0D6ADB: ldarg.0      
+    IL_0D6ADC: call         aq::Fvoid ()
+    IL_0D6AE1: leave.s      879374
+    IL_0D6AE3: isinst       System.Exception
+    IL_0D6AE8: dup          
+    IL_0D6AE9: brtrue.s     879343
+    IL_0D6AEB: pop          
+    IL_0D6AEC: ldc.i4.0     
+    IL_0D6AED: br.s         879355
+    IL_0D6AEF: stloc.s      local(0x0004)
+    IL_0D6AF1: ldloc.s      local(0x0004)
+    IL_0D6AF3: call         aq::Abool (System.Exception a0)
+    IL_0D6AF8: ldc.i4.0     
+    IL_0D6AF9: cgt.un       
+    IL_0D6AFB: endfilter    
+    IL_0D6AFD: pop          
+    IL_0D6AFE: ldarg.0      
+    IL_0D6AFF: call         ldstr 'close'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::OP */
+    IL_0D6B04: ldloc.s      local(0x0004)
+    IL_0D6B06: ldc.i4.1     
+    IL_0D6B07: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D6B0C: leave.s      879374
+    IL_0D6B0E: ldarg.0      
+    IL_0D6B0F: ldc.i4.0     
+    IL_0D6B10: volatile.    
+    IL_0D6B12: stfld        oD : bool
+    IL_0D6B17: ldarg.0      
+    IL_0D6B18: ldc.i4.0     
+    IL_0D6B19: volatile.    
+    IL_0D6B1B: stfld        od : bool
+    IL_0D6B20: ldarg.0      
+    IL_0D6B21: ldc.i4.0     
+    IL_0D6B22: volatile.    
+    IL_0D6B24: stfld        oE : bool
+    IL_0D6B29: ldloc.3      
+    IL_0D6B2A: brfalse.s    879415
+    IL_0D6B2C: ldarg.0      
+    IL_0D6B2D: call         ldstr 'Disconnected'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adg */
+    IL_0D6B32: call         aq::Cvoid (string a0)
+    IL_0D6B37: leave.s      879452
+    IL_0D6B39: ldloc.2      
+    IL_0D6B3A: brfalse.s    879426
+    IL_0D6B3C: ldloc.1      
+    IL_0D6B3D: call         System.Threading.Monitor::Exit
+    IL_0D6B42: endfinally   
+    IL_0D6B43: ldarg.0      
+    IL_0D6B44: ldc.i4.0     
+    IL_0D6B45: volatile.    
+    IL_0D6B47: stfld        oC : bool
+    IL_0D6B4C: ldloc.0      
+    IL_0D6B4D: brfalse.s    879451
+    IL_0D6B4F: ldarg.0      
+    IL_0D6B50: ldfld        ob : System.Threading.SemaphoreSlim
+    IL_0D6B55: callvirt     System.Threading.SemaphoreSlim::Release
+    IL_0D6B5A: pop          
+    IL_0D6B5B: endfinally   
+    IL_0D6B5C: ret          
+  [5725] ASystem.Threading.Tasks.Task`1<string> (string a0, System.Threading.CancellationToken a1)
+    .locals (void, a.aq.d, ?, ?, ?, ?, ?)
+    IL_0D6B94: ldloca.s     local(0x0000)
+    IL_0D6B96: call         TypeSpec[189]::Create
+    IL_0D6B9B: stfld        BTc : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<string>
+    IL_0D6BA0: ldloca.s     local(0x0000)
+    IL_0D6BA2: ldarg.0      
+    IL_0D6BA3: stfld        BTd : a.aq
+    IL_0D6BA8: ldloca.s     local(0x0000)
+    IL_0D6BAA: ldarg.1      
+    IL_0D6BAB: stfld        BTD : string
+    IL_0D6BB0: ldloca.s     local(0x0000)
+    IL_0D6BB2: ldarg.2      
+    IL_0D6BB3: stfld        BTE : System.Threading.CancellationToken
+    IL_0D6BB8: ldloca.s     local(0x0000)
+    IL_0D6BBA: ldc.i4.m1    
+    IL_0D6BBB: stfld        BTC : int32
+    IL_0D6BC0: ldloca.s     local(0x0000)
+    IL_0D6BC2: ldflda       BTc : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<string>
+    IL_0D6BC7: ldloca.s     local(0x0000)
+    IL_0D6BC9: call         MethodSpec[831]
+    IL_0D6BCE: ldloca.s     local(0x0000)
+    IL_0D6BD0: ldflda       BTc : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<string>
+    IL_0D6BD5: call         TypeSpec[189]::get_Task
+    IL_0D6BDA: ret          
+  [5726] bvoid ()
+    .locals (uint8, object, bool, System.IO.IOException, System.UnauthorizedAccessException, System.InvalidOperationException, ?)
+    IL_0D6BE8: ldarg.0      
+    IL_0D6BE9: ldfld        oB : object
+    IL_0D6BEE: stloc.0      
+    IL_0D6BEF: ldc.i4.0     
+    IL_0D6BF0: stloc.1      
+    IL_0D6BF1: ldloc.0      
+    IL_0D6BF2: ldloca.s     local(0x0001)
+    IL_0D6BF4: call         System.Threading.Monitor::Enter
+    IL_0D6BF9: ldarg.0      
+    IL_0D6BFA: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D6BFF: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D6C04: brfalse      879758
+    IL_0D6C09: ldarg.0      
+    IL_0D6C0A: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D6C0F: callvirt     System.IO.Ports.SerialPort::DiscardInBuffer
+    IL_0D6C14: leave        879770
+    IL_0D6C19: stloc.2      
+    IL_0D6C1A: ldarg.0      
+    IL_0D6C1B: call         ldstr 'discard'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adH */
+    IL_0D6C20: ldloc.2      
+    IL_0D6C21: ldc.i4.1     
+    IL_0D6C22: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D6C27: ldarg.0      
+    IL_0D6C28: call         ldstr 'Discard input skipped: '   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adh */
+    IL_0D6C2D: ldloc.2      
+    IL_0D6C2E: callvirt     System.Exception::get_Message
+    IL_0D6C33: call         System.String::Concat
+    IL_0D6C38: call         aq::Cvoid (string a0)
+    IL_0D6C3D: leave.s      879770
+    IL_0D6C3F: stloc.3      
+    IL_0D6C40: ldarg.0      
+    IL_0D6C41: call         ldstr 'discard'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adH */
+    IL_0D6C46: ldloc.3      
+    IL_0D6C47: ldc.i4.1     
+    IL_0D6C48: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D6C4D: ldarg.0      
+    IL_0D6C4E: call         ldstr 'Discard input skipped: '   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adh */
+    IL_0D6C53: ldloc.3      
+    IL_0D6C54: callvirt     System.Exception::get_Message
+    IL_0D6C59: call         System.String::Concat
+    IL_0D6C5E: call         aq::Cvoid (string a0)
+    IL_0D6C63: leave.s      879770
+    IL_0D6C65: stloc.s      local(0x0004)
+    IL_0D6C67: ldarg.0      
+    IL_0D6C68: call         ldstr 'discard'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adH */
+    IL_0D6C6D: ldloc.s      local(0x0004)
+    IL_0D6C6F: ldc.i4.1     
+    IL_0D6C70: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D6C75: ldarg.0      
+    IL_0D6C76: call         ldstr 'Discard input skipped: '   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adh */
+    IL_0D6C7B: ldloc.s      local(0x0004)
+    IL_0D6C7D: callvirt     System.Exception::get_Message
+    IL_0D6C82: call         System.String::Concat
+    IL_0D6C87: call         aq::Cvoid (string a0)
+    IL_0D6C8C: leave.s      879770
+    IL_0D6C8E: leave.s      879770
+    IL_0D6C90: ldloc.1      
+    IL_0D6C91: brfalse.s    879769
+    IL_0D6C93: ldloc.0      
+    IL_0D6C94: call         System.Threading.Monitor::Exit
+    IL_0D6C99: endfinally   
+    IL_0D6C9A: ret          
+  [5727] Cvoid ()
+    IL_0D6CD1: ldarg.0      
+    IL_0D6CD2: ldc.i4.1     
+    IL_0D6CD3: volatile.    
+    IL_0D6CD5: stfld        oE : bool
+    IL_0D6CDA: ldarg.0      
+    IL_0D6CDB: ldc.i4.s     33
+    IL_0D6CDD: call         ldstr '>> !'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adI */
+    IL_0D6CE2: call         aq::Avoid (char a0, string a1)
+    IL_0D6CE7: ret          
+  [5728] cvoid ()
+    IL_0D6CE9: ldarg.0      
+    IL_0D6CEA: ldc.i4.s     126
+    IL_0D6CEC: call         ldstr '>> ~'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adi */
+    IL_0D6CF1: call         aq::Avoid (char a0, string a1)
+    IL_0D6CF6: ldarg.0      
+    IL_0D6CF7: ldc.i4.0     
+    IL_0D6CF8: volatile.    
+    IL_0D6CFA: stfld        oE : bool
+    IL_0D6CFF: ret          
+  [5729] ASystem.Threading.Tasks.Task (System.Threading.CancellationToken , int32 )
+    .locals (void, a.aq.g, ?, ?, ?, ?, ?)
+    IL_0D6D0C: ldloca.s     local(0x0000)
+    IL_0D6D0E: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D6D13: stfld        BtC : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6D18: ldloca.s     local(0x0000)
+    IL_0D6D1A: ldarg.0      
+    IL_0D6D1B: stfld        Btc : a.aq
+    IL_0D6D20: ldloca.s     local(0x0000)
+    IL_0D6D22: ldarg.1      
+    IL_0D6D23: stfld        Btd : System.Threading.CancellationToken
+    IL_0D6D28: ldloca.s     local(0x0000)
+    IL_0D6D2A: ldarg.2      
+    IL_0D6D2B: stfld        BtD : int32
+    IL_0D6D30: ldloca.s     local(0x0000)
+    IL_0D6D32: ldc.i4.m1    
+    IL_0D6D33: stfld        Btb : int32
+    IL_0D6D38: ldloca.s     local(0x0000)
+    IL_0D6D3A: ldflda       BtC : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6D3F: ldloca.s     local(0x0000)
+    IL_0D6D41: call         MethodSpec[832]
+    IL_0D6D46: ldloca.s     local(0x0000)
+    IL_0D6D48: ldflda       BtC : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6D4D: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D6D52: ret          
+  [5730] ASystem.Threading.Tasks.Task (System.Threading.CancellationToken )
+    .locals (void, a.aq.c, ?, ?, ?, ?, ?)
+    IL_0D6D60: ldloca.s     local(0x0000)
+    IL_0D6D62: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D6D67: stfld        Bst : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6D6C: ldloca.s     local(0x0000)
+    IL_0D6D6E: ldarg.0      
+    IL_0D6D6F: stfld        BsU : a.aq
+    IL_0D6D74: ldloca.s     local(0x0000)
+    IL_0D6D76: ldarg.1      
+    IL_0D6D77: stfld        Bsu : System.Threading.CancellationToken
+    IL_0D6D7C: ldloca.s     local(0x0000)
+    IL_0D6D7E: ldc.i4.m1    
+    IL_0D6D7F: stfld        BsT : int32
+    IL_0D6D84: ldloca.s     local(0x0000)
+    IL_0D6D86: ldflda       Bst : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6D8B: ldloca.s     local(0x0000)
+    IL_0D6D8D: call         MethodSpec[833]
+    IL_0D6D92: ldloca.s     local(0x0000)
+    IL_0D6D94: ldflda       Bst : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6D99: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D6D9E: ret          
+  [5731] aSystem.Threading.Tasks.Task (System.Threading.CancellationToken , int32 )
+    .locals (void, a.aq.G, ?, ?, ?, ?, ?)
+    IL_0D6DAC: ldloca.s     local(0x0000)
+    IL_0D6DAE: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D6DB3: stfld        BTY : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6DB8: ldloca.s     local(0x0000)
+    IL_0D6DBA: ldarg.0      
+    IL_0D6DBB: stfld        BTy : a.aq
+    IL_0D6DC0: ldloca.s     local(0x0000)
+    IL_0D6DC2: ldarg.1      
+    IL_0D6DC3: stfld        BTz : System.Threading.CancellationToken
+    IL_0D6DC8: ldloca.s     local(0x0000)
+    IL_0D6DCA: ldarg.2      
+    IL_0D6DCB: stfld        BTZ : int32
+    IL_0D6DD0: ldloca.s     local(0x0000)
+    IL_0D6DD2: ldc.i4.m1    
+    IL_0D6DD3: stfld        BTx : int32
+    IL_0D6DD8: ldloca.s     local(0x0000)
+    IL_0D6DDA: ldflda       BTY : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6DDF: ldloca.s     local(0x0000)
+    IL_0D6DE1: call         MethodSpec[834]
+    IL_0D6DE6: ldloca.s     local(0x0000)
+    IL_0D6DE8: ldflda       BTY : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6DED: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D6DF2: ret          
+  [5732] Abool (string a0, string a1)
+    .locals (bool, string, string, ?, ?, ?, ?)
+    IL_0D6E00: ldarg.0      
+    IL_0D6E01: call         System.String::IsNullOrWhiteSpace
+    IL_0D6E06: brtrue.s     880144
+    IL_0D6E08: ldarg.1      
+    IL_0D6E09: call         System.String::IsNullOrWhiteSpace
+    IL_0D6E0E: brfalse.s    880146
+    IL_0D6E10: ldc.i4.0     
+    IL_0D6E11: ret          
+    IL_0D6E12: call         ldstr '<'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Dr */
+    IL_0D6E17: ldarg.1      
+    IL_0D6E18: call         System.String::Concat
+    IL_0D6E1D: stloc.0      
+    IL_0D6E1E: call         ldstr '|'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adJ */
+    IL_0D6E23: ldarg.1      
+    IL_0D6E24: call         System.String::Concat
+    IL_0D6E29: stloc.1      
+    IL_0D6E2A: ldarg.0      
+    IL_0D6E2B: ldloc.0      
+    IL_0D6E2C: ldc.i4.5     
+    IL_0D6E2D: callvirt     System.String::StartsWith
+    IL_0D6E32: brtrue.s     880195
+    IL_0D6E34: ldarg.0      
+    IL_0D6E35: ldloc.1      
+    IL_0D6E36: ldc.i4.5     
+    IL_0D6E37: callvirt     System.String::IndexOf
+    IL_0D6E3C: ldc.i4.0     
+    IL_0D6E3D: clt          
+    IL_0D6E3F: ldc.i4.0     
+    IL_0D6E40: ceq          
+    IL_0D6E42: ret          
+    IL_0D6E43: ldc.i4.1     
+    IL_0D6E44: ret          
+  [5733] Dvoid ()
+    .locals (uint8, object, bool, string, System.IO.IOException, System.UnauthorizedAccessException, ?)
+    IL_0D6E54: ldarg.0      
+    IL_0D6E55: ldfld        oB : object
+    IL_0D6E5A: stloc.0      
+    IL_0D6E5B: ldc.i4.0     
+    IL_0D6E5C: stloc.1      
+    IL_0D6E5D: ldloc.0      
+    IL_0D6E5E: ldloca.s     local(0x0001)
+    IL_0D6E60: call         System.Threading.Monitor::Enter
+    IL_0D6E65: ldarg.0      
+    IL_0D6E66: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D6E6B: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D6E70: brtrue.s     880335
+    IL_0D6E72: leave.s      880367
+    IL_0D6E74: nop          
+    IL_0D6E75: ldarg.0      
+    IL_0D6E76: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D6E7B: callvirt     System.IO.Ports.SerialPort::ReadLine
+    IL_0D6E80: stloc.2      
+    IL_0D6E81: ldloc.2      
+    IL_0D6E82: call         System.String::IsNullOrWhiteSpace
+    IL_0D6E87: brtrue.s     880287
+    IL_0D6E89: ldarg.0      
+    IL_0D6E8A: call         ldstr '<< '   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adj */
+    IL_0D6E8F: ldloc.2      
+    IL_0D6E90: callvirt     System.String::Trim
+    IL_0D6E95: call         System.String::Concat
+    IL_0D6E9A: call         aq::Cvoid (string a0)
+    IL_0D6E9F: leave.s      880335
+    IL_0D6EA1: pop          
+    IL_0D6EA2: ldarg.0      
+    IL_0D6EA3: call         aq::bvoid ()
+    IL_0D6EA8: leave.s      880349
+    IL_0D6EAA: pop          
+    IL_0D6EAB: leave.s      880349
+    IL_0D6EAD: stloc.3      
+    IL_0D6EAE: ldarg.0      
+    IL_0D6EAF: call         ldstr 'drain'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adK */
+    IL_0D6EB4: ldloc.3      
+    IL_0D6EB5: ldc.i4.1     
+    IL_0D6EB6: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D6EBB: leave.s      880349
+    IL_0D6EBD: stloc.s      local(0x0004)
+    IL_0D6EBF: ldarg.0      
+    IL_0D6EC0: call         ldstr 'drain'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adK */
+    IL_0D6EC5: ldloc.s      local(0x0004)
+    IL_0D6EC7: ldc.i4.1     
+    IL_0D6EC8: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D6ECD: leave.s      880349
+    IL_0D6ECF: ldarg.0      
+    IL_0D6ED0: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D6ED5: callvirt     System.IO.Ports.SerialPort::get_BytesToRead
+    IL_0D6EDA: ldc.i4.0     
+    IL_0D6EDB: bgt.s        880244
+    IL_0D6EDD: ldarg.0      
+    IL_0D6EDE: call         aq::bvoid ()
+    IL_0D6EE3: leave.s      880367
+    IL_0D6EE5: ldloc.1      
+    IL_0D6EE6: brfalse.s    880366
+    IL_0D6EE8: ldloc.0      
+    IL_0D6EE9: call         System.Threading.Monitor::Exit
+    IL_0D6EEE: endfinally   
+    IL_0D6EEF: ret          
+  [5734] aSystem.Threading.Tasks.Task (System.Threading.CancellationToken )
+    .locals (void, a.aq.f, ?, ?, ?, ?, ?)
+    IL_0D6F3C: ldloca.s     local(0x0000)
+    IL_0D6F3E: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D6F43: stfld        BTv : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6F48: ldloca.s     local(0x0000)
+    IL_0D6F4A: ldarg.0      
+    IL_0D6F4B: stfld        BTW : a.aq
+    IL_0D6F50: ldloca.s     local(0x0000)
+    IL_0D6F52: ldarg.1      
+    IL_0D6F53: stfld        BTw : System.Threading.CancellationToken
+    IL_0D6F58: ldloca.s     local(0x0000)
+    IL_0D6F5A: ldc.i4.m1    
+    IL_0D6F5B: stfld        BTV : int32
+    IL_0D6F60: ldloca.s     local(0x0000)
+    IL_0D6F62: ldflda       BTv : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6F67: ldloca.s     local(0x0000)
+    IL_0D6F69: call         MethodSpec[835]
+    IL_0D6F6E: ldloca.s     local(0x0000)
+    IL_0D6F70: ldflda       BTv : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6F75: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D6F7A: ret          
+  [5735] BSystem.Threading.Tasks.Task (System.Threading.CancellationToken , int32 )
+    .locals (void, a.aq.e, ?, ?, ?, ?, ?)
+    IL_0D6F88: ldloca.s     local(0x0000)
+    IL_0D6F8A: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D6F8F: stfld        BTm : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6F94: ldloca.s     local(0x0000)
+    IL_0D6F96: ldarg.0      
+    IL_0D6F97: stfld        BTn : a.aq
+    IL_0D6F9C: ldloca.s     local(0x0000)
+    IL_0D6F9E: ldarg.1      
+    IL_0D6F9F: stfld        BTN : System.Threading.CancellationToken
+    IL_0D6FA4: ldloca.s     local(0x0000)
+    IL_0D6FA6: ldarg.2      
+    IL_0D6FA7: stfld        BTO : int32
+    IL_0D6FAC: ldloca.s     local(0x0000)
+    IL_0D6FAE: ldc.i4.m1    
+    IL_0D6FAF: stfld        BTM : int32
+    IL_0D6FB4: ldloca.s     local(0x0000)
+    IL_0D6FB6: ldflda       BTm : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6FBB: ldloca.s     local(0x0000)
+    IL_0D6FBD: call         MethodSpec[836]
+    IL_0D6FC2: ldloca.s     local(0x0000)
+    IL_0D6FC4: ldflda       BTm : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D6FC9: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D6FCE: ret          
+  [5736] avoid (string a0)
+    IL_0D6FD0: ldarg.0      
+    IL_0D6FD1: ldarg.1      
+    IL_0D6FD2: call         aq::Bvoid (string a0)
+    IL_0D6FD7: ret          
+  [5737] ASystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (string , System.Threading.CancellationToken a1, bool a2)
+    .locals (void, a.aq.E, ?, ?, ?, ?, ?)
+    IL_0D6FE4: ldloca.s     local(0x0000)
+    IL_0D6FE6: call         TypeSpec[787]::Create
+    IL_0D6FEB: stfld        BTg : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Collections.Generic.List`1<string>>
+    IL_0D6FF0: ldloca.s     local(0x0000)
+    IL_0D6FF2: ldarg.0      
+    IL_0D6FF3: stfld        BTH : a.aq
+    IL_0D6FF8: ldloca.s     local(0x0000)
+    IL_0D6FFA: ldarg.1      
+    IL_0D6FFB: stfld        BTI : string
+    IL_0D7000: ldloca.s     local(0x0000)
+    IL_0D7002: ldarg.2      
+    IL_0D7003: stfld        BTh : System.Threading.CancellationToken
+    IL_0D7008: ldloca.s     local(0x0000)
+    IL_0D700A: ldarg.3      
+    IL_0D700B: stfld        BTJ : bool
+    IL_0D7010: ldloca.s     local(0x0000)
+    IL_0D7012: ldc.i4.m1    
+    IL_0D7013: stfld        BTG : int32
+    IL_0D7018: ldloca.s     local(0x0000)
+    IL_0D701A: ldflda       BTg : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Collections.Generic.List`1<string>>
+    IL_0D701F: ldloca.s     local(0x0000)
+    IL_0D7021: call         MethodSpec[837]
+    IL_0D7026: ldloca.s     local(0x0000)
+    IL_0D7028: ldflda       BTg : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<System.Collections.Generic.List`1<string>>
+    IL_0D702D: call         TypeSpec[787]::get_Task
+    IL_0D7032: ret          
+  [5738] dvoid ()
+    IL_0D7034: ldarg.0      
+    IL_0D7035: ldc.i4.s     24
+    IL_0D7037: call         ldstr '>> Ctrl-X'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adk */
+    IL_0D703C: call         aq::Avoid (char a0, string a1)
+    IL_0D7041: ldarg.0      
+    IL_0D7042: ldc.i4.0     
+    IL_0D7043: volatile.    
+    IL_0D7045: stfld        oE : bool
+    IL_0D704A: ret          
+  [5739] Evoid ()
+    .locals (bool, object, bool, ?, ?, ?, ?)
+    IL_0D7058: ldarg.0      
+    IL_0D7059: ldfld        oB : object
+    IL_0D705E: stloc.0      
+    IL_0D705F: ldc.i4.0     
+    IL_0D7060: stloc.1      
+    IL_0D7061: ldloc.0      
+    IL_0D7062: ldloca.s     local(0x0001)
+    IL_0D7064: call         System.Threading.Monitor::Enter
+    IL_0D7069: ldarg.0      
+    IL_0D706A: ldc.i4.1     
+    IL_0D706B: volatile.    
+    IL_0D706D: stfld        oc : bool
+    IL_0D7072: ldarg.0      
+    IL_0D7073: ldc.i4.1     
+    IL_0D7074: volatile.    
+    IL_0D7076: stfld        oC : bool
+    IL_0D707B: ldarg.0      
+    IL_0D707C: volatile.    
+    IL_0D707E: ldfld        oD : bool
+    IL_0D7083: brtrue.s     880786
+    IL_0D7085: ldarg.0      
+    IL_0D7086: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D708B: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D7090: brtrue.s     880797
+    IL_0D7092: call         ldstr '串口已断开，立即停止指令未送达设备。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adL */
+    IL_0D7097: newobj       System.InvalidOperationException::.ctor
+    IL_0D709C: throw        
+    IL_0D709D: ldarg.0      
+    IL_0D709E: call         aq::dvoid ()
+    IL_0D70A3: leave.s      880815
+    IL_0D70A5: ldloc.1      
+    IL_0D70A6: brfalse.s    880814
+    IL_0D70A8: ldloc.0      
+    IL_0D70A9: call         System.Threading.Monitor::Exit
+    IL_0D70AE: endfinally   
+    IL_0D70AF: ret          
+  [5740] BSystem.Threading.Tasks.Task (System.Threading.CancellationToken )
+    .locals (void, a.aq.F, ?, ?, ?, ?, ?)
+    IL_0D70CC: ldloca.s     local(0x0000)
+    IL_0D70CE: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D70D3: stfld        BTr : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D70D8: ldloca.s     local(0x0000)
+    IL_0D70DA: ldarg.0      
+    IL_0D70DB: stfld        BTS : a.aq
+    IL_0D70E0: ldloca.s     local(0x0000)
+    IL_0D70E2: ldarg.1      
+    IL_0D70E3: stfld        BTs : System.Threading.CancellationToken
+    IL_0D70E8: ldloca.s     local(0x0000)
+    IL_0D70EA: ldc.i4.m1    
+    IL_0D70EB: stfld        BTR : int32
+    IL_0D70F0: ldloca.s     local(0x0000)
+    IL_0D70F2: ldflda       BTr : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D70F7: ldloca.s     local(0x0000)
+    IL_0D70F9: call         MethodSpec[838]
+    IL_0D70FE: ldloca.s     local(0x0000)
+    IL_0D7100: ldflda       BTr : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D7105: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D710A: ret          
+  [5741] Bvoid (string a0)
+    .locals (char, object, bool, System.Exception, ?, ?, ?)
+    IL_0D7118: ldarg.0      
+    IL_0D7119: ldfld        oB : object
+    IL_0D711E: stloc.0      
+    IL_0D711F: ldc.i4.0     
+    IL_0D7120: stloc.1      
+    IL_0D7121: ldloc.0      
+    IL_0D7122: ldloca.s     local(0x0001)
+    IL_0D7124: call         System.Threading.Monitor::Enter
+    IL_0D7129: ldarg.0      
+    IL_0D712A: volatile.    
+    IL_0D712C: ldfld        oc : bool
+    IL_0D7131: brfalse.s    880958
+    IL_0D7133: call         ldstr '设备已立即停止，请断电重启、重新连接并重新定原点后再操作。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adl */
+    IL_0D7138: newobj       System.OperationCanceledException::.ctor
+    IL_0D713D: throw        
+    IL_0D713E: ldarg.0      
+    IL_0D713F: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D7144: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D7149: brtrue.s     880982
+    IL_0D714B: call         ldstr 'Serial port is not open.'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adM */
+    IL_0D7150: newobj       System.InvalidOperationException::.ctor
+    IL_0D7155: throw        
+    IL_0D7156: nop          
+    IL_0D7157: ldarg.0      
+    IL_0D7158: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D715D: ldarg.1      
+    IL_0D715E: call         ldstr '\n'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::z */
+    IL_0D7163: call         System.String::Concat
+    IL_0D7168: callvirt     System.IO.Ports.SerialPort::Write
+    IL_0D716D: leave.s      881047
+    IL_0D716F: isinst       System.Exception
+    IL_0D7174: dup          
+    IL_0D7175: brtrue.s     881019
+    IL_0D7177: pop          
+    IL_0D7178: ldc.i4.0     
+    IL_0D7179: br.s         881029
+    IL_0D717B: stloc.2      
+    IL_0D717C: ldloc.2      
+    IL_0D717D: call         aq::Abool (System.Exception a0)
+    IL_0D7182: ldc.i4.0     
+    IL_0D7183: cgt.un       
+    IL_0D7185: endfilter    
+    IL_0D7187: pop          
+    IL_0D7188: ldarg.0      
+    IL_0D7189: call         ldstr 'write'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::dx */
+    IL_0D718E: ldloc.2      
+    IL_0D718F: ldc.i4.1     
+    IL_0D7190: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D7195: rethrow      
+    IL_0D7197: ldarg.0      
+    IL_0D7198: call         ldstr '>> '   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adm */
+    IL_0D719D: ldarg.1      
+    IL_0D719E: call         System.String::Concat
+    IL_0D71A3: call         aq::Cvoid (string a0)
+    IL_0D71A8: leave.s      881076
+    IL_0D71AA: ldloc.1      
+    IL_0D71AB: brfalse.s    881075
+    IL_0D71AD: ldloc.0      
+    IL_0D71AE: call         System.Threading.Monitor::Exit
+    IL_0D71B3: endfinally   
+    IL_0D71B4: ret          
+  [5742] evoid ()
+    .locals (char, object, bool, System.Exception, ?, ?, ?)
+    IL_0D71E0: ldarg.0      
+    IL_0D71E1: ldfld        oB : object
+    IL_0D71E6: stloc.0      
+    IL_0D71E7: ldc.i4.0     
+    IL_0D71E8: stloc.1      
+    IL_0D71E9: ldloc.0      
+    IL_0D71EA: ldloca.s     local(0x0001)
+    IL_0D71EC: call         System.Threading.Monitor::Enter
+    IL_0D71F1: ldarg.0      
+    IL_0D71F2: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D71F7: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D71FC: brtrue.s     881161
+    IL_0D71FE: call         ldstr 'Serial port is not open.'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adM */
+    IL_0D7203: newobj       System.InvalidOperationException::.ctor
+    IL_0D7208: throw        
+    IL_0D7209: nop          
+    IL_0D720A: ldarg.0      
+    IL_0D720B: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D7210: ldc.i4.1     
+    IL_0D7211: newarr       System.Char
+    IL_0D7216: dup          
+    IL_0D7217: ldc.i4.0     
+    IL_0D7218: ldc.i4.s     63
+    IL_0D721A: stelem.i2    
+    IL_0D721B: ldc.i4.0     
+    IL_0D721C: ldc.i4.1     
+    IL_0D721D: callvirt     System.IO.Ports.SerialPort::Write
+    IL_0D7222: leave.s      881228
+    IL_0D7224: isinst       System.Exception
+    IL_0D7229: dup          
+    IL_0D722A: brtrue.s     881200
+    IL_0D722C: pop          
+    IL_0D722D: ldc.i4.0     
+    IL_0D722E: br.s         881210
+    IL_0D7230: stloc.2      
+    IL_0D7231: ldloc.2      
+    IL_0D7232: call         aq::Abool (System.Exception a0)
+    IL_0D7237: ldc.i4.0     
+    IL_0D7238: cgt.un       
+    IL_0D723A: endfilter    
+    IL_0D723C: pop          
+    IL_0D723D: ldarg.0      
+    IL_0D723E: call         ldstr 'status_write'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adN */
+    IL_0D7243: ldloc.2      
+    IL_0D7244: ldc.i4.1     
+    IL_0D7245: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D724A: rethrow      
+    IL_0D724C: ldarg.0      
+    IL_0D724D: call         ldstr '>> ?'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adn */
+    IL_0D7252: call         aq::Cvoid (string a0)
+    IL_0D7257: leave.s      881251
+    IL_0D7259: ldloc.1      
+    IL_0D725A: brfalse.s    881250
+    IL_0D725C: ldloc.0      
+    IL_0D725D: call         System.Threading.Monitor::Exit
+    IL_0D7262: endfinally   
+    IL_0D7263: ret          
+  [5743] aSystem.Threading.Tasks.Task`1<string> (string a0, System.Threading.CancellationToken a1)
+    .locals (void, a.aq.D, ?, ?, ?, ?, ?)
+    IL_0D728C: ldloca.s     local(0x0000)
+    IL_0D728E: call         TypeSpec[189]::Create
+    IL_0D7293: stfld        BsY : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<string>
+    IL_0D7298: ldloca.s     local(0x0000)
+    IL_0D729A: ldarg.0      
+    IL_0D729B: stfld        Bsy : a.aq
+    IL_0D72A0: ldloca.s     local(0x0000)
+    IL_0D72A2: ldarg.1      
+    IL_0D72A3: stfld        Bsz : string
+    IL_0D72A8: ldloca.s     local(0x0000)
+    IL_0D72AA: ldarg.2      
+    IL_0D72AB: stfld        BsZ : System.Threading.CancellationToken
+    IL_0D72B0: ldloca.s     local(0x0000)
+    IL_0D72B2: ldc.i4.m1    
+    IL_0D72B3: stfld        Bsx : int32
+    IL_0D72B8: ldloca.s     local(0x0000)
+    IL_0D72BA: ldflda       BsY : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<string>
+    IL_0D72BF: ldloca.s     local(0x0000)
+    IL_0D72C1: call         MethodSpec[839]
+    IL_0D72C6: ldloca.s     local(0x0000)
+    IL_0D72C8: ldflda       BsY : System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<string>
+    IL_0D72CD: call         TypeSpec[189]::get_Task
+    IL_0D72D2: ret          
+  [5744] bstring (string a0)
+    IL_0D72E0: ldarg.0      
+    IL_0D72E1: call         ldstr 'Grbl'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::DL */
+    IL_0D72E6: ldc.i4.5     
+    IL_0D72E7: callvirt     System.String::StartsWith
+    IL_0D72EC: brfalse.s    881396
+    IL_0D72EE: call         ldstr 'alarm:controller reset'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adO */
+    IL_0D72F3: ret          
+    IL_0D72F4: ldarg.0      
+    IL_0D72F5: call         ldstr 'ok'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::LS */
+    IL_0D72FA: ldc.i4.5     
+    IL_0D72FB: callvirt     System.String::Equals
+    IL_0D7300: brtrue.s     881438
+    IL_0D7302: ldarg.0      
+    IL_0D7303: call         ldstr 'error:'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Do */
+    IL_0D7308: ldc.i4.5     
+    IL_0D7309: callvirt     System.String::StartsWith
+    IL_0D730E: brtrue.s     881438
+    IL_0D7310: ldarg.0      
+    IL_0D7311: call         ldstr 'alarm:'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ado */
+    IL_0D7316: ldc.i4.5     
+    IL_0D7317: callvirt     System.String::StartsWith
+    IL_0D731C: brfalse.s    881440
+    IL_0D731E: ldarg.0      
+    IL_0D731F: ret          
+    IL_0D7320: ldnull       
+    IL_0D7321: ret          
+  [5745] ba.aq.A (System.Threading.CancellationToken a0)
+    .locals (int8, a.aq.A, System.IO.IOException, System.UnauthorizedAccessException, System.InvalidOperationException, ?, ?)
+    IL_0D7330: ldarg.0      
+    IL_0D7331: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D7336: callvirt     System.IO.Ports.SerialPort::ReadLine
+    IL_0D733B: call         A::Aa.aq.A (string a0)
+    IL_0D7340: stloc.0      
+    IL_0D7341: leave        881706
+    IL_0D7346: pop          
+    IL_0D7347: call         A::Aa.aq.A ()
+    IL_0D734C: stloc.0      
+    IL_0D734D: leave        881706
+    IL_0D7352: stloc.1      
+    IL_0D7353: ldarg.0      
+    IL_0D7354: call         ldstr 'read'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adP */
+    IL_0D7359: ldloc.1      
+    IL_0D735A: ldarg.0      
+    IL_0D735B: volatile.    
+    IL_0D735D: ldfld        oC : bool
+    IL_0D7362: brtrue.s     881520
+    IL_0D7364: ldarga.s     argument(0x0001)
+    IL_0D7366: call         System.Threading.CancellationToken::get_IsCancellationRequested
+    IL_0D736B: ldc.i4.0     
+    IL_0D736C: ceq          
+    IL_0D736E: br.s         881521
+    IL_0D7370: ldc.i4.0     
+    IL_0D7371: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D7376: ldarg.0      
+    IL_0D7377: volatile.    
+    IL_0D7379: ldfld        oC : bool
+    IL_0D737E: brtrue.s     881553
+    IL_0D7380: ldarga.s     argument(0x0001)
+    IL_0D7382: call         System.Threading.CancellationToken::get_IsCancellationRequested
+    IL_0D7387: brtrue.s     881553
+    IL_0D7389: ldloc.1      
+    IL_0D738A: call         A::Aa.aq.A (System.Exception a0)
+    IL_0D738F: br.s         881558
+    IL_0D7391: call         A::aa.aq.A ()
+    IL_0D7396: stloc.0      
+    IL_0D7397: leave        881706
+    IL_0D739C: stloc.2      
+    IL_0D739D: ldarg.0      
+    IL_0D739E: call         ldstr 'read'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adP */
+    IL_0D73A3: ldloc.2      
+    IL_0D73A4: ldarg.0      
+    IL_0D73A5: volatile.    
+    IL_0D73A7: ldfld        oC : bool
+    IL_0D73AC: brtrue.s     881594
+    IL_0D73AE: ldarga.s     argument(0x0001)
+    IL_0D73B0: call         System.Threading.CancellationToken::get_IsCancellationRequested
+    IL_0D73B5: ldc.i4.0     
+    IL_0D73B6: ceq          
+    IL_0D73B8: br.s         881595
+    IL_0D73BA: ldc.i4.0     
+    IL_0D73BB: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D73C0: ldarg.0      
+    IL_0D73C1: volatile.    
+    IL_0D73C3: ldfld        oC : bool
+    IL_0D73C8: brtrue.s     881627
+    IL_0D73CA: ldarga.s     argument(0x0001)
+    IL_0D73CC: call         System.Threading.CancellationToken::get_IsCancellationRequested
+    IL_0D73D1: brtrue.s     881627
+    IL_0D73D3: ldloc.2      
+    IL_0D73D4: call         A::Aa.aq.A (System.Exception a0)
+    IL_0D73D9: br.s         881632
+    IL_0D73DB: call         A::aa.aq.A ()
+    IL_0D73E0: stloc.0      
+    IL_0D73E1: leave.s      881706
+    IL_0D73E3: stloc.3      
+    IL_0D73E4: ldarg.0      
+    IL_0D73E5: call         ldstr 'read'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adP */
+    IL_0D73EA: ldloc.3      
+    IL_0D73EB: ldarg.0      
+    IL_0D73EC: volatile.    
+    IL_0D73EE: ldfld        oC : bool
+    IL_0D73F3: brtrue.s     881665
+    IL_0D73F5: ldarga.s     argument(0x0001)
+    IL_0D73F7: call         System.Threading.CancellationToken::get_IsCancellationRequested
+    IL_0D73FC: ldc.i4.0     
+    IL_0D73FD: ceq          
+    IL_0D73FF: br.s         881666
+    IL_0D7401: ldc.i4.0     
+    IL_0D7402: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D7407: ldarg.0      
+    IL_0D7408: volatile.    
+    IL_0D740A: ldfld        oC : bool
+    IL_0D740F: brtrue.s     881698
+    IL_0D7411: ldarga.s     argument(0x0001)
+    IL_0D7413: call         System.Threading.CancellationToken::get_IsCancellationRequested
+    IL_0D7418: brtrue.s     881698
+    IL_0D741A: ldloc.3      
+    IL_0D741B: call         A::Aa.aq.A (System.Exception a0)
+    IL_0D7420: br.s         881703
+    IL_0D7422: call         A::aa.aq.A ()
+    IL_0D7427: stloc.0      
+    IL_0D7428: leave.s      881706
+    IL_0D742A: ldloc.0      
+    IL_0D742B: ret          
+  [5746] Cvoid (string a0)
+    .locals (void, System.EventHandler`1<string>, ?, ?, ?, ?, ?)
+    IL_0D746C: ldarg.0      
+    IL_0D746D: ldfld        oe : System.EventHandler`1<string>
+    IL_0D7472: stloc.0      
+    IL_0D7473: ldloc.0      
+    IL_0D7474: brfalse.s    881790
+    IL_0D7476: ldloc.0      
+    IL_0D7477: ldarg.0      
+    IL_0D7478: ldarg.1      
+    IL_0D7479: callvirt     TypeSpec[91]::Invoke
+    IL_0D747E: ret          
+  [5747] Avoid (object a0, System.IO.Ports.SerialErrorReceivedEventArgs a1)
+    .locals (void, System.IO.Ports.SerialError, ?, ?, ?, ?, ?)
+    IL_0D748C: ldarg.0      
+    IL_0D748D: call         ldstr 'SERIAL_ERROR event='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adp */
+    IL_0D7492: ldarg.2      
+    IL_0D7493: callvirt     System.IO.Ports.SerialErrorReceivedEventArgs::get_EventType
+    IL_0D7498: stloc.0      
+    IL_0D7499: ldloca.s     local(0x0000)
+    IL_0D749B: constrained. System.IO.Ports.SerialError
+    IL_0D74A1: callvirt     System.Object::ToString
+    IL_0D74A6: call         System.String::Concat
+    IL_0D74AB: call         aq::Cvoid (string a0)
+    IL_0D74B0: ret          
+  [5748] Avoid (object a0, System.IO.Ports.SerialPinChangedEventArgs a1)
+    .locals (void, System.IO.Ports.SerialPinChange, ?, ?, ?, ?, ?)
+    IL_0D74C0: ldarg.0      
+    IL_0D74C1: call         ldstr 'SERIAL_PIN event='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adQ */
+    IL_0D74C6: ldarg.2      
+    IL_0D74C7: callvirt     System.IO.Ports.SerialPinChangedEventArgs::get_EventType
+    IL_0D74CC: stloc.0      
+    IL_0D74CD: ldloca.s     local(0x0000)
+    IL_0D74CF: constrained. System.IO.Ports.SerialPinChange
+    IL_0D74D5: callvirt     System.Object::ToString
+    IL_0D74DA: call         System.String::Concat
+    IL_0D74DF: call         aq::Cvoid (string a0)
+    IL_0D74E4: ret          
+  [5749] Avoid (char a0, string a1)
+    .locals (char, object, bool, System.Exception, ?, ?, ?)
+    IL_0D74F4: ldarg.0      
+    IL_0D74F5: ldfld        oB : object
+    IL_0D74FA: stloc.0      
+    IL_0D74FB: ldc.i4.0     
+    IL_0D74FC: stloc.1      
+    IL_0D74FD: ldloc.0      
+    IL_0D74FE: ldloca.s     local(0x0001)
+    IL_0D7500: call         System.Threading.Monitor::Enter
+    IL_0D7505: ldarg.0      
+    IL_0D7506: volatile.    
+    IL_0D7508: ldfld        oD : bool
+    IL_0D750D: brtrue.s     881948
+    IL_0D750F: ldarg.0      
+    IL_0D7510: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D7515: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D751A: brtrue.s     881950
+    IL_0D751C: leave.s      882033
+    IL_0D751E: nop          
+    IL_0D751F: ldarg.0      
+    IL_0D7520: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D7525: ldc.i4.1     
+    IL_0D7526: newarr       System.Char
+    IL_0D752B: dup          
+    IL_0D752C: ldc.i4.0     
+    IL_0D752D: ldarg.1      
+    IL_0D752E: stelem.i2    
+    IL_0D752F: ldc.i4.0     
+    IL_0D7530: ldc.i4.1     
+    IL_0D7531: callvirt     System.IO.Ports.SerialPort::Write
+    IL_0D7536: leave.s      882026
+    IL_0D7538: isinst       System.Exception
+    IL_0D753D: dup          
+    IL_0D753E: brtrue.s     881988
+    IL_0D7540: pop          
+    IL_0D7541: ldc.i4.0     
+    IL_0D7542: br.s         881998
+    IL_0D7544: stloc.2      
+    IL_0D7545: ldloc.2      
+    IL_0D7546: call         aq::Abool (System.Exception a0)
+    IL_0D754B: ldc.i4.0     
+    IL_0D754C: cgt.un       
+    IL_0D754E: endfilter    
+    IL_0D7550: pop          
+    IL_0D7551: ldarg.0      
+    IL_0D7552: call         ldstr 'realtime_write'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adq */
+    IL_0D7557: ldloc.2      
+    IL_0D7558: ldc.i4.1     
+    IL_0D7559: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D755E: rethrow      
+    IL_0D7560: ldloc.1      
+    IL_0D7561: brfalse.s    882025
+    IL_0D7563: ldloc.0      
+    IL_0D7564: call         System.Threading.Monitor::Exit
+    IL_0D7569: endfinally   
+    IL_0D756A: ldarg.0      
+    IL_0D756B: ldarg.2      
+    IL_0D756C: call         aq::Cvoid (string a0)
+    IL_0D7571: ret          
+  [5750] Fvoid ()
+    .locals (void, System.Exception, ?, ?, ?, ?, ?)
+    IL_0D759C: ldarg.0      
+    IL_0D759D: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D75A2: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D75A7: brfalse.s    882100
+    IL_0D75A9: ldarg.0      
+    IL_0D75AA: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D75AF: callvirt     System.IO.Ports.SerialPort::Close
+    IL_0D75B4: leave.s      882142
+    IL_0D75B6: isinst       System.Exception
+    IL_0D75BB: dup          
+    IL_0D75BC: brtrue.s     882114
+    IL_0D75BE: pop          
+    IL_0D75BF: ldc.i4.0     
+    IL_0D75C0: br.s         882124
+    IL_0D75C2: stloc.0      
+    IL_0D75C3: ldloc.0      
+    IL_0D75C4: call         aq::Abool (System.Exception a0)
+    IL_0D75C9: ldc.i4.0     
+    IL_0D75CA: cgt.un       
+    IL_0D75CC: endfilter    
+    IL_0D75CE: pop          
+    IL_0D75CF: ldarg.0      
+    IL_0D75D0: call         ldstr 'close'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::OP */
+    IL_0D75D5: ldloc.0      
+    IL_0D75D6: ldc.i4.0     
+    IL_0D75D7: call         aq::Avoid (string a0, System.Exception a1, bool a2)
+    IL_0D75DC: leave.s      882142
+    IL_0D75DE: ret          
+  [5751] fbool ()
+    IL_0D75F1: ldarg.0      
+    IL_0D75F2: volatile.    
+    IL_0D75F4: ldfld        od : bool
+    IL_0D75F9: brtrue.s     882173
+    IL_0D75FB: ldc.i4.0     
+    IL_0D75FC: ret          
+    IL_0D75FD: ldarg.0      
+    IL_0D75FE: ldc.i4.0     
+    IL_0D75FF: volatile.    
+    IL_0D7601: stfld        od : bool
+    IL_0D7606: ldc.i4.1     
+    IL_0D7607: ret          
+  [5752] Abool (System.Exception a0)
+    IL_0D7609: ldarg.0      
+    IL_0D760A: isinst       System.IO.IOException
+    IL_0D760F: brtrue.s     882219
+    IL_0D7611: ldarg.0      
+    IL_0D7612: isinst       System.UnauthorizedAccessException
+    IL_0D7617: brtrue.s     882219
+    IL_0D7619: ldarg.0      
+    IL_0D761A: isinst       System.InvalidOperationException
+    IL_0D761F: brtrue.s     882219
+    IL_0D7621: ldarg.0      
+    IL_0D7622: isinst       System.ObjectDisposedException
+    IL_0D7627: ldnull       
+    IL_0D7628: cgt.un       
+    IL_0D762A: ret          
+    IL_0D762B: ldc.i4.1     
+    IL_0D762C: ret          
+  [5753] Avoid (string a0, System.Exception a1, bool a2)
+    .locals (char, int32, bool, object, ?, ?, ?)
+    IL_0D763C: ldarg.3      
+    IL_0D763D: brfalse.s    882248
+    IL_0D763F: ldarg.0      
+    IL_0D7640: ldc.i4.1     
+    IL_0D7641: volatile.    
+    IL_0D7643: stfld        oD : bool
+    IL_0D7648: ldarg.0      
+    IL_0D7649: ldc.i4.s     12
+    IL_0D764B: newarr       System.String
+    IL_0D7650: dup          
+    IL_0D7651: ldc.i4.0     
+    IL_0D7652: call         ldstr 'SERIAL_EXCEPTION phase='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adR */
+    IL_0D7657: stelem.ref   
+    IL_0D7658: dup          
+    IL_0D7659: ldc.i4.1     
+    IL_0D765A: ldarg.1      
+    IL_0D765B: stelem.ref   
+    IL_0D765C: dup          
+    IL_0D765D: ldc.i4.2     
+    IL_0D765E: call         ldstr ' type='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adr */
+    IL_0D7663: stelem.ref   
+    IL_0D7664: dup          
+    IL_0D7665: ldc.i4.3     
+    IL_0D7666: ldarg.2      
+    IL_0D7667: callvirt     System.Exception::GetType
+    IL_0D766C: callvirt     System.Type::get_FullName
+    IL_0D7671: stelem.ref   
+    IL_0D7672: dup          
+    IL_0D7673: ldc.i4.4     
+    IL_0D7674: call         ldstr ' hresult=0x'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adS */
+    IL_0D7679: stelem.ref   
+    IL_0D767A: dup          
+    IL_0D767B: ldc.i4.5     
+    IL_0D767C: ldarg.2      
+    IL_0D767D: callvirt     System.Exception::get_HResult
+    IL_0D7682: stloc.0      
+    IL_0D7683: ldloca.s     local(0x0000)
+    IL_0D7685: call         ldstr 'X8'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ads */
+    IL_0D768A: call         System.Int32::ToString
+    IL_0D768F: stelem.ref   
+    IL_0D7690: dup          
+    IL_0D7691: ldc.i4.6     
+    IL_0D7692: call         ldstr ' open='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adT */
+    IL_0D7697: stelem.ref   
+    IL_0D7698: dup          
+    IL_0D7699: ldc.i4.7     
+    IL_0D769A: ldarg.0      
+    IL_0D769B: call         aq::Gbool ()
+    IL_0D76A0: stloc.1      
+    IL_0D76A1: ldloca.s     local(0x0001)
+    IL_0D76A3: call         System.Boolean::ToString
+    IL_0D76A8: stelem.ref   
+    IL_0D76A9: dup          
+    IL_0D76AA: ldc.i4.8     
+    IL_0D76AB: call         ldstr ' port='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adt */
+    IL_0D76B0: stelem.ref   
+    IL_0D76B1: dup          
+    IL_0D76B2: ldc.i4.s     9
+    IL_0D76B4: ldarg.0      
+    IL_0D76B5: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D76BA: callvirt     System.IO.Ports.SerialPort::get_PortName
+    IL_0D76BF: dup          
+    IL_0D76C0: brtrue.s     882376
+    IL_0D76C2: pop          
+    IL_0D76C3: ldsfld       System.String::Empty
+    IL_0D76C8: stelem.ref   
+    IL_0D76C9: dup          
+    IL_0D76CA: ldc.i4.s     10
+    IL_0D76CC: call         ldstr ' message='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adU */
+    IL_0D76D1: stelem.ref   
+    IL_0D76D2: dup          
+    IL_0D76D3: ldc.i4.s     11
+    IL_0D76D5: ldarg.2      
+    IL_0D76D6: callvirt     System.Exception::get_Message
+    IL_0D76DB: stelem.ref   
+    IL_0D76DC: call         System.String::Concat
+    IL_0D76E1: call         aq::Cvoid (string a0)
+    IL_0D76E6: ldarg.3      
+    IL_0D76E7: brfalse.s    882444
+    IL_0D76E9: ldarg.0      
+    IL_0D76EA: ldfld        oB : object
+    IL_0D76EF: stloc.2      
+    IL_0D76F0: ldc.i4.0     
+    IL_0D76F1: stloc.1      
+    IL_0D76F2: ldloc.2      
+    IL_0D76F3: ldloca.s     local(0x0001)
+    IL_0D76F5: call         System.Threading.Monitor::Enter
+    IL_0D76FA: ldarg.0      
+    IL_0D76FB: call         aq::Fvoid ()
+    IL_0D7700: leave.s      882444
+    IL_0D7702: ldloc.1      
+    IL_0D7703: brfalse.s    882443
+    IL_0D7705: ldloc.2      
+    IL_0D7706: call         System.Threading.Monitor::Exit
+    IL_0D770B: endfinally   
+    IL_0D770C: ret          
+  [5754] Gbool ()
+    .locals (void, bool, ?, ?, ?, ?, ?)
+    IL_0D772C: ldarg.0      
+    IL_0D772D: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D7732: callvirt     System.IO.Ports.SerialPort::get_IsOpen
+    IL_0D7737: stloc.0      
+    IL_0D7738: leave.s      882495
+    IL_0D773A: pop          
+    IL_0D773B: ldc.i4.0     
+    IL_0D773C: stloc.0      
+    IL_0D773D: leave.s      882495
+    IL_0D773F: ldloc.0      
+    IL_0D7740: ret          
+  [5755] Disposevoid ()
+    IL_0D7755: ldarg.0      
+    IL_0D7756: call         aq::Bvoid ()
+    IL_0D775B: ldarg.0      
+    IL_0D775C: ldfld        ob : System.Threading.SemaphoreSlim
+    IL_0D7761: callvirt     System.Threading.SemaphoreSlim::Dispose
+    IL_0D7766: ldarg.0      
+    IL_0D7767: ldfld        oa : System.IO.Ports.SerialPort
+    IL_0D776C: callvirt     System.ComponentModel.Component::Dispose
+    IL_0D7771: ret          

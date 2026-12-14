@@ -1,0 +1,354 @@
+=== a.aR
+  field [4401] oF : bool
+  field [4402] of : float64
+  field [4403] oG : float64
+  field [4404] og : float64
+  field [4405] oH : int32
+  field [4406] oh : string
+  field [4407] oI : float64
+  field [4408] oi : float64
+  field [4409] oJ : float64
+  [5795] .ctorvoid (string a0)
+    .locals (void, string, ?, ?, ?, ?, ?)
+    IL_0D9150: ldarg.0      
+    IL_0D9151: ldc.r8       -1.0
+    IL_0D915A: stfld        oG : float64
+    IL_0D915F: ldarg.0      
+    IL_0D9160: ldc.r8       -1.0
+    IL_0D9169: stfld        og : float64
+    IL_0D916E: ldarg.0      
+    IL_0D916F: call         System.Object::.ctor
+    IL_0D9174: ldarg.1      
+    IL_0D9175: call         MethodSpec[34]
+    IL_0D917A: callvirt     System.String::TrimStart
+    IL_0D917F: ldc.i4.2     
+    IL_0D9180: newarr       System.Char
+    IL_0D9185: dup          
+    IL_0D9186: ldc.i4.0     
+    IL_0D9187: ldc.i4.s     32
+    IL_0D9189: stelem.i2    
+    IL_0D918A: dup          
+    IL_0D918B: ldc.i4.1     
+    IL_0D918C: ldc.i4.s     9
+    IL_0D918E: stelem.i2    
+    IL_0D918F: ldc.i4.1     
+    IL_0D9190: callvirt     System.String::Split
+    IL_0D9195: ldc.i4.0     
+    IL_0D9196: ldelem.ref   
+    IL_0D9197: stloc.0      
+    IL_0D9198: ldarg.0      
+    IL_0D9199: ldloc.0      
+    IL_0D919A: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_0D919F: ldc.i4.5     
+    IL_0D91A0: callvirt     System.String::Equals
+    IL_0D91A5: brtrue.s     889297
+    IL_0D91A7: ldloc.0      
+    IL_0D91A8: call         ldstr 'G00'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adu */
+    IL_0D91AD: ldc.i4.5     
+    IL_0D91AE: callvirt     System.String::Equals
+    IL_0D91B3: brtrue.s     889297
+    IL_0D91B5: ldloc.0      
+    IL_0D91B6: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_0D91BB: ldc.i4.5     
+    IL_0D91BC: callvirt     System.String::Equals
+    IL_0D91C1: brtrue.s     889297
+    IL_0D91C3: ldloc.0      
+    IL_0D91C4: call         ldstr 'G01'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adV */
+    IL_0D91C9: ldc.i4.5     
+    IL_0D91CA: callvirt     System.String::Equals
+    IL_0D91CF: br.s         889298
+    IL_0D91D1: ldc.i4.1     
+    IL_0D91D2: stfld        oF : bool
+    IL_0D91D7: ret          
+  [5796] Abool (float64 a0, bool a1)
+    IL_0D91D9: ldarg.2      
+    IL_0D91DA: brfalse.s    889314
+    IL_0D91DC: ldarg.0      
+    IL_0D91DD: call         aR::Avoid ()
+    IL_0D91E2: ldarg.0      
+    IL_0D91E3: ldfld        oF : bool
+    IL_0D91E8: brfalse.s    889353
+    IL_0D91EA: ldarg.1      
+    IL_0D91EB: ldc.r8       2.0
+    IL_0D91F4: blt.s        889353
+    IL_0D91F6: ldarg.1      
+    IL_0D91F7: ldarg.0      
+    IL_0D91F8: ldfld        of : float64
+    IL_0D91FD: sub          
+    IL_0D91FE: ldc.r8       1.0
+    IL_0D9207: bge.un.s     889355
+    IL_0D9209: ldc.i4.0     
+    IL_0D920A: ret          
+    IL_0D920B: ldarg.0      
+    IL_0D920C: ldarg.1      
+    IL_0D920D: stfld        of : float64
+    IL_0D9212: ldc.i4.1     
+    IL_0D9213: ret          
+  [5797] Abool (string a0, float64 a1, bool a2)
+    .locals (int64, string[], float64, float64, float64, float64, string)
+    IL_0D9220: ldarg.0      
+    IL_0D9221: ldfld        oF : bool
+    IL_0D9226: ldc.i4.0     
+    IL_0D9227: ceq          
+    IL_0D9229: ldarg.3      
+    IL_0D922A: or           
+    IL_0D922B: brfalse.s    889397
+    IL_0D922D: ldarg.0      
+    IL_0D922E: call         aR::Avoid ()
+    IL_0D9233: ldc.i4.0     
+    IL_0D9234: ret          
+    IL_0D9235: ldarg.1      
+    IL_0D9236: call         ldstr '<'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::Dr */
+    IL_0D923B: ldc.i4.4     
+    IL_0D923C: callvirt     System.String::StartsWith
+    IL_0D9241: brfalse.s    889425
+    IL_0D9243: ldarg.1      
+    IL_0D9244: call         ldstr '>'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::DS */
+    IL_0D9249: ldc.i4.4     
+    IL_0D924A: callvirt     System.String::EndsWith
+    IL_0D924F: brtrue.s     889427
+    IL_0D9251: ldc.i4.0     
+    IL_0D9252: ret          
+    IL_0D9253: ldarg.1      
+    IL_0D9254: ldc.i4.1     
+    IL_0D9255: ldarg.1      
+    IL_0D9256: callvirt     System.String::get_Length
+    IL_0D925B: ldc.i4.2     
+    IL_0D925C: sub          
+    IL_0D925D: callvirt     System.String::Substring
+    IL_0D9262: ldc.i4.1     
+    IL_0D9263: newarr       System.Char
+    IL_0D9268: dup          
+    IL_0D9269: ldc.i4.0     
+    IL_0D926A: ldc.i4.s     124
+    IL_0D926C: stelem.i2    
+    IL_0D926D: callvirt     System.String::Split
+    IL_0D9272: stloc.0      
+    IL_0D9273: ldc.r8       0.0
+    IL_0D927C: stloc.1      
+    IL_0D927D: ldc.r8       0.0
+    IL_0D9286: stloc.2      
+    IL_0D9287: ldc.r8       0.0
+    IL_0D9290: stloc.3      
+    IL_0D9291: ldc.r8       -1.0
+    IL_0D929A: stloc.s      local(0x0004)
+    IL_0D929C: ldnull       
+    IL_0D929D: stloc.s      local(0x0005)
+    IL_0D929F: ldloc.0      
+    IL_0D92A0: stloc.s      local(0x0006)
+    IL_0D92A2: ldc.i4.0     
+    IL_0D92A3: stloc.s      local(0x0007)
+    IL_0D92A5: br           889722
+    IL_0D92AA: ldloc.s      local(0x0006)
+    IL_0D92AC: ldloc.s      local(0x0007)
+    IL_0D92AE: ldelem.ref   
+    IL_0D92AF: stloc.s      local(0x0008)
+    IL_0D92B1: ldloc.s      local(0x0008)
+    IL_0D92B3: call         ldstr 'MPos:'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDs */
+    IL_0D92B8: ldc.i4.4     
+    IL_0D92B9: callvirt     System.String::StartsWith
+    IL_0D92BE: brtrue.s     889551
+    IL_0D92C0: ldloc.s      local(0x0008)
+    IL_0D92C2: call         ldstr 'WPos:'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDT */
+    IL_0D92C7: ldc.i4.4     
+    IL_0D92C8: callvirt     System.String::StartsWith
+    IL_0D92CD: brfalse.s    889634
+    IL_0D92CF: ldloc.s      local(0x0008)
+    IL_0D92D1: ldc.i4.5     
+    IL_0D92D2: callvirt     System.String::Substring
+    IL_0D92D7: ldc.i4.1     
+    IL_0D92D8: newarr       System.Char
+    IL_0D92DD: dup          
+    IL_0D92DE: ldc.i4.0     
+    IL_0D92DF: ldc.i4.s     44
+    IL_0D92E1: stelem.i2    
+    IL_0D92E2: callvirt     System.String::Split
+    IL_0D92E7: stloc.s      local(0x0009)
+    IL_0D92E9: ldloc.s      local(0x0009)
+    IL_0D92EB: ldlen        
+    IL_0D92EC: conv.i4      
+    IL_0D92ED: ldc.i4.3     
+    IL_0D92EE: blt.s        889634
+    IL_0D92F0: ldloc.s      local(0x0009)
+    IL_0D92F2: ldc.i4.0     
+    IL_0D92F3: ldelem.ref   
+    IL_0D92F4: ldloca.s     local(0x0001)
+    IL_0D92F6: call         aR::Abool (string , ref float64 a1)
+    IL_0D92FB: brfalse.s    889634
+    IL_0D92FD: ldloc.s      local(0x0009)
+    IL_0D92FF: ldc.i4.1     
+    IL_0D9300: ldelem.ref   
+    IL_0D9301: ldloca.s     local(0x0002)
+    IL_0D9303: call         aR::Abool (string , ref float64 a1)
+    IL_0D9308: brfalse.s    889634
+    IL_0D930A: ldloc.s      local(0x0009)
+    IL_0D930C: ldc.i4.2     
+    IL_0D930D: ldelem.ref   
+    IL_0D930E: ldloca.s     local(0x0003)
+    IL_0D9310: call         aR::Abool (string , ref float64 a1)
+    IL_0D9315: brfalse.s    889634
+    IL_0D9317: ldloc.s      local(0x0008)
+    IL_0D9319: ldc.i4.0     
+    IL_0D931A: ldc.i4.4     
+    IL_0D931B: callvirt     System.String::Substring
+    IL_0D9320: stloc.s      local(0x0005)
+    IL_0D9322: ldloc.s      local(0x0008)
+    IL_0D9324: call         ldstr 'FS:'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adv */
+    IL_0D9329: ldc.i4.4     
+    IL_0D932A: callvirt     System.String::StartsWith
+    IL_0D932F: brfalse.s    889685
+    IL_0D9331: ldloc.s      local(0x0008)
+    IL_0D9333: ldc.i4.3     
+    IL_0D9334: callvirt     System.String::Substring
+    IL_0D9339: ldc.i4.1     
+    IL_0D933A: newarr       System.Char
+    IL_0D933F: dup          
+    IL_0D9340: ldc.i4.0     
+    IL_0D9341: ldc.i4.s     44
+    IL_0D9343: stelem.i2    
+    IL_0D9344: callvirt     System.String::Split
+    IL_0D9349: ldc.i4.0     
+    IL_0D934A: ldelem.ref   
+    IL_0D934B: ldloca.s     local(0x0004)
+    IL_0D934D: call         aR::Abool (string , ref float64 a1)
+    IL_0D9352: pop          
+    IL_0D9353: br.s         889716
+    IL_0D9355: ldloc.s      local(0x0008)
+    IL_0D9357: call         ldstr 'F:'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::adW */
+    IL_0D935C: ldc.i4.4     
+    IL_0D935D: callvirt     System.String::StartsWith
+    IL_0D9362: brfalse.s    889716
+    IL_0D9364: ldloc.s      local(0x0008)
+    IL_0D9366: ldc.i4.2     
+    IL_0D9367: callvirt     System.String::Substring
+    IL_0D936C: ldloca.s     local(0x0004)
+    IL_0D936E: call         aR::Abool (string , ref float64 a1)
+    IL_0D9373: pop          
+    IL_0D9374: ldloc.s      local(0x0007)
+    IL_0D9376: ldc.i4.1     
+    IL_0D9377: add          
+    IL_0D9378: stloc.s      local(0x0007)
+    IL_0D937A: ldloc.s      local(0x0007)
+    IL_0D937C: ldloc.s      local(0x0006)
+    IL_0D937E: ldlen        
+    IL_0D937F: conv.i4      
+    IL_0D9380: blt          889514
+    IL_0D9385: ldloc.0      
+    IL_0D9386: ldc.i4.0     
+    IL_0D9387: ldelem.ref   
+    IL_0D9388: call         ldstr 'Run'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDk */
+    IL_0D938D: call         System.String::op_Inequality
+    IL_0D9392: brtrue.s     889765
+    IL_0D9394: ldloc.s      local(0x0005)
+    IL_0D9396: brfalse.s    889765
+    IL_0D9398: ldloc.s      local(0x0004)
+    IL_0D939A: ldc.r8       0.0
+    IL_0D93A3: beq.s        889773
+    IL_0D93A5: ldarg.0      
+    IL_0D93A6: call         aR::Avoid ()
+    IL_0D93AB: ldc.i4.0     
+    IL_0D93AC: ret          
+    IL_0D93AD: ldarg.0      
+    IL_0D93AE: ldfld        oG : float64
+    IL_0D93B3: ldc.r8       0.0
+    IL_0D93BC: blt.s        889851
+    IL_0D93BE: ldarg.2      
+    IL_0D93BF: ldarg.0      
+    IL_0D93C0: ldfld        og : float64
+    IL_0D93C5: sub          
+    IL_0D93C6: ldc.r8       3.0
+    IL_0D93CF: bgt.s        889851
+    IL_0D93D1: ldloc.s      local(0x0005)
+    IL_0D93D3: ldarg.0      
+    IL_0D93D4: ldfld        oh : string
+    IL_0D93D9: call         System.String::op_Inequality
+    IL_0D93DE: brtrue.s     889851
+    IL_0D93E0: ldloc.1      
+    IL_0D93E1: ldarg.0      
+    IL_0D93E2: ldfld        oI : float64
+    IL_0D93E7: bne.un.s     889851
+    IL_0D93E9: ldloc.2      
+    IL_0D93EA: ldarg.0      
+    IL_0D93EB: ldfld        oi : float64
+    IL_0D93F0: bne.un.s     889851
+    IL_0D93F2: ldloc.3      
+    IL_0D93F3: ldarg.0      
+    IL_0D93F4: ldfld        oJ : float64
+    IL_0D93F9: beq.s        889865
+    IL_0D93FB: ldarg.0      
+    IL_0D93FC: ldarg.2      
+    IL_0D93FD: stfld        oG : float64
+    IL_0D9402: ldarg.0      
+    IL_0D9403: ldc.i4.0     
+    IL_0D9404: stfld        oH : int32
+    IL_0D9409: ldarg.0      
+    IL_0D940A: ldloc.1      
+    IL_0D940B: stfld        oI : float64
+    IL_0D9410: ldarg.0      
+    IL_0D9411: ldloc.2      
+    IL_0D9412: stfld        oi : float64
+    IL_0D9417: ldarg.0      
+    IL_0D9418: ldloc.3      
+    IL_0D9419: stfld        oJ : float64
+    IL_0D941E: ldarg.0      
+    IL_0D941F: ldloc.s      local(0x0005)
+    IL_0D9421: stfld        oh : string
+    IL_0D9426: ldarg.0      
+    IL_0D9427: ldarg.2      
+    IL_0D9428: stfld        og : float64
+    IL_0D942D: ldarg.0      
+    IL_0D942E: ldarg.0      
+    IL_0D942F: ldfld        oH : int32
+    IL_0D9434: ldc.i4.1     
+    IL_0D9435: add          
+    IL_0D9436: stfld        oH : int32
+    IL_0D943B: ldarg.0      
+    IL_0D943C: ldfld        oH : int32
+    IL_0D9441: ldc.i4.6     
+    IL_0D9442: blt.s        889947
+    IL_0D9444: ldarg.2      
+    IL_0D9445: ldarg.0      
+    IL_0D9446: ldfld        oG : float64
+    IL_0D944B: sub          
+    IL_0D944C: ldc.r8       15.0
+    IL_0D9455: clt.un       
+    IL_0D9457: ldc.i4.0     
+    IL_0D9458: ceq          
+    IL_0D945A: ret          
+    IL_0D945B: ldc.i4.0     
+    IL_0D945C: ret          
+  [5798] Avoid ()
+    IL_0D945E: ldarg.0      
+    IL_0D945F: ldc.r8       -1.0
+    IL_0D9468: stfld        oG : float64
+    IL_0D946D: ldarg.0      
+    IL_0D946E: ldc.i4.0     
+    IL_0D946F: stfld        oH : int32
+    IL_0D9474: ldarg.0      
+    IL_0D9475: ldc.r8       -1.0
+    IL_0D947E: stfld        og : float64
+    IL_0D9483: ret          
+  [5799] Abool (string , ref float64 a1)
+    IL_0D9485: ldarg.0      
+    IL_0D9486: ldc.i4       167
+    IL_0D948B: call         System.Globalization.CultureInfo::get_InvariantCulture
+    IL_0D9490: ldarg.1      
+    IL_0D9491: call         System.Double::TryParse
+    IL_0D9496: brfalse.s    890029
+    IL_0D9498: ldarg.1      
+    IL_0D9499: ldind.r8     
+    IL_0D949A: call         System.Double::IsNaN
+    IL_0D949F: brtrue.s     890029
+    IL_0D94A1: ldarg.1      
+    IL_0D94A2: ldind.r8     
+    IL_0D94A3: call         System.Double::IsInfinity
+    IL_0D94A8: ldc.i4.0     
+    IL_0D94A9: ceq          
+    IL_0D94AB: br.s         890030
+    IL_0D94AD: ldc.i4.0     
+    IL_0D94AE: dup          
+    IL_0D94AF: brtrue.s     890044
+    IL_0D94B1: ldarg.1      
+    IL_0D94B2: ldc.r8       -1.0
+    IL_0D94BB: stind.r8     
+    IL_0D94BC: ret          

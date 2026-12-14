@@ -1,0 +1,1421 @@
+=== WindowsFormsApp1.GCode.GCodeGenerator
+  [4104] GenerateBoundaryPreviewstring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, int32 laserPower)
+    IL_095D3D: ldarg.0      
+    IL_095D3E: ldarg.1      
+    IL_095D3F: ldarg.2      
+    IL_095D40: ldarg.3      
+    IL_095D41: ldc.i4.1     
+    IL_095D42: call         GCodeGenerator::GenerateBoundaryPreviewstring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, int32 laserPower, bool includeMillimetreCommand)
+    IL_095D47: ret          
+  [4105] GenerateBoundaryPreviewstring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, int32 laserPower, bool includeMillimetreCommand)
+    IL_095D49: ldarg.0      
+    IL_095D4A: ldarg.1      
+    IL_095D4B: ldarg.2      
+    IL_095D4C: ldarg.3      
+    IL_095D4D: ldarg.s      argument(0x0004)
+    IL_095D4F: ldc.i4.0     
+    IL_095D50: call         GCodeGenerator::GenerateBoundaryPreviewstring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, int32 laserPower, bool includeMillimetreCommand, WindowsFormsApp1.GCode.WritingProgramProfile profile)
+    IL_095D55: ret          
+  [4106] GenerateBoundaryPreviewstring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, int32 laserPower, bool includeMillimetreCommand, WindowsFormsApp1.GCode.WritingProgramProfile profile)
+    .locals (TypeSpec[0], bool, float32, float32, float32, float32, bool)
+    IL_095D64: ldtoken      WindowsFormsApp1.GCode.WritingProgramProfile
+    IL_095D69: call         System.Type::GetTypeFromHandle
+    IL_095D6E: ldarg.s      argument(0x0005)
+    IL_095D70: box          WindowsFormsApp1.GCode.WritingProgramProfile
+    IL_095D75: call         System.Enum::IsDefined
+    IL_095D7A: brtrue.s     613767
+    IL_095D7C: call         ldstr 'profile'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::VQ */
+    IL_095D81: newobj       System.ArgumentOutOfRangeException::.ctor
+    IL_095D86: throw        
+    IL_095D87: ldarg.s      argument(0x0005)
+    IL_095D89: ldc.i4.0     
+    IL_095D8A: cgt.un       
+    IL_095D8C: stloc.0      
+    IL_095D8D: ldarg.s      argument(0x0005)
+    IL_095D8F: ldc.i4.2     
+    IL_095D90: ceq          
+    IL_095D92: stloc.1      
+    IL_095D93: ldc.r4       3.4028234663852886e+38
+    IL_095D98: stloc.2      
+    IL_095D99: ldc.r4       3.4028234663852886e+38
+    IL_095D9E: stloc.3      
+    IL_095D9F: ldc.r4       -3.4028234663852886e+38
+    IL_095DA4: stloc.s      local(0x0004)
+    IL_095DA6: ldc.r4       -3.4028234663852886e+38
+    IL_095DAB: stloc.s      local(0x0005)
+    IL_095DAD: ldc.i4.0     
+    IL_095DAE: stloc.s      local(0x0006)
+    IL_095DB0: ldarg.1      
+    IL_095DB1: callvirt     TypeSpec[167]::GetEnumerator
+    IL_095DB6: stloc.s      local(0x000B)
+    IL_095DB8: br           613971
+    IL_095DBD: ldloc.s      local(0x000B)
+    IL_095DBF: callvirt     TypeSpec[168]::get_Current
+    IL_095DC4: stloc.s      local(0x000C)
+    IL_095DC6: ldloc.s      local(0x000C)
+    IL_095DC8: callvirt     PathStroke::get_IsDrawablebool ()
+    IL_095DCD: brfalse      613971
+    IL_095DD2: ldloc.s      local(0x000C)
+    IL_095DD4: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_095DD9: callvirt     TypeSpec[169]::GetEnumerator
+    IL_095DDE: stloc.s      local(0x000D)
+    IL_095DE0: br.s         613946
+    IL_095DE2: ldloca.s     local(0x000D)
+    IL_095DE4: call         TypeSpec[170]::get_Current
+    IL_095DE9: stloc.s      local(0x000E)
+    IL_095DEB: ldloca.s     local(0x000E)
+    IL_095DED: call         PathPoint::get_Xfloat32 ()
+    IL_095DF2: ldloc.2      
+    IL_095DF3: bge.un.s     613885
+    IL_095DF5: ldloca.s     local(0x000E)
+    IL_095DF7: call         PathPoint::get_Xfloat32 ()
+    IL_095DFC: stloc.2      
+    IL_095DFD: ldloca.s     local(0x000E)
+    IL_095DFF: call         PathPoint::get_Yfloat32 ()
+    IL_095E04: ldloc.3      
+    IL_095E05: bge.un.s     613903
+    IL_095E07: ldloca.s     local(0x000E)
+    IL_095E09: call         PathPoint::get_Yfloat32 ()
+    IL_095E0E: stloc.3      
+    IL_095E0F: ldloca.s     local(0x000E)
+    IL_095E11: call         PathPoint::get_Xfloat32 ()
+    IL_095E16: ldloc.s      local(0x0004)
+    IL_095E18: ble.un.s     613923
+    IL_095E1A: ldloca.s     local(0x000E)
+    IL_095E1C: call         PathPoint::get_Xfloat32 ()
+    IL_095E21: stloc.s      local(0x0004)
+    IL_095E23: ldloca.s     local(0x000E)
+    IL_095E25: call         PathPoint::get_Yfloat32 ()
+    IL_095E2A: ldloc.s      local(0x0005)
+    IL_095E2C: ble.un.s     613943
+    IL_095E2E: ldloca.s     local(0x000E)
+    IL_095E30: call         PathPoint::get_Yfloat32 ()
+    IL_095E35: stloc.s      local(0x0005)
+    IL_095E37: ldc.i4.1     
+    IL_095E38: stloc.s      local(0x0006)
+    IL_095E3A: ldloca.s     local(0x000D)
+    IL_095E3C: call         TypeSpec[170]::MoveNext
+    IL_095E41: brtrue.s     613858
+    IL_095E43: leave.s      613971
+    IL_095E45: ldloca.s     local(0x000D)
+    IL_095E47: constrained. TypeSpec[170]
+    IL_095E4D: callvirt     System.IDisposable::Dispose
+    IL_095E52: endfinally   
+    IL_095E53: ldloc.s      local(0x000B)
+    IL_095E55: callvirt     System.Collections.IEnumerator::MoveNext
+    IL_095E5A: brtrue       613821
+    IL_095E5F: leave.s      613997
+    IL_095E61: ldloc.s      local(0x000B)
+    IL_095E63: brfalse.s    613996
+    IL_095E65: ldloc.s      local(0x000B)
+    IL_095E67: callvirt     System.IDisposable::Dispose
+    IL_095E6C: endfinally   
+    IL_095E6D: ldloc.s      local(0x0006)
+    IL_095E6F: brtrue.s     614007
+    IL_095E71: ldsfld       System.String::Empty
+    IL_095E76: ret          
+    IL_095E77: ldarg.2      
+    IL_095E78: callvirt     MachineSettings::get_TravelFeedRatefloat32 ()
+    IL_095E7D: stloc.s      local(0x0007)
+    IL_095E7F: call         ldstr ' S'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBe */
+    IL_095E84: ldarg.3      
+    IL_095E85: call         MachineSettings::NormalizeBoundaryPreviewPowerint32 (int32 value)
+    IL_095E8A: stloc.s      local(0x000F)
+    IL_095E8C: ldloca.s     local(0x000F)
+    IL_095E8E: call         System.Int32::ToString
+    IL_095E93: call         System.String::Concat
+    IL_095E98: stloc.s      local(0x0008)
+    IL_095E9A: newobj       System.Text.StringBuilder::.ctor
+    IL_095E9F: stloc.s      local(0x0009)
+    IL_095EA1: ldloc.0      
+    IL_095EA2: brtrue.s     614065
+    IL_095EA4: ldloc.s      local(0x0009)
+    IL_095EA6: call         ldstr '$X'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBF */
+    IL_095EAB: callvirt     System.Text.StringBuilder::AppendLine
+    IL_095EB0: pop          
+    IL_095EB1: ldarg.s      argument(0x0004)
+    IL_095EB3: brfalse.s    614082
+    IL_095EB5: ldloc.s      local(0x0009)
+    IL_095EB7: call         ldstr 'G21'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBf */
+    IL_095EBC: callvirt     System.Text.StringBuilder::AppendLine
+    IL_095EC1: pop          
+    IL_095EC2: ldloc.s      local(0x0009)
+    IL_095EC4: call         ldstr 'G90'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBG */
+    IL_095EC9: callvirt     System.Text.StringBuilder::AppendLine
+    IL_095ECE: pop          
+    IL_095ECF: ldloc.0      
+    IL_095ED0: brfalse.s    614114
+    IL_095ED2: ldloc.1      
+    IL_095ED3: brtrue.s     614114
+    IL_095ED5: ldloc.s      local(0x0009)
+    IL_095ED7: call         ldstr 'G92 X0 Y0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBg */
+    IL_095EDC: callvirt     System.Text.StringBuilder::AppendLine
+    IL_095EE1: pop          
+    IL_095EE2: ldloc.s      local(0x0009)
+    IL_095EE4: ldloc.1      
+    IL_095EE5: newobj       A::.ctorvoid (System.Text.StringBuilder a0, bool a1)
+    IL_095EEA: stloc.s      local(0x000A)
+    IL_095EEC: ldarg.2      
+    IL_095EED: callvirt     MachineSettings::get_OperationModeWindowsFormsApp1.Models.MachineOperationMode ()
+    IL_095EF2: brtrue.s     614181
+    IL_095EF4: ldloc.s      local(0x0009)
+    IL_095EF6: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_095EFB: ldloca.s     local(0x0010)
+    IL_095EFD: initobj      TypeSpec[108]
+    IL_095F03: ldloc.s      local(0x0010)
+    IL_095F05: ldloca.s     local(0x0010)
+    IL_095F07: initobj      TypeSpec[108]
+    IL_095F0D: ldloc.s      local(0x0010)
+    IL_095F0F: ldarg.2      
+    IL_095F10: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_095F15: newobj       TypeSpec[108]::.ctor
+    IL_095F1A: ldarg.2      
+    IL_095F1B: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_095F20: call         GCodeGenerator::Avoid (System.Text.StringBuilder a0, string a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, System.Nullable`1<float32> a4, float32 a5)
+    IL_095F25: ldloc.1      
+    IL_095F26: brfalse.s    614197
+    IL_095F28: ldloc.s      local(0x0009)
+    IL_095F2A: call         ldstr 'G91'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBH */
+    IL_095F2F: callvirt     System.Text.StringBuilder::AppendLine
+    IL_095F34: pop          
+    IL_095F35: ldarg.2      
+    IL_095F36: callvirt     MachineSettings::get_OperationModeWindowsFormsApp1.Models.MachineOperationMode ()
+    IL_095F3B: brtrue       614460
+    IL_095F40: ldloc.s      local(0x000A)
+    IL_095F42: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_095F47: ldloc.2      
+    IL_095F48: newobj       TypeSpec[108]::.ctor
+    IL_095F4D: ldloc.3      
+    IL_095F4E: newobj       TypeSpec[108]::.ctor
+    IL_095F53: ldloca.s     local(0x0010)
+    IL_095F55: initobj      TypeSpec[108]
+    IL_095F5B: ldloc.s      local(0x0010)
+    IL_095F5D: ldloc.s      local(0x0007)
+    IL_095F5F: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_095F64: ldloc.s      local(0x000A)
+    IL_095F66: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_095F6B: ldloc.s      local(0x0004)
+    IL_095F6D: newobj       TypeSpec[108]::.ctor
+    IL_095F72: ldloc.3      
+    IL_095F73: newobj       TypeSpec[108]::.ctor
+    IL_095F78: ldloca.s     local(0x0010)
+    IL_095F7A: initobj      TypeSpec[108]
+    IL_095F80: ldloc.s      local(0x0010)
+    IL_095F82: ldloc.s      local(0x0007)
+    IL_095F84: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_095F89: ldloc.s      local(0x000A)
+    IL_095F8B: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_095F90: ldloc.s      local(0x0004)
+    IL_095F92: newobj       TypeSpec[108]::.ctor
+    IL_095F97: ldloc.s      local(0x0005)
+    IL_095F99: newobj       TypeSpec[108]::.ctor
+    IL_095F9E: ldloca.s     local(0x0010)
+    IL_095FA0: initobj      TypeSpec[108]
+    IL_095FA6: ldloc.s      local(0x0010)
+    IL_095FA8: ldloc.s      local(0x0007)
+    IL_095FAA: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_095FAF: ldloc.s      local(0x000A)
+    IL_095FB1: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_095FB6: ldloc.2      
+    IL_095FB7: newobj       TypeSpec[108]::.ctor
+    IL_095FBC: ldloc.s      local(0x0005)
+    IL_095FBE: newobj       TypeSpec[108]::.ctor
+    IL_095FC3: ldloca.s     local(0x0010)
+    IL_095FC5: initobj      TypeSpec[108]
+    IL_095FCB: ldloc.s      local(0x0010)
+    IL_095FCD: ldloc.s      local(0x0007)
+    IL_095FCF: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_095FD4: ldloc.s      local(0x000A)
+    IL_095FD6: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_095FDB: ldloc.2      
+    IL_095FDC: newobj       TypeSpec[108]::.ctor
+    IL_095FE1: ldloc.3      
+    IL_095FE2: newobj       TypeSpec[108]::.ctor
+    IL_095FE7: ldloca.s     local(0x0010)
+    IL_095FE9: initobj      TypeSpec[108]
+    IL_095FEF: ldloc.s      local(0x0010)
+    IL_095FF1: ldloc.s      local(0x0007)
+    IL_095FF3: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_095FF8: ldloc.s      local(0x000A)
+    IL_095FFA: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_095FFF: ldc.r4       0.0
+    IL_096004: newobj       TypeSpec[108]::.ctor
+    IL_096009: ldc.r4       0.0
+    IL_09600E: newobj       TypeSpec[108]::.ctor
+    IL_096013: ldloca.s     local(0x0010)
+    IL_096015: initobj      TypeSpec[108]
+    IL_09601B: ldloc.s      local(0x0010)
+    IL_09601D: ldloc.s      local(0x0007)
+    IL_09601F: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_096024: ldloc.1      
+    IL_096025: brfalse.s    614452
+    IL_096027: ldloc.s      local(0x0009)
+    IL_096029: call         ldstr 'G90'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBG */
+    IL_09602E: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096033: pop          
+    IL_096034: ldloc.s      local(0x0009)
+    IL_096036: callvirt     System.Object::ToString
+    IL_09603B: ret          
+    IL_09603C: ldloc.s      local(0x0009)
+    IL_09603E: call         ldstr 'M5 S0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBh */
+    IL_096043: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096048: pop          
+    IL_096049: ldloc.s      local(0x000A)
+    IL_09604B: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_096050: ldloc.2      
+    IL_096051: newobj       TypeSpec[108]::.ctor
+    IL_096056: ldloc.3      
+    IL_096057: newobj       TypeSpec[108]::.ctor
+    IL_09605C: ldloca.s     local(0x0010)
+    IL_09605E: initobj      TypeSpec[108]
+    IL_096064: ldloc.s      local(0x0010)
+    IL_096066: ldloc.s      local(0x0007)
+    IL_096068: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_09606D: ldloc.s      local(0x0009)
+    IL_09606F: call         ldstr 'M4'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBI */
+    IL_096074: ldloc.s      local(0x0008)
+    IL_096076: call         System.String::Concat
+    IL_09607B: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096080: pop          
+    IL_096081: ldloc.s      local(0x000A)
+    IL_096083: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_096088: ldloc.s      local(0x0004)
+    IL_09608A: newobj       TypeSpec[108]::.ctor
+    IL_09608F: ldloc.3      
+    IL_096090: newobj       TypeSpec[108]::.ctor
+    IL_096095: ldloca.s     local(0x0010)
+    IL_096097: initobj      TypeSpec[108]
+    IL_09609D: ldloc.s      local(0x0010)
+    IL_09609F: ldloc.s      local(0x0007)
+    IL_0960A1: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0960A6: ldloc.s      local(0x000A)
+    IL_0960A8: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_0960AD: ldloc.s      local(0x0004)
+    IL_0960AF: newobj       TypeSpec[108]::.ctor
+    IL_0960B4: ldloc.s      local(0x0005)
+    IL_0960B6: newobj       TypeSpec[108]::.ctor
+    IL_0960BB: ldloca.s     local(0x0010)
+    IL_0960BD: initobj      TypeSpec[108]
+    IL_0960C3: ldloc.s      local(0x0010)
+    IL_0960C5: ldloc.s      local(0x0007)
+    IL_0960C7: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0960CC: ldloc.s      local(0x000A)
+    IL_0960CE: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_0960D3: ldloc.2      
+    IL_0960D4: newobj       TypeSpec[108]::.ctor
+    IL_0960D9: ldloc.s      local(0x0005)
+    IL_0960DB: newobj       TypeSpec[108]::.ctor
+    IL_0960E0: ldloca.s     local(0x0010)
+    IL_0960E2: initobj      TypeSpec[108]
+    IL_0960E8: ldloc.s      local(0x0010)
+    IL_0960EA: ldloc.s      local(0x0007)
+    IL_0960EC: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0960F1: ldloc.s      local(0x000A)
+    IL_0960F3: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_0960F8: ldloc.2      
+    IL_0960F9: newobj       TypeSpec[108]::.ctor
+    IL_0960FE: ldloc.3      
+    IL_0960FF: newobj       TypeSpec[108]::.ctor
+    IL_096104: ldloca.s     local(0x0010)
+    IL_096106: initobj      TypeSpec[108]
+    IL_09610C: ldloc.s      local(0x0010)
+    IL_09610E: ldloc.s      local(0x0007)
+    IL_096110: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_096115: ldloc.s      local(0x0009)
+    IL_096117: call         ldstr 'M5 S0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBh */
+    IL_09611C: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096121: pop          
+    IL_096122: ldloc.s      local(0x000A)
+    IL_096124: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_096129: ldc.r4       0.0
+    IL_09612E: newobj       TypeSpec[108]::.ctor
+    IL_096133: ldc.r4       0.0
+    IL_096138: newobj       TypeSpec[108]::.ctor
+    IL_09613D: ldloca.s     local(0x0010)
+    IL_09613F: initobj      TypeSpec[108]
+    IL_096145: ldloc.s      local(0x0010)
+    IL_096147: ldloc.s      local(0x0007)
+    IL_096149: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_09614E: ldloc.1      
+    IL_09614F: brfalse.s    614750
+    IL_096151: ldloc.s      local(0x0009)
+    IL_096153: call         ldstr 'G90'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBG */
+    IL_096158: callvirt     System.Text.StringBuilder::AppendLine
+    IL_09615D: pop          
+    IL_09615E: ldloc.s      local(0x0009)
+    IL_096160: callvirt     System.Object::ToString
+    IL_096165: ret          
+  [4107] Generatestring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings)
+    IL_096185: ldarg.0      
+    IL_096186: ldarg.1      
+    IL_096187: ldarg.2      
+    IL_096188: ldc.i4.0     
+    IL_096189: ldc.i4.1     
+    IL_09618A: call         GCodeGenerator::Generatestring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, bool omitUnlockCommand, bool includeMillimetreCommand)
+    IL_09618F: ret          
+  [4108] Generatestring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, bool omitUnlockCommand)
+    IL_096191: ldarg.0      
+    IL_096192: ldarg.1      
+    IL_096193: ldarg.2      
+    IL_096194: ldarg.3      
+    IL_096195: ldc.i4.1     
+    IL_096196: call         GCodeGenerator::Generatestring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, bool omitUnlockCommand, bool includeMillimetreCommand)
+    IL_09619B: ret          
+  [4109] Generatestring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, bool omitUnlockCommand, bool includeMillimetreCommand)
+    IL_09619D: ldarg.0      
+    IL_09619E: ldarg.1      
+    IL_09619F: ldarg.2      
+    IL_0961A0: ldarg.3      
+    IL_0961A1: ldarg.s      argument(0x0004)
+    IL_0961A3: ldc.i4.0     
+    IL_0961A4: call         GCodeGenerator::Generatestring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, bool omitUnlockCommand, bool includeMillimetreCommand, WindowsFormsApp1.GCode.WritingProgramProfile profile)
+    IL_0961A9: ret          
+  [4110] Generatestring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, bool omitUnlockCommand, bool includeMillimetreCommand, WindowsFormsApp1.GCode.WritingProgramProfile profile)
+    IL_0961B8: ldarg.0      
+    IL_0961B9: ldarg.1      
+    IL_0961BA: ldarg.2      
+    IL_0961BB: ldarg.3      
+    IL_0961BC: ldarg.s      argument(0x0004)
+    IL_0961BE: ldarg.s      argument(0x0005)
+    IL_0961C0: ldc.i4.0     
+    IL_0961C1: ldc.i4.0     
+    IL_0961C2: ldc.r4       0.0
+    IL_0961C7: call         GCodeGenerator::Generatestring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, bool omitUnlockCommand, bool includeMillimetreCommand, WindowsFormsApp1.GCode.WritingProgramProfile profile, bool colorBoundaries, bool returnToOrigin, float32 returnToOriginPenLiftMm)
+    IL_0961CC: ret          
+  [4111] Generatestring (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, WindowsFormsApp1.Models.MachineSettings settings, bool omitUnlockCommand, bool includeMillimetreCommand, WindowsFormsApp1.GCode.WritingProgramProfile profile, bool colorBoundaries, bool returnToOrigin, float32 returnToOriginPenLiftMm)
+    .locals (<0x22>, bool, bool, bool, System.Text.StringBuilder, WindowsFormsApp1.GCode.GCodeGenerator.A, bool)
+    IL_0961DC: ldtoken      WindowsFormsApp1.GCode.WritingProgramProfile
+    IL_0961E1: call         System.Type::GetTypeFromHandle
+    IL_0961E6: ldarg.s      argument(0x0005)
+    IL_0961E8: box          WindowsFormsApp1.GCode.WritingProgramProfile
+    IL_0961ED: call         System.Enum::IsDefined
+    IL_0961F2: brtrue.s     614911
+    IL_0961F4: call         ldstr 'profile'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::VQ */
+    IL_0961F9: newobj       System.ArgumentOutOfRangeException::.ctor
+    IL_0961FE: throw        
+    IL_0961FF: ldarg.s      argument(0x0005)
+    IL_096201: ldc.i4.0     
+    IL_096202: cgt.un       
+    IL_096204: stloc.0      
+    IL_096205: ldarg.s      argument(0x0008)
+    IL_096207: call         System.Single::IsNaN
+    IL_09620C: brtrue.s     614953
+    IL_09620E: ldarg.s      argument(0x0008)
+    IL_096210: call         System.Single::IsInfinity
+    IL_096215: brtrue.s     614953
+    IL_096217: ldarg.s      argument(0x0008)
+    IL_096219: ldc.r4       0.0
+    IL_09621E: blt.s        614953
+    IL_096220: ldarg.s      argument(0x0008)
+    IL_096222: ldc.r4       3.0
+    IL_096227: ble.un.s     614964
+    IL_096229: call         ldstr 'returnToOriginPenLiftMm'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBi */
+    IL_09622E: newobj       System.ArgumentOutOfRangeException::.ctor
+    IL_096233: throw        
+    IL_096234: ldarg.s      argument(0x0005)
+    IL_096236: ldc.i4.2     
+    IL_096237: ceq          
+    IL_096239: stloc.1      
+    IL_09623A: ldarg.2      
+    IL_09623B: callvirt     MachineSettings::get_OperationModeWindowsFormsApp1.Models.MachineOperationMode ()
+    IL_096240: ldc.i4.1     
+    IL_096241: ceq          
+    IL_096243: stloc.2      
+    IL_096244: ldloc.2      
+    IL_096245: brtrue.s     614989
+    IL_096247: ldarg.2      
+    IL_096248: call         GCodeGenerator::Avoid (WindowsFormsApp1.Models.MachineSettings a0)
+    IL_09624D: newobj       System.Text.StringBuilder::.ctor
+    IL_096252: stloc.3      
+    IL_096253: ldarg.3      
+    IL_096254: brtrue.s     615010
+    IL_096256: ldloc.3      
+    IL_096257: call         ldstr '$X'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBF */
+    IL_09625C: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096261: pop          
+    IL_096262: ldarg.s      argument(0x0004)
+    IL_096264: brfalse.s    615026
+    IL_096266: ldloc.3      
+    IL_096267: call         ldstr 'G21'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBf */
+    IL_09626C: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096271: pop          
+    IL_096272: ldloc.3      
+    IL_096273: call         ldstr 'G90'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBG */
+    IL_096278: callvirt     System.Text.StringBuilder::AppendLine
+    IL_09627D: pop          
+    IL_09627E: ldloc.3      
+    IL_09627F: ldloc.1      
+    IL_096280: newobj       A::.ctorvoid (System.Text.StringBuilder a0, bool a1)
+    IL_096285: stloc.s      local(0x0004)
+    IL_096287: ldloc.0      
+    IL_096288: brfalse.s    615132
+    IL_09628A: ldloc.1      
+    IL_09628B: brtrue.s     615065
+    IL_09628D: ldloc.3      
+    IL_09628E: call         ldstr 'G92 X0 Y0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBg */
+    IL_096293: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096298: pop          
+    IL_096299: ldloc.2      
+    IL_09629A: brtrue.s     615117
+    IL_09629C: ldloc.s      local(0x0004)
+    IL_09629E: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_0962A3: ldloca.s     local(0x0009)
+    IL_0962A5: initobj      TypeSpec[108]
+    IL_0962AB: ldloc.s      local(0x0009)
+    IL_0962AD: ldloca.s     local(0x0009)
+    IL_0962AF: initobj      TypeSpec[108]
+    IL_0962B5: ldloc.s      local(0x0009)
+    IL_0962B7: ldarg.2      
+    IL_0962B8: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_0962BD: newobj       TypeSpec[108]::.ctor
+    IL_0962C2: ldarg.2      
+    IL_0962C3: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_0962C8: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0962CD: ldloc.1      
+    IL_0962CE: brfalse.s    615132
+    IL_0962D0: ldloc.3      
+    IL_0962D1: call         ldstr 'G91'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBH */
+    IL_0962D6: callvirt     System.Text.StringBuilder::AppendLine
+    IL_0962DB: pop          
+    IL_0962DC: ldloc.2      
+    IL_0962DD: brfalse.s    615147
+    IL_0962DF: ldloc.3      
+    IL_0962E0: call         ldstr 'M5 S0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBh */
+    IL_0962E5: callvirt     System.Text.StringBuilder::AppendLine
+    IL_0962EA: pop          
+    IL_0962EB: ldc.i4.1     
+    IL_0962EC: stloc.s      local(0x0005)
+    IL_0962EE: ldc.i4.1     
+    IL_0962EF: stloc.s      local(0x0006)
+    IL_0962F1: ldloca.s     local(0x0007)
+    IL_0962F3: initobj      TypeSpec[592]
+    IL_0962F9: ldloc.2      
+    IL_0962FA: brtrue.s     615184
+    IL_0962FC: ldarg.2      
+    IL_0962FD: callvirt     MachineSettings::get_StrokeDynamicsWindowsFormsApp1.Models.StrokeDynamicsSettings ()
+    IL_096302: dup          
+    IL_096303: brtrue.s     615177
+    IL_096305: pop          
+    IL_096306: ldc.i4.0     
+    IL_096307: br.s         615182
+    IL_096309: call         StrokeDynamicsSettings::get_Enabledbool ()
+    IL_09630E: brtrue.s     615187
+    IL_096310: ldnull       
+    IL_096311: br.s         615198
+    IL_096313: ldarg.2      
+    IL_096314: callvirt     MachineSettings::get_StrokeDynamicsWindowsFormsApp1.Models.StrokeDynamicsSettings ()
+    IL_096319: newobj       StrokeDynamicsProfile::.ctorvoid (WindowsFormsApp1.Models.StrokeDynamicsSettings settings)
+    IL_09631E: stloc.s      local(0x0008)
+    IL_096320: ldarg.1      
+    IL_096321: callvirt     TypeSpec[167]::GetEnumerator
+    IL_096326: stloc.s      local(0x000A)
+    IL_096328: br           616527
+    IL_09632D: ldloc.s      local(0x000A)
+    IL_09632F: callvirt     TypeSpec[168]::get_Current
+    IL_096334: stloc.s      local(0x000B)
+    IL_096336: ldloc.2      
+    IL_096337: brtrue.s     615234
+    IL_096339: ldloc.s      local(0x000B)
+    IL_09633B: call         X::AWindowsFormsApp1.Models.PathStroke (WindowsFormsApp1.Models.PathStroke a0)
+    IL_096340: br.s         615236
+    IL_096342: ldloc.s      local(0x000B)
+    IL_096344: stloc.s      local(0x000C)
+    IL_096346: ldloc.s      local(0x000C)
+    IL_096348: callvirt     PathStroke::get_IsDrawablebool ()
+    IL_09634D: brfalse      616527
+    IL_096352: ldloc.2      
+    IL_096353: ldc.i4.0     
+    IL_096354: ceq          
+    IL_096356: ldarg.s      argument(0x0006)
+    IL_096358: and          
+    IL_096359: brfalse      615404
+    IL_09635E: ldloc.s      local(0x0007)
+    IL_096360: stloc.s      local(0x000F)
+    IL_096362: ldloc.s      local(0x000C)
+    IL_096364: callvirt     PathStroke::get_PenColorWindowsFormsApp1.Models.NotePenColor ()
+    IL_096369: stloc.s      local(0x0010)
+    IL_09636B: ldloca.s     local(0x000F)
+    IL_09636D: call         TypeSpec[592]::GetValueOrDefault
+    IL_096372: ldloc.s      local(0x0010)
+    IL_096374: ceq          
+    IL_096376: ldloca.s     local(0x000F)
+    IL_096378: call         TypeSpec[592]::get_HasValue
+    IL_09637D: and          
+    IL_09637E: brtrue.s     615404
+    IL_096380: ldloc.s      local(0x0005)
+    IL_096382: brtrue.s     615349
+    IL_096384: ldloc.s      local(0x0004)
+    IL_096386: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_09638B: ldloca.s     local(0x0009)
+    IL_09638D: initobj      TypeSpec[108]
+    IL_096393: ldloc.s      local(0x0009)
+    IL_096395: ldloca.s     local(0x0009)
+    IL_096397: initobj      TypeSpec[108]
+    IL_09639D: ldloc.s      local(0x0009)
+    IL_09639F: ldarg.2      
+    IL_0963A0: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_0963A5: newobj       TypeSpec[108]::.ctor
+    IL_0963AA: ldarg.2      
+    IL_0963AB: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_0963B0: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0963B5: ldc.i4.1     
+    IL_0963B6: stloc.s      local(0x0005)
+    IL_0963B8: ldloc.3      
+    IL_0963B9: call         ldstr ';NOTE_PEN_COLOR='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBJ */
+    IL_0963BE: ldloc.s      local(0x000C)
+    IL_0963C0: callvirt     PathStroke::get_PenColorWindowsFormsApp1.Models.NotePenColor ()
+    IL_0963C5: stloc.s      local(0x0011)
+    IL_0963C7: ldloca.s     local(0x0011)
+    IL_0963C9: call         System.Globalization.CultureInfo::get_InvariantCulture
+    IL_0963CE: call         System.Int32::ToString
+    IL_0963D3: call         System.String::Concat
+    IL_0963D8: callvirt     System.Text.StringBuilder::AppendLine
+    IL_0963DD: pop          
+    IL_0963DE: ldloc.s      local(0x000C)
+    IL_0963E0: callvirt     PathStroke::get_PenColorWindowsFormsApp1.Models.NotePenColor ()
+    IL_0963E5: newobj       TypeSpec[592]::.ctor
+    IL_0963EA: stloc.s      local(0x0007)
+    IL_0963EC: ldloc.s      local(0x0008)
+    IL_0963EE: brtrue.s     615411
+    IL_0963F0: ldnull       
+    IL_0963F1: br.s         615432
+    IL_0963F3: ldloc.s      local(0x0008)
+    IL_0963F5: ldloc.s      local(0x000C)
+    IL_0963F7: ldarg.2      
+    IL_0963F8: callvirt     MachineSettings::get_WriteFeedRatefloat32 ()
+    IL_0963FD: ldarg.2      
+    IL_0963FE: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_096403: call         StrokeDynamicsProfile::PlanSystem.Collections.Generic.List`1<WindowsFormsApp1.GCode.StrokeMotionPoint> (WindowsFormsApp1.Models.PathStroke stroke, float32 writeFeed, float32 zFeed)
+    IL_096408: stloc.s      local(0x000D)
+    IL_09640A: ldloc.s      local(0x000D)
+    IL_09640C: brfalse.s    615451
+    IL_09640E: ldloc.s      local(0x000D)
+    IL_096410: callvirt     TypeSpec[593]::get_Count
+    IL_096415: ldc.i4.2     
+    IL_096416: blt          616527
+    IL_09641B: ldloc.s      local(0x000C)
+    IL_09641D: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_096422: ldc.i4.0     
+    IL_096423: callvirt     TypeSpec[169]::get_Item
+    IL_096428: stloc.s      local(0x000E)
+    IL_09642A: ldloc.2      
+    IL_09642B: brfalse      615673
+    IL_096430: ldloc.s      local(0x0004)
+    IL_096432: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_096437: ldloca.s     local(0x000E)
+    IL_096439: call         PathPoint::get_Xfloat32 ()
+    IL_09643E: newobj       TypeSpec[108]::.ctor
+    IL_096443: ldloca.s     local(0x000E)
+    IL_096445: call         PathPoint::get_Yfloat32 ()
+    IL_09644A: newobj       TypeSpec[108]::.ctor
+    IL_09644F: ldloca.s     local(0x0009)
+    IL_096451: initobj      TypeSpec[108]
+    IL_096457: ldloc.s      local(0x0009)
+    IL_096459: ldarg.2      
+    IL_09645A: callvirt     MachineSettings::get_TravelFeedRatefloat32 ()
+    IL_09645F: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_096464: ldloc.3      
+    IL_096465: call         ldstr 'M4 S'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBj */
+    IL_09646A: ldarg.2      
+    IL_09646B: callvirt     MachineSettings::get_EngravingPowerint32 ()
+    IL_096470: call         MachineSettings::NormalizeEngravingPowerint32 (int32 value)
+    IL_096475: stloc.s      local(0x0011)
+    IL_096477: ldloca.s     local(0x0011)
+    IL_096479: call         System.Int32::ToString
+    IL_09647E: call         System.String::Concat
+    IL_096483: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096488: pop          
+    IL_096489: ldc.i4.1     
+    IL_09648A: stloc.s      local(0x0012)
+    IL_09648C: br.s         615640
+    IL_09648E: ldloc.s      local(0x000C)
+    IL_096490: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_096495: ldloc.s      local(0x0012)
+    IL_096497: callvirt     TypeSpec[169]::get_Item
+    IL_09649C: stloc.s      local(0x0013)
+    IL_09649E: ldloc.s      local(0x0004)
+    IL_0964A0: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_0964A5: ldloca.s     local(0x0013)
+    IL_0964A7: call         PathPoint::get_Xfloat32 ()
+    IL_0964AC: newobj       TypeSpec[108]::.ctor
+    IL_0964B1: ldloca.s     local(0x0013)
+    IL_0964B3: call         PathPoint::get_Yfloat32 ()
+    IL_0964B8: newobj       TypeSpec[108]::.ctor
+    IL_0964BD: ldloca.s     local(0x0009)
+    IL_0964BF: initobj      TypeSpec[108]
+    IL_0964C5: ldloc.s      local(0x0009)
+    IL_0964C7: ldarg.2      
+    IL_0964C8: callvirt     MachineSettings::get_WriteFeedRatefloat32 ()
+    IL_0964CD: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0964D2: ldloc.s      local(0x0012)
+    IL_0964D4: ldc.i4.1     
+    IL_0964D5: add          
+    IL_0964D6: stloc.s      local(0x0012)
+    IL_0964D8: ldloc.s      local(0x0012)
+    IL_0964DA: ldloc.s      local(0x000C)
+    IL_0964DC: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_0964E1: callvirt     TypeSpec[169]::get_Count
+    IL_0964E6: blt.s        615566
+    IL_0964E8: ldloc.3      
+    IL_0964E9: call         ldstr 'M5 S0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBh */
+    IL_0964EE: callvirt     System.Text.StringBuilder::AppendLine
+    IL_0964F3: pop          
+    IL_0964F4: br           616527
+    IL_0964F9: ldloc.s      local(0x0005)
+    IL_0964FB: brtrue.s     615729
+    IL_0964FD: ldloc.s      local(0x0004)
+    IL_0964FF: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_096504: ldloca.s     local(0x0009)
+    IL_096506: initobj      TypeSpec[108]
+    IL_09650C: ldloc.s      local(0x0009)
+    IL_09650E: ldloca.s     local(0x0009)
+    IL_096510: initobj      TypeSpec[108]
+    IL_096516: ldloc.s      local(0x0009)
+    IL_096518: ldarg.2      
+    IL_096519: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_09651E: newobj       TypeSpec[108]::.ctor
+    IL_096523: ldarg.2      
+    IL_096524: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_096529: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_09652E: ldc.i4.1     
+    IL_09652F: stloc.s      local(0x0005)
+    IL_096531: ldloc.s      local(0x0004)
+    IL_096533: ldloc.0      
+    IL_096534: brtrue.s     615741
+    IL_096536: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_09653B: br.s         615746
+    IL_09653D: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_096542: ldloca.s     local(0x000E)
+    IL_096544: call         PathPoint::get_Xfloat32 ()
+    IL_096549: newobj       TypeSpec[108]::.ctor
+    IL_09654E: ldloca.s     local(0x000E)
+    IL_096550: call         PathPoint::get_Yfloat32 ()
+    IL_096555: newobj       TypeSpec[108]::.ctor
+    IL_09655A: ldloc.0      
+    IL_09655B: ldloc.s      local(0x0006)
+    IL_09655D: or           
+    IL_09655E: brtrue.s     615789
+    IL_096560: ldarg.2      
+    IL_096561: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_096566: newobj       TypeSpec[108]::.ctor
+    IL_09656B: br.s         615799
+    IL_09656D: ldloca.s     local(0x0009)
+    IL_09656F: initobj      TypeSpec[108]
+    IL_096575: ldloc.s      local(0x0009)
+    IL_096577: ldarg.2      
+    IL_096578: callvirt     MachineSettings::get_TravelFeedRatefloat32 ()
+    IL_09657D: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_096582: ldc.i4.0     
+    IL_096583: stloc.s      local(0x0006)
+    IL_096585: ldloc.s      local(0x0005)
+    IL_096587: brfalse.s    615908
+    IL_096589: ldloc.s      local(0x000D)
+    IL_09658B: brtrue.s     615845
+    IL_09658D: ldarg.2      
+    IL_09658E: callvirt     MachineSettings::get_PenDownVariationEnabledbool ()
+    IL_096593: brtrue.s     615837
+    IL_096595: ldarg.2      
+    IL_096596: callvirt     MachineSettings::get_PenDownZfloat32 ()
+    IL_09659B: br.s         615858
+    IL_09659D: ldarg.2      
+    IL_09659E: callvirt     MachineSettings::get_PenDownStartZfloat32 ()
+    IL_0965A3: br.s         615858
+    IL_0965A5: ldloc.s      local(0x000D)
+    IL_0965A7: ldc.i4.0     
+    IL_0965A8: callvirt     TypeSpec[593]::get_Item
+    IL_0965AD: callvirt     StrokeMotionPoint::get_Depthfloat32 ()
+    IL_0965B2: stloc.s      local(0x0014)
+    IL_0965B4: ldloc.s      local(0x0004)
+    IL_0965B6: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_0965BB: ldloca.s     local(0x0009)
+    IL_0965BD: initobj      TypeSpec[108]
+    IL_0965C3: ldloc.s      local(0x0009)
+    IL_0965C5: ldloca.s     local(0x0009)
+    IL_0965C7: initobj      TypeSpec[108]
+    IL_0965CD: ldloc.s      local(0x0009)
+    IL_0965CF: ldloc.s      local(0x0014)
+    IL_0965D1: newobj       TypeSpec[108]::.ctor
+    IL_0965D6: ldarg.2      
+    IL_0965D7: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_0965DC: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0965E1: ldc.i4.0     
+    IL_0965E2: stloc.s      local(0x0005)
+    IL_0965E4: ldloc.s      local(0x000D)
+    IL_0965E6: brfalse      616133
+    IL_0965EB: ldc.i4.1     
+    IL_0965EC: stloc.s      local(0x0015)
+    IL_0965EE: br           616114
+    IL_0965F3: ldloc.s      local(0x000D)
+    IL_0965F5: ldloc.s      local(0x0015)
+    IL_0965F7: ldc.i4.1     
+    IL_0965F8: sub          
+    IL_0965F9: callvirt     TypeSpec[593]::get_Item
+    IL_0965FE: callvirt     StrokeMotionPoint::get_PositionWindowsFormsApp1.Models.PathPoint ()
+    IL_096603: ldloc.s      local(0x000D)
+    IL_096605: ldloc.s      local(0x0015)
+    IL_096607: callvirt     TypeSpec[593]::get_Item
+    IL_09660C: callvirt     StrokeMotionPoint::get_PositionWindowsFormsApp1.Models.PathPoint ()
+    IL_096611: ldloc.s      local(0x000D)
+    IL_096613: ldloc.s      local(0x0015)
+    IL_096615: ldc.i4.1     
+    IL_096616: sub          
+    IL_096617: callvirt     TypeSpec[593]::get_Item
+    IL_09661C: callvirt     StrokeMotionPoint::get_Depthfloat32 ()
+    IL_096621: ldloc.s      local(0x000D)
+    IL_096623: ldloc.s      local(0x0015)
+    IL_096625: callvirt     TypeSpec[593]::get_Item
+    IL_09662A: callvirt     StrokeMotionPoint::get_Depthfloat32 ()
+    IL_09662F: ldloc.s      local(0x000D)
+    IL_096631: ldloc.s      local(0x0015)
+    IL_096633: callvirt     TypeSpec[593]::get_Item
+    IL_096638: callvirt     StrokeMotionPoint::get_Feedfloat32 ()
+    IL_09663D: ldarg.2      
+    IL_09663E: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_096643: call         X::Afloat32 (WindowsFormsApp1.Models.PathPoint a0, WindowsFormsApp1.Models.PathPoint a1, float32 a2, float32 a3, float32 a4, float32 a5)
+    IL_096648: stloc.s      local(0x0016)
+    IL_09664A: ldloc.s      local(0x0016)
+    IL_09664C: ldc.r4       0.0
+    IL_096651: ble.un.s     616108
+    IL_096653: ldloc.s      local(0x0004)
+    IL_096655: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_09665A: ldloc.s      local(0x000D)
+    IL_09665C: ldloc.s      local(0x0015)
+    IL_09665E: callvirt     TypeSpec[593]::get_Item
+    IL_096663: callvirt     StrokeMotionPoint::get_PositionWindowsFormsApp1.Models.PathPoint ()
+    IL_096668: stloc.s      local(0x0017)
+    IL_09666A: ldloca.s     local(0x0017)
+    IL_09666C: call         PathPoint::get_Xfloat32 ()
+    IL_096671: newobj       TypeSpec[108]::.ctor
+    IL_096676: ldloc.s      local(0x000D)
+    IL_096678: ldloc.s      local(0x0015)
+    IL_09667A: callvirt     TypeSpec[593]::get_Item
+    IL_09667F: callvirt     StrokeMotionPoint::get_PositionWindowsFormsApp1.Models.PathPoint ()
+    IL_096684: stloc.s      local(0x0017)
+    IL_096686: ldloca.s     local(0x0017)
+    IL_096688: call         PathPoint::get_Yfloat32 ()
+    IL_09668D: newobj       TypeSpec[108]::.ctor
+    IL_096692: ldloc.s      local(0x000D)
+    IL_096694: ldloc.s      local(0x0015)
+    IL_096696: callvirt     TypeSpec[593]::get_Item
+    IL_09669B: callvirt     StrokeMotionPoint::get_Depthfloat32 ()
+    IL_0966A0: newobj       TypeSpec[108]::.ctor
+    IL_0966A5: ldloc.s      local(0x0016)
+    IL_0966A7: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0966AC: ldloc.s      local(0x0015)
+    IL_0966AE: ldc.i4.1     
+    IL_0966AF: add          
+    IL_0966B0: stloc.s      local(0x0015)
+    IL_0966B2: ldloc.s      local(0x0015)
+    IL_0966B4: ldloc.s      local(0x000D)
+    IL_0966B6: callvirt     TypeSpec[593]::get_Count
+    IL_0966BB: blt          615923
+    IL_0966C0: br           616472
+    IL_0966C5: ldarg.2      
+    IL_0966C6: callvirt     MachineSettings::get_PenDownVariationEnabledbool ()
+    IL_0966CB: brfalse.s    616168
+    IL_0966CD: ldarg.2      
+    IL_0966CE: callvirt     MachineSettings::get_PenDownEndZfloat32 ()
+    IL_0966D3: ldarg.2      
+    IL_0966D4: callvirt     MachineSettings::get_PenDownStartZfloat32 ()
+    IL_0966D9: sub          
+    IL_0966DA: call         System.Math::Abs
+    IL_0966DF: ldc.r4       9.999999747378752e-05
+    IL_0966E4: cgt          
+    IL_0966E6: br.s         616169
+    IL_0966E8: ldc.i4.0     
+    IL_0966E9: stloc.s      local(0x0018)
+    IL_0966EB: ldloc.s      local(0x0018)
+    IL_0966ED: brtrue.s     616182
+    IL_0966EF: ldc.r4       0.0
+    IL_0966F4: br.s         616189
+    IL_0966F6: ldloc.s      local(0x000C)
+    IL_0966F8: call         GCodeGenerator::Afloat32 (WindowsFormsApp1.Models.PathStroke a0)
+    IL_0966FD: stloc.s      local(0x0019)
+    IL_0966FF: ldc.r4       0.0
+    IL_096704: stloc.s      local(0x001A)
+    IL_096706: ldarg.2      
+    IL_096707: callvirt     MachineSettings::get_PenDownVariationEnabledbool ()
+    IL_09670C: brtrue.s     616214
+    IL_09670E: ldarg.2      
+    IL_09670F: callvirt     MachineSettings::get_PenDownZfloat32 ()
+    IL_096714: br.s         616220
+    IL_096716: ldarg.2      
+    IL_096717: callvirt     MachineSettings::get_PenDownStartZfloat32 ()
+    IL_09671C: stloc.s      local(0x001B)
+    IL_09671E: ldc.i4.1     
+    IL_09671F: stloc.s      local(0x001C)
+    IL_096721: br           616453
+    IL_096726: ldloc.s      local(0x000C)
+    IL_096728: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_09672D: ldloc.s      local(0x001C)
+    IL_09672F: callvirt     TypeSpec[169]::get_Item
+    IL_096734: stloc.s      local(0x001D)
+    IL_096736: ldloca.s     local(0x001E)
+    IL_096738: initobj      TypeSpec[108]
+    IL_09673E: ldloc.s      local(0x0018)
+    IL_096740: brfalse.s    616342
+    IL_096742: ldloc.s      local(0x0019)
+    IL_096744: ldc.r4       9.999999747378752e-05
+    IL_096749: ble.un.s     616342
+    IL_09674B: ldloc.s      local(0x001A)
+    IL_09674D: ldloc.s      local(0x000C)
+    IL_09674F: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_096754: ldloc.s      local(0x001C)
+    IL_096756: ldc.i4.1     
+    IL_096757: sub          
+    IL_096758: callvirt     TypeSpec[169]::get_Item
+    IL_09675D: ldloc.s      local(0x001D)
+    IL_09675F: call         GCodeGenerator::Afloat32 (WindowsFormsApp1.Models.PathPoint a0, WindowsFormsApp1.Models.PathPoint a1)
+    IL_096764: add          
+    IL_096765: stloc.s      local(0x001A)
+    IL_096767: ldc.r4       1.0
+    IL_09676C: ldloc.s      local(0x001A)
+    IL_09676E: ldloc.s      local(0x0019)
+    IL_096770: div          
+    IL_096771: call         System.Math::Min
+    IL_096776: stloc.s      local(0x0021)
+    IL_096778: ldloca.s     local(0x001E)
+    IL_09677A: ldarg.2      
+    IL_09677B: callvirt     MachineSettings::get_PenDownStartZfloat32 ()
+    IL_096780: ldarg.2      
+    IL_096781: callvirt     MachineSettings::get_PenDownEndZfloat32 ()
+    IL_096786: ldarg.2      
+    IL_096787: callvirt     MachineSettings::get_PenDownStartZfloat32 ()
+    IL_09678C: sub          
+    IL_09678D: ldloc.s      local(0x0021)
+    IL_09678F: mul          
+    IL_096790: add          
+    IL_096791: call         TypeSpec[108]::.ctor
+    IL_096796: ldloca.s     local(0x001E)
+    IL_096798: ldloc.s      local(0x001B)
+    IL_09679A: call         TypeSpec[108]::GetValueOrDefault
+    IL_09679F: stloc.s      local(0x001F)
+    IL_0967A1: ldloc.s      local(0x000C)
+    IL_0967A3: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_0967A8: ldloc.s      local(0x001C)
+    IL_0967AA: ldc.i4.1     
+    IL_0967AB: sub          
+    IL_0967AC: callvirt     TypeSpec[169]::get_Item
+    IL_0967B1: ldloc.s      local(0x001D)
+    IL_0967B3: ldloc.s      local(0x001B)
+    IL_0967B5: ldloc.s      local(0x001F)
+    IL_0967B7: ldarg.2      
+    IL_0967B8: callvirt     MachineSettings::get_WriteFeedRatefloat32 ()
+    IL_0967BD: ldarg.2      
+    IL_0967BE: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_0967C3: call         X::Afloat32 (WindowsFormsApp1.Models.PathPoint a0, WindowsFormsApp1.Models.PathPoint a1, float32 a2, float32 a3, float32 a4, float32 a5)
+    IL_0967C8: stloc.s      local(0x0020)
+    IL_0967CA: ldloc.s      local(0x0020)
+    IL_0967CC: ldc.r4       0.0
+    IL_0967D1: ble.un.s     616443
+    IL_0967D3: ldloc.s      local(0x0004)
+    IL_0967D5: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_0967DA: ldloca.s     local(0x001D)
+    IL_0967DC: call         PathPoint::get_Xfloat32 ()
+    IL_0967E1: newobj       TypeSpec[108]::.ctor
+    IL_0967E6: ldloca.s     local(0x001D)
+    IL_0967E8: call         PathPoint::get_Yfloat32 ()
+    IL_0967ED: newobj       TypeSpec[108]::.ctor
+    IL_0967F2: ldloc.s      local(0x001E)
+    IL_0967F4: ldloc.s      local(0x0020)
+    IL_0967F6: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0967FB: ldloc.s      local(0x001F)
+    IL_0967FD: stloc.s      local(0x001B)
+    IL_0967FF: ldloc.s      local(0x001C)
+    IL_096801: ldc.i4.1     
+    IL_096802: add          
+    IL_096803: stloc.s      local(0x001C)
+    IL_096805: ldloc.s      local(0x001C)
+    IL_096807: ldloc.s      local(0x000C)
+    IL_096809: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_09680E: callvirt     TypeSpec[169]::get_Count
+    IL_096813: blt          616230
+    IL_096818: ldloc.0      
+    IL_096819: brfalse.s    616527
+    IL_09681B: ldloc.s      local(0x0004)
+    IL_09681D: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_096822: ldloca.s     local(0x0009)
+    IL_096824: initobj      TypeSpec[108]
+    IL_09682A: ldloc.s      local(0x0009)
+    IL_09682C: ldloca.s     local(0x0009)
+    IL_09682E: initobj      TypeSpec[108]
+    IL_096834: ldloc.s      local(0x0009)
+    IL_096836: ldarg.2      
+    IL_096837: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_09683C: newobj       TypeSpec[108]::.ctor
+    IL_096841: ldarg.2      
+    IL_096842: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_096847: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_09684C: ldc.i4.1     
+    IL_09684D: stloc.s      local(0x0005)
+    IL_09684F: ldloc.s      local(0x000A)
+    IL_096851: callvirt     System.Collections.IEnumerator::MoveNext
+    IL_096856: brtrue       615213
+    IL_09685B: leave.s      616553
+    IL_09685D: ldloc.s      local(0x000A)
+    IL_09685F: brfalse.s    616552
+    IL_096861: ldloc.s      local(0x000A)
+    IL_096863: callvirt     System.IDisposable::Dispose
+    IL_096868: endfinally   
+    IL_096869: ldloc.2      
+    IL_09686A: brtrue.s     616612
+    IL_09686C: ldloc.s      local(0x0005)
+    IL_09686E: brtrue.s     616612
+    IL_096870: ldloc.s      local(0x0004)
+    IL_096872: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_096877: ldloca.s     local(0x0009)
+    IL_096879: initobj      TypeSpec[108]
+    IL_09687F: ldloc.s      local(0x0009)
+    IL_096881: ldloca.s     local(0x0009)
+    IL_096883: initobj      TypeSpec[108]
+    IL_096889: ldloc.s      local(0x0009)
+    IL_09688B: ldarg.2      
+    IL_09688C: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_096891: newobj       TypeSpec[108]::.ctor
+    IL_096896: ldarg.2      
+    IL_096897: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_09689C: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0968A1: ldc.i4.1     
+    IL_0968A2: stloc.s      local(0x0005)
+    IL_0968A4: ldloc.0      
+    IL_0968A5: ldarg.s      argument(0x0007)
+    IL_0968A7: and          
+    IL_0968A8: brfalse.s    616629
+    IL_0968AA: ldloc.s      local(0x0004)
+    IL_0968AC: ldarg.2      
+    IL_0968AD: ldarg.s      argument(0x0008)
+    IL_0968AF: ldloc.2      
+    IL_0968B0: call         GCodeGenerator::Avoid (WindowsFormsApp1.GCode.GCodeGenerator.A a0, WindowsFormsApp1.Models.MachineSettings a1, float32 a2, bool a3)
+    IL_0968B5: ldloc.1      
+    IL_0968B6: brfalse.s    616644
+    IL_0968B8: ldloc.3      
+    IL_0968B9: call         ldstr 'G90'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBG */
+    IL_0968BE: callvirt     System.Text.StringBuilder::AppendLine
+    IL_0968C3: pop          
+    IL_0968C4: ldloc.3      
+    IL_0968C5: callvirt     System.Object::ToString
+    IL_0968CA: ret          
+  [4112] GenerateWritingReturnToOriginstring (WindowsFormsApp1.Models.MachineSettings settings, float32 liftMm, bool includeMillimetreCommand)
+    .locals (void, System.Text.StringBuilder, ?, ?, ?, ?, ?)
+    IL_0968F4: ldarg.1      
+    IL_0968F5: call         GCodeGenerator::Avoid (WindowsFormsApp1.Models.MachineSettings a0)
+    IL_0968FA: ldarg.2      
+    IL_0968FB: call         System.Single::IsNaN
+    IL_096900: brtrue.s     616730
+    IL_096902: ldarg.2      
+    IL_096903: call         System.Single::IsInfinity
+    IL_096908: brtrue.s     616730
+    IL_09690A: ldarg.2      
+    IL_09690B: ldc.r4       0.0
+    IL_096910: blt.s        616730
+    IL_096912: ldarg.2      
+    IL_096913: ldc.r4       3.0
+    IL_096918: ble.un.s     616741
+    IL_09691A: call         ldstr 'liftMm'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBK */
+    IL_09691F: newobj       System.ArgumentOutOfRangeException::.ctor
+    IL_096924: throw        
+    IL_096925: newobj       System.Text.StringBuilder::.ctor
+    IL_09692A: stloc.0      
+    IL_09692B: ldarg.3      
+    IL_09692C: brfalse.s    616762
+    IL_09692E: ldloc.0      
+    IL_09692F: call         ldstr 'G21'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBf */
+    IL_096934: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096939: pop          
+    IL_09693A: ldloc.0      
+    IL_09693B: call         ldstr 'G90'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBG */
+    IL_096940: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096945: pop          
+    IL_096946: ldloc.0      
+    IL_096947: ldc.i4.0     
+    IL_096948: newobj       A::.ctorvoid (System.Text.StringBuilder a0, bool a1)
+    IL_09694D: ldarg.1      
+    IL_09694E: ldarg.2      
+    IL_09694F: ldc.i4.0     
+    IL_096950: call         GCodeGenerator::Avoid (WindowsFormsApp1.GCode.GCodeGenerator.A a0, WindowsFormsApp1.Models.MachineSettings a1, float32 a2, bool a3)
+    IL_096955: ldloc.0      
+    IL_096956: callvirt     System.Object::ToString
+    IL_09695B: ret          
+  [4113] Avoid (WindowsFormsApp1.GCode.GCodeGenerator.A a0, WindowsFormsApp1.Models.MachineSettings a1, float32 a2, bool a3)
+    .locals (char, float32, float32, System.Nullable`1<float32>, ?, ?, ?)
+    IL_096968: ldc.r4       100.0
+    IL_09696D: ldc.r4       2000.0
+    IL_096972: ldarg.1      
+    IL_096973: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_096978: call         System.Math::Min
+    IL_09697D: call         System.Math::Max
+    IL_096982: stloc.0      
+    IL_096983: ldarg.2      
+    IL_096984: conv.r8      
+    IL_096985: ldc.i4.1     
+    IL_096986: ldc.i4.1     
+    IL_096987: call         System.Math::Round
+    IL_09698C: conv.r4      
+    IL_09698D: stloc.1      
+    IL_09698E: ldarg.3      
+    IL_09698F: brtrue.s     616890
+    IL_096991: ldarg.0      
+    IL_096992: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_096997: ldloca.s     local(0x0002)
+    IL_096999: initobj      TypeSpec[108]
+    IL_09699F: ldloc.2      
+    IL_0969A0: ldloca.s     local(0x0002)
+    IL_0969A2: initobj      TypeSpec[108]
+    IL_0969A8: ldloc.2      
+    IL_0969A9: ldarg.1      
+    IL_0969AA: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_0969AF: newobj       TypeSpec[108]::.ctor
+    IL_0969B4: ldloc.0      
+    IL_0969B5: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_0969BA: ldarg.3      
+    IL_0969BB: brtrue.s     616962
+    IL_0969BD: ldloc.1      
+    IL_0969BE: ldc.r4       0.0
+    IL_0969C3: ble.un.s     616962
+    IL_0969C5: ldarg.0      
+    IL_0969C6: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_0969CB: ldloca.s     local(0x0002)
+    IL_0969CD: initobj      TypeSpec[108]
+    IL_0969D3: ldloc.2      
+    IL_0969D4: ldloca.s     local(0x0002)
+    IL_0969D6: initobj      TypeSpec[108]
+    IL_0969DC: ldloc.2      
+    IL_0969DD: ldarg.1      
+    IL_0969DE: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_0969E3: ldarg.1      
+    IL_0969E4: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_0969E9: ldarg.1      
+    IL_0969EA: callvirt     MachineSettings::get_PenDownZfloat32 ()
+    IL_0969EF: blt.s        616948
+    IL_0969F1: ldloc.1      
+    IL_0969F2: br.s         616950
+    IL_0969F4: ldloc.1      
+    IL_0969F5: neg          
+    IL_0969F6: add          
+    IL_0969F7: newobj       TypeSpec[108]::.ctor
+    IL_0969FC: ldloc.0      
+    IL_0969FD: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_096A02: ldarg.0      
+    IL_096A03: call         ldstr 'G0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cf */
+    IL_096A08: ldc.r4       0.0
+    IL_096A0D: newobj       TypeSpec[108]::.ctor
+    IL_096A12: ldc.r4       0.0
+    IL_096A17: newobj       TypeSpec[108]::.ctor
+    IL_096A1C: ldloca.s     local(0x0002)
+    IL_096A1E: initobj      TypeSpec[108]
+    IL_096A24: ldloc.2      
+    IL_096A25: ldarg.1      
+    IL_096A26: callvirt     MachineSettings::get_TravelFeedRatefloat32 ()
+    IL_096A2B: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_096A30: ldarg.3      
+    IL_096A31: brtrue.s     617060
+    IL_096A33: ldloc.1      
+    IL_096A34: ldc.r4       0.0
+    IL_096A39: ble.un.s     617060
+    IL_096A3B: ldarg.0      
+    IL_096A3C: call         ldstr 'G1'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::cG */
+    IL_096A41: ldloca.s     local(0x0002)
+    IL_096A43: initobj      TypeSpec[108]
+    IL_096A49: ldloc.2      
+    IL_096A4A: ldloca.s     local(0x0002)
+    IL_096A4C: initobj      TypeSpec[108]
+    IL_096A52: ldloc.2      
+    IL_096A53: ldarg.1      
+    IL_096A54: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_096A59: newobj       TypeSpec[108]::.ctor
+    IL_096A5E: ldloc.0      
+    IL_096A5F: callvirt     A::Avoid (string a0, System.Nullable`1<float32> a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, float32 a4)
+    IL_096A64: ret          
+  [4114] Avoid (WindowsFormsApp1.Models.MachineSettings a0)
+    .locals (int8, float32[], int32, float32, float32, ?, ?)
+    IL_096A74: ldc.i4.3     
+    IL_096A75: newarr       System.Single
+    IL_096A7A: dup          
+    IL_096A7B: ldc.i4.0     
+    IL_096A7C: ldarg.0      
+    IL_096A7D: callvirt     MachineSettings::get_TravelFeedRatefloat32 ()
+    IL_096A82: stelem.r4    
+    IL_096A83: dup          
+    IL_096A84: ldc.i4.1     
+    IL_096A85: ldarg.0      
+    IL_096A86: callvirt     MachineSettings::get_WriteFeedRatefloat32 ()
+    IL_096A8B: stelem.r4    
+    IL_096A8C: dup          
+    IL_096A8D: ldc.i4.2     
+    IL_096A8E: ldarg.0      
+    IL_096A8F: callvirt     MachineSettings::get_ZFeedRatefloat32 ()
+    IL_096A94: stelem.r4    
+    IL_096A95: stloc.0      
+    IL_096A96: ldc.i4.0     
+    IL_096A97: stloc.1      
+    IL_096A98: br.s         617149
+    IL_096A9A: ldloc.0      
+    IL_096A9B: ldloc.1      
+    IL_096A9C: ldelem.r4    
+    IL_096A9D: stloc.2      
+    IL_096A9E: ldloc.2      
+    IL_096A9F: ldc.r4       0.0010000000474974513
+    IL_096AA4: blt.un.s     617134
+    IL_096AA6: ldloc.2      
+    IL_096AA7: call         System.Single::IsInfinity
+    IL_096AAC: brfalse.s    617145
+    IL_096AAE: call         ldstr '书写、空移及抬落笔速度必须为有效正数，且不小于 0.001。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBk */
+    IL_096AB3: newobj       System.InvalidOperationException::.ctor
+    IL_096AB8: throw        
+    IL_096AB9: ldloc.1      
+    IL_096ABA: ldc.i4.1     
+    IL_096ABB: add          
+    IL_096ABC: stloc.1      
+    IL_096ABD: ldloc.1      
+    IL_096ABE: ldloc.0      
+    IL_096ABF: ldlen        
+    IL_096AC0: conv.i4      
+    IL_096AC1: blt.s        617114
+    IL_096AC3: ldarg.0      
+    IL_096AC4: callvirt     MachineSettings::get_StrokeDynamicsWindowsFormsApp1.Models.StrokeDynamicsSettings ()
+    IL_096AC9: dup          
+    IL_096ACA: brtrue.s     617168
+    IL_096ACC: pop          
+    IL_096ACD: ldc.i4.0     
+    IL_096ACE: br.s         617173
+    IL_096AD0: call         StrokeDynamicsSettings::get_Enabledbool ()
+    IL_096AD5: brtrue.s     617244
+    IL_096AD7: ldarg.0      
+    IL_096AD8: callvirt     MachineSettings::get_PenDownVariationEnabledbool ()
+    IL_096ADD: brtrue.s     617209
+    IL_096ADF: ldc.i4.2     
+    IL_096AE0: newarr       System.Single
+    IL_096AE5: dup          
+    IL_096AE6: ldc.i4.0     
+    IL_096AE7: ldarg.0      
+    IL_096AE8: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_096AED: stelem.r4    
+    IL_096AEE: dup          
+    IL_096AEF: ldc.i4.1     
+    IL_096AF0: ldarg.0      
+    IL_096AF1: callvirt     MachineSettings::get_PenDownZfloat32 ()
+    IL_096AF6: stelem.r4    
+    IL_096AF7: br.s         617259
+    IL_096AF9: ldc.i4.3     
+    IL_096AFA: newarr       System.Single
+    IL_096AFF: dup          
+    IL_096B00: ldc.i4.0     
+    IL_096B01: ldarg.0      
+    IL_096B02: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_096B07: stelem.r4    
+    IL_096B08: dup          
+    IL_096B09: ldc.i4.1     
+    IL_096B0A: ldarg.0      
+    IL_096B0B: callvirt     MachineSettings::get_PenDownStartZfloat32 ()
+    IL_096B10: stelem.r4    
+    IL_096B11: dup          
+    IL_096B12: ldc.i4.2     
+    IL_096B13: ldarg.0      
+    IL_096B14: callvirt     MachineSettings::get_PenDownEndZfloat32 ()
+    IL_096B19: stelem.r4    
+    IL_096B1A: br.s         617259
+    IL_096B1C: ldc.i4.1     
+    IL_096B1D: newarr       System.Single
+    IL_096B22: dup          
+    IL_096B23: ldc.i4.0     
+    IL_096B24: ldarg.0      
+    IL_096B25: callvirt     MachineSettings::get_PenUpZfloat32 ()
+    IL_096B2A: stelem.r4    
+    IL_096B2B: stloc.0      
+    IL_096B2C: ldc.i4.0     
+    IL_096B2D: stloc.1      
+    IL_096B2E: br.s         617299
+    IL_096B30: ldloc.0      
+    IL_096B31: ldloc.1      
+    IL_096B32: ldelem.r4    
+    IL_096B33: stloc.3      
+    IL_096B34: ldloc.3      
+    IL_096B35: call         System.Single::IsNaN
+    IL_096B3A: brtrue.s     617284
+    IL_096B3C: ldloc.3      
+    IL_096B3D: call         System.Single::IsInfinity
+    IL_096B42: brfalse.s    617295
+    IL_096B44: call         ldstr '抬落笔高度必须为有效数值。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBL */
+    IL_096B49: newobj       System.InvalidOperationException::.ctor
+    IL_096B4E: throw        
+    IL_096B4F: ldloc.1      
+    IL_096B50: ldc.i4.1     
+    IL_096B51: add          
+    IL_096B52: stloc.1      
+    IL_096B53: ldloc.1      
+    IL_096B54: ldloc.0      
+    IL_096B55: ldlen        
+    IL_096B56: conv.i4      
+    IL_096B57: blt.s        617264
+    IL_096B59: ret          
+  [4115] Afloat32 (WindowsFormsApp1.Models.PathStroke a0)
+    .locals (bool, float32, int32, ?, ?, ?, ?)
+    IL_096B68: ldc.r4       0.0
+    IL_096B6D: stloc.0      
+    IL_096B6E: ldc.i4.1     
+    IL_096B6F: stloc.1      
+    IL_096B70: br.s         617368
+    IL_096B72: ldloc.0      
+    IL_096B73: ldarg.0      
+    IL_096B74: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_096B79: ldloc.1      
+    IL_096B7A: ldc.i4.1     
+    IL_096B7B: sub          
+    IL_096B7C: callvirt     TypeSpec[169]::get_Item
+    IL_096B81: ldarg.0      
+    IL_096B82: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_096B87: ldloc.1      
+    IL_096B88: callvirt     TypeSpec[169]::get_Item
+    IL_096B8D: call         GCodeGenerator::Afloat32 (WindowsFormsApp1.Models.PathPoint a0, WindowsFormsApp1.Models.PathPoint a1)
+    IL_096B92: add          
+    IL_096B93: stloc.0      
+    IL_096B94: ldloc.1      
+    IL_096B95: ldc.i4.1     
+    IL_096B96: add          
+    IL_096B97: stloc.1      
+    IL_096B98: ldloc.1      
+    IL_096B99: ldarg.0      
+    IL_096B9A: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_096B9F: callvirt     TypeSpec[169]::get_Count
+    IL_096BA4: blt.s        617330
+    IL_096BA6: ldloc.0      
+    IL_096BA7: ret          
+  [4116] Afloat32 (WindowsFormsApp1.Models.PathPoint a0, WindowsFormsApp1.Models.PathPoint a1)
+    .locals (void, float64, ?, ?, ?, ?, ?)
+    IL_096BB4: ldarga.s     argument(0x0001)
+    IL_096BB6: call         PathPoint::get_Xfloat32 ()
+    IL_096BBB: ldarga.s     argument(0x0000)
+    IL_096BBD: call         PathPoint::get_Xfloat32 ()
+    IL_096BC2: sub          
+    IL_096BC3: conv.r8      
+    IL_096BC4: ldarga.s     argument(0x0001)
+    IL_096BC6: call         PathPoint::get_Yfloat32 ()
+    IL_096BCB: ldarga.s     argument(0x0000)
+    IL_096BCD: call         PathPoint::get_Yfloat32 ()
+    IL_096BD2: sub          
+    IL_096BD3: conv.r8      
+    IL_096BD4: stloc.0      
+    IL_096BD5: dup          
+    IL_096BD6: mul          
+    IL_096BD7: ldloc.0      
+    IL_096BD8: ldloc.0      
+    IL_096BD9: mul          
+    IL_096BDA: add          
+    IL_096BDB: call         System.Math::Sqrt
+    IL_096BE0: conv.r4      
+    IL_096BE1: ret          
+  [4117] TryGetFirstDrawablePointbool (System.Collections.Generic.IEnumerable`1<WindowsFormsApp1.Models.PathStroke> strokes, ref float32 x, ref float32 y)
+    .locals (int8, System.Collections.Generic.IEnumerator`1<WindowsFormsApp1.Models.PathStroke>, WindowsFormsApp1.Models.PathStroke, WindowsFormsApp1.Models.PathPoint, bool, ?, ?)
+    IL_096BF0: ldarg.0      
+    IL_096BF1: callvirt     TypeSpec[167]::GetEnumerator
+    IL_096BF6: stloc.0      
+    IL_096BF7: br.s         617541
+    IL_096BF9: ldloc.0      
+    IL_096BFA: callvirt     TypeSpec[168]::get_Current
+    IL_096BFF: stloc.1      
+    IL_096C00: ldloc.1      
+    IL_096C01: callvirt     PathStroke::get_IsDrawablebool ()
+    IL_096C06: brfalse.s    617541
+    IL_096C08: ldloc.1      
+    IL_096C09: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_096C0E: callvirt     TypeSpec[169]::get_Count
+    IL_096C13: brfalse.s    617541
+    IL_096C15: ldarg.1      
+    IL_096C16: ldloc.1      
+    IL_096C17: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_096C1C: ldc.i4.0     
+    IL_096C1D: callvirt     TypeSpec[169]::get_Item
+    IL_096C22: stloc.2      
+    IL_096C23: ldloca.s     local(0x0002)
+    IL_096C25: call         PathPoint::get_Xfloat32 ()
+    IL_096C2A: stind.r4     
+    IL_096C2B: ldarg.2      
+    IL_096C2C: ldloc.1      
+    IL_096C2D: callvirt     PathStroke::get_PointsSystem.Collections.Generic.List`1<WindowsFormsApp1.Models.PathPoint> ()
+    IL_096C32: ldc.i4.0     
+    IL_096C33: callvirt     TypeSpec[169]::get_Item
+    IL_096C38: stloc.2      
+    IL_096C39: ldloca.s     local(0x0002)
+    IL_096C3B: call         PathPoint::get_Yfloat32 ()
+    IL_096C40: stind.r4     
+    IL_096C41: ldc.i4.1     
+    IL_096C42: stloc.3      
+    IL_096C43: leave.s      617577
+    IL_096C45: ldloc.0      
+    IL_096C46: callvirt     System.Collections.IEnumerator::MoveNext
+    IL_096C4B: brtrue.s     617465
+    IL_096C4D: leave.s      617561
+    IL_096C4F: ldloc.0      
+    IL_096C50: brfalse.s    617560
+    IL_096C52: ldloc.0      
+    IL_096C53: callvirt     System.IDisposable::Dispose
+    IL_096C58: endfinally   
+    IL_096C59: ldarg.1      
+    IL_096C5A: ldc.r4       0.0
+    IL_096C5F: stind.r4     
+    IL_096C60: ldarg.2      
+    IL_096C61: ldc.r4       0.0
+    IL_096C66: stind.r4     
+    IL_096C67: ldc.i4.0     
+    IL_096C68: ret          
+    IL_096C69: ldloc.3      
+    IL_096C6A: ret          
+  [4118] Avoid (System.Text.StringBuilder a0, string a1, System.Nullable`1<float32> a2, System.Nullable`1<float32> a3, System.Nullable`1<float32> a4, float32 a5)
+    IL_096C88: ldarg.0      
+    IL_096C89: ldarg.1      
+    IL_096C8A: callvirt     System.Text.StringBuilder::Append
+    IL_096C8F: pop          
+    IL_096C90: ldarga.s     argument(0x0002)
+    IL_096C92: call         TypeSpec[108]::get_HasValue
+    IL_096C97: brfalse.s    617654
+    IL_096C99: ldarg.0      
+    IL_096C9A: call         ldstr ' X'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBl */
+    IL_096C9F: callvirt     System.Text.StringBuilder::Append
+    IL_096CA4: ldarga.s     argument(0x0002)
+    IL_096CA6: call         TypeSpec[108]::get_Value
+    IL_096CAB: call         GCodeGenerator::Astring (float32 a0)
+    IL_096CB0: callvirt     System.Text.StringBuilder::Append
+    IL_096CB5: pop          
+    IL_096CB6: ldarga.s     argument(0x0003)
+    IL_096CB8: call         TypeSpec[108]::get_HasValue
+    IL_096CBD: brfalse.s    617692
+    IL_096CBF: ldarg.0      
+    IL_096CC0: call         ldstr ' Y'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBM */
+    IL_096CC5: callvirt     System.Text.StringBuilder::Append
+    IL_096CCA: ldarga.s     argument(0x0003)
+    IL_096CCC: call         TypeSpec[108]::get_Value
+    IL_096CD1: call         GCodeGenerator::Astring (float32 a0)
+    IL_096CD6: callvirt     System.Text.StringBuilder::Append
+    IL_096CDB: pop          
+    IL_096CDC: ldarga.s     argument(0x0004)
+    IL_096CDE: call         TypeSpec[108]::get_HasValue
+    IL_096CE3: brfalse.s    617730
+    IL_096CE5: ldarg.0      
+    IL_096CE6: call         ldstr ' Z'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBm */
+    IL_096CEB: callvirt     System.Text.StringBuilder::Append
+    IL_096CF0: ldarga.s     argument(0x0004)
+    IL_096CF2: call         TypeSpec[108]::get_Value
+    IL_096CF7: call         GCodeGenerator::Astring (float32 a0)
+    IL_096CFC: callvirt     System.Text.StringBuilder::Append
+    IL_096D01: pop          
+    IL_096D02: ldarg.0      
+    IL_096D03: call         ldstr ' F'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBN */
+    IL_096D08: callvirt     System.Text.StringBuilder::Append
+    IL_096D0D: ldarg.s      argument(0x0005)
+    IL_096D0F: call         GCodeGenerator::Astring (float32 a0)
+    IL_096D14: callvirt     System.Text.StringBuilder::Append
+    IL_096D19: pop          
+    IL_096D1A: ldarg.0      
+    IL_096D1B: callvirt     System.Text.StringBuilder::AppendLine
+    IL_096D20: pop          
+    IL_096D21: ret          
+  [4119] Astring (float32 a0)
+    IL_01346C: ldarga.s     argument(0x0000)
+    IL_01346E: call         ldstr '0.###'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::DI */
+    IL_013473: call         System.Globalization.CultureInfo::get_InvariantCulture
+    IL_013478: call         System.Single::ToString
+    IL_01347D: ret          
+  [4120] .ctorvoid ()
+    IL_000931: ldarg.0      
+    IL_000932: call         System.Object::.ctor
+    IL_000937: ret          

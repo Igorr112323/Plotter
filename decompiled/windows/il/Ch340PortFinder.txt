@@ -1,0 +1,287 @@
+=== WindowsFormsApp1.Communication.Ch340PortFinder
+  field [4017] Ob : System.Text.RegularExpressions.Regex
+  [5486] FindFirstPortstring ()
+    .locals (void, string[], ?, ?, ?, ?, ?)
+    IL_0D05F0: call         Ch340PortFinder::FindAllPortsstring[] ()
+    IL_0D05F5: stloc.0      
+    IL_0D05F6: ldloc.0      
+    IL_0D05F7: ldlen        
+    IL_0D05F8: brtrue.s     853500
+    IL_0D05FA: ldnull       
+    IL_0D05FB: ret          
+    IL_0D05FC: ldloc.0      
+    IL_0D05FD: ldc.i4.0     
+    IL_0D05FE: ldelem.ref   
+    IL_0D05FF: ret          
+  [5487] FindAllPortsstring[] ()
+    IL_0D0601: ldsfld       BqB : System.Func`3<string, string, bool>
+    IL_0D0606: dup          
+    IL_0D0607: brtrue.s     853536
+    IL_0D0609: pop          
+    IL_0D060A: ldsfld       Bqa : WindowsFormsApp1.Communication.Ch340PortFinder.A
+    IL_0D060F: ldftn        A::Abool (string a0, string a1)
+    IL_0D0615: newobj       TypeSpec[769]::.ctor
+    IL_0D061A: dup          
+    IL_0D061B: stsfld       BqB : System.Func`3<string, string, bool>
+    IL_0D0620: call         Ch340PortFinder::Astring[] (System.Func`3<string, string, bool> a0)
+    IL_0D0625: ret          
+  [5488] FindAllSupportedPortsstring[] ()
+    IL_0D0627: ldnull       
+    IL_0D0628: ldftn        Ch340PortFinder::Abool (string a0, string a1)
+    IL_0D062E: newobj       TypeSpec[769]::.ctor
+    IL_0D0633: call         Ch340PortFinder::Astring[] (System.Func`3<string, string, bool> a0)
+    IL_0D0638: ret          
+  [5489] IsSupportedPortbool (string portName)
+    .locals (void, WindowsFormsApp1.Communication.Ch340PortFinder.a, ?, ?, ?, ?, ?)
+    IL_0D0648: newobj       a::.ctorvoid ()
+    IL_0D064D: stloc.0      
+    IL_0D064E: ldloc.0      
+    IL_0D064F: ldarg.0      
+    IL_0D0650: stfld        BqC : string
+    IL_0D0655: ldloc.0      
+    IL_0D0656: ldfld        BqC : string
+    IL_0D065B: call         System.String::IsNullOrWhiteSpace
+    IL_0D0660: brfalse.s    853604
+    IL_0D0662: ldc.i4.0     
+    IL_0D0663: ret          
+    IL_0D0664: call         Ch340PortFinder::FindAllSupportedPortsstring[] ()
+    IL_0D0669: ldloc.0      
+    IL_0D066A: ldftn        a::Abool (string a0)
+    IL_0D0670: newobj       TypeSpec[180]::.ctor
+    IL_0D0675: call         MethodSpec[87]
+    IL_0D067A: ret          
+  [5490] Astring[] (System.Func`3<string, string, bool> a0)
+    .locals (int32, System.Collections.Generic.List`1<string>, System.Management.ManagementObjectSearcher, ManagementObjectEnumerator, System.Management.ManagementObject, string, string)
+    IL_0D0688: newobj       TypeSpec[70]::.ctor
+    IL_0D068D: stloc.0      
+    IL_0D068E: call         ldstr "SELECT Caption, PNPDeviceID, ConfigManagerErrorCode FROM Win32_PnPEntity WHERE Caption LIKE '%(COM%'"   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acJ */
+    IL_0D0693: newobj       System.Management.ManagementObjectSearcher::.ctor
+    IL_0D0698: stloc.1      
+    IL_0D0699: ldloc.1      
+    IL_0D069A: callvirt     System.Management.ManagementObjectSearcher::Get
+    IL_0D069F: callvirt     System.Management.ManagementObjectCollection::GetEnumerator
+    IL_0D06A4: stloc.2      
+    IL_0D06A5: br           853853
+    IL_0D06AA: ldloc.2      
+    IL_0D06AB: callvirt     ManagementObjectEnumerator::get_Current
+    IL_0D06B0: castclass    System.Management.ManagementObject
+    IL_0D06B5: stloc.3      
+    IL_0D06B6: ldloc.3      
+    IL_0D06B7: call         ldstr 'ConfigManagerErrorCode'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acj */
+    IL_0D06BC: callvirt     System.Management.ManagementBaseObject::get_Item
+    IL_0D06C1: brfalse.s    853720
+    IL_0D06C3: ldloc.3      
+    IL_0D06C4: call         ldstr 'ConfigManagerErrorCode'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acj */
+    IL_0D06C9: callvirt     System.Management.ManagementBaseObject::get_Item
+    IL_0D06CE: call         System.Convert::ToUInt32
+    IL_0D06D3: brtrue       853853
+    IL_0D06D8: ldloc.3      
+    IL_0D06D9: call         ldstr 'Caption'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acK */
+    IL_0D06DE: callvirt     System.Management.ManagementBaseObject::get_Item
+    IL_0D06E3: isinst       System.String
+    IL_0D06E8: stloc.s      local(0x0004)
+    IL_0D06EA: ldloc.3      
+    IL_0D06EB: call         ldstr 'PNPDeviceID'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::ack */
+    IL_0D06F0: callvirt     System.Management.ManagementBaseObject::get_Item
+    IL_0D06F5: isinst       System.String
+    IL_0D06FA: stloc.s      local(0x0005)
+    IL_0D06FC: ldloc.s      local(0x0004)
+    IL_0D06FE: call         System.String::IsNullOrEmpty
+    IL_0D0703: brtrue.s     853853
+    IL_0D0705: ldarg.0      
+    IL_0D0706: ldloc.s      local(0x0004)
+    IL_0D0708: ldloc.s      local(0x0005)
+    IL_0D070A: callvirt     TypeSpec[769]::Invoke
+    IL_0D070F: brfalse.s    853853
+    IL_0D0711: ldsfld       Ob : System.Text.RegularExpressions.Regex
+    IL_0D0716: ldloc.s      local(0x0004)
+    IL_0D0718: callvirt     System.Text.RegularExpressions.Regex::Match
+    IL_0D071D: stloc.s      local(0x0006)
+    IL_0D071F: ldloc.s      local(0x0006)
+    IL_0D0721: callvirt     System.Text.RegularExpressions.Group::get_Success
+    IL_0D0726: brfalse.s    853853
+    IL_0D0728: call         ldstr 'COM'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acL */
+    IL_0D072D: ldloc.s      local(0x0006)
+    IL_0D072F: callvirt     System.Text.RegularExpressions.Match::get_Groups
+    IL_0D0734: ldc.i4.1     
+    IL_0D0735: callvirt     System.Text.RegularExpressions.GroupCollection::get_Item
+    IL_0D073A: callvirt     System.Text.RegularExpressions.Capture::get_Value
+    IL_0D073F: call         System.String::Concat
+    IL_0D0744: stloc.s      local(0x0007)
+    IL_0D0746: ldloc.0      
+    IL_0D0747: ldloc.s      local(0x0007)
+    IL_0D0749: call         System.StringComparer::get_OrdinalIgnoreCase
+    IL_0D074E: call         MethodSpec[26]
+    IL_0D0753: brtrue.s     853853
+    IL_0D0755: ldloc.0      
+    IL_0D0756: ldloc.s      local(0x0007)
+    IL_0D0758: callvirt     TypeSpec[70]::Add
+    IL_0D075D: ldloc.2      
+    IL_0D075E: callvirt     ManagementObjectEnumerator::MoveNext
+    IL_0D0763: brtrue       853674
+    IL_0D0768: leave.s      853876
+    IL_0D076A: ldloc.2      
+    IL_0D076B: brfalse.s    853875
+    IL_0D076D: ldloc.2      
+    IL_0D076E: callvirt     System.IDisposable::Dispose
+    IL_0D0773: endfinally   
+    IL_0D0774: leave.s      853888
+    IL_0D0776: ldloc.1      
+    IL_0D0777: brfalse.s    853887
+    IL_0D0779: ldloc.1      
+    IL_0D077A: callvirt     System.IDisposable::Dispose
+    IL_0D077F: endfinally   
+    IL_0D0780: leave.s      853893
+    IL_0D0782: pop          
+    IL_0D0783: leave.s      853893
+    IL_0D0785: ldloc.0      
+    IL_0D0786: ldsfld       Bqb : System.Func`2<string, string>
+    IL_0D078B: dup          
+    IL_0D078C: brtrue.s     853925
+    IL_0D078E: pop          
+    IL_0D078F: ldsfld       Bqa : WindowsFormsApp1.Communication.Ch340PortFinder.A
+    IL_0D0794: ldftn        A::Astring (string a0)
+    IL_0D079A: newobj       TypeSpec[210]::.ctor
+    IL_0D079F: dup          
+    IL_0D07A0: stsfld       Bqb : System.Func`2<string, string>
+    IL_0D07A5: call         System.StringComparer::get_OrdinalIgnoreCase
+    IL_0D07AA: call         MethodSpec[619]
+    IL_0D07AF: call         MethodSpec[36]
+    IL_0D07B4: ret          
+  [5491] Abool (string a0)
+    IL_0D07E1: ldarg.0      
+    IL_0D07E2: call         ldstr 'CH340'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acl */
+    IL_0D07E7: ldc.i4.5     
+    IL_0D07E8: callvirt     System.String::IndexOf
+    IL_0D07ED: ldc.i4.0     
+    IL_0D07EE: bge.s        854019
+    IL_0D07F0: ldarg.0      
+    IL_0D07F1: call         ldstr 'CH341'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acM */
+    IL_0D07F6: ldc.i4.5     
+    IL_0D07F7: callvirt     System.String::IndexOf
+    IL_0D07FC: ldc.i4.0     
+    IL_0D07FD: clt          
+    IL_0D07FF: ldc.i4.0     
+    IL_0D0800: ceq          
+    IL_0D0802: ret          
+    IL_0D0803: ldc.i4.1     
+    IL_0D0804: ret          
+  [5492] Abool (string a0, string a1)
+    IL_0D0806: ldarg.0      
+    IL_0D0807: call         Ch340PortFinder::Abool (string a0)
+    IL_0D080C: brtrue.s     854046
+    IL_0D080E: ldarg.1      
+    IL_0D080F: call         Ch340PortFinder::abool (string a0)
+    IL_0D0814: brtrue.s     854046
+    IL_0D0816: ldarg.0      
+    IL_0D0817: ldarg.1      
+    IL_0D0818: call         Ch340PortFinder::abool (string a0, string a1)
+    IL_0D081D: ret          
+    IL_0D081E: ldc.i4.1     
+    IL_0D081F: ret          
+  [5493] abool (string a0)
+    .locals (char, string[], int32, string, ?, ?, ?)
+    IL_0D082C: ldarg.0      
+    IL_0D082D: call         System.String::IsNullOrEmpty
+    IL_0D0832: brfalse.s    854070
+    IL_0D0834: ldc.i4.0     
+    IL_0D0835: ret          
+    IL_0D0836: ldc.i4.2     
+    IL_0D0837: newarr       System.String
+    IL_0D083C: dup          
+    IL_0D083D: ldc.i4.0     
+    IL_0D083E: call         ldstr 'USB\\VID_1A86&PID_7523'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acm */
+    IL_0D0843: stelem.ref   
+    IL_0D0844: dup          
+    IL_0D0845: ldc.i4.1     
+    IL_0D0846: call         ldstr 'USB\\VID_1A86&PID_5523'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acN */
+    IL_0D084B: stelem.ref   
+    IL_0D084C: stloc.0      
+    IL_0D084D: ldc.i4.0     
+    IL_0D084E: stloc.1      
+    IL_0D084F: br.s         854163
+    IL_0D0851: ldloc.0      
+    IL_0D0852: ldloc.1      
+    IL_0D0853: ldelem.ref   
+    IL_0D0854: stloc.2      
+    IL_0D0855: ldarg.0      
+    IL_0D0856: ldloc.2      
+    IL_0D0857: ldc.i4.5     
+    IL_0D0858: callvirt     System.String::StartsWith
+    IL_0D085D: brfalse.s    854159
+    IL_0D085F: ldarg.0      
+    IL_0D0860: callvirt     System.String::get_Length
+    IL_0D0865: ldloc.2      
+    IL_0D0866: callvirt     System.String::get_Length
+    IL_0D086B: beq.s        854157
+    IL_0D086D: ldarg.0      
+    IL_0D086E: ldloc.2      
+    IL_0D086F: callvirt     System.String::get_Length
+    IL_0D0874: callvirt     System.String::get_Chars
+    IL_0D0879: ldc.i4.s     38
+    IL_0D087B: beq.s        854157
+    IL_0D087D: ldarg.0      
+    IL_0D087E: ldloc.2      
+    IL_0D087F: callvirt     System.String::get_Length
+    IL_0D0884: callvirt     System.String::get_Chars
+    IL_0D0889: ldc.i4.s     92
+    IL_0D088B: bne.un.s     854159
+    IL_0D088D: ldc.i4.1     
+    IL_0D088E: ret          
+    IL_0D088F: ldloc.1      
+    IL_0D0890: ldc.i4.1     
+    IL_0D0891: add          
+    IL_0D0892: stloc.1      
+    IL_0D0893: ldloc.1      
+    IL_0D0894: ldloc.0      
+    IL_0D0895: ldlen        
+    IL_0D0896: conv.i4      
+    IL_0D0897: blt.s        854097
+    IL_0D0899: ldc.i4.0     
+    IL_0D089A: ret          
+  [5494] abool (string a0, string a1)
+    IL_0D08A8: ldarg.0      
+    IL_0D08A9: call         ldstr 'Bluetooth'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acn */
+    IL_0D08AE: call         Ch340PortFinder::Bbool (string a0, string a1)
+    IL_0D08B3: brtrue.s     854250
+    IL_0D08B5: ldarg.0      
+    IL_0D08B6: call         ldstr '蓝牙'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acO */
+    IL_0D08BB: ldc.i4.5     
+    IL_0D08BC: callvirt     System.String::IndexOf
+    IL_0D08C1: ldc.i4.0     
+    IL_0D08C2: bge.s        854250
+    IL_0D08C4: ldarg.1      
+    IL_0D08C5: call         ldstr 'BTHENUM'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aco */
+    IL_0D08CA: call         Ch340PortFinder::Bbool (string a0, string a1)
+    IL_0D08CF: brtrue.s     854250
+    IL_0D08D1: ldarg.1      
+    IL_0D08D2: call         ldstr 'BTHMODEM'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acP */
+    IL_0D08D7: call         Ch340PortFinder::Bbool (string a0, string a1)
+    IL_0D08DC: brtrue.s     854250
+    IL_0D08DE: ldarg.1      
+    IL_0D08DF: call         ldstr 'BTH'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acp */
+    IL_0D08E4: call         Ch340PortFinder::Bbool (string a0, string a1)
+    IL_0D08E9: ret          
+    IL_0D08EA: ldc.i4.1     
+    IL_0D08EB: ret          
+  [5495] Bbool (string a0, string a1)
+    IL_0D08ED: ldarg.0      
+    IL_0D08EE: call         System.String::IsNullOrEmpty
+    IL_0D08F3: brtrue.s     854276
+    IL_0D08F5: ldarg.0      
+    IL_0D08F6: ldarg.1      
+    IL_0D08F7: ldc.i4.5     
+    IL_0D08F8: callvirt     System.String::IndexOf
+    IL_0D08FD: ldc.i4.0     
+    IL_0D08FE: clt          
+    IL_0D0900: ldc.i4.0     
+    IL_0D0901: ceq          
+    IL_0D0903: ret          
+    IL_0D0904: ldc.i4.0     
+    IL_0D0905: ret          
+  [5496] .cctorvoid ()
+    IL_0D0907: call         ldstr '\\(COM(\\d+)\\)'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acQ */
+    IL_0D090C: ldc.i4.s     9
+    IL_0D090E: newobj       System.Text.RegularExpressions.Regex::.ctor
+    IL_0D0913: stsfld       Ob : System.Text.RegularExpressions.Regex
+    IL_0D0918: ret          

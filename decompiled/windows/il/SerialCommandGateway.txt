@@ -1,0 +1,1185 @@
+=== WindowsFormsApp1.Communication.SerialCommandGateway
+  field [4087] OO : float64
+  field [4088] Oo : float64
+  field [4089] OP : System.Text.RegularExpressions.Regex
+  field [4090] Op : System.Text.RegularExpressions.Regex
+  field [4091] OQ : System.Text.RegularExpressions.Regex
+  field [4092] Oq : System.Text.RegularExpressions.Regex
+  field [4093] OR : a.aq
+  [5548] add_LogReceivedvoid (System.EventHandler`1<string> value)
+    IL_0D17AF: ldarg.0      
+    IL_0D17B0: ldfld        OR : a.aq
+    IL_0D17B5: ldarg.1      
+    IL_0D17B6: callvirt     aq::Avoid (System.EventHandler`1<string> a0)
+    IL_0D17BB: ret          
+  [5549] remove_LogReceivedvoid (System.EventHandler`1<string> value)
+    IL_0D17BD: ldarg.0      
+    IL_0D17BE: ldfld        OR : a.aq
+    IL_0D17C3: ldarg.1      
+    IL_0D17C4: callvirt     aq::avoid (System.EventHandler`1<string> a0)
+    IL_0D17C9: ret          
+  [5550] get_IsOpenbool ()
+    IL_0D17CB: ldarg.0      
+    IL_0D17CC: ldfld        OR : a.aq
+    IL_0D17D1: callvirt     aq::get_IsOpenbool ()
+    IL_0D17D6: ret          
+  [5551] Astring ()
+    IL_0D17D8: ldarg.0      
+    IL_0D17D9: ldfld        OR : a.aq
+    IL_0D17DE: callvirt     aq::Astring ()
+    IL_0D17E3: ret          
+  [5552] GetPortNamesstring[] ()
+    IL_0D17E5: call         Ch340PortFinder::FindAllSupportedPortsstring[] ()
+    IL_0D17EA: ret          
+  [5553] Openvoid (string portName)
+    IL_0D17EC: ldarg.0      
+    IL_0D17ED: ldfld        OR : a.aq
+    IL_0D17F2: ldarg.1      
+    IL_0D17F3: callvirt     aq::Avoid (string a0)
+    IL_0D17F8: ret          
+  [5554] Closevoid ()
+    IL_0D17FA: ldarg.0      
+    IL_0D17FB: ldfld        OR : a.aq
+    IL_0D1800: callvirt     aq::Bvoid ()
+    IL_0D1805: ret          
+  [5555] DiscardInputBuffervoid ()
+    IL_0D1807: ldarg.0      
+    IL_0D1808: ldfld        OR : a.aq
+    IL_0D180D: callvirt     aq::bvoid ()
+    IL_0D1812: ret          
+  [5556] FeedHoldvoid ()
+    IL_0D1814: ldarg.0      
+    IL_0D1815: ldfld        OR : a.aq
+    IL_0D181A: callvirt     aq::Cvoid ()
+    IL_0D181F: ret          
+  [5557] StopImmediatelyvoid ()
+    IL_0D1821: ldarg.0      
+    IL_0D1822: ldfld        OR : a.aq
+    IL_0D1827: callvirt     aq::Evoid ()
+    IL_0D182C: ret          
+  [5558] CycleStartvoid ()
+    IL_0D182E: ldarg.0      
+    IL_0D182F: ldfld        OR : a.aq
+    IL_0D1834: callvirt     aq::cvoid ()
+    IL_0D1839: ret          
+  [5559] WaitForIdleAsyncSystem.Threading.Tasks.Task (System.Threading.CancellationToken cancellationToken, int32 maxWaitMs)
+    IL_0D183B: ldarg.0      
+    IL_0D183C: ldfld        OR : a.aq
+    IL_0D1841: ldarg.1      
+    IL_0D1842: ldarg.2      
+    IL_0D1843: callvirt     aq::ASystem.Threading.Tasks.Task (System.Threading.CancellationToken , int32 )
+    IL_0D1848: ret          
+  [5560] WaitForHoldOrIdleAsyncSystem.Threading.Tasks.Task (System.Threading.CancellationToken cancellationToken, int32 maxWaitMs)
+    IL_0D184A: ldarg.0      
+    IL_0D184B: ldfld        OR : a.aq
+    IL_0D1850: ldarg.1      
+    IL_0D1851: ldarg.2      
+    IL_0D1852: callvirt     aq::aSystem.Threading.Tasks.Task (System.Threading.CancellationToken , int32 )
+    IL_0D1857: ret          
+  [5561] QuickResetAsyncSystem.Threading.Tasks.Task (System.Threading.CancellationToken cancellationToken)
+    IL_0D1859: ldarg.0      
+    IL_0D185A: ldfld        OR : a.aq
+    IL_0D185F: ldarg.1      
+    IL_0D1860: callvirt     aq::ASystem.Threading.Tasks.Task (System.Threading.CancellationToken )
+    IL_0D1865: ret          
+  [5562] SendUnlockWithRetryAsyncSystem.Threading.Tasks.Task (System.Threading.CancellationToken cancellationToken, int32 maxAttempts)
+    IL_0D1867: ldarg.0      
+    IL_0D1868: ldfld        OR : a.aq
+    IL_0D186D: ldarg.1      
+    IL_0D186E: ldarg.2      
+    IL_0D186F: callvirt     aq::BSystem.Threading.Tasks.Task (System.Threading.CancellationToken , int32 )
+    IL_0D1874: ret          
+  [5563] ASystem.Threading.Tasks.Task (System.Threading.CancellationToken a0)
+    IL_0D1876: ldarg.0      
+    IL_0D1877: ldftn        SerialCommandGateway::bSystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D187D: newobj       TypeSpec[780]::.ctor
+    IL_0D1882: ldarg.0      
+    IL_0D1883: ldftn        SerialCommandGateway::CSystem.Threading.Tasks.Task (System.Threading.CancellationToken a0)
+    IL_0D1889: newobj       TypeSpec[416]::.ctor
+    IL_0D188E: ldarg.1      
+    IL_0D188F: call         aO::ASystem.Threading.Tasks.Task (System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>>> a0, System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task> a1, System.Threading.CancellationToken a2)
+    IL_0D1894: ret          
+  [5564] ASystem.Threading.Tasks.Task`1<string> (WindowsFormsApp1.Models.WritingJob a0, int32 a1, string a2, System.Threading.CancellationToken a3)
+    .locals (bool, string, string, ?, ?, ?, ?)
+    IL_0D18A4: ldarg.1      
+    IL_0D18A5: brfalse.s    858287
+    IL_0D18A7: ldarg.1      
+    IL_0D18A8: callvirt     WritingJob::get_IsAuthorizedForOutputbool ()
+    IL_0D18AD: brtrue.s     858298
+    IL_0D18AF: call         ldstr '当前书写任务没有经过许可验证，已阻止设备输出。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acR */
+    IL_0D18B4: newobj       System.InvalidOperationException::.ctor
+    IL_0D18B9: throw        
+    IL_0D18BA: ldarg.1      
+    IL_0D18BB: callvirt     WritingJob::get_ManifestWindowsFormsApp1.Models.WritingJobManifest ()
+    IL_0D18C0: brfalse.s    858330
+    IL_0D18C2: ldarg.1      
+    IL_0D18C3: callvirt     WritingJob::get_ManifestWindowsFormsApp1.Models.WritingJobManifest ()
+    IL_0D18C8: callvirt     WritingJobManifest::get_Statusstring ()
+    IL_0D18CD: call         ldstr 'Sending'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acr */
+    IL_0D18D2: ldc.i4.4     
+    IL_0D18D3: call         System.String::Equals
+    IL_0D18D8: brtrue.s     858341
+    IL_0D18DA: call         ldstr '书写任务尚未进入受控发送状态。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acS */
+    IL_0D18DF: newobj       System.InvalidOperationException::.ctor
+    IL_0D18E4: throw        
+    IL_0D18E5: ldarg.2      
+    IL_0D18E6: ldc.i4.0     
+    IL_0D18E7: blt.s        858356
+    IL_0D18E9: ldarg.2      
+    IL_0D18EA: ldarg.1      
+    IL_0D18EB: callvirt     WritingJob::get_ProgramLinesstring[] ()
+    IL_0D18F0: ldlen        
+    IL_0D18F1: conv.i4      
+    IL_0D18F2: blt.s        858367
+    IL_0D18F4: call         ldstr '书写任务行索引无效，已阻止设备输出。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acs */
+    IL_0D18F9: newobj       System.InvalidOperationException::.ctor
+    IL_0D18FE: throw        
+    IL_0D18FF: ldarg.1      
+    IL_0D1900: callvirt     WritingJob::get_ProgramLinesstring[] ()
+    IL_0D1905: ldarg.2      
+    IL_0D1906: ldelem.ref   
+    IL_0D1907: dup          
+    IL_0D1908: brtrue.s     858384
+    IL_0D190A: pop          
+    IL_0D190B: ldsfld       System.String::Empty
+    IL_0D1910: callvirt     System.String::Trim
+    IL_0D1915: stloc.0      
+    IL_0D1916: ldarg.3      
+    IL_0D1917: call         SerialCommandGateway::astring (string a0)
+    IL_0D191C: stloc.1      
+    IL_0D191D: ldloc.0      
+    IL_0D191E: callvirt     System.String::get_Length
+    IL_0D1923: brfalse.s    858415
+    IL_0D1925: ldloc.0      
+    IL_0D1926: ldloc.1      
+    IL_0D1927: ldc.i4.4     
+    IL_0D1928: call         System.String::Equals
+    IL_0D192D: brtrue.s     858426
+    IL_0D192F: call         ldstr '待发送命令与已验签任务内容不一致，已阻止设备输出。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acT */
+    IL_0D1934: newobj       System.InvalidOperationException::.ctor
+    IL_0D1939: throw        
+    IL_0D193A: ldarg.1      
+    IL_0D193B: ldarg.2      
+    IL_0D193C: callvirt     WritingJob::Avoid (int32 a0)
+    IL_0D1941: ldarg.0      
+    IL_0D1942: ldfld        OR : a.aq
+    IL_0D1947: ldloc.1      
+    IL_0D1948: ldarg.s      argument(0x0004)
+    IL_0D194A: callvirt     aq::ASystem.Threading.Tasks.Task`1<string> (string a0, System.Threading.CancellationToken a1)
+    IL_0D194F: ret          
+  [5565] ConfirmWritingIdleAsyncSystem.Threading.Tasks.Task (System.Threading.CancellationToken cancellationToken, int32 maxWaitMs)
+    .locals (void, WindowsFormsApp1.Communication.SerialCommandGateway.B, ?, ?, ?, ?, ?)
+    IL_0D195C: ldloca.s     local(0x0000)
+    IL_0D195E: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D1963: stfld        BRc : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1968: ldloca.s     local(0x0000)
+    IL_0D196A: ldarg.0      
+    IL_0D196B: stfld        BRE : WindowsFormsApp1.Communication.SerialCommandGateway
+    IL_0D1970: ldloca.s     local(0x0000)
+    IL_0D1972: ldarg.1      
+    IL_0D1973: stfld        BRD : System.Threading.CancellationToken
+    IL_0D1978: ldloca.s     local(0x0000)
+    IL_0D197A: ldarg.2      
+    IL_0D197B: stfld        BRd : int32
+    IL_0D1980: ldloca.s     local(0x0000)
+    IL_0D1982: ldc.i4.m1    
+    IL_0D1983: stfld        BRC : int32
+    IL_0D1988: ldloca.s     local(0x0000)
+    IL_0D198A: ldflda       BRc : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D198F: ldloca.s     local(0x0000)
+    IL_0D1991: call         MethodSpec[774]
+    IL_0D1996: ldloca.s     local(0x0000)
+    IL_0D1998: ldflda       BRc : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D199D: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D19A2: ret          
+  [5566] ASystem.Threading.Tasks.Task`1<string> (string , System.Threading.CancellationToken a1)
+    .locals (void, string, ?, ?, ?, ?, ?)
+    IL_0D19B0: ldarg.1      
+    IL_0D19B1: call         SerialCommandGateway::astring (string a0)
+    IL_0D19B6: stloc.0      
+    IL_0D19B7: ldloc.0      
+    IL_0D19B8: call         SerialCommandGateway::Abool (string a0)
+    IL_0D19BD: brtrue.s     858570
+    IL_0D19BF: call         ldstr '设备维护命令不在安全白名单内，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::act */
+    IL_0D19C4: newobj       System.InvalidOperationException::.ctor
+    IL_0D19C9: throw        
+    IL_0D19CA: ldarg.0      
+    IL_0D19CB: ldfld        OR : a.aq
+    IL_0D19D0: ldloc.0      
+    IL_0D19D1: ldarg.2      
+    IL_0D19D2: callvirt     aq::ASystem.Threading.Tasks.Task`1<string> (string a0, System.Threading.CancellationToken a1)
+    IL_0D19D7: ret          
+  [5567] aSystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D19D9: ldarg.0      
+    IL_0D19DA: ldfld        OR : a.aq
+    IL_0D19DF: call         ldstr '$$'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acU */
+    IL_0D19E4: ldarg.1      
+    IL_0D19E5: ldc.i4.0     
+    IL_0D19E6: callvirt     aq::ASystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (string , System.Threading.CancellationToken a1, bool a2)
+    IL_0D19EB: ret          
+  [5568] ASystem.Threading.Tasks.Task (float32 a0, System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task> a1, System.Threading.CancellationToken a2)
+    IL_0D19ED: ldarg.1      
+    IL_0D19EE: ldarg.0      
+    IL_0D19EF: ldftn        SerialCommandGateway::cSystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D19F5: newobj       TypeSpec[780]::.ctor
+    IL_0D19FA: ldarg.0      
+    IL_0D19FB: ldftn        SerialCommandGateway::DSystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D1A01: newobj       TypeSpec[780]::.ctor
+    IL_0D1A06: ldarg.0      
+    IL_0D1A07: ldfld        OR : a.aq
+    IL_0D1A0C: ldftn        aq::ASystem.Threading.Tasks.Task`1<string> (string a0, System.Threading.CancellationToken a1)
+    IL_0D1A12: newobj       TypeSpec[781]::.ctor
+    IL_0D1A17: ldarg.2      
+    IL_0D1A18: ldarg.3      
+    IL_0D1A19: ldnull       
+    IL_0D1A1A: call         ao::ASystem.Threading.Tasks.Task (float32 , System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>>> a1, System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>>> a2, System.Func`3<string, System.Threading.CancellationToken, System.Threading.Tasks.Task`1<string>> a3, System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task> a4, System.Threading.CancellationToken a5, System.Func`3<int32, System.Threading.CancellationToken, System.Threading.Tasks.Task> a6)
+    IL_0D1A1F: ret          
+  [5569] ASystem.Threading.Tasks.Task (System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task> a0, System.Threading.CancellationToken a1)
+    IL_0D1A21: ldarg.0      
+    IL_0D1A22: ldftn        SerialCommandGateway::dSystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D1A28: newobj       TypeSpec[780]::.ctor
+    IL_0D1A2D: ldarg.0      
+    IL_0D1A2E: ldfld        OR : a.aq
+    IL_0D1A33: ldftn        aq::ASystem.Threading.Tasks.Task`1<string> (string a0, System.Threading.CancellationToken a1)
+    IL_0D1A39: newobj       TypeSpec[781]::.ctor
+    IL_0D1A3E: ldarg.1      
+    IL_0D1A3F: ldarg.2      
+    IL_0D1A40: ldnull       
+    IL_0D1A41: call         aP::ASystem.Threading.Tasks.Task (System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>>> , System.Func`3<string, System.Threading.CancellationToken, System.Threading.Tasks.Task`1<string>> a1, System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task> a2, System.Threading.CancellationToken a3, System.Func`3<int32, System.Threading.CancellationToken, System.Threading.Tasks.Task> a4)
+    IL_0D1A46: ret          
+  [5570] Aa.aQ (WindowsFormsApp1.Models.MachineSettings a0, bool a1)
+    IL_0D1A48: ldarg.0      
+    IL_0D1A49: ldftn        SerialCommandGateway::ESystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D1A4F: newobj       TypeSpec[780]::.ctor
+    IL_0D1A54: ldarg.0      
+    IL_0D1A55: ldftn        SerialCommandGateway::aSystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D1A5B: newobj       TypeSpec[780]::.ctor
+    IL_0D1A60: ldarg.0      
+    IL_0D1A61: ldftn        SerialCommandGateway::ASystem.Threading.Tasks.Task`1<string> (string , System.Threading.CancellationToken a1)
+    IL_0D1A67: newobj       TypeSpec[781]::.ctor
+    IL_0D1A6C: ldarg.1      
+    IL_0D1A6D: callvirt     MachineSettings::get_SwapXYbool ()
+    IL_0D1A72: ldarg.1      
+    IL_0D1A73: callvirt     MachineSettings::get_InvertXbool ()
+    IL_0D1A78: ldarg.1      
+    IL_0D1A79: callvirt     MachineSettings::get_InvertYbool ()
+    IL_0D1A7E: ldarg.2      
+    IL_0D1A7F: newobj       aQ::.ctorvoid (System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>>> a0, System.Func`2<System.Threading.CancellationToken, System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>>> a1, System.Func`3<string, System.Threading.CancellationToken, System.Threading.Tasks.Task`1<string>> a2, bool a3, bool a4, bool a5, bool a6)
+    IL_0D1A84: ret          
+  [5571] ASystem.Threading.Tasks.Task`1<string> (string a0, string a1, System.Threading.CancellationToken a2)
+    .locals (bool, string, System.Text.RegularExpressions.Match, ?, ?, ?, ?)
+    IL_0D1A94: ldarg.1      
+    IL_0D1A95: dup          
+    IL_0D1A96: brtrue.s     858782
+    IL_0D1A98: pop          
+    IL_0D1A99: ldsfld       System.String::Empty
+    IL_0D1A9E: call         ldstr '='   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acu */
+    IL_0D1AA3: ldarg.2      
+    IL_0D1AA4: dup          
+    IL_0D1AA5: brtrue.s     858797
+    IL_0D1AA7: pop          
+    IL_0D1AA8: ldsfld       System.String::Empty
+    IL_0D1AAD: callvirt     System.String::Trim
+    IL_0D1AB2: call         System.String::Concat
+    IL_0D1AB7: call         SerialCommandGateway::astring (string a0)
+    IL_0D1ABC: stloc.0      
+    IL_0D1ABD: ldsfld       Op : System.Text.RegularExpressions.Regex
+    IL_0D1AC2: ldloc.0      
+    IL_0D1AC3: callvirt     System.Text.RegularExpressions.Regex::Match
+    IL_0D1AC8: stloc.1      
+    IL_0D1AC9: ldloc.1      
+    IL_0D1ACA: callvirt     System.Text.RegularExpressions.Group::get_Success
+    IL_0D1ACF: brfalse.s    858870
+    IL_0D1AD1: ldloc.1      
+    IL_0D1AD2: callvirt     System.Text.RegularExpressions.Match::get_Groups
+    IL_0D1AD7: call         ldstr 'value'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acV */
+    IL_0D1ADC: callvirt     System.Text.RegularExpressions.GroupCollection::get_Item
+    IL_0D1AE1: callvirt     System.Text.RegularExpressions.Capture::get_Value
+    IL_0D1AE6: ldc.r8       100000.0
+    IL_0D1AEF: call         SerialCommandGateway::Abool (string a0, float64 a1)
+    IL_0D1AF4: brtrue.s     858881
+    IL_0D1AF6: call         ldstr '主板参数格式无效，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acv */
+    IL_0D1AFB: newobj       System.InvalidOperationException::.ctor
+    IL_0D1B00: throw        
+    IL_0D1B01: ldarg.0      
+    IL_0D1B02: ldfld        OR : a.aq
+    IL_0D1B07: ldloc.0      
+    IL_0D1B08: ldarg.3      
+    IL_0D1B09: callvirt     aq::ASystem.Threading.Tasks.Task`1<string> (string a0, System.Threading.CancellationToken a1)
+    IL_0D1B0E: ret          
+  [5572] ASystem.Threading.Tasks.Task (bool a0, System.Threading.CancellationToken a1)
+    .locals (void, WindowsFormsApp1.Communication.SerialCommandGateway.a, ?, ?, ?, ?, ?)
+    IL_0D1B1C: ldloca.s     local(0x0000)
+    IL_0D1B1E: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D1B23: stfld        BqZ : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1B28: ldloca.s     local(0x0000)
+    IL_0D1B2A: ldarg.0      
+    IL_0D1B2B: stfld        BRa : WindowsFormsApp1.Communication.SerialCommandGateway
+    IL_0D1B30: ldloca.s     local(0x0000)
+    IL_0D1B32: ldarg.1      
+    IL_0D1B33: stfld        BRA : bool
+    IL_0D1B38: ldloca.s     local(0x0000)
+    IL_0D1B3A: ldarg.2      
+    IL_0D1B3B: stfld        Bqz : System.Threading.CancellationToken
+    IL_0D1B40: ldloca.s     local(0x0000)
+    IL_0D1B42: ldc.i4.m1    
+    IL_0D1B43: stfld        Bqy : int32
+    IL_0D1B48: ldloca.s     local(0x0000)
+    IL_0D1B4A: ldflda       BqZ : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1B4F: ldloca.s     local(0x0000)
+    IL_0D1B51: call         MethodSpec[775]
+    IL_0D1B56: ldloca.s     local(0x0000)
+    IL_0D1B58: ldflda       BqZ : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1B5D: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D1B62: ret          
+  [5573] BSystem.Threading.Tasks.Task (System.Threading.CancellationToken a0)
+    .locals (void, WindowsFormsApp1.Communication.SerialCommandGateway.b, ?, ?, ?, ?, ?)
+    IL_0D1B70: ldloca.s     local(0x0000)
+    IL_0D1B72: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D1B77: stfld        BRH : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1B7C: ldloca.s     local(0x0000)
+    IL_0D1B7E: ldarg.0      
+    IL_0D1B7F: stfld        BRh : WindowsFormsApp1.Communication.SerialCommandGateway
+    IL_0D1B84: ldloca.s     local(0x0000)
+    IL_0D1B86: ldarg.1      
+    IL_0D1B87: stfld        BRI : System.Threading.CancellationToken
+    IL_0D1B8C: ldloca.s     local(0x0000)
+    IL_0D1B8E: ldc.i4.m1    
+    IL_0D1B8F: stfld        BRg : int32
+    IL_0D1B94: ldloca.s     local(0x0000)
+    IL_0D1B96: ldflda       BRH : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1B9B: ldloca.s     local(0x0000)
+    IL_0D1B9D: call         MethodSpec[776]
+    IL_0D1BA2: ldloca.s     local(0x0000)
+    IL_0D1BA4: ldflda       BRH : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1BA9: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D1BAE: ret          
+  [5574] ASystem.Threading.Tasks.Task (System.Collections.Generic.IEnumerable`1<string> a0, System.Threading.CancellationToken a1)
+    .locals (void, WindowsFormsApp1.Communication.SerialCommandGateway.C, ?, ?, ?, ?, ?)
+    IL_0D1BBC: ldloca.s     local(0x0000)
+    IL_0D1BBE: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D1BC3: stfld        BRj : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1BC8: ldloca.s     local(0x0000)
+    IL_0D1BCA: ldarg.0      
+    IL_0D1BCB: stfld        BRk : WindowsFormsApp1.Communication.SerialCommandGateway
+    IL_0D1BD0: ldloca.s     local(0x0000)
+    IL_0D1BD2: ldarg.1      
+    IL_0D1BD3: stfld        BRK : System.Collections.Generic.IEnumerable`1<string>
+    IL_0D1BD8: ldloca.s     local(0x0000)
+    IL_0D1BDA: ldarg.2      
+    IL_0D1BDB: stfld        BRL : System.Threading.CancellationToken
+    IL_0D1BE0: ldloca.s     local(0x0000)
+    IL_0D1BE2: ldc.i4.m1    
+    IL_0D1BE3: stfld        BRJ : int32
+    IL_0D1BE8: ldloca.s     local(0x0000)
+    IL_0D1BEA: ldflda       BRj : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1BEF: ldloca.s     local(0x0000)
+    IL_0D1BF1: call         MethodSpec[777]
+    IL_0D1BF6: ldloca.s     local(0x0000)
+    IL_0D1BF8: ldflda       BRj : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1BFD: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D1C02: ret          
+  [5575] ASystem.Threading.Tasks.Task (System.Collections.Generic.IEnumerable`1<string> a0, float32 a1, System.Threading.CancellationToken a2)
+    .locals (void, WindowsFormsApp1.Communication.SerialCommandGateway.D, ?, ?, ?, ?, ?)
+    IL_0D1C10: ldloca.s     local(0x0000)
+    IL_0D1C12: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D1C17: stfld        BRR : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1C1C: ldloca.s     local(0x0000)
+    IL_0D1C1E: ldarg.0      
+    IL_0D1C1F: stfld        BRs : WindowsFormsApp1.Communication.SerialCommandGateway
+    IL_0D1C24: ldloca.s     local(0x0000)
+    IL_0D1C26: ldarg.1      
+    IL_0D1C27: stfld        BRr : System.Collections.Generic.IEnumerable`1<string>
+    IL_0D1C2C: ldloca.s     local(0x0000)
+    IL_0D1C2E: ldarg.2      
+    IL_0D1C2F: stfld        BRS : float32
+    IL_0D1C34: ldloca.s     local(0x0000)
+    IL_0D1C36: ldarg.3      
+    IL_0D1C37: stfld        BRT : System.Threading.CancellationToken
+    IL_0D1C3C: ldloca.s     local(0x0000)
+    IL_0D1C3E: ldc.i4.m1    
+    IL_0D1C3F: stfld        BRq : int32
+    IL_0D1C44: ldloca.s     local(0x0000)
+    IL_0D1C46: ldflda       BRR : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1C4B: ldloca.s     local(0x0000)
+    IL_0D1C4D: call         MethodSpec[778]
+    IL_0D1C52: ldloca.s     local(0x0000)
+    IL_0D1C54: ldflda       BRR : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1C59: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D1C5E: ret          
+  [5576] ASystem.Threading.Tasks.Task (string[] a0, System.Threading.CancellationToken a1)
+    .locals (void, WindowsFormsApp1.Communication.SerialCommandGateway.c, ?, ?, ?, ?, ?)
+    IL_0D1C6C: ldloca.s     local(0x0000)
+    IL_0D1C6E: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::Create
+    IL_0D1C73: stfld        BRm : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1C78: ldloca.s     local(0x0000)
+    IL_0D1C7A: ldarg.0      
+    IL_0D1C7B: stfld        BRO : WindowsFormsApp1.Communication.SerialCommandGateway
+    IL_0D1C80: ldloca.s     local(0x0000)
+    IL_0D1C82: ldarg.1      
+    IL_0D1C83: stfld        BRN : string[]
+    IL_0D1C88: ldloca.s     local(0x0000)
+    IL_0D1C8A: ldarg.2      
+    IL_0D1C8B: stfld        BRn : System.Threading.CancellationToken
+    IL_0D1C90: ldloca.s     local(0x0000)
+    IL_0D1C92: ldc.i4.m1    
+    IL_0D1C93: stfld        BRM : int32
+    IL_0D1C98: ldloca.s     local(0x0000)
+    IL_0D1C9A: ldflda       BRm : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1C9F: ldloca.s     local(0x0000)
+    IL_0D1CA1: call         MethodSpec[779]
+    IL_0D1CA6: ldloca.s     local(0x0000)
+    IL_0D1CA8: ldflda       BRm : System.Runtime.CompilerServices.AsyncTaskMethodBuilder
+    IL_0D1CAD: call         System.Runtime.CompilerServices.AsyncTaskMethodBuilder::get_Task
+    IL_0D1CB2: ret          
+  [5577] Abool (string a0)
+    .locals (int8, System.Text.RegularExpressions.Match, float64, System.Collections.Generic.Dictionary`2<char, float64>, int32, ?, ?)
+    IL_0D1CC0: ldarg.0      
+    IL_0D1CC1: call         ldstr '$X'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBF */
+    IL_0D1CC6: ldc.i4.4     
+    IL_0D1CC7: call         System.String::Equals
+    IL_0D1CCC: brtrue.s     859384
+    IL_0D1CCE: ldarg.0      
+    IL_0D1CCF: call         ldstr 'G21'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBf */
+    IL_0D1CD4: ldc.i4.5     
+    IL_0D1CD5: call         System.String::Equals
+    IL_0D1CDA: brtrue.s     859384
+    IL_0D1CDC: ldarg.0      
+    IL_0D1CDD: call         ldstr 'G90'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBG */
+    IL_0D1CE2: ldc.i4.5     
+    IL_0D1CE3: call         System.String::Equals
+    IL_0D1CE8: brtrue.s     859384
+    IL_0D1CEA: ldarg.0      
+    IL_0D1CEB: call         ldstr 'G91'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBH */
+    IL_0D1CF0: ldc.i4.5     
+    IL_0D1CF1: call         System.String::Equals
+    IL_0D1CF6: brfalse.s    859386
+    IL_0D1CF8: ldc.i4.1     
+    IL_0D1CF9: ret          
+    IL_0D1CFA: ldsfld       Oq : System.Text.RegularExpressions.Regex
+    IL_0D1CFF: ldarg.0      
+    IL_0D1D00: callvirt     System.Text.RegularExpressions.Regex::Match
+    IL_0D1D05: stloc.0      
+    IL_0D1D06: ldloc.0      
+    IL_0D1D07: callvirt     System.Text.RegularExpressions.Group::get_Success
+    IL_0D1D0C: brfalse.s    859476
+    IL_0D1D0E: ldloc.0      
+    IL_0D1D0F: callvirt     System.Text.RegularExpressions.Match::get_Groups
+    IL_0D1D14: call         ldstr 'feed'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acW */
+    IL_0D1D19: callvirt     System.Text.RegularExpressions.GroupCollection::get_Item
+    IL_0D1D1E: callvirt     System.Text.RegularExpressions.Capture::get_Value
+    IL_0D1D23: ldc.i4       167
+    IL_0D1D28: call         System.Globalization.CultureInfo::get_InvariantCulture
+    IL_0D1D2D: ldloca.s     local(0x0001)
+    IL_0D1D2F: call         System.Double::TryParse
+    IL_0D1D34: brfalse.s    859474
+    IL_0D1D36: ldloc.1      
+    IL_0D1D37: ldc.r8       0.0
+    IL_0D1D40: ble.un.s     859474
+    IL_0D1D42: ldloc.1      
+    IL_0D1D43: ldc.r8       100000.0
+    IL_0D1D4C: cgt.un       
+    IL_0D1D4E: ldc.i4.0     
+    IL_0D1D4F: ceq          
+    IL_0D1D51: ret          
+    IL_0D1D52: ldc.i4.0     
+    IL_0D1D53: ret          
+    IL_0D1D54: ldarg.0      
+    IL_0D1D55: ldloca.s     local(0x0002)
+    IL_0D1D57: ldloca.s     local(0x0003)
+    IL_0D1D59: call         SerialCommandGateway::Abool (string , ref System.Collections.Generic.Dictionary`2<char, float64> , ref int32 a2)
+    IL_0D1D5E: ret          
+  [5578] Avoid (string[] a0)
+    .locals (uint32, int32, System.Text.RegularExpressions.Match, int32, System.Collections.Generic.List`1<System.Tuple`2<float64, float64>>, System.Collections.Generic.Dictionary`2<char, float64>, int32)
+    IL_0D1D6C: ldc.i4.0     
+    IL_0D1D6D: stloc.0      
+    IL_0D1D6E: ldarg.0      
+    IL_0D1D6F: ldlen        
+    IL_0D1D70: conv.i4      
+    IL_0D1D71: ldc.i4.s     12
+    IL_0D1D73: bne.un.s     859529
+    IL_0D1D75: ldarg.0      
+    IL_0D1D76: ldc.i4.1     
+    IL_0D1D77: ldelem.ref   
+    IL_0D1D78: call         ldstr 'G21'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBf */
+    IL_0D1D7D: ldc.i4.5     
+    IL_0D1D7E: call         System.String::Equals
+    IL_0D1D83: brfalse.s    859529
+    IL_0D1D85: ldc.i4.1     
+    IL_0D1D86: stloc.0      
+    IL_0D1D87: br.s         859547
+    IL_0D1D89: ldarg.0      
+    IL_0D1D8A: ldlen        
+    IL_0D1D8B: conv.i4      
+    IL_0D1D8C: ldc.i4.s     11
+    IL_0D1D8E: beq.s        859547
+    IL_0D1D90: call         ldstr '边界预览命令数量无效，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acw */
+    IL_0D1D95: newobj       System.InvalidOperationException::.ctor
+    IL_0D1D9A: throw        
+    IL_0D1D9B: ldarg.0      
+    IL_0D1D9C: ldc.i4.0     
+    IL_0D1D9D: ldelem.ref   
+    IL_0D1D9E: call         ldstr '$X'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBF */
+    IL_0D1DA3: ldc.i4.4     
+    IL_0D1DA4: call         System.String::Equals
+    IL_0D1DA9: brfalse.s    859618
+    IL_0D1DAB: ldarg.0      
+    IL_0D1DAC: ldc.i4.1     
+    IL_0D1DAD: ldloc.0      
+    IL_0D1DAE: add          
+    IL_0D1DAF: ldelem.ref   
+    IL_0D1DB0: call         ldstr 'G90'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBG */
+    IL_0D1DB5: ldc.i4.5     
+    IL_0D1DB6: call         System.String::Equals
+    IL_0D1DBB: brfalse.s    859618
+    IL_0D1DBD: ldarg.0      
+    IL_0D1DBE: ldc.i4.2     
+    IL_0D1DBF: ldloc.0      
+    IL_0D1DC0: add          
+    IL_0D1DC1: ldelem.ref   
+    IL_0D1DC2: call         ldstr 'M5 S0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBh */
+    IL_0D1DC7: ldc.i4.5     
+    IL_0D1DC8: call         System.String::Equals
+    IL_0D1DCD: brfalse.s    859618
+    IL_0D1DCF: ldarg.0      
+    IL_0D1DD0: ldc.i4.s     9
+    IL_0D1DD2: ldloc.0      
+    IL_0D1DD3: add          
+    IL_0D1DD4: ldelem.ref   
+    IL_0D1DD5: call         ldstr 'M5 S0'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBh */
+    IL_0D1DDA: ldc.i4.5     
+    IL_0D1DDB: call         System.String::Equals
+    IL_0D1DE0: brtrue.s     859629
+    IL_0D1DE2: call         ldstr '边界预览结构无效，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acX */
+    IL_0D1DE7: newobj       System.InvalidOperationException::.ctor
+    IL_0D1DEC: throw        
+    IL_0D1DED: ldsfld       OQ : System.Text.RegularExpressions.Regex
+    IL_0D1DF2: ldarg.0      
+    IL_0D1DF3: ldc.i4.4     
+    IL_0D1DF4: ldloc.0      
+    IL_0D1DF5: add          
+    IL_0D1DF6: ldelem.ref   
+    IL_0D1DF7: callvirt     System.Text.RegularExpressions.Regex::Match
+    IL_0D1DFC: stloc.1      
+    IL_0D1DFD: ldloc.1      
+    IL_0D1DFE: callvirt     System.Text.RegularExpressions.Group::get_Success
+    IL_0D1E03: brfalse.s    859705
+    IL_0D1E05: ldloc.1      
+    IL_0D1E06: callvirt     System.Text.RegularExpressions.Match::get_Groups
+    IL_0D1E0B: call         ldstr 'power'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acx */
+    IL_0D1E10: callvirt     System.Text.RegularExpressions.GroupCollection::get_Item
+    IL_0D1E15: callvirt     System.Text.RegularExpressions.Capture::get_Value
+    IL_0D1E1A: ldc.i4.0     
+    IL_0D1E1B: call         System.Globalization.CultureInfo::get_InvariantCulture
+    IL_0D1E20: ldloca.s     local(0x0002)
+    IL_0D1E22: call         System.Int32::TryParse
+    IL_0D1E27: brfalse.s    859705
+    IL_0D1E29: ldloc.2      
+    IL_0D1E2A: brfalse.s    859716
+    IL_0D1E2C: call         MachineSettings::get_BoundaryPreviewPowerOptionsSystem.Collections.Generic.IReadOnlyList`1<int32> ()
+    IL_0D1E31: ldloc.2      
+    IL_0D1E32: call         MethodSpec[780]
+    IL_0D1E37: brtrue.s     859716
+    IL_0D1E39: call         ldstr '边界预览功率无效，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acY */
+    IL_0D1E3E: newobj       System.InvalidOperationException::.ctor
+    IL_0D1E43: throw        
+    IL_0D1E44: newobj       TypeSpec[782]::.ctor
+    IL_0D1E49: stloc.3      
+    IL_0D1E4A: ldc.i4.3     
+    IL_0D1E4B: ldloc.0      
+    IL_0D1E4C: add          
+    IL_0D1E4D: stloc.s      local(0x0006)
+    IL_0D1E4F: br           859867
+    IL_0D1E54: ldloc.s      local(0x0006)
+    IL_0D1E56: ldc.i4.4     
+    IL_0D1E57: ldloc.0      
+    IL_0D1E58: add          
+    IL_0D1E59: beq.s        859861
+    IL_0D1E5B: ldarg.0      
+    IL_0D1E5C: ldloc.s      local(0x0006)
+    IL_0D1E5E: ldelem.ref   
+    IL_0D1E5F: ldloca.s     local(0x0007)
+    IL_0D1E61: ldloca.s     local(0x0008)
+    IL_0D1E63: call         SerialCommandGateway::Abool (string , ref System.Collections.Generic.Dictionary`2<char, float64> , ref int32 a2)
+    IL_0D1E68: brfalse.s    859821
+    IL_0D1E6A: ldloc.s      local(0x0006)
+    IL_0D1E6C: ldc.i4.3     
+    IL_0D1E6D: ldloc.0      
+    IL_0D1E6E: add          
+    IL_0D1E6F: beq.s        859771
+    IL_0D1E71: ldloc.s      local(0x0008)
+    IL_0D1E73: ldc.i4.1     
+    IL_0D1E74: ceq          
+    IL_0D1E76: ldc.i4.0     
+    IL_0D1E77: ceq          
+    IL_0D1E79: br.s         859776
+    IL_0D1E7B: ldloc.s      local(0x0008)
+    IL_0D1E7D: ldc.i4.0     
+    IL_0D1E7E: cgt.un       
+    IL_0D1E80: brtrue.s     859821
+    IL_0D1E82: ldloc.s      local(0x0007)
+    IL_0D1E84: callvirt     TypeSpec[783]::get_Count
+    IL_0D1E89: ldc.i4.3     
+    IL_0D1E8A: bne.un.s     859821
+    IL_0D1E8C: ldloc.s      local(0x0007)
+    IL_0D1E8E: ldc.i4.s     88
+    IL_0D1E90: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D1E95: brfalse.s    859821
+    IL_0D1E97: ldloc.s      local(0x0007)
+    IL_0D1E99: ldc.i4.s     89
+    IL_0D1E9B: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D1EA0: brfalse.s    859821
+    IL_0D1EA2: ldloc.s      local(0x0007)
+    IL_0D1EA4: ldc.i4.s     70
+    IL_0D1EA6: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D1EAB: brtrue.s     859832
+    IL_0D1EAD: call         ldstr '边界预览运动命令无效，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acy */
+    IL_0D1EB2: newobj       System.InvalidOperationException::.ctor
+    IL_0D1EB7: throw        
+    IL_0D1EB8: ldloc.3      
+    IL_0D1EB9: ldloc.s      local(0x0007)
+    IL_0D1EBB: ldc.i4.s     88
+    IL_0D1EBD: callvirt     TypeSpec[783]::get_Item
+    IL_0D1EC2: ldloc.s      local(0x0007)
+    IL_0D1EC4: ldc.i4.s     89
+    IL_0D1EC6: callvirt     TypeSpec[783]::get_Item
+    IL_0D1ECB: call         MethodSpec[781]
+    IL_0D1ED0: callvirt     TypeSpec[782]::Add
+    IL_0D1ED5: ldloc.s      local(0x0006)
+    IL_0D1ED7: ldc.i4.1     
+    IL_0D1ED8: add          
+    IL_0D1ED9: stloc.s      local(0x0006)
+    IL_0D1EDB: ldloc.s      local(0x0006)
+    IL_0D1EDD: ldc.i4.8     
+    IL_0D1EDE: ldloc.0      
+    IL_0D1EDF: add          
+    IL_0D1EE0: ble          859732
+    IL_0D1EE5: ldloc.3      
+    IL_0D1EE6: call         SerialCommandGateway::Avoid (System.Collections.Generic.List`1<System.Tuple`2<float64, float64>> a0)
+    IL_0D1EEB: ldarg.0      
+    IL_0D1EEC: ldc.i4.s     10
+    IL_0D1EEE: ldloc.0      
+    IL_0D1EEF: add          
+    IL_0D1EF0: ldelem.ref   
+    IL_0D1EF1: ldloca.s     local(0x0004)
+    IL_0D1EF3: ldloca.s     local(0x0005)
+    IL_0D1EF5: call         SerialCommandGateway::Abool (string , ref System.Collections.Generic.Dictionary`2<char, float64> , ref int32 a2)
+    IL_0D1EFA: brfalse.s    859997
+    IL_0D1EFC: ldloc.s      local(0x0005)
+    IL_0D1EFE: brtrue.s     859997
+    IL_0D1F00: ldloc.s      local(0x0004)
+    IL_0D1F02: callvirt     TypeSpec[783]::get_Count
+    IL_0D1F07: ldc.i4.3     
+    IL_0D1F08: bne.un.s     859997
+    IL_0D1F0A: ldloc.s      local(0x0004)
+    IL_0D1F0C: ldc.i4.s     88
+    IL_0D1F0E: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D1F13: brfalse.s    859997
+    IL_0D1F15: ldloc.s      local(0x0004)
+    IL_0D1F17: ldc.i4.s     89
+    IL_0D1F19: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D1F1E: brfalse.s    859997
+    IL_0D1F20: ldloc.s      local(0x0004)
+    IL_0D1F22: ldc.i4.s     70
+    IL_0D1F24: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D1F29: brfalse.s    859997
+    IL_0D1F2B: ldloc.s      local(0x0004)
+    IL_0D1F2D: ldc.i4.s     88
+    IL_0D1F2F: callvirt     TypeSpec[783]::get_Item
+    IL_0D1F34: ldc.r8       0.0
+    IL_0D1F3D: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D1F42: brfalse.s    859997
+    IL_0D1F44: ldloc.s      local(0x0004)
+    IL_0D1F46: ldc.i4.s     89
+    IL_0D1F48: callvirt     TypeSpec[783]::get_Item
+    IL_0D1F4D: ldc.r8       0.0
+    IL_0D1F56: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D1F5B: brtrue.s     860008
+    IL_0D1F5D: call         ldstr '边界预览回零命令无效，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acZ */
+    IL_0D1F62: newobj       System.InvalidOperationException::.ctor
+    IL_0D1F67: throw        
+    IL_0D1F68: ret          
+  [5579] Avoid (string[] a0, float32 a1)
+    .locals (uint16, int32, System.Collections.Generic.Dictionary`2<char, float64>, int32, System.Collections.Generic.List`1<System.Tuple`2<float64, float64>>, int32, System.Collections.Generic.Dictionary`2<char, float64>)
+    IL_0D1F78: ldc.i4.0     
+    IL_0D1F79: stloc.0      
+    IL_0D1F7A: ldarg.0      
+    IL_0D1F7B: ldlen        
+    IL_0D1F7C: conv.i4      
+    IL_0D1F7D: ldc.i4.s     10
+    IL_0D1F7F: bne.un.s     860053
+    IL_0D1F81: ldarg.0      
+    IL_0D1F82: ldc.i4.1     
+    IL_0D1F83: ldelem.ref   
+    IL_0D1F84: call         ldstr 'G21'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBf */
+    IL_0D1F89: ldc.i4.5     
+    IL_0D1F8A: call         System.String::Equals
+    IL_0D1F8F: brfalse.s    860053
+    IL_0D1F91: ldc.i4.1     
+    IL_0D1F92: stloc.0      
+    IL_0D1F93: br.s         860071
+    IL_0D1F95: ldarg.0      
+    IL_0D1F96: ldlen        
+    IL_0D1F97: conv.i4      
+    IL_0D1F98: ldc.i4.s     9
+    IL_0D1F9A: beq.s        860071
+    IL_0D1F9C: call         ldstr '书写边界预览命令数量无效，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acz */
+    IL_0D1FA1: newobj       System.InvalidOperationException::.ctor
+    IL_0D1FA6: throw        
+    IL_0D1FA7: ldarg.0      
+    IL_0D1FA8: ldc.i4.0     
+    IL_0D1FA9: ldelem.ref   
+    IL_0D1FAA: call         ldstr '$X'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBF */
+    IL_0D1FAF: ldc.i4.4     
+    IL_0D1FB0: call         System.String::Equals
+    IL_0D1FB5: brfalse.s    860170
+    IL_0D1FB7: ldarg.0      
+    IL_0D1FB8: ldc.i4.1     
+    IL_0D1FB9: ldloc.0      
+    IL_0D1FBA: add          
+    IL_0D1FBB: ldelem.ref   
+    IL_0D1FBC: call         ldstr 'G90'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aBG */
+    IL_0D1FC1: ldc.i4.5     
+    IL_0D1FC2: call         System.String::Equals
+    IL_0D1FC7: brfalse.s    860170
+    IL_0D1FC9: ldarg.0      
+    IL_0D1FCA: ldc.i4.2     
+    IL_0D1FCB: ldloc.0      
+    IL_0D1FCC: add          
+    IL_0D1FCD: ldelem.ref   
+    IL_0D1FCE: ldloca.s     local(0x0001)
+    IL_0D1FD0: ldloca.s     local(0x0002)
+    IL_0D1FD2: call         SerialCommandGateway::Abool (string , ref System.Collections.Generic.Dictionary`2<char, float64> , ref int32 a2)
+    IL_0D1FD7: brfalse.s    860170
+    IL_0D1FD9: ldloc.2      
+    IL_0D1FDA: brtrue.s     860170
+    IL_0D1FDC: ldloc.1      
+    IL_0D1FDD: callvirt     TypeSpec[783]::get_Count
+    IL_0D1FE2: ldc.i4.2     
+    IL_0D1FE3: bne.un.s     860170
+    IL_0D1FE5: ldloc.1      
+    IL_0D1FE6: ldc.i4.s     90
+    IL_0D1FE8: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D1FED: brfalse.s    860170
+    IL_0D1FEF: ldloc.1      
+    IL_0D1FF0: ldc.i4.s     70
+    IL_0D1FF2: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D1FF7: brfalse.s    860170
+    IL_0D1FF9: ldloc.1      
+    IL_0D1FFA: ldc.i4.s     90
+    IL_0D1FFC: callvirt     TypeSpec[783]::get_Item
+    IL_0D2001: ldarg.1      
+    IL_0D2002: conv.r8      
+    IL_0D2003: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D2008: brtrue.s     860181
+    IL_0D200A: call         ldstr '书写边界预览必须先抬笔到配置高度，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDA */
+    IL_0D200F: newobj       System.InvalidOperationException::.ctor
+    IL_0D2014: throw        
+    IL_0D2015: newobj       TypeSpec[782]::.ctor
+    IL_0D201A: stloc.3      
+    IL_0D201B: ldc.i4.3     
+    IL_0D201C: ldloc.0      
+    IL_0D201D: add          
+    IL_0D201E: stloc.s      local(0x0004)
+    IL_0D2020: br           860375
+    IL_0D2025: ldarg.0      
+    IL_0D2026: ldloc.s      local(0x0004)
+    IL_0D2028: ldelem.ref   
+    IL_0D2029: ldloca.s     local(0x0005)
+    IL_0D202B: ldloca.s     local(0x0006)
+    IL_0D202D: call         SerialCommandGateway::Abool (string , ref System.Collections.Generic.Dictionary`2<char, float64> , ref int32 a2)
+    IL_0D2032: brfalse.s    860259
+    IL_0D2034: ldloc.s      local(0x0006)
+    IL_0D2036: brtrue.s     860259
+    IL_0D2038: ldloc.s      local(0x0005)
+    IL_0D203A: callvirt     TypeSpec[783]::get_Count
+    IL_0D203F: ldc.i4.3     
+    IL_0D2040: bne.un.s     860259
+    IL_0D2042: ldloc.s      local(0x0005)
+    IL_0D2044: ldc.i4.s     88
+    IL_0D2046: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D204B: brfalse.s    860259
+    IL_0D204D: ldloc.s      local(0x0005)
+    IL_0D204F: ldc.i4.s     89
+    IL_0D2051: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D2056: brfalse.s    860259
+    IL_0D2058: ldloc.s      local(0x0005)
+    IL_0D205A: ldc.i4.s     70
+    IL_0D205C: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D2061: brtrue.s     860270
+    IL_0D2063: call         ldstr '书写边界预览只能保持抬笔进行 XY 移动，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDa */
+    IL_0D2068: newobj       System.InvalidOperationException::.ctor
+    IL_0D206D: throw        
+    IL_0D206E: ldloc.s      local(0x0004)
+    IL_0D2070: ldc.i4.8     
+    IL_0D2071: ldloc.0      
+    IL_0D2072: add          
+    IL_0D2073: bge.s        860308
+    IL_0D2075: ldloc.3      
+    IL_0D2076: ldloc.s      local(0x0005)
+    IL_0D2078: ldc.i4.s     88
+    IL_0D207A: callvirt     TypeSpec[783]::get_Item
+    IL_0D207F: ldloc.s      local(0x0005)
+    IL_0D2081: ldc.i4.s     89
+    IL_0D2083: callvirt     TypeSpec[783]::get_Item
+    IL_0D2088: call         MethodSpec[781]
+    IL_0D208D: callvirt     TypeSpec[782]::Add
+    IL_0D2092: br.s         860369
+    IL_0D2094: ldloc.s      local(0x0005)
+    IL_0D2096: ldc.i4.s     88
+    IL_0D2098: callvirt     TypeSpec[783]::get_Item
+    IL_0D209D: ldc.r8       0.0
+    IL_0D20A6: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D20AB: brfalse.s    860358
+    IL_0D20AD: ldloc.s      local(0x0005)
+    IL_0D20AF: ldc.i4.s     89
+    IL_0D20B1: callvirt     TypeSpec[783]::get_Item
+    IL_0D20B6: ldc.r8       0.0
+    IL_0D20BF: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D20C4: brtrue.s     860369
+    IL_0D20C6: call         ldstr '书写边界预览回零命令无效，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDB */
+    IL_0D20CB: newobj       System.InvalidOperationException::.ctor
+    IL_0D20D0: throw        
+    IL_0D20D1: ldloc.s      local(0x0004)
+    IL_0D20D3: ldc.i4.1     
+    IL_0D20D4: add          
+    IL_0D20D5: stloc.s      local(0x0004)
+    IL_0D20D7: ldloc.s      local(0x0004)
+    IL_0D20D9: ldc.i4.8     
+    IL_0D20DA: ldloc.0      
+    IL_0D20DB: add          
+    IL_0D20DC: ble          860197
+    IL_0D20E1: ldloc.3      
+    IL_0D20E2: call         SerialCommandGateway::Avoid (System.Collections.Generic.List`1<System.Tuple`2<float64, float64>> a0)
+    IL_0D20E7: ret          
+  [5580] Avoid (System.Collections.Generic.List`1<System.Tuple`2<float64, float64>> a0)
+    IL_0D20F4: ldarg.0      
+    IL_0D20F5: callvirt     TypeSpec[782]::get_Count
+    IL_0D20FA: ldc.i4.5     
+    IL_0D20FB: bne.un       860605
+    IL_0D2100: ldarg.0      
+    IL_0D2101: ldc.i4.1     
+    IL_0D2102: callvirt     TypeSpec[782]::get_Item
+    IL_0D2107: callvirt     TypeSpec[784]::get_Item2
+    IL_0D210C: ldarg.0      
+    IL_0D210D: ldc.i4.0     
+    IL_0D210E: callvirt     TypeSpec[782]::get_Item
+    IL_0D2113: callvirt     TypeSpec[784]::get_Item2
+    IL_0D2118: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D211D: brfalse      860605
+    IL_0D2122: ldarg.0      
+    IL_0D2123: ldc.i4.2     
+    IL_0D2124: callvirt     TypeSpec[782]::get_Item
+    IL_0D2129: callvirt     TypeSpec[784]::get_Item1
+    IL_0D212E: ldarg.0      
+    IL_0D212F: ldc.i4.1     
+    IL_0D2130: callvirt     TypeSpec[782]::get_Item
+    IL_0D2135: callvirt     TypeSpec[784]::get_Item1
+    IL_0D213A: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D213F: brfalse.s    860605
+    IL_0D2141: ldarg.0      
+    IL_0D2142: ldc.i4.3     
+    IL_0D2143: callvirt     TypeSpec[782]::get_Item
+    IL_0D2148: callvirt     TypeSpec[784]::get_Item2
+    IL_0D214D: ldarg.0      
+    IL_0D214E: ldc.i4.2     
+    IL_0D214F: callvirt     TypeSpec[782]::get_Item
+    IL_0D2154: callvirt     TypeSpec[784]::get_Item2
+    IL_0D2159: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D215E: brfalse.s    860605
+    IL_0D2160: ldarg.0      
+    IL_0D2161: ldc.i4.3     
+    IL_0D2162: callvirt     TypeSpec[782]::get_Item
+    IL_0D2167: callvirt     TypeSpec[784]::get_Item1
+    IL_0D216C: ldarg.0      
+    IL_0D216D: ldc.i4.0     
+    IL_0D216E: callvirt     TypeSpec[782]::get_Item
+    IL_0D2173: callvirt     TypeSpec[784]::get_Item1
+    IL_0D2178: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D217D: brfalse.s    860605
+    IL_0D217F: ldarg.0      
+    IL_0D2180: ldc.i4.4     
+    IL_0D2181: callvirt     TypeSpec[782]::get_Item
+    IL_0D2186: callvirt     TypeSpec[784]::get_Item1
+    IL_0D218B: ldarg.0      
+    IL_0D218C: ldc.i4.0     
+    IL_0D218D: callvirt     TypeSpec[782]::get_Item
+    IL_0D2192: callvirt     TypeSpec[784]::get_Item1
+    IL_0D2197: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D219C: brfalse.s    860605
+    IL_0D219E: ldarg.0      
+    IL_0D219F: ldc.i4.4     
+    IL_0D21A0: callvirt     TypeSpec[782]::get_Item
+    IL_0D21A5: callvirt     TypeSpec[784]::get_Item2
+    IL_0D21AA: ldarg.0      
+    IL_0D21AB: ldc.i4.0     
+    IL_0D21AC: callvirt     TypeSpec[782]::get_Item
+    IL_0D21B1: callvirt     TypeSpec[784]::get_Item2
+    IL_0D21B6: call         SerialCommandGateway::Abool (float64 a0, float64 a1)
+    IL_0D21BB: brtrue.s     860616
+    IL_0D21BD: call         ldstr '边界预览路径不是闭合矩形，已阻止发送。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDb */
+    IL_0D21C2: newobj       System.InvalidOperationException::.ctor
+    IL_0D21C7: throw        
+    IL_0D21C8: ret          
+  [5581] Abool (string , ref System.Collections.Generic.Dictionary`2<char, float64> , ref int32 a2)
+    .locals (uint16, System.Text.RegularExpressions.Match, System.Text.RegularExpressions.CaptureCollection, System.Text.RegularExpressions.CaptureCollection, int32, char, float64)
+    IL_0D21D8: ldarg.1      
+    IL_0D21D9: newobj       TypeSpec[783]::.ctor
+    IL_0D21DE: stind.ref    
+    IL_0D21DF: ldarg.2      
+    IL_0D21E0: ldc.i4.m1    
+    IL_0D21E1: stind.i4     
+    IL_0D21E2: ldsfld       OP : System.Text.RegularExpressions.Regex
+    IL_0D21E7: ldarg.0      
+    IL_0D21E8: dup          
+    IL_0D21E9: brtrue.s     860657
+    IL_0D21EB: pop          
+    IL_0D21EC: ldsfld       System.String::Empty
+    IL_0D21F1: callvirt     System.Text.RegularExpressions.Regex::Match
+    IL_0D21F6: stloc.0      
+    IL_0D21F7: ldloc.0      
+    IL_0D21F8: callvirt     System.Text.RegularExpressions.Group::get_Success
+    IL_0D21FD: brfalse.s    860700
+    IL_0D21FF: ldloc.0      
+    IL_0D2200: callvirt     System.Text.RegularExpressions.Match::get_Groups
+    IL_0D2205: call         ldstr 'code'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDC */
+    IL_0D220A: callvirt     System.Text.RegularExpressions.GroupCollection::get_Item
+    IL_0D220F: callvirt     System.Text.RegularExpressions.Capture::get_Value
+    IL_0D2214: ldarg.2      
+    IL_0D2215: call         System.Int32::TryParse
+    IL_0D221A: brtrue.s     860702
+    IL_0D221C: ldc.i4.0     
+    IL_0D221D: ret          
+    IL_0D221E: ldloc.0      
+    IL_0D221F: callvirt     System.Text.RegularExpressions.Match::get_Groups
+    IL_0D2224: call         ldstr 'axis'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDc */
+    IL_0D2229: callvirt     System.Text.RegularExpressions.GroupCollection::get_Item
+    IL_0D222E: callvirt     System.Text.RegularExpressions.Group::get_Captures
+    IL_0D2233: stloc.1      
+    IL_0D2234: ldloc.0      
+    IL_0D2235: callvirt     System.Text.RegularExpressions.Match::get_Groups
+    IL_0D223A: call         ldstr 'value'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acV */
+    IL_0D223F: callvirt     System.Text.RegularExpressions.GroupCollection::get_Item
+    IL_0D2244: callvirt     System.Text.RegularExpressions.Group::get_Captures
+    IL_0D2249: stloc.2      
+    IL_0D224A: ldc.i4.0     
+    IL_0D224B: stloc.3      
+    IL_0D224C: br           860915
+    IL_0D2251: ldloc.1      
+    IL_0D2252: ldloc.3      
+    IL_0D2253: callvirt     System.Text.RegularExpressions.CaptureCollection::get_Item
+    IL_0D2258: callvirt     System.Text.RegularExpressions.Capture::get_Value
+    IL_0D225D: ldc.i4.0     
+    IL_0D225E: callvirt     System.String::get_Chars
+    IL_0D2263: call         System.Char::ToUpperInvariant
+    IL_0D2268: stloc.s      local(0x0004)
+    IL_0D226A: ldarg.1      
+    IL_0D226B: ldind.ref    
+    IL_0D226C: ldloc.s      local(0x0004)
+    IL_0D226E: callvirt     TypeSpec[783]::ContainsKey
+    IL_0D2273: brtrue.s     860838
+    IL_0D2275: ldloc.2      
+    IL_0D2276: ldloc.3      
+    IL_0D2277: callvirt     System.Text.RegularExpressions.CaptureCollection::get_Item
+    IL_0D227C: callvirt     System.Text.RegularExpressions.Capture::get_Value
+    IL_0D2281: ldc.i4       167
+    IL_0D2286: call         System.Globalization.CultureInfo::get_InvariantCulture
+    IL_0D228B: ldloca.s     local(0x0005)
+    IL_0D228D: call         System.Double::TryParse
+    IL_0D2292: brfalse.s    860838
+    IL_0D2294: ldloc.s      local(0x0005)
+    IL_0D2296: call         System.Double::IsNaN
+    IL_0D229B: brtrue.s     860838
+    IL_0D229D: ldloc.s      local(0x0005)
+    IL_0D229F: call         System.Double::IsInfinity
+    IL_0D22A4: brfalse.s    860840
+    IL_0D22A6: ldc.i4.0     
+    IL_0D22A7: ret          
+    IL_0D22A8: ldloc.s      local(0x0004)
+    IL_0D22AA: ldc.i4.s     70
+    IL_0D22AC: beq.s        860857
+    IL_0D22AE: ldc.r8       100000.0
+    IL_0D22B7: br.s         860866
+    IL_0D22B9: ldc.r8       100000.0
+    IL_0D22C2: stloc.s      local(0x0006)
+    IL_0D22C4: ldloc.s      local(0x0005)
+    IL_0D22C6: call         System.Math::Abs
+    IL_0D22CB: ldloc.s      local(0x0006)
+    IL_0D22CD: bgt.s        860898
+    IL_0D22CF: ldloc.s      local(0x0004)
+    IL_0D22D1: ldc.i4.s     70
+    IL_0D22D3: bne.un.s     860900
+    IL_0D22D5: ldloc.s      local(0x0005)
+    IL_0D22D7: ldc.r8       0.0
+    IL_0D22E0: bgt.un.s     860900
+    IL_0D22E2: ldc.i4.0     
+    IL_0D22E3: ret          
+    IL_0D22E4: ldarg.1      
+    IL_0D22E5: ldind.ref    
+    IL_0D22E6: ldloc.s      local(0x0004)
+    IL_0D22E8: ldloc.s      local(0x0005)
+    IL_0D22EA: callvirt     TypeSpec[783]::Add
+    IL_0D22EF: ldloc.3      
+    IL_0D22F0: ldc.i4.1     
+    IL_0D22F1: add          
+    IL_0D22F2: stloc.3      
+    IL_0D22F3: ldloc.3      
+    IL_0D22F4: ldloc.1      
+    IL_0D22F5: callvirt     System.Text.RegularExpressions.CaptureCollection::get_Count
+    IL_0D22FA: blt          860753
+    IL_0D22FF: ldarg.1      
+    IL_0D2300: ldind.ref    
+    IL_0D2301: callvirt     TypeSpec[783]::get_Keys
+    IL_0D2306: ldsfld       BqY : System.Func`2<char, bool>
+    IL_0D230B: dup          
+    IL_0D230C: brtrue.s     860965
+    IL_0D230E: pop          
+    IL_0D230F: ldsfld       Bqv : WindowsFormsApp1.Communication.SerialCommandGateway.A
+    IL_0D2314: ldftn        A::Abool (char a0)
+    IL_0D231A: newobj       TypeSpec[144]::.ctor
+    IL_0D231F: dup          
+    IL_0D2320: stsfld       BqY : System.Func`2<char, bool>
+    IL_0D2325: call         MethodSpec[592]
+    IL_0D232A: ret          
+  [5582] Abool (string a0, float64 a1)
+    .locals (void, float64, ?, ?, ?, ?, ?)
+    IL_0D2338: ldarg.0      
+    IL_0D2339: ldc.i4       167
+    IL_0D233E: call         System.Globalization.CultureInfo::get_InvariantCulture
+    IL_0D2343: ldloca.s     local(0x0000)
+    IL_0D2345: call         System.Double::TryParse
+    IL_0D234A: brfalse.s    861033
+    IL_0D234C: ldloc.0      
+    IL_0D234D: call         System.Double::IsNaN
+    IL_0D2352: brtrue.s     861033
+    IL_0D2354: ldloc.0      
+    IL_0D2355: call         System.Double::IsInfinity
+    IL_0D235A: brtrue.s     861033
+    IL_0D235C: ldloc.0      
+    IL_0D235D: call         System.Math::Abs
+    IL_0D2362: ldarg.1      
+    IL_0D2363: cgt.un       
+    IL_0D2365: ldc.i4.0     
+    IL_0D2366: ceq          
+    IL_0D2368: ret          
+    IL_0D2369: ldc.i4.0     
+    IL_0D236A: ret          
+  [5583] astring (string a0)
+    .locals (void, string, ?, ?, ?, ?, ?)
+    IL_0D2378: ldarg.0      
+    IL_0D2379: dup          
+    IL_0D237A: brtrue.s     861058
+    IL_0D237C: pop          
+    IL_0D237D: ldsfld       System.String::Empty
+    IL_0D2382: callvirt     System.String::Trim
+    IL_0D2387: stloc.0      
+    IL_0D2388: ldloc.0      
+    IL_0D2389: ldc.i4.3     
+    IL_0D238A: newarr       System.Char
+    IL_0D238F: dup          
+    IL_0D2390: ldc.i4.0     
+    IL_0D2391: ldc.i4.s     13
+    IL_0D2393: stelem.i2    
+    IL_0D2394: dup          
+    IL_0D2395: ldc.i4.1     
+    IL_0D2396: ldc.i4.s     10
+    IL_0D2398: stelem.i2    
+    IL_0D2399: callvirt     System.String::IndexOfAny
+    IL_0D239E: ldc.i4.0     
+    IL_0D239F: bge.s        861102
+    IL_0D23A1: ldloc.0      
+    IL_0D23A2: callvirt     System.String::get_Length
+    IL_0D23A7: ldc.i4       256
+    IL_0D23AC: ble.s        861113
+    IL_0D23AE: call         ldstr '串口命令必须是长度受限的单行内容。'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDD */
+    IL_0D23B3: newobj       System.InvalidOperationException::.ctor
+    IL_0D23B8: throw        
+    IL_0D23B9: ldloc.0      
+    IL_0D23BA: ret          
+  [5584] Abool (float64 a0, float64 a1)
+    IL_0D23BC: ldarg.0      
+    IL_0D23BD: ldarg.1      
+    IL_0D23BE: sub          
+    IL_0D23BF: call         System.Math::Abs
+    IL_0D23C4: ldc.r8       0.001
+    IL_0D23CD: cgt.un       
+    IL_0D23CF: ldc.i4.0     
+    IL_0D23D0: ceq          
+    IL_0D23D2: ret          
+  [5585] Disposevoid ()
+    IL_0D23D4: ldarg.0      
+    IL_0D23D5: ldfld        OR : a.aq
+    IL_0D23DA: callvirt     aq::Disposevoid ()
+    IL_0D23DF: ret          
+  [5586] .ctorvoid ()
+    IL_0D23E1: ldarg.0      
+    IL_0D23E2: newobj       aq::.ctorvoid ()
+    IL_0D23E7: stfld        OR : a.aq
+    IL_0D23EC: ldarg.0      
+    IL_0D23ED: call         System.Object::.ctor
+    IL_0D23F2: ret          
+  [5587] .cctorvoid ()
+    IL_0D2400: call         ldstr '^G(?<code>[01])(?:\\s+(?<axis>[XYZF])(?<value>[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))){1,4}$'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDd */
+    IL_0D2405: ldc.i4       521
+    IL_0D240A: newobj       System.Text.RegularExpressions.Regex::.ctor
+    IL_0D240F: stsfld       OP : System.Text.RegularExpressions.Regex
+    IL_0D2414: call         ldstr '^\\$(?<number>\\d{1,3})=(?<value>[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))$'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDE */
+    IL_0D2419: ldc.i4       520
+    IL_0D241E: newobj       System.Text.RegularExpressions.Regex::.ctor
+    IL_0D2423: stsfld       Op : System.Text.RegularExpressions.Regex
+    IL_0D2428: call         ldstr '^M4\\s+S(?<power>\\d{1,4})$'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDe */
+    IL_0D242D: ldc.i4       521
+    IL_0D2432: newobj       System.Text.RegularExpressions.Regex::.ctor
+    IL_0D2437: stsfld       OQ : System.Text.RegularExpressions.Regex
+    IL_0D243C: call         ldstr '^G1\\s+F(?<feed>[+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))$'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDF */
+    IL_0D2441: ldc.i4       521
+    IL_0D2446: newobj       System.Text.RegularExpressions.Regex::.ctor
+    IL_0D244B: stsfld       Oq : System.Text.RegularExpressions.Regex
+    IL_0D2450: ret          
+  [5588] bSystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D2452: ldarg.0      
+    IL_0D2453: ldfld        OR : a.aq
+    IL_0D2458: call         ldstr '?'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDf */
+    IL_0D245D: ldarg.1      
+    IL_0D245E: ldc.i4.0     
+    IL_0D245F: callvirt     aq::ASystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (string , System.Threading.CancellationToken a1, bool a2)
+    IL_0D2464: ret          
+  [5589] CSystem.Threading.Tasks.Task (System.Threading.CancellationToken a0)
+    IL_0D2466: ldarg.0      
+    IL_0D2467: ldfld        OR : a.aq
+    IL_0D246C: ldarg.1      
+    IL_0D246D: ldc.i4.4     
+    IL_0D246E: callvirt     aq::BSystem.Threading.Tasks.Task (System.Threading.CancellationToken , int32 )
+    IL_0D2473: ret          
+  [5590] cSystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D2475: ldarg.0      
+    IL_0D2476: ldfld        OR : a.aq
+    IL_0D247B: call         ldstr '?'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDf */
+    IL_0D2480: ldarg.1      
+    IL_0D2481: ldc.i4.1     
+    IL_0D2482: callvirt     aq::ASystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (string , System.Threading.CancellationToken a1, bool a2)
+    IL_0D2487: ret          
+  [5591] DSystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D2489: ldarg.0      
+    IL_0D248A: ldfld        OR : a.aq
+    IL_0D248F: call         ldstr '$$'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::acU */
+    IL_0D2494: ldarg.1      
+    IL_0D2495: ldc.i4.1     
+    IL_0D2496: callvirt     aq::ASystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (string , System.Threading.CancellationToken a1, bool a2)
+    IL_0D249B: ret          
+  [5592] dSystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D2475: ldarg.0      
+    IL_0D2476: ldfld        OR : a.aq
+    IL_0D247B: call         ldstr '?'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDf */
+    IL_0D2480: ldarg.1      
+    IL_0D2481: ldc.i4.1     
+    IL_0D2482: callvirt     aq::ASystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (string , System.Threading.CancellationToken a1, bool a2)
+    IL_0D2487: ret          
+  [5593] ESystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (System.Threading.CancellationToken a0)
+    IL_0D2452: ldarg.0      
+    IL_0D2453: ldfld        OR : a.aq
+    IL_0D2458: call         ldstr '?'   /* D142CE3C-1B9C-4AC5-8922-DC6FE892ED31::aDf */
+    IL_0D245D: ldarg.1      
+    IL_0D245E: ldc.i4.0     
+    IL_0D245F: callvirt     aq::ASystem.Threading.Tasks.Task`1<System.Collections.Generic.List`1<string>> (string , System.Threading.CancellationToken a1, bool a2)
+    IL_0D2464: ret          
