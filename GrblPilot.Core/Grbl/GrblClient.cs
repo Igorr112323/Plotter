@@ -14,7 +14,12 @@ public sealed class GrblClient : IDisposable
     private readonly Func<string, int, GrblTransport> _transportFactory;
     private GrblTransport? _transport;
     private CancellationTokenSource? _pollerCts;
-    private TaskCompletionSource<string?>? _ack;
+
+    // Приём строк от станка: очередь, а не «одно ожидание».
+    // Раньше строка терялась, если приходила между await'ами (ответ «$$» — это
+    // тридцать строк подряд), из-за чего $1 «не читался».
+    private readonly Queue<string> _inbox = new();
+    private readonly SemaphoreSlim _inboxSignal = new(0);
 
     public GrblClient() : this((port, baud) => new GrblTransport(port, baud)) { }
 
@@ -92,7 +97,11 @@ public sealed class GrblClient : IDisposable
         }
     }
 
-    /// <summary>Отправить команду и дождаться строкового ответа (ok/error или данных).</summary>
+    /// <summary>
+    /// Отправить команду и собрать ответ до «ok»/«error»/«alarm».
+    /// Строки складываются в очередь приёмника, поэтому «$$» (десятки строк подряд)
+    /// не теряет середину — именно из-за такой потери раньше не находился «$1».
+    /// </summary>
     public async Task<List<string>> QueryAsync(string command, int timeoutMs = 3000,
         CancellationToken ct = default)
     {
@@ -102,7 +111,7 @@ public sealed class GrblClient : IDisposable
         {
             if (_transport is not { IsOpen: true }) throw new InvalidOperationException("Порт не открыт");
 
-            _ack = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            DrainInbox();
             _transport.WriteLine(command);
 
             using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -111,28 +120,62 @@ public sealed class GrblClient : IDisposable
             {
                 while (true)
                 {
-                    var result = await _ack.Task.WaitAsync(timeoutCts.Token).ConfigureAwait(false);
-                    if (result is null) break; // ok
-                    collected.Add(result);
-                    _ack = new TaskCompletionSource<string?>(
-                        TaskCreationOptions.RunContinuationsAsynchronously);
+                    await _inboxSignal.WaitAsync(timeoutCts.Token).ConfigureAwait(false);
+
+                    string line;
+                    lock (_inbox) line = _inbox.Dequeue();
+
+                    if (line == "ok") break;
+
+                    collected.Add(line);
+
+                    if (line.StartsWith("error", StringComparison.OrdinalIgnoreCase) ||
+                        line.StartsWith("ALARM", StringComparison.OrdinalIgnoreCase))
+                        break;   // отказ: ждать «ok» бессмысленно
                 }
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
                 collected.Add($"(таймаут ожидания ответа на «{command}»)");
             }
-            catch (TaskCanceledException)
-            {
-                collected.Add($"(таймаут ожидания ответа на «{command}»)");
-            }
         }
         finally
         {
-            _ack = null;
+            DrainInbox();
             _sendLock.Release();
         }
+
         return collected;
+    }
+
+    /// <summary>Выбросить всё, что осталось в приёмнике от прошлых команд.</summary>
+    private void DrainInbox()
+    {
+        lock (_inbox) _inbox.Clear();
+        while (_inboxSignal.Wait(0))
+        {
+            // пусто — просто сбрасываем счётчик сигналов
+        }
+    }
+
+    private void Enqueue(string line)
+    {
+        lock (_inbox) _inbox.Enqueue(line);
+        _inboxSignal.Release();
+    }
+
+    /// <summary>Прочитать «$$» — параметры прошивки. Ничего не пишет в плату.</summary>
+    public async Task<GrblSettings> ReadSettingsAsync(int timeoutMs = 5000, CancellationToken ct = default)
+    {
+        var lines = await QueryAsync("$$", timeoutMs, ct).ConfigureAwait(false);
+        return new GrblSettings(lines);
+    }
+
+    /// <summary>Проверка платы перед записью: «$$» + правила BoardGuard (только чтение).</summary>
+    public async Task<BoardCheckResult> CheckBoardAsync(CancellationToken ct = default)
+    {
+        var settings = await ReadSettingsAsync(5000, ct).ConfigureAwait(false);
+        return BoardGuard.Check(settings);
     }
 
     /// <summary>
@@ -206,19 +249,12 @@ public sealed class GrblClient : IDisposable
         // ok / error / alarm — закрывают ожидание
         if (line.StartsWith("ok", StringComparison.OrdinalIgnoreCase))
         {
-            _ack?.TrySetResult(null);
+            Enqueue("ok");
             return;
         }
 
-        if (line.StartsWith("error", StringComparison.OrdinalIgnoreCase) ||
-            line.StartsWith("ALARM", StringComparison.OrdinalIgnoreCase))
-        {
-            _ack?.TrySetResult(line);
-            return;
-        }
-
-        // всё остальное (данные $$/$I/…) отдаём ожидающему запросу
-        _ack?.TrySetResult(line);
+        // error/ALARM и данные ($$/$I/$G/…) — в очередь ожидающего запроса
+        Enqueue(line);
     }
 
     private void OnFault(string message)

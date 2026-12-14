@@ -296,6 +296,17 @@ public partial class MainWindow : Window
             Status("Нет связи со станком.");
             return;
         }
+
+        // Гейт платы: только чтение «$$». Ничего не пишем, но и не начинаем,
+        // если двигатели не отпускаются ($1=255) или включён лазерный режим ($32≠0).
+        var board = await _client.CheckBoardAsync();
+        if (!board.CanWrite)
+        {
+            Status("Запись отменена: " + board.FirstBlocking);
+            return;
+        }
+        foreach (var warning in board.Problems.Where(p => p.Severity == BoardIssueSeverity.Warning))
+            Status(warning.Message);
         if (_strokes.Count == 0)
         {
             Status("Нет текста для письма.");

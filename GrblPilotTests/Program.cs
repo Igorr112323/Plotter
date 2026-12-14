@@ -20,6 +20,7 @@ internal static class Program
 
         TestStatusParsing();
         TestCommands();
+        TestBoardGuard();
         TestCalibration();
         TestAxisMapping();
         EndToEnd();
@@ -77,6 +78,41 @@ internal static class Program
 
         var pen = "G90 G21 G1 Z" + (-0.5).ToString("0.###", CultureInfo.InvariantCulture) + " F300";
         Check("опускание пера по Z", pen == "G90 G21 G1 Z-0.5 F300");
+    }
+
+    private static void TestBoardGuard()
+    {
+        Console.WriteLine("\n[проверка платы перед записью]");
+
+        var fake = new FakeGrbl();
+        var client = new GrblClient((_, _) => new GrblTransport("VIRTUAL", 115200, fake));
+        client.ConnectAsync("VIRTUAL", 115200).GetAwaiter().GetResult();
+
+        var settings = client.ReadSettingsAsync().GetAwaiter().GetResult();
+        Check("ответ на $$ разобран", settings.LooksLikeSettingsDump, $"строк: {settings.Count}");
+        Check("$1 прочитан", settings.TryGetInt("$1", out var delay) && delay == 25);
+
+        var good = client.CheckBoardAsync().GetAwaiter().GetResult();
+        Check("плата годна к записи", good.CanWrite, good.FirstBlocking);
+
+        fake.StepIdleDelay = 255;
+        var blocked = client.CheckBoardAsync().GetAwaiter().GetResult();
+        Check("$1=255 запрещает запись", !blocked.CanWrite);
+        Check("в отказе назван $1=255",
+            blocked.BlockingMessages.Any(m => m.Contains("$1=255", StringComparison.Ordinal)));
+
+        fake.StepIdleDelay = 25;
+        fake.LaserMode = 1;
+        var laser = client.CheckBoardAsync().GetAwaiter().GetResult();
+        Check("$32=1 запрещает запись", !laser.CanWrite);
+        fake.LaserMode = 0;
+
+        var empty = BoardGuard.Check(GrblSettings.Empty);
+        Check("пустой $$ запрещает запись", !empty.CanWrite);
+        Check("отказ пустого $$ упоминает $1",
+            empty.BlockingMessages.Any(m => m.Contains("$1", StringComparison.Ordinal)));
+
+        client.DisconnectQuietly();
     }
 
     private static void TestCalibration()

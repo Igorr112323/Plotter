@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using GrblPilot.Grbl;
 
@@ -20,6 +21,12 @@ internal sealed class FakeGrbl : Stream
     public double Y { get; private set; }
     public double Z { get; private set; }
     public string State { get; private set; } = "Idle";
+
+    /// <summary>$1 (step idle delay) — можно менять в тестах, чтобы проверить BoardGuard.</summary>
+    public int StepIdleDelay { get; set; } = 25;
+
+    /// <summary>$32 (laser mode).</summary>
+    public int LaserMode { get; set; }
     public List<string> Received { get; } = new();
 
     public FakeGrbl()
@@ -128,7 +135,8 @@ internal sealed class FakeGrbl : Stream
         {
             foreach (var s in new[]
                      {
-                         "$0=10", "$1=25", "$3=0", "$20=0", "$22=0",
+                         "$0=10", "$1=" + StepIdleDelay.ToString(CultureInfo.InvariantCulture),
+                         "$13=0", "$20=0", "$22=0", "$32=" + LaserMode.ToString(CultureInfo.InvariantCulture),
                          "$100=800.000", "$101=800.000", "$102=1600.000",
                          "$130=210.000", "$131=297.000"
                      })
