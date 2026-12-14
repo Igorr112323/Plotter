@@ -12,6 +12,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.IO" />
+    <Using Include="System.Linq" />
+    <Using Include="System.Text" />
+    <Using Include="System.Threading" />
+    <Using Include="System.Threading.Tasks" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\GrblPilot.Core\GrblPilot.Core.csproj" />
     <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
   </ItemGroup>
