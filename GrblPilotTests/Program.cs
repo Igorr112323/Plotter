@@ -249,7 +249,7 @@ internal static class Program
         // Калибровка 200×297 снята портретно: лист 297×200 длинной стороной вправо.
         // Точка (100;100) от угла листа = (110;217) на станке.
         Check("точка листа переводится в координаты станка",
-            lines.Contains("G1 X110.000 Y217.000"));
+            lines.Contains("G1 X110.000 Y217.000 F1200"));
         Check("подача в программе", lines.Any(l => l.StartsWith("F")));
 
         // Шпиндельные команды (M3/M4/M5) перо не двигают: перо едет по оси Z.
@@ -269,7 +269,7 @@ internal static class Program
         var (cornerCode, cornerError) = GCodeWriter.Build(profile, new List<PenStroke> { corner },
             800, null, null, true);
         Check("правый нижний угол листа = правый нижний снятый угол",
-            cornerError is null && cornerCode.Contains("G1 X210.000 Y20.000"));
+            cornerError is null && cornerCode.Contains("G1 X210.000 Y20.000 F800"));
 
         var outside = new PenStroke();
         outside.Points.Add(new StrokePoint(300, 210));
