@@ -1,30 +1,33 @@
 // Реконструкция класса a.aR (IL: il/aaR-status-monitor.txt).
-// Роль: разбор строки статуса GRBL ('?' → "<Idle|MPos:1,2,3|FS:0,0>") и «сторож
-// движения»: если во время Run позиция не продвигается, работа считается
-// неподтверждённой (шаги не идут, драйвер/питание/механика).
+// Роль: разбор кадра статуса GRBL и «сторож зависания».
+//
+// Проверено по вызову: a.aq.D::MoveNext (rid 5779) передаёт в
+// a.aR::Abool(string status, double now, bool feedHold) значение
+// Stopwatch.Elapsed.TotalSeconds — то есть второй аргумент это ВРЕМЯ, а не позиция.
+// Отсюда пороги: 3 с и 15 с (а не миллиметры).
 using System;
 using System.Globalization;
-using System.Threading;
 
 namespace PlotterReverse.Communication
 {
     internal sealed class GrblStatusWatchdog
     {
         private bool _enabled;        // oF
-        private double _feed;         // of   — текущая подача из FS:/F:
-        private double _lastX;        // oG   — позиция в прошлой контрольной точке
-        private double _startX;       // og
-        private int _stallCounter;    // oH   — сколько контрольных окон подряд не двигались
+        private double _feed;         // of   — подача из FS:/F:
+        private double _checkpoint;   // oG   — время последней контрольной точки, с
+        private double _previous;     // og   — время предыдущей контрольной точки, с
+        private int _stallCount;      // oH   — сколько опросов подряд «ничего не менялось»
         private string _state;        // oh   — Run/Idle/Hold/...
-        private double _x, _y, _z;    // oI, oi, oJ — последняя известная машинная позиция
+        private double _x, _y, _z;    // oI, oi, oJ — последняя машинная позиция
 
-        private const double StallWindowMm = 15.0; // порог продвижения за окно
-        private const int StallWindows = 6;        // сколько окон терпим
+        private const double ProgressWindowSeconds = 15.0; // 15 с без изменений — зависание
+        private const double RecheckSeconds = 3.0;         // 3 с — «то же самое состояние»
+        private const int StallSamples = 6;                // 6 пустых опросов подряд
 
         public GrblStatusWatchdog(string initialState)
         {
-            _lastX = -1.0;
-            _startX = -1.0;
+            _checkpoint = -1.0;
+            _previous = -1.0;
             _state = initialState ?? string.Empty;
             _enabled = true;
         }
@@ -35,19 +38,21 @@ namespace PlotterReverse.Communication
         public double Z => _z;
         public double Feed => _feed;
 
-        /// <summary>Сбросить контрольную точку (после смены задачи/переподключения).</summary>
         public void Reset()
         {
-            _lastX = -1.0;
-            _startX = -1.0;
-            _stallCounter = 0;
+            _checkpoint = -1.0;
+            _previous = -1.0;
+            _stallCount = 0;
         }
 
         /// <summary>
-        /// Разобрать кадр статуса. Возвращает false, если кадр битый/неполный
-        /// (нет "&lt;…&gt;", нет MPos:/WPos: с тремя числами и т.п.).
+        /// Разобрать кадр статуса. Возвращает false, если кадр битый ИЛИ станок в Run
+        /// и движение не подтверждается (зависание).
         /// </summary>
-        public bool TryParse(string frame, double now, bool idle)
+        /// <param name="frame">строка вида &lt;Run|MPos:1,2,3|FS:500,0&gt;</param>
+        /// <param name="nowSeconds">время с запуска (Stopwatch.Elapsed.TotalSeconds)</param>
+        /// <param name="feedHold">нажата пауза (тогда «зависание» не считается)</param>
+        public bool TryParse(string frame, double nowSeconds, bool feedHold)
         {
             if (string.IsNullOrEmpty(frame)) return false;
 
@@ -57,8 +62,8 @@ namespace PlotterReverse.Communication
             string[] parts = s.Substring(1, s.Length - 2).Split('|');
             _state = parts[0].Trim();
 
-            bool havePos = false;
             double x = 0, y = 0, z = 0;
+            bool havePosition = false;
 
             for (int i = 1; i < parts.Length; i++)
             {
@@ -67,13 +72,10 @@ namespace PlotterReverse.Communication
                 if (p.StartsWith("MPos:") || p.StartsWith("WPos:"))
                 {
                     string[] v = p.Substring(5).Split(',');
-                    if (v.Length >= 3
-                        && TryNumber(v[0], out x)
-                        && TryNumber(v[1], out y)
+                    if (v.Length >= 3 && TryNumber(v[0], out x) && TryNumber(v[1], out y)
                         && TryNumber(v[2], out z))
-                    {
-                        havePos = true;   // при WPos: обязателен также WCO: (см. ниже)
-                    }
+                        havePosition = true;
+                    // при WPos: обязателен ещё WCO: — иначе координаты не машинные
                 }
                 else if (p.StartsWith("FS:"))
                 {
@@ -86,58 +88,67 @@ namespace PlotterReverse.Communication
                 }
             }
 
-            if (!havePos) return false;
+            if (!havePosition) return false;
 
             _x = x; _y = y; _z = z;
-            return CheckProgress(x, now, idle);
+
+            return CheckProgress(x, y, z, nowSeconds, feedHold);
         }
 
         /// <summary>
-        /// Контроль «шаги реально идут». Работает только во время Run:
-        /// если за окно из <see cref="StallWindows"/> опросов позиция не ушла вперёд
-        /// хотя бы на <see cref="StallWindowMm"/> мм — движение не подтверждено.
+        /// Контроль «шаги реально идут». Считается только в состоянии Run и не на паузе:
+        /// если позиция и состояние не менялись <see cref="StallSamples"/> опросов, а от
+        /// контрольной точки прошло ≥ <see cref="ProgressWindowSeconds"/> секунд —
+        /// движение не подтверждено.
         /// </summary>
-        private bool CheckProgress(double x, double now, bool idle)
+        private bool CheckProgress(double x, double y, double z, double nowSeconds, bool feedHold)
         {
-            if (_state != "Run")   // Idle/Hold/Alarm/Door — прогресс не требуется
+            bool running = _state == "Run";
+
+            if (!running || feedHold)
             {
-                _lastX = x;
-                _stallCounter = 0;
+                _checkpoint = nowSeconds;
+                _previous = nowSeconds;
+                _stallCount = 0;
                 return true;
             }
 
-            if (_lastX < 0) { _lastX = x; return true; }
-
-            bool advanced = x - _lastX >= StallWindowMm;
-            if (advanced)
+            if (_checkpoint < 0)
             {
-                _lastX = x;
-                _stallCounter = 0;
+                _checkpoint = nowSeconds;
+                _previous = nowSeconds;
                 return true;
             }
 
-            _stallCounter++;
-            if (_stallCounter >= StallWindows)
-                return false;  // «位置未确认» — вызывающий обязан остановить работу
+            bool stateChanged = nowSeconds - _previous > RecheckSeconds;
+            bool moved = !NearlyEqual(_x, x) || !NearlyEqual(_y, y) || !NearlyEqual(_z, z);
 
-            return true;
+            if (moved || stateChanged)
+            {
+                _checkpoint = nowSeconds;
+                _previous = nowSeconds;
+                _stallCount = 0;
+                return true;
+            }
+
+            _stallCount++;
+            if (_stallCount < StallSamples)
+                return true;
+
+            // 6 опросов без изменений: смотрим, сколько прошло с контрольной точки
+            return nowSeconds - _checkpoint < ProgressWindowSeconds;
         }
+
+        private static bool NearlyEqual(double a, double b) => Math.Abs(a - b) <= 0.001;
 
         private static bool TryNumber(string text, out double value)
         {
             value = -1.0;
             if (!double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double parsed))
                 return false;
-            if (double.IsNaN(parsed) || double.IsInfinity(parsed))
-                return false;
+            if (double.IsNaN(parsed) || double.IsInfinity(parsed)) return false;
             value = parsed;
             return true;
         }
-
-        // ── модальные состояния G-code ───────────────────────────────────────────
-        // Конструктор оригинала дополнительно строит таблицу модальных групп
-        // ("G0"/"G00"/"G1"/"G01" → номер группы, и т.д.) для разбора ответа $G —
-        // чтобы понимать, в какой системе координат и каким движением сейчас
-        // работает контроллер (см. il/aaR-status-monitor.txt, ctor [5795]).
     }
 }
