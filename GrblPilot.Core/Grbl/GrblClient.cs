@@ -70,14 +70,9 @@ public sealed class GrblClient : IDisposable
         }
         _transport = transport;
 
-        // Arduino после открытия порта перезагружается: даём ей время и ждём приветствие.
+        // Плата после открытия порта может перезагрузиться: даём ей время на приветствие.
+        // Soft reset (Ctrl-X) здесь не шлём: он сбрасывает состояние GRBL без нужды.
         await Task.Delay(1200, ct);
-        try
-        {
-            transport.SoftReset();
-        }
-        catch { /* не критично */ }
-        await Task.Delay(700, ct);
 
         // Только read-only опрос версии и состояния. Никаких движений и Home.
         await QueryAsync("$I", 3000, ct).ConfigureAwait(false);

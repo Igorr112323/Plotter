@@ -40,16 +40,22 @@ public sealed class CalibrationProfile
     /// <summary>Свои команды подъёма пера (см. PenDownCommand).</summary>
     public string? PenUpCommand { get; set; }
 
-    /// <summary>Z пера в поднятом положении, мм (оригинал: penUp).</summary>
+    /// <summary>
+    /// Z пера в поднятом положении, мм. По умолчанию 0 — как PenUpZ в WindowsFormsApp1
+    /// (MachineSettings, поле не задано в конструкторе). Абсолютная координата станка.
+    /// </summary>
     public double PenUpZ { get; set; } = 0;
 
-    /// <summary>Z пера в опущенном положении, мм (оригинал: dropHeight = 5.0).</summary>
+    /// <summary>
+    /// Z пера в опущенном положении, мм. По умолчанию 5.0 — как PenDownZ в WindowsFormsApp1
+    /// (MachineSettings). Проверьте знак на обрывке бумаги перед письмом.
+    /// </summary>
     public double PenDownZ { get; set; } = 5;
 
-    /// <summary>Подача оси Z при подъёме и опускании, мм/мин (оригинал: dropSpeed = 8000).</summary>
+    /// <summary>Подача оси Z при подъёме и опускании, мм/мин (ZFeedRate в WindowsFormsApp1 = 8000).</summary>
     public double ZFeedMmPerMin { get; set; } = 8000;
 
-    /// <summary>Подача переходов с поднятым пером, мм/мин (оригинал: travelSpeed = 5000).</summary>
+    /// <summary>Подача переходов с поднятым пером, мм/мин (TravelFeedRate в WindowsFormsApp1 = 5000).</summary>
     public double TravelFeedMmPerMin { get; set; } = 5000;
 
     /// <summary>Перо опущено постоянно (нет подъёма между штрихами).</summary>

@@ -211,6 +211,7 @@ internal static class Program
         Check("потоковая отправка: все строки приняты станком",
             streamed == program.Count && fake.Received.Count(c => c.StartsWith("G1 X")) >= 60);
         Check("потоковая отправка: последняя точка доиграна", Math.Abs(fake.X - 29.5) < 1e-6);
+        CheckNoSettingWrites("станок не получил ни одной записи $-настроек (подключение + письмо)", fake.Received);
 
         var (badOk, badError) = client.SendAsync("$Z").GetAwaiter().GetResult();
         Check("ошибка станка распознана", !badOk && badError == "error:3");
@@ -244,7 +245,7 @@ internal static class Program
         Check("G-code построен", error is null, error);
         Check("есть команда движения", lines.Any(l => l.StartsWith("G1 ")));
         Check("начало письма — верхний левый угол листа (длинная сторона сверху)",
-            lines.Contains("G0 X10.000 Y317.000"));
+            lines.Contains("G1 X10.000 Y317.000 F5000"));
         // Калибровка 200×297 снята портретно: лист 297×200 длинной стороной вправо.
         // Точка (100;100) от угла листа = (110;217) на станке.
         Check("точка листа переводится в координаты станка",
@@ -258,7 +259,7 @@ internal static class Program
             && !withPen.Any(l => l.StartsWith("M3") || l.StartsWith("M5")));
         Check("перо опускается по Z на dropHeight 5 мм", withPen.Contains("G1 Z5.000 F8000"));
         Check("перо поднимается по Z", withPen.Contains("G1 Z0.000 F8000"));
-        CheckPenSequence("перо по Z: состояние пера", withPen);
+        CheckPenSequence("перо по Z: состояние пера", withPen, profile);
 
         // Граница жёсткая: лист 200×297 мм. Внутренний нижний правый угол пишется
         // и совпадает со снятым углом станка; точка за пределами листа не выводится.
@@ -276,50 +277,64 @@ internal static class Program
         var (outsideCode, outsideError) = GCodeWriter.Build(profile, new List<PenStroke> { outside },
             800, null, null, true);
         Check("точка за пределами листа не попадает в G-code",
-            outsideError is not null && !outsideCode.Any(l => l.StartsWith("G0 ") || l.StartsWith("G1 ")));
+            outsideError is not null && !outsideCode.Any(l => l.StartsWith("G1 X")));
 
         var broken = new CalibrationProfile();
         var (_, brokenError) = GCodeWriter.Build(broken, strokes, 800, "M3", "M5", false);
         Check("без калибровки письмо не строится", brokenError is not null);
 
-        // Последовательность пера: G0 только при поднятом пере, опускание только перед
-        // письмом, после каждого движения Z — задержка, подъём не «висит» без удержания.
+        // Последовательность пера (как в оригинале: только Z-ходы, без G4).
         var (penLines, penError) = GCodeWriter.Build(profile, strokes, 1200, null, null, false);
         Check("перо по Z: программа строится", penError is null, penError);
-        CheckPenSequence("перо по Z: G0 только с поднятым пером", penLines);
-        Check("после каждого движения Z есть задержка G4",
-            PenZMovesFollowedByDwell(penLines));
-        Check("подъём перед первым G0",
-            penLines.IndexOf("G1 Z0.000 F8000") is var up && up >= 0 && up < penLines.FindIndex(l => l.StartsWith("G0 ")));
-        Check("опускание только перед штрихом (G1 Z5 идёт непосредственно перед G1 XY)",
+        CheckPenSequence("перо по Z: переход только с поднятым пером", penLines, profile);
+        Check("подъём перед первым переходом",
+            penLines.IndexOf("G1 Z0.000 F8000") is var up && up >= 0
+            && up < penLines.FindIndex(l => l.StartsWith("G1 X") && l.EndsWith("F5000")));
+        Check("опускание сразу перед штрихом (следующая строка — G1 X с подачей письма)",
             penLines.Select((l, i) => (l, i)).Where(t => t.l == "G1 Z5.000 F8000")
-                .All(t => t.i + 2 < penLines.Count && penLines[t.i + 2].StartsWith("G1 X")));
+                .All(t => t.i + 1 < penLines.Count && penLines[t.i + 1].StartsWith("G1 X") && penLines[t.i + 1].EndsWith("F1200")));
+        Check("задержек G4 в программе нет (как в оригинале)", penLines.All(l => !l.StartsWith("G4")));
+        CheckNoSettingWrites("перо по Z: ни одной записи $-настроек", penLines);
+        CheckNoSpindle("перо по Z: нет M3/M4/M5", penLines);
     }
 
-    /// <summary>Проверяет по программе: G0 не выполняется с опущенным пером, не бывает двойного подъёма без опускания.</summary>
-    private static void CheckPenSequence(string name, IReadOnlyList<string> lines)
+    /// <summary>
+    /// Переходы (подача TravelFeed) — только с поднятым пером; письмо (подача WriteFeed) — только с опущенным.
+    /// Подъём/опускание — только Z-ходы с ZFeed. Перо на Z не уходит дальше PenUpZ/PenDownZ профиля.
+    /// </summary>
+    private static void CheckPenSequence(string name, IReadOnlyList<string> lines, CalibrationProfile profile)
     {
         var penDown = false;
         var ok = true;
+        var travelFeed = $"F{profile.TravelFeedMmPerMin:0}";
         foreach (var raw in lines)
         {
             var line = raw.Split(';')[0].Trim();
             if (line == "G1 Z5.000 F8000") { penDown = true; continue; }
             if (line == "G1 Z0.000 F8000") { penDown = false; continue; }
-            if (line.StartsWith("G0 ") && penDown) ok = false;
+            if (line.StartsWith("G1 Z")) { ok = false; continue; }
+            if (!line.StartsWith("G1 X")) continue;
+            var isTravel = line.EndsWith(" " + travelFeed);
+            if (isTravel && penDown) ok = false;      // переход с опущенным пером
+            if (!isTravel && !penDown) ok = false;    // письмо с поднятым пером
         }
-        Check(name + " (нет G0 с опущенным пером)", ok && !penDown);
+        Check(name + " (переход — только с поднятым пером, письмо — только с опущенным)", ok && !penDown);
     }
 
-    /// <summary>Каждое движение Z сразу сопровождается G4 (удержание на месте).</summary>
-    private static bool PenZMovesFollowedByDwell(IReadOnlyList<string> lines)
+    /// <summary>В программе не должно быть записи $-настроек (ни $1, ни $1xx, ни $3x, ни $2x).</summary>
+    private static void CheckNoSettingWrites(string name, IEnumerable<string> lines)
     {
-        for (var i = 0; i < lines.Count; i++)
-        {
-            if (!lines[i].StartsWith("G1 Z")) continue;
-            if (i + 1 >= lines.Count || !lines[i + 1].StartsWith("G4 P")) return false;
-        }
-        return true;
+        var bad = lines.Where(l => System.Text.RegularExpressions.Regex.IsMatch(l, @"\$\d+="))
+            .ToList();
+        Check(name, bad.Count == 0, bad.Count > 0 ? string.Join("; ", bad.Take(3)) : null);
+    }
+
+    /// <summary>Шпиндель/лазер (M3/M4/M5) не используется для пера.</summary>
+    private static void CheckNoSpindle(string name, IEnumerable<string> lines)
+    {
+        var bad = lines.Where(l => System.Text.RegularExpressions.Regex.IsMatch(l, @"^M[345]\b"))
+            .ToList();
+        Check(name, bad.Count == 0, bad.Count > 0 ? string.Join("; ", bad.Take(3)) : null);
     }
 
     /// <summary>
@@ -451,14 +466,14 @@ internal static class Program
             (profile.Corners[2].X, profile.Corners[2].Y),
             (profile.Corners[3].X, profile.Corners[3].Y)
         };
-        var rx = new System.Text.RegularExpressions.Regex(@"^G[01] X(-?\d+\.\d{3}) Y(-?\d+\.\d{3})$");
+        var rx = new System.Text.RegularExpressions.Regex(@"^G1 X(-?\d+\.\d{3}) Y(-?\d+\.\d{3})( F\d+)?$");
         foreach (var line in lines)
         {
             var m = rx.Match(line);
             if (!m.Success)
             {
                 // Строки оси Z (перо) — не координаты листа, их проверяет CheckPenSequence.
-                if (line.StartsWith("G0 ") || line.StartsWith("G1 X")) bad.Add("неразобранная строка: " + line);
+                if (line.StartsWith("G1 X")) bad.Add("неразобранная строка: " + line);
                 continue;
             }
             var x = double.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);

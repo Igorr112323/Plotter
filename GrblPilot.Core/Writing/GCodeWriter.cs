@@ -12,14 +12,18 @@ namespace GrblPilot.Writing;
 /// </summary>
 public static class GCodeWriter
 {
-    /// <summary>Пауза после движения пера по Z, чтобы перо успело сесть/подняться до XY-движения.</summary>
-    public const string PenSettleDwell = "G4 P0.2";
+    /// <summary>
+    /// Предел хода пера по Z, мм. Глубина опускания задаётся конфигом профиля,
+    /// но не больше этого значения (защита от записи в бумагу/стол).
+    /// </summary>
+    public const double MaxPenTravelMm = 20;
 
     /// <summary>
     /// Программа письма. Поля листа берутся из калибровки.
-    /// Перо: по умолчанию — ось Z (как в оригинале: «G1 Z… F…»). Команды шпинделя
-    /// (M3/M4/M5) перо не двигают, поэтому такие команды из профиля не используются.
-    /// Свои команды (не шпиндельные) — выводятся как есть.
+    /// Перо — ось Z, как в оригинальном WindowsFormsApp1 (там перо тоже идёт через
+    /// PenUpZ / PenDownZ с ZFeedRate, без G4 и без M3/M4/M5). Переход к штриху —
+    /// подача TravelFeedRate с поднятым пером; письмо — WriteFeedRate с опущенным.
+    /// Команды шпинделя (M3/M4/M5) из профиля не используются.
     /// </summary>
     public static (List<string> Lines, string? Error) Build(
         CalibrationProfile profile,
@@ -48,6 +52,8 @@ public static class GCodeWriter
         var quad = new[] { geometry.TopLeft, geometry.TopRight, geometry.BottomRight, geometry.BottomLeft };
 
         var pen = PenCommands.From(profile, penAlwaysDown, penDownCommand, penUpCommand);
+        if (pen.Mode == PenMode.ZAxis && Math.Abs(pen.DownZ - pen.UpZ) > MaxPenTravelMm)
+            return (new List<string>(), $"Ход пера по Z больше {MaxPenTravelMm} мм — проверьте глубину опускания в профиле.");
         var lines = new List<string>
         {
             "G21 ; миллиметры",
@@ -55,7 +61,7 @@ public static class GCodeWriter
             $"F{feedMmPerMin.ToString("0", CultureInfo.InvariantCulture)} ; подача письма"
         };
 
-        var writer = new Emitter(lines, pen);
+        var writer = new Emitter(lines, pen, feedMmPerMin, profile.TravelFeedMmPerMin);
         writer.PenUp();
 
         var placed = false;
@@ -127,13 +133,17 @@ public static class GCodeWriter
     {
         private readonly List<string> _lines;
         private readonly PenCommands _pen;
+        private readonly string _writeFeed;
+        private readonly string _travelFeed;
         private bool _penDown;
         private bool _penStateKnown;
 
-        public Emitter(List<string> lines, PenCommands pen)
+        public Emitter(List<string> lines, PenCommands pen, double writeFeed, double travelFeed)
         {
             _lines = lines;
             _pen = pen;
+            _writeFeed = Feed(writeFeed);
+            _travelFeed = Feed(travelFeed);
         }
 
         /// <summary>Подъём пера. Повторный подъём не выводится, если перо уже поднято.</summary>
@@ -142,15 +152,9 @@ public static class GCodeWriter
             if (_pen.Mode == PenMode.AlwaysDown) return;
             if (_penStateKnown && !_penDown) return;
 
-            if (_pen.Mode == PenMode.ZAxis)
-            {
-                _lines.Add($"G1 Z{F(_pen.UpZ)} F{Feed(_pen.ZFeed)}");
-                _lines.Add(PenSettleDwell);
-            }
-            else
-            {
-                _lines.Add(_pen.Up);
-            }
+            _lines.Add(_pen.Mode == PenMode.ZAxis
+                ? $"G1 Z{F(_pen.UpZ)} F{Feed(_pen.ZFeed)}"
+                : _pen.Up);
             _penDown = false;
             _penStateKnown = true;
         }
@@ -159,15 +163,9 @@ public static class GCodeWriter
         {
             if (_pen.Mode == PenMode.AlwaysDown) return;
 
-            if (_pen.Mode == PenMode.ZAxis)
-            {
-                _lines.Add($"G1 Z{F(_pen.DownZ)} F{Feed(_pen.ZFeed)}");
-                _lines.Add(PenSettleDwell);
-            }
-            else
-            {
-                _lines.Add(_pen.Down);
-            }
+            _lines.Add(_pen.Mode == PenMode.ZAxis
+                ? $"G1 Z{F(_pen.DownZ)} F{Feed(_pen.ZFeed)}"
+                : _pen.Down);
             _penDown = true;
             _penStateKnown = true;
         }
@@ -179,11 +177,11 @@ public static class GCodeWriter
 
             var first = segment[0];
             PenUp();
-            _lines.Add($"G0 X{F(first.X)} Y{F(first.Y)}");
+            _lines.Add($"G1 X{F(first.X)} Y{F(first.Y)} F{_travelFeed}");
             PenDown();
 
             for (var i = 1; i < segment.Count; i++)
-                _lines.Add($"G1 X{F(segment[i].X)} Y{F(segment[i].Y)}");
+                _lines.Add($"G1 X{F(segment[i].X)} Y{F(segment[i].Y)} F{_writeFeed}");
 
             PenUp();
             return true;
