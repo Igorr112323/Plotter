@@ -197,31 +197,48 @@ public sealed class HandwritingEngine
         return strokes;
     }
 
+    /// <summary>
+    /// Обход готовой страницы движка. Каждая буква рисуется со своим
+    /// <c>PushTransform</c> (масштаб глифа + сдвиг курсора), поэтому трансформации
+    /// обязательно применяются — без этого все глифы «сваливаются» в левый верхний
+    /// угол в своих внутренних координатах SVG и предпросмотр превращается в кашу
+    /// из гигантских петель.
+    /// </summary>
     private static void Collect(DrawingGroup group, List<PenStroke> strokes)
+        => Collect(group, Matrix.Identity, strokes);
+
+    private static void Collect(DrawingGroup group, Matrix parent, List<PenStroke> strokes)
     {
+        var matrix = parent;
+        if (group.Transform is { } transform && !transform.Value.IsIdentity)
+            matrix = Matrix.Multiply(transform.Value, matrix);   // сначала глиф, потом родитель
+
         foreach (var child in group.Children)
         {
             switch (child)
             {
                 case DrawingGroup sub:
-                    Collect(sub, strokes);
+                    Collect(sub, matrix, strokes);
                     break;
                 case GeometryDrawing geometryDrawing:
-                    Flatten(geometryDrawing.Geometry, strokes);
+                    Flatten(geometryDrawing.Geometry, matrix, strokes);
                     break;
             }
         }
     }
 
-    private static void Flatten(Geometry geometry, List<PenStroke> strokes)
+    private static void Flatten(Geometry geometry, Matrix matrix, List<PenStroke> strokes)
     {
+        // Flatten даёт уже сглаженную геометрию в её собственных координатах;
+        // дальше переводим точки в координаты страницы (пиксели растра движка).
         var flattened = geometry.GetFlattenedPathGeometry(0.02, ToleranceType.Absolute);
+
         foreach (var figure in flattened.Figures)
         {
             PenStroke? stroke = null;
+            stroke ??= Start(Pt(figure.StartPoint), strokes);
             foreach (var segment in figure.Segments)
             {
-                stroke ??= Start(figure.StartPoint, strokes);
                 switch (segment)
                 {
                     case LineSegment line:
@@ -246,13 +263,18 @@ public sealed class HandwritingEngine
             }
         }
 
-        StrokePoint Pt(Point p) => new(p.X / UnitsPerMm, p.Y / UnitsPerMm);
+        // Пиксели растра движка → миллиметры от левого верхнего угла листа.
+        StrokePoint Pt(Point p)
+        {
+            Point page = matrix.IsIdentity ? p : matrix.Transform(p);
+            return new StrokePoint(page.X / UnitsPerMm, page.Y / UnitsPerMm);
+        }
     }
 
-    private static PenStroke Start(Point start, List<PenStroke> strokes)
+    private static PenStroke Start(StrokePoint start, List<PenStroke> strokes)
     {
         var stroke = new PenStroke();
-        stroke.Points.Add(new StrokePoint(start.X / UnitsPerMm, start.Y / UnitsPerMm));
+        stroke.Points.Add(start);
         strokes.Add(stroke);
         return stroke;
     }
