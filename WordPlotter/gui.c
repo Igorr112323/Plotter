@@ -21,6 +21,7 @@
 #include <math.h>
 
 #include "font_futural.h"
+#include "font_cyrillic.h"
 
 /* ------------------------------------------------------------------ id контролов */
 
@@ -366,21 +367,7 @@ static void refresh_ports(void)
 
 /* ------------------------------------------------------------------ кириллица */
 
-static const struct { unsigned cp; const char *lat; } TRANSLIT[] = {
-    {0x410,"A"},{0x411,"B"},{0x412,"V"},{0x413,"G"},{0x414,"D"},{0x415,"E"},
-    {0x416,"Zh"},{0x417,"Z"},{0x418,"I"},{0x419,"J"},{0x41A,"K"},{0x41B,"L"},
-    {0x41C,"M"},{0x41D,"N"},{0x41E,"O"},{0x41F,"P"},{0x420,"R"},{0x421,"S"},
-    {0x422,"T"},{0x423,"U"},{0x424,"F"},{0x425,"Kh"},{0x426,"Ts"},{0x427,"Ch"},
-    {0x428,"Sh"},{0x429,"Shch"},{0x42A,""},{0x42B,"Y"},{0x42C,""},{0x42D,"E"},
-    {0x42E,"Iu"},{0x42F,"Ia"},{0x401,"E"},{0x430,"a"},{0x431,"b"},{0x432,"v"},
-    {0x433,"g"},{0x434,"d"},{0x435,"e"},{0x436,"zh"},{0x437,"z"},{0x438,"i"},
-    {0x439,"j"},{0x43A,"k"},{0x43B,"l"},{0x43C,"m"},{0x43D,"n"},{0x43E,"o"},
-    {0x43F,"p"},{0x440,"r"},{0x441,"s"},{0x442,"t"},{0x443,"u"},{0x444,"f"},
-    {0x445,"kh"},{0x446,"ts"},{0x447,"ch"},{0x448,"sh"},{0x449,"shch"},{0x44A,""},
-    {0x44B,"y"},{0x44C,""},{0x44D,"e"},{0x44E,"iu"},{0x44F,"ia"},{0x451,"e"},
-};
-
-/* Декодирует один UTF-8 символ. 0 = не UTF-8 (трактуем байт как Windows-1251). */
+/* Декодирует один UTF-8 символ. 0 = не UTF-8 (тогда байт трактуется как Windows-1251). */
 static int utf8_next(const unsigned char *s, unsigned *cp)
 {
     if (s[0] < 0x80) { *cp = s[0]; return 1; }
@@ -403,27 +390,19 @@ static unsigned cp1251_to_uni(unsigned char b)
     return b;
 }
 
-static void to_latin(const char *in, char *out, size_t outsz)
+/* Юникод кириллицы -> код глифа в кириллическом шрифте Hershey; -1 = нет глифа */
+static int cyr_glyph(unsigned cp)
 {
-    const unsigned char *s = (const unsigned char *)in;
-    size_t o = 0;
-    while (*s && o + 8 < outsz) {
-        unsigned cp;
-        int n = utf8_next(s, &cp);
-        if (n == 0) { cp = cp1251_to_uni(*s); n = 1; }
-        s += n;
-        if (cp < 0x80) { out[o++] = (char)cp; continue; }
-        const char *rep = "?";
-        for (size_t i = 0; i < sizeof TRANSLIT / sizeof TRANSLIT[0]; i++)
-            if (TRANSLIT[i].cp == cp) { rep = TRANSLIT[i].lat; break; }
-        if (cp == 0x2018 || cp == 0x2019) rep = "'";
-        if (cp == 0x201C || cp == 0x201D) rep = "\"";
-        if (cp == 0x2013 || cp == 0x2014) rep = "-";
-        if (cp == 0xAB || cp == 0xBB) rep = "\"";
-        size_t rl = strlen(rep);
-        if (o + rl < outsz) { memcpy(out + o, rep, rl); o += rl; }
-    }
-    out[o] = 0;
+    static const signed char map[64] = {
+        65, 66, 86, 71, 68, 91, 72, 90, 69, 73, 75, 76, 77, 78, 79, 80,   /* А..П */
+        82, 83, 84, 89, 70, 88, 37, 74, 81, 87, 93, 36, 95, 67, 85, 94,   /* Р..Я */
+        97, 98, 118, 103, 100, 123, 104, 122, 105, 101, 107, 108, 109, 110, 111, 112, /* а..п */
+        114, 115, 116, 121, 102, 120, 96, 106, 113, 119, 124, 38, 126, 99, 117, 125  /* р..я */
+    };
+    if (cp >= 0x410 && cp <= 0x44F) return map[cp - 0x410];
+    if (cp == 0x401) return 91;    /* Ё — как Е, точки дорисуем */
+    if (cp == 0x451) return 123;   /* ё — как е */
+    return -1;
 }
 
 /* ------------------------------------------------------------------ рисование */
@@ -473,33 +452,68 @@ static void draw_to(double x, double y)
     g_px = x; g_py = y;
 }
 
-static double draw_char(int code, double x, double y)
+static double draw_glyph(const signed char *widths, const unsigned short *offsets,
+                         const signed char *data, int code, double x, double y)
 {
-    if (code < FONT_FIRST || code > FONT_LAST) return 0;
-    int idx = code - FONT_FIRST;
+    int idx = code - FONT_FIRST;                  /* оба шрифта: 32..126 */
     double scale = J.size / (double)FONT_CAP;
-    int off = FONT_OFFSETS[idx];
-    int npaths = FONT_DATA[off];
+    int off = offsets[idx];
+    int npaths = data[off];
     int p = off + 1;
 
     for (int k = 0; k < npaths; k++) {
-        int n = FONT_DATA[p++];
+        int n = data[p++];
         if (n <= 0) continue;
-        double px = x + FONT_DATA[p] * scale;
-        double py = y + (FONT_DATA[p + 1] - FONT_BASE) * scale;
+        double px = x + data[p] * scale;
+        double py = y + (data[p + 1] - FONT_BASE) * scale;
         p += 2;
         travel(px, py);
         for (int v = 1; v < n; v++) {
-            double qx = x + FONT_DATA[p] * scale;
-            double qy = y + (FONT_DATA[p + 1] - FONT_BASE) * scale;
+            double qx = x + data[p] * scale;
+            double qy = y + (data[p + 1] - FONT_BASE) * scale;
             p += 2;
             draw_to(qx, qy);
         }
     }
-    return FONT_WIDTHS[idx] * scale;
+    return widths[idx] * scale;
 }
 
-static void plot_text(const char *latin)
+/* Ширина символа в мм (с просветом) — нужна для переносов строк */
+static double adv_cp(unsigned cp, double unit, double gap)
+{
+    if (cp == ' ') return 16.0 * unit + gap;
+    if (cp >= FONT_FIRST && cp <= FONT_LAST)
+        return FONT_WIDTHS[cp - FONT_FIRST] * unit + gap;
+    int g = cyr_glyph(cp);
+    if (g >= 0) return CYR_WIDTHS[g - FONT_FIRST] * unit + gap;
+    return 0;
+}
+
+/* Рисует один символ; возвращает сдвиг по X в мм */
+static double draw_cp(unsigned cp, double x, double y)
+{
+    double gap = 0.12 * J.size;
+
+    if (cp >= FONT_FIRST && cp <= FONT_LAST)
+        return draw_glyph(FONT_WIDTHS, FONT_OFFSETS, FONT_DATA, (int)cp, x, y) + gap;
+
+    int g = cyr_glyph(cp);
+    if (g < 0) return 0;
+    double w = draw_glyph(CYR_WIDTHS, CYR_OFFSETS, CYR_DATA, g, x, y);
+
+    if (cp == 0x401 || cp == 0x451) {          /* точки над Ё/ё */
+        double scale = J.size / (double)FONT_CAP;
+        double top = y + (0 - FONT_BASE) * scale;   /* выше заглавной */
+        double yy = top - 0.35 * J.size;
+        double x1 = x + w * 0.3, x2 = x + w * 0.65;
+        double d = 0.06 * J.size + 0.15;
+        travel(x1 - d, yy); draw_to(x1 + d, yy);
+        travel(x2 - d, yy); draw_to(x2 + d, yy);
+    }
+    return w + gap;
+}
+
+static void plot_text(const char *utf8)
 {
     double unit = J.size / (double)FONT_CAP;
     double gap = 0.12 * J.size;
@@ -507,29 +521,38 @@ static void plot_text(const char *latin)
     double width = 180.0;
     double x = J.x0, y = J.y0, line_h = J.size * 1.9;
     int line_started = 0;
+    const unsigned char *s = (const unsigned char *)utf8;
 
-    for (const char *s = latin; *s && !g_stop; ) {
-        if (*s == '\n') { x = J.x0; y += line_h; line_started = 0; s++; continue; }
-        if (*s == ' ' || *s == '\r') { s++; continue; }
-
-        const char *q = s;
-        double wmm = 0;
-        while (*q && *q != ' ' && *q != '\n' && *q != '\r') {
-            int code = (unsigned char)*q++;
-            if (code >= FONT_FIRST && code <= FONT_LAST)
-                wmm += FONT_WIDTHS[code - FONT_FIRST] * unit + gap;
+    while (*s && !g_stop) {
+        if (*s == '\n' || *s == '\r') {
+            while (*s == '\n' || *s == '\r') s++;
+            x = J.x0; y += line_h; line_started = 0;
+            continue;
         }
+        if (*s == ' ') { s++; continue; }
+
+        /* границы слова и его ширина */
+        const unsigned char *w = s;
+        double wmm = 0;
+        while (*w && *w != ' ' && *w != '\n' && *w != '\r') {
+            unsigned cp; int n = utf8_next(w, &cp);
+            if (n == 0) { cp = cp1251_to_uni(*w); n = 1; }
+            wmm += adv_cp(cp, unit, gap);
+            w += n;
+        }
+
         if (line_started) {
             if (x + space_w + wmm > J.x0 + width) { x = J.x0; y += line_h; }
             else x += space_w;
         }
-        for (const char *c = s; c < q && !g_stop; c++) {
-            int code = (unsigned char)*c;
-            if (code >= FONT_FIRST && code <= FONT_LAST)
-                x += draw_char(code, x, y) + gap;
+
+        while (s < w && !g_stop) {
+            unsigned cp; int n = utf8_next(s, &cp);
+            if (n == 0) { cp = cp1251_to_uni(*s); n = 1; }
+            s += n;
+            x += draw_cp(cp, x, y);
         }
         line_started = 1;
-        s = q;
     }
 }
 
@@ -649,14 +672,10 @@ static DWORD WINAPI worker(LPVOID param)
     g_pen_down = 0;
 
     {
-        char latin[4096];
-        to_latin(J.text, latin, sizeof latin);
-        {
-            wchar_t wlatin[4096];
-            u8_to_w(latin, wlatin, 4096);
-            logmsg(L"Пишем: %ls", wlatin);
-        }
-        plot_text(latin);
+        wchar_t wtext[4096];
+        u8_to_w(J.text, wtext, 4096);
+        logmsg(L"Пишем: %ls", wtext);
+        plot_text(J.text);
     }
 
     pen_up();
@@ -839,10 +858,10 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 2.3 — введите текст и нажмите «Печать»", 16, 12, 560);
+    HWND t = mk_label(L"WordPlotter 2.4 — введите текст и нажмите «Печать»", 16, 12, 560);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
-    mk_label(L"Текст (русские буквы транслитерируются: Привет → Privet):", 16, 50, 600);
+    mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 600);
     hText = mk(L"EDIT", L"", WS_BORDER | ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL | ES_WANTRETURN,
                16, 74, 660, 84, ID_TEXT, WS_EX_CLIENTEDGE);
 
@@ -942,8 +961,9 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
         else
             logmsg(L"Порты найдены. Выберите нужный (обычно CH340 — старший COM) "
                    L"и нажмите «Проверить связь».");
-        logmsg(L"WordPlotter 2.3 (Unicode). Если перо не отрывается от бумаги — "
-                   L"переключите «Перо управляется» на соленоид (M3/M5) и проверьте кнопками.");
+        logmsg(L"WordPlotter 2.4 (Unicode). Русский и латинский текст пишутся настоящими буквами. "
+                   L"Если перо не отрывается от бумаги — переключите «Перо управляется» "
+                   L"на соленоид (M3/M5) и проверьте кнопками.");
         return 0;
 
     case WM_COMMAND:
@@ -1028,7 +1048,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.3 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.4 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 720, 800,
                             NULL, NULL, hInst, NULL);

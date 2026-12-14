@@ -9,6 +9,7 @@ import sys
 
 JHF = sys.argv[1] if len(sys.argv) > 1 else 'hershey-fonts/hershey-fonts/futural.jhf'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'WordPlotter/font_futural.h'
+PREFIX = sys.argv[3] if len(sys.argv) > 3 else 'FONT'
 
 lines = [l.rstrip('\n') for l in open(JHF, encoding='latin-1') if l.strip()]
 glyphs = []
@@ -65,14 +66,15 @@ with open(OUT, 'w', encoding='utf-8') as f:
             ' * working at the U. S. National Bureau of Standards. The format of the\n'
             ' * font data was originally created by James Hurt, Cognition, Inc.\n'
             ' * Сгенерировано tools/gen_font.py — руками не править. */\n\n')
-    f.write('#define FONT_FIRST 32\n#define FONT_LAST 126\n'
-            '#define FONT_BASE 9      /* базовая линия в единицах шрифта */\n'
-            '#define FONT_CAP 21      /* высота заглавной буквы в единицах */\n\n')
-    f.write('static const signed char FONT_WIDTHS[%d] = {\n%s\n};\n\n'
-            % (len(widths), carr(widths)))
-    f.write('static const unsigned short FONT_OFFSETS[%d] = {\n%s\n};\n\n'
-            % (len(offsets), carr(offsets)))
+    f.write('#define %s_FIRST 32\n#define %s_LAST 126\n'
+            '#define %s_BASE 9      /* базовая линия в единицах шрифта */\n'
+            '#define %s_CAP 21      /* высота заглавной буквы в единицах */\n\n'
+            % (PREFIX, PREFIX, PREFIX, PREFIX))
+    f.write('static const signed char %s_WIDTHS[%d] = {\n%s\n};\n\n'
+            % (PREFIX, len(widths), carr(widths)))
+    f.write('static const unsigned short %s_OFFSETS[%d] = {\n%s\n};\n\n'
+            % (PREFIX, len(offsets), carr(offsets)))
     f.write('/* потоки: npaths, затем на каждый путь nverts и пары (x, y) */\n')
-    f.write('static const signed char FONT_DATA[%d] = {\n%s\n};\n'
-            % (len(blob), carr([v - 256 if v > 127 else v for v in blob])))
+    f.write('static const signed char %s_DATA[%d] = {\n%s\n};\n'
+            % (PREFIX, len(blob), carr([v - 256 if v > 127 else v for v in blob])))
 print('записано', OUT, len(blob), 'байт данных глифов')

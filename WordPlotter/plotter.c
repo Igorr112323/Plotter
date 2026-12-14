@@ -21,6 +21,7 @@
 #include <math.h>
 
 #include "font_futural.h"
+#include "font_cyrillic.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -188,23 +189,6 @@ static void emitf(const char *fmt, ...)
 
 /* ------------------------------------------------------------------ кириллица -> латиница */
 
-static const struct { unsigned cp; const char *lat; } TRANSLIT[] = {
-    {0x410,"A"},{0x411,"B"},{0x412,"V"},{0x413,"G"},{0x414,"D"},{0x415,"E"},
-    {0x416,"Zh"},{0x417,"Z"},{0x418,"I"},{0x419,"J"},{0x41A,"K"},{0x41B,"L"},
-    {0x41C,"M"},{0x41D,"N"},{0x41E,"O"},{0x41F,"P"},{0x420,"R"},{0x421,"S"},
-    {0x422,"T"},{0x423,"U"},{0x424,"F"},{0x425,"Kh"},{0x426,"Ts"},{0x427,"Ch"},
-    {0x428,"Sh"},{0x429,"Shch"},{0x42A,""},{0x42B,"Y"},{0x42C,""},{0x42D,"E"},
-    {0x42E,"Iu"},{0x42F,"Ia"},
-    {0x401,"E"},{0x430,"a"},{0x431,"b"},{0x432,"v"},{0x433,"g"},{0x434,"d"},
-    {0x435,"e"},{0x436,"zh"},{0x437,"z"},{0x438,"i"},{0x439,"j"},{0x43A,"k"},
-    {0x43B,"l"},{0x43C,"m"},{0x43D,"n"},{0x43E,"o"},{0x43F,"p"},{0x440,"r"},
-    {0x441,"s"},{0x442,"t"},{0x443,"u"},{0x444,"f"},{0x445,"kh"},{0x446,"ts"},
-    {0x447,"ch"},{0x448,"sh"},{0x449,"shch"},{0x44A,""},{0x44B,"y"},{0x44C,""},
-    {0x44D,"e"},{0x44E,"iu"},{0x44F,"ia"},{0x451,"e"},
-};
-
-/* Декодирует один символ. Возвращает число байт; 0 = не UTF-8 (тогда байт
- * трактуется как Windows-1251 — так приходит текст в аргументах командной строки). */
 static int utf8_next(const unsigned char *s, unsigned *cp)
 {
     if (s[0] < 0x80) { *cp = s[0]; return 1; }
@@ -228,28 +212,19 @@ static unsigned cp1251_to_uni(unsigned char b)
     return b;
 }
 
-/* UTF-8 -> строка ASCII (латиница без изменений, кириллица транслитерируется). */
-static void to_latin(const char *in, char *out, size_t outsz)
+/* Юникод кириллицы -> код глифа в кириллическом шрифте; -1 = нет глифа */
+static int cyr_glyph(unsigned cp)
 {
-    const unsigned char *s = (const unsigned char *)in;
-    size_t o = 0;
-    while (*s && o + 8 < outsz) {
-        unsigned cp;
-        int n = utf8_next(s, &cp);
-        if (n == 0) { cp = cp1251_to_uni(*s); n = 1; }
-        s += n;
-        if (cp < 0x80) { out[o++] = (char)cp; continue; }
-        const char *rep = "?";
-        for (size_t i = 0; i < sizeof TRANSLIT / sizeof TRANSLIT[0]; i++)
-            if (TRANSLIT[i].cp == cp) { rep = TRANSLIT[i].lat; break; }
-        if (cp == 0x2018 || cp == 0x2019) rep = "'";
-        if (cp == 0x201C || cp == 0x201D) rep = "\"";
-        if (cp == 0x2013 || cp == 0x2014) rep = "-";
-        if (cp == 0xAB || cp == 0xBB) rep = "\"";
-        size_t rl = strlen(rep);
-        if (o + rl < outsz) { memcpy(out + o, rep, rl); o += rl; }
-    }
-    out[o] = 0;
+    static const signed char map[64] = {
+        65, 66, 86, 71, 68, 91, 72, 90, 69, 73, 75, 76, 77, 78, 79, 80,
+        82, 83, 84, 89, 70, 88, 37, 74, 81, 87, 93, 36, 95, 67, 85, 94,
+        97, 98, 118, 103, 100, 123, 104, 122, 105, 101, 107, 108, 109, 110, 111, 112,
+        114, 115, 116, 121, 102, 120, 96, 106, 113, 119, 124, 38, 126, 99, 117, 125
+    };
+    if (cp >= 0x410 && cp <= 0x44F) return map[cp - 0x410];
+    if (cp == 0x401) return 91;
+    if (cp == 0x451) return 123;
+    return -1;
 }
 
 /* ------------------------------------------------------------------ рисование */
@@ -289,31 +264,102 @@ static void draw_to(double x, double y)
     g_pen_x = x; g_pen_y = y;
 }
 
-/* Возвращает ширину нарисованного глифа в мм. */
-static double draw_char(int code, double x, double y)
+static double draw_glyph(const signed char *widths, const unsigned short *offsets,
+                         const signed char *data, int code, double x, double y)
 {
-    if (code < FONT_FIRST || code > FONT_LAST) return 0;
     int idx = code - FONT_FIRST;
     double scale = opt.size / (double)FONT_CAP;
-    int off = FONT_OFFSETS[idx];
-    int npaths = FONT_DATA[off];
+    int off = offsets[idx];
+    int npaths = data[off];
     int p = off + 1;
 
     for (int k = 0; k < npaths; k++) {
-        int n = FONT_DATA[p++];
+        int n = data[p++];
         if (n <= 0) continue;
-        double px = x + FONT_DATA[p] * scale;
-        double py = y + (FONT_DATA[p + 1] - FONT_BASE) * scale;
+        double px = x + data[p] * scale;
+        double py = y + (data[p + 1] - FONT_BASE) * scale;
         p += 2;
         travel(px, py);
         for (int v = 1; v < n; v++) {
-            double qx = x + FONT_DATA[p] * scale;
-            double qy = y + (FONT_DATA[p + 1] - FONT_BASE) * scale;
+            double qx = x + data[p] * scale;
+            double qy = y + (data[p + 1] - FONT_BASE) * scale;
             p += 2;
             draw_to(qx, qy);
         }
     }
-    return FONT_WIDTHS[idx] * scale;
+    return widths[idx] * scale;
+}
+
+static double adv_cp(unsigned cp, double unit, double gap)
+{
+    if (cp == ' ') return 16.0 * unit + gap;
+    if (cp >= FONT_FIRST && cp <= FONT_LAST)
+        return FONT_WIDTHS[cp - FONT_FIRST] * unit + gap;
+    int g = cyr_glyph(cp);
+    if (g >= 0) return CYR_WIDTHS[g - FONT_FIRST] * unit + gap;
+    return 0;
+}
+
+static double draw_cp(unsigned cp, double x, double y)
+{
+    double gap = 0.12 * opt.size;
+
+    if (cp >= FONT_FIRST && cp <= FONT_LAST)
+        return draw_glyph(FONT_WIDTHS, FONT_OFFSETS, FONT_DATA, (int)cp, x, y) + gap;
+
+    int g = cyr_glyph(cp);
+    if (g < 0) return 0;
+    double w = draw_glyph(CYR_WIDTHS, CYR_OFFSETS, CYR_DATA, g, x, y);
+
+    if (cp == 0x401 || cp == 0x451) {
+        double scale = opt.size / (double)FONT_CAP;
+        double top = y + (0 - FONT_BASE) * scale;
+        double yy = top - 0.35 * opt.size;
+        double x1 = x + w * 0.3, x2 = x + w * 0.65;
+        double d = 0.06 * opt.size + 0.15;
+        travel(x1 - d, yy); draw_to(x1 + d, yy);
+        travel(x2 - d, yy); draw_to(x2 + d, yy);
+    }
+    return w + gap;
+}
+
+static void plot_text(const char *utf8)
+{
+    double unit = opt.size / (double)FONT_CAP;
+    double gap = 0.12 * opt.size;
+    double space_w = 16.0 * unit + gap;
+    double x = opt.x0, y = opt.y0, line_h = opt.size * 1.9;
+    int line_started = 0;
+    const unsigned char *s = (const unsigned char *)utf8;
+
+    while (*s) {
+        if (*s == '\n' || *s == '\r') {
+            while (*s == '\n' || *s == '\r') s++;
+            x = opt.x0; y += line_h; line_started = 0;
+            continue;
+        }
+        if (*s == ' ') { s++; continue; }
+
+        const unsigned char *w = s;
+        double wmm = 0;
+        while (*w && *w != ' ' && *w != '\n' && *w != '\r') {
+            unsigned cp; int n = utf8_next(w, &cp);
+            if (n == 0) { cp = cp1251_to_uni(*w); n = 1; }
+            wmm += adv_cp(cp, unit, gap);
+            w += n;
+        }
+        if (line_started) {
+            if (x + space_w + wmm > opt.x0 + opt.width) { x = opt.x0; y += line_h; }
+            else x += space_w;
+        }
+        while (s < w) {
+            unsigned cp; int n = utf8_next(s, &cp);
+            if (n == 0) { cp = cp1251_to_uni(*s); n = 1; }
+            s += n;
+            x += draw_cp(cp, x, y);
+        }
+        line_started = 1;
+    }
 }
 
 /* ------------------------------------------------------------------ справка */
@@ -382,9 +428,7 @@ int main(int argc, char **argv)
     }
     if (!text[0]) { fprintf(stderr, "пусто\n"); return 1; }
 
-    char latin[4096];
-    to_latin(text, latin, sizeof latin);
-    if (opt.verbose) printf("Текст: %s\n", latin);
+    if (opt.verbose) printf("Текст: %s\n", text);
 
 #ifdef _WIN32
     if (!opt.gcode) {
@@ -428,40 +472,7 @@ int main(int argc, char **argv)
     emitf("G0 Z%.3f F%.0f", opt.z_up, opt.zfeed);
     emitf("G0 X%.3f Y%.3f F%.0f", opt.x0, opt.y0, opt.tfeed);
 
-    double x = opt.x0, y = opt.y0;
-    double line_h = opt.size * 1.9;
-    double unit = opt.size / (double)FONT_CAP;
-    double gap = 0.12 * opt.size;                     /* межбуквенный просвет */
-    double space_w = 16.0 * unit + gap;               /* ширина пробела */
-    int line_started = 0;
-
-    for (const char *s = latin; *s; ) {
-        if (*s == '\n') { x = opt.x0; y += line_h; line_started = 0; s++; continue; }
-        if (*s == ' ')  { s++; continue; }
-
-        /* слово целиком: чтобы перенос был по словам, а не по буквам */
-        const char *q = s;
-        double wmm = 0;
-        while (*q && *q != ' ' && *q != '\n') {
-            int code = (unsigned char)*q++;
-            if (code >= FONT_FIRST && code <= FONT_LAST)
-                wmm += FONT_WIDTHS[code - FONT_FIRST] * unit + gap;
-        }
-        if (!line_started) {
-            /* слово в начале строки — ставим как есть */
-        } else if (x + space_w + wmm > opt.x0 + opt.width) {
-            x = opt.x0; y += line_h;
-        } else {
-            x += space_w;
-        }
-        for (const char *c = s; c < q; c++) {
-            int code = (unsigned char)*c;
-            if (code >= FONT_FIRST && code <= FONT_LAST)
-                x += draw_char(code, x, y) + gap;
-        }
-        line_started = 1;
-        s = q;
-    }
+    plot_text(text);
 
     pen_up();
     emitf("G0 X%.3f Y%.3f F%.0f", opt.x0, opt.y0, opt.tfeed);
