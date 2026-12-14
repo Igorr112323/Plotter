@@ -508,11 +508,12 @@ static void pen_cmd(int up)
      * моторы, рессора домчит до упора, затем G92 Z0. Работает, но положение
      * шагов остаётся произвольным, поэтому подходит только если $1=255. */
     if (J.spring_mode == 1) {
-        if (up) {
-            emitf("G1 Z0 F%.0f", J.zfeed);
-        } else {
-            emitf("G1 Z%.3f F%.0f", fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down);
-        }
+        /* Знак: invert=1 → «вверх» это минус Z (так у этой машины: G1 Z+5 уводит
+         * перо ВВЕРХ). Прижим — в противоположную сторону от верха. */
+        double sgn = pen_dir();
+        double p = fabs(J.press) > 0.01 ? fabs(J.press) : 5.0;
+        if (up) emitf("G1 Z0 F%.0f", J.zfeed);
+        else    emitf("G1 Z%.3f F%.0f", -sgn * p, J.zfeed_down);
         return;
     }
     if (J.spring_mode == 2) {
@@ -520,7 +521,7 @@ static void pen_cmd(int up)
             double p = fabs(J.press) > 0.01 ? fabs(J.press) : 5.0;
             double sec = J.settle > 0.05 ? J.settle : 0.25;
             emit_line("G91");
-            emitf("G1 Z%.3f F%.0f", p, J.zfeed);
+            emitf("G1 Z%.3f F%.0f", pen_dir() * p, J.zfeed);   /* отойти в сторону верха */
             emit_line("G90");
             if (J.force_release) {
                 emit_line("M18");
@@ -533,7 +534,8 @@ static void pen_cmd(int up)
             emit_line("G92 Z0");
             Sleep(60);
         } else {
-            emitf("G1 Z%.3f F%.0f", fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down);
+            double p = fabs(J.press) > 0.01 ? fabs(J.press) : 5.0;
+            emitf("G1 Z%.3f F%.0f", -pen_dir() * p, J.zfeed_down);
         }
         return;
     }
@@ -864,7 +866,7 @@ static DWORD WINAPI worker(LPVOID param)
         logmsg(L"Ноль Z: отпускаю моторы, рессора ставит каретку наверх, затем медленно довожу до упора");
         Sleep((DWORD)(1000.0 * (J.settle > 0.05 ? J.settle : 0.30)));
         emit_line("G91");
-        emitf("G1 Z%.3f F180", J.home > 0.2 ? J.home : 2.0);
+        emitf("G1 Z%.3f F180", pen_dir() * (J.home > 0.2 ? J.home : 2.0));
         emit_line("G90");
         emit_line("G92 Z0");
         if (g_idle_ms >= 0 && g_idle_ms < 255)
@@ -1093,7 +1095,7 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 5.0 — введите текст и нажмите «Печать»", 16, 12, 580);
+    HWND t = mk_label(L"WordPlotter 5.1 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
     mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
@@ -1129,7 +1131,7 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
             logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
-        logmsg(L"WordPlotter 5.0. Перо: пружинный возврат (вниз G1 Z5; вверх — G1 Z0, отпустить моторы, G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
+        logmsg(L"WordPlotter 5.1. Перо: пружинный возврат (вниз G1 Z5; вверх — G1 Z0, отпустить моторы, G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
         if (J.spring_mode)
             logmsg(L"Перо: вниз G1 Z%.1f F%.0f; вверх — G1 Z0, пауза %.2f с, G92 Z0. "
                    L"Если перо поднимается не полностью — увеличьте settle (0.6) и проверьте, "
@@ -1196,7 +1198,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 5.0 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 5.1 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
