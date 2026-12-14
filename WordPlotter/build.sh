@@ -16,8 +16,8 @@ fi
 
 # 1. Главное: оконная версия (WordPlotter.exe)
 $ZIG cc -target x86_64-windows-gnu -O2 -Wl,--subsystem,windows -Wall -Wextra \
-    -o WordPlotter.exe gui.c -luser32 -lgdi32 -ladvapi32
-echo "готово: WordPlotter.exe (окно)"
+    -o WordPlotter2.exe gui.c -luser32 -lgdi32 -ladvapi32
+echo "готово: WordPlotter2.exe (окно)"
 
 # 2. Консольная версия для проверки G-кода (не обязательна)
 $ZIG cc -target x86_64-windows-gnu -O2 -Wall -Wextra \

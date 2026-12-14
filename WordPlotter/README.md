@@ -1,6 +1,6 @@
 # WordPlotter — окно «ввёл текст — плоттер написал»
 
-`WordPlotter.exe` — маленькая программа для Windows x64 **с нормальным окном**:
+`WordPlotter2.exe` — маленькая программа для Windows x64 **с нормальным окном**:
 поле для текста, выбор COM-порта, кнопка «Печать». Никакой командной строки,
 установки, интернета и лицензий.
 
@@ -14,7 +14,7 @@
 ## Как пользоваться
 
 1. Подключить плоттер USB (появится COM-порт, обычно CH340 → старший номер).
-2. Запустить `WordPlotter.exe`.
+2. Запустить `WordPlotter2.exe`.
 3. В списке портов выбрать нужный → **«Проверить связь»**.
    В журнале должно появиться «Плата ответила».
 4. Ввести текст → **«Печать»**.
@@ -71,7 +71,7 @@ pip install --break-system-packages ziglang   # компилятор с подд
 ```sh
 # оконная версия
 python3 -m ziglang cc -target x86_64-windows-gnu -O2 -Wl,--subsystem,windows \
-    -o WordPlotter.exe gui.c -luser32 -lgdi32 -ladvapi32
+    -o WordPlotter2.exe gui.c -luser32 -lgdi32 -ladvapi32
 # консольная (для проверки G-кода)
 python3 -m ziglang cc -target x86_64-windows-gnu -O2 -o WordPlotter-cli.exe plotter.c
 ```
@@ -87,7 +87,7 @@ cc -O2 -o /tmp/wpl plotter.c
 
 | Файл | Что это |
 |---|---|
-| `WordPlotter.exe` | **готовая оконная программа** (Windows x64) |
+| `WordPlotter2.exe` | **готовая оконная программа** (Windows x64) |
 | `WordPlotter-cli.exe` | консольная версия (`--gcode`, отладка) |
 | `gui.c` | исходник окна (Win32 API, без библиотек) |
 | `plotter.c` | исходник консольной версии + генератор G-кода |
