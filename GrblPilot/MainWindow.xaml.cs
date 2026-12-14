@@ -480,7 +480,15 @@ public partial class MainWindow : Window
             // После «Стоп» станок стоит на паузе: снимаем её перед письмом.
             _client.Resume();
 
-            // На плату ничего не пишем: $-настройки не меняем (моторы отпускает прошивка по $1).
+            // Только чтение: $$ — проверяем $1 (отпускание моторов) и $32 (режим письма).
+            // Программа ничего не пишет на плату; при несоответствии запись не начинается.
+            var boardLines = await _client.QueryAsync("$$");
+            var boardError = BoardGuard.Check(boardLines);
+            if (boardError is not null)
+            {
+                Status(boardError);
+                return;
+            }
 
             for (var page = startPage; page < pages; page++)
             {

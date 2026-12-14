@@ -25,6 +25,7 @@ internal static class Program
         TestAxisMapping();
         EndToEnd();
         TestGCode();
+        TestBoardGuard();
         TestSheetBoundary();
         TestEnginePages();
         TestPreviewSheet();
@@ -223,6 +224,27 @@ internal static class Program
         Check("отключение", !client.IsConnected);
     }
 
+    /// <summary>Проверка платы перед записью: только чтение $$, без записей.</summary>
+    private static void TestBoardGuard()
+    {
+        Console.WriteLine("\n[плата перед записью]");
+        var good = new List<string> { "$0=3", "$1=250", "$32=0", "$130=300.000", "ok" };
+        Check("$1=250 и $32=0 — запись разрешена", BoardGuard.Check(good) is null);
+
+        var motorsOn = new List<string> { "$1=255", "$32=0" };
+        Check("$1=255 — запись запрещена с инструкцией про $1=250",
+            BoardGuard.Check(motorsOn) is { } e1 && e1.Contains("$1=250"));
+
+        var laser = new List<string> { "$1=250", "$32=1" };
+        Check("$32=1 — запись запрещена", BoardGuard.Check(laser) is not null);
+
+        Check("нет $1 — запись запрещена", BoardGuard.Check(new List<string> { "$32=0" }) is not null);
+        Check("нет $32 — запись запрещена", BoardGuard.Check(new List<string> { "$1=250" }) is not null);
+
+        var parsed = BoardGuard.Parse(new List<string> { "$130=300.000", "$1=250", "Grbl 1.3a" });
+        Check("разбор $130 и $1", parsed[130] == 300 && parsed[1] == 250);
+    }
+
     private static void TestGCode()
     {
         Console.WriteLine("\n[письмо: G-code]");
@@ -258,7 +280,7 @@ internal static class Program
             withPenError is null && withPen.Any(l => l.StartsWith("G1 Z"))
             && !withPen.Any(l => l.StartsWith("M3") || l.StartsWith("M5")));
         Check("перо опускается по Z на dropHeight 5 мм", withPen.Contains("G1 Z5.000 F8000"));
-        Check("перо поднимается по Z", withPen.Contains("G1 Z0.000 F8000"));
+        Check("перо поднимается по Z", withPen.Contains("G0 Z0.000 F8000"));
         CheckPenSequence("перо по Z: состояние пера", withPen, profile);
 
         // Граница жёсткая: лист 200×297 мм. Внутренний нижний правый угол пишется
@@ -288,7 +310,7 @@ internal static class Program
         Check("перо по Z: программа строится", penError is null, penError);
         CheckPenSequence("перо по Z: переход только с поднятым пером", penLines, profile);
         Check("подъём перед первым переходом",
-            penLines.IndexOf("G1 Z0.000 F8000") is var up && up >= 0
+            penLines.IndexOf("G0 Z0.000 F8000") is var up && up >= 0
             && up < penLines.FindIndex(l => l.StartsWith("G1 X") && l.EndsWith("F5000")));
         Check("опускание сразу перед штрихом (следующая строка — G1 X с подачей письма)",
             penLines.Select((l, i) => (l, i)).Where(t => t.l == "G1 Z5.000 F8000")
@@ -311,8 +333,8 @@ internal static class Program
         {
             var line = raw.Split(';')[0].Trim();
             if (line == "G1 Z5.000 F8000") { penDown = true; continue; }
-            if (line == "G1 Z0.000 F8000") { penDown = false; continue; }
-            if (line.StartsWith("G1 Z")) { ok = false; continue; }
+            if (line == "G0 Z0.000 F8000") { penDown = false; continue; }
+            if (line.StartsWith("G0 Z") || line.StartsWith("G1 Z")) { ok = false; continue; }
             if (!line.StartsWith("G1 X")) continue;
             var isTravel = line.EndsWith(" " + travelFeed);
             if (isTravel && penDown) ok = false;      // переход с опущенным пером

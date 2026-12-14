@@ -20,8 +20,8 @@ public static class GCodeWriter
 
     /// <summary>
     /// Программа письма. Поля листа берутся из калибровки.
-    /// Перо — ось Z, как в оригинальном WindowsFormsApp1 (там перо тоже идёт через
-    /// PenUpZ / PenDownZ с ZFeedRate, без G4 и без M3/M4/M5). Переход к штриху —
+    /// Перо — ось Z, как в оригинальном WindowsFormsApp1: подъём G0 Z<PenUpZ>, опускание G1 Z<PenDownZ>,
+    /// оба с ZFeedRate, без G4 и без M3/M4/M5. Переход к штриху —
     /// подача TravelFeedRate с поднятым пером; письмо — WriteFeedRate с опущенным.
     /// Команды шпинделя (M3/M4/M5) из профиля не используются.
     /// </summary>
@@ -153,7 +153,7 @@ public static class GCodeWriter
             if (_penStateKnown && !_penDown) return;
 
             _lines.Add(_pen.Mode == PenMode.ZAxis
-                ? $"G1 Z{F(_pen.UpZ)} F{Feed(_pen.ZFeed)}"
+                ? $"G0 Z{F(_pen.UpZ)} F{Feed(_pen.ZFeed)}"   // подъём: G0, как в WindowsFormsApp1
                 : _pen.Up);
             _penDown = false;
             _penStateKnown = true;
