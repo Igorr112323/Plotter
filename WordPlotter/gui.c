@@ -73,6 +73,8 @@ typedef struct {
     double settle;        /* пауза после подъёма/опускания пера, с */
     int    spring;        /* (оставлено для совместимости ini) */
     int    invert;        /* 1 = направление хода Z поменять местами */
+    int    spring_mode;   /* 1 = пружинный возврат: вверх = отпустить моторы + G92 Z0 */
+    int    force_release; /* 1 = гасить моторы через M18 при подъёме (если $1=255) */
 } Job;
 
 static Job J;
@@ -479,6 +481,37 @@ static void emit_cmds(const char *src)
 
 static void pen_cmd(int up)
 {
+    /* ── Пружинный возврат (так устроены BtWriter / Scribbler и подобные) ──────
+     * Перо поднимает РЕССОРА: она тянет каретку вверх, а Z-мотор её прижимает.
+     * Значит:
+     *   вниз — G1 Z<press>: мотор прожимает перо к бумаге;
+     *   вверх — НЕ двигать Z (мотор порвёт зубья), а дать моторам обесточиться
+     *           ($1 мс, у GRBL по умолчанию 25), рессора сама поднимет перо,
+     *           после чего объявить G92 Z0 — «перо снова наверху».
+     * Так же делает вендорская программа (у неё в строках: «弹簧回笔» и отказ
+     * работать при $1=255, потому что тогда моторы не отпускаются). */
+    if (J.spring_mode) {
+        if (up) {
+            /* Пауза: за это время GRBL обесточит моторы ($1 мс, обычно 25),
+             * рессора поднимет каретку в верхний упор, после чего объявляем Z=0.
+             * Если $1=255 (моторы никогда не отпускают) — release=1: гасим моторы
+             * сами через M18 и сразу включаем обратно M17. */
+            double sec = J.settle > 0.05 ? J.settle : 0.25;
+            if (J.force_release) {
+                emit_line("M18");                    /* обесточить моторы — рессора поднимет перо */
+                Sleep((DWORD)(1000.0 * sec));
+                emit_line("M17");                    /* снова держим координаты */
+                Sleep(150);
+            } else {
+                Sleep((DWORD)(1000.0 * sec));
+            }
+            emit_line("G92 Z0");                     /* логический Z: перо наверху */
+        } else {
+            emitf("G1 Z%.3f F%.0f", fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down);
+        }
+        return;
+    }
+
     if (g_penup[0] && g_pendown[0]) {      /* калибровка уже пройдена */
         emit_cmds(up ? g_penup : g_pendown);
         return;
@@ -641,6 +674,7 @@ typedef struct { const char *up; const char *down; const char *what; } PenCand;
 
 /* Порядок: сначала ось Z в обе стороны с разным ходом, потом шпиндель/соленоид. */
 static const PenCand g_cand[] = {
+    { "G4 P0.35;G92 Z0", "G1 Z5 F1000", "пружинный возврат: пауза (моторы отпускают) + G92 Z0, вниз G1 Z5" },
     { "G91;G1 Z-5 F3000;G90",  "G91;G1 Z5 F1000;G90",  "ось Z: минус 5 мм" },
     { "G91;G1 Z5 F3000;G90",   "G91;G1 Z-5 F1000;G90", "ось Z: плюс 5 мм"  },
     { "G91;G1 Z-15 F3000;G90", "G91;G1 Z15 F1000;G90", "ось Z: минус 15 мм" },
@@ -765,9 +799,14 @@ static DWORD WINAPI worker(LPVOID param)
            L"пружинный подъём пера не сработает.");
 
     if (J.pen_mode == 0)
-        logmsg(L"Перо: относительный ход. Вверх %.1f мм по %ls (F%.0f), вниз %.1f мм (F%.0f), пауза %.2f с",
-               fabs(J.lift), pen_dir() > 0 ? L"плюсу" : L"минусу", J.zfeed,
-               fabs(J.lift) + J.press, J.zfeed_down, J.settle);
+        if (J.spring_mode)
+            logmsg(L"Перо: пружинный возврат. Вниз G1 Z%.1f F%.0f, вверх — пауза %.2f с "
+                   L"(моторы отпускают, рессора поднимает) + G92 Z0",
+                   fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down, J.settle);
+        else
+            logmsg(L"Перо: относительный ход. Вверх %.1f мм по %ls (F%.0f), вниз %.1f мм (F%.0f), пауза %.2f с",
+                   fabs(J.lift), pen_dir() > 0 ? L"плюсу" : L"минусу", J.zfeed,
+                   fabs(J.lift) + J.press, J.zfeed_down, J.settle);
     else
         logmsg(L"Перо: соленоид, S%.0f, %ls", J.spin,
                J.pen_mode == 1 ? L"вниз M3 / вверх M5" : L"вниз M5 / вверх M3");
@@ -789,7 +828,7 @@ static DWORD WINAPI worker(LPVOID param)
     if (g_stop) goto finish;
     emit_line("G92 X0 Y0");     /* текущая точка = ноль программы */
     if (g_stop) goto finish;
-    if (!g_penup[0] || !g_pendown[0]) {
+    if (!J.spring_mode && (!g_penup[0] || !g_pendown[0])) {
         logmsg(L"Способ подъёма пера ещё не выбран — сначала калибровка.");
         if (!calibrate_pen()) goto finish;
     }
@@ -859,8 +898,10 @@ static void load_settings(void)
 
     J.size = ini_get_double(L"size", L"11.5");   /* 10 мм + 15% */
     J.lift = ini_get_double(L"lift", L"15");        /* на сколько мм уводим перо вверх */
-    J.press = ini_get_double(L"press", L"0");       /* дополнительный прижим вниз, мм */
+    J.press = ini_get_double(L"press", L"5");       /* на сколько мм прижимаем вниз от верха */
     J.invert = (int)ini_get_double(L"invert", L"1");/* 1 = «вверх» по минусу (как просили) */
+    J.spring_mode = (int)ini_get_double(L"springmode", L"1"); /* так устроены BtWriter/Scribbler */
+    J.force_release = (int)ini_get_double(L"release", L"0");  /* 1 = M18/M17 при подъёме */
     J.zfeed = ini_get_double(L"zfeedup", L"3000");  /* подача вверх, мм/мин */
     J.zfeed_down = ini_get_double(L"zfeeddown", L"1000"); /* подача вниз */
     J.feed = ini_get_double(L"feed", L"1500");
@@ -876,8 +917,10 @@ static void load_settings(void)
 
     /* показать в ini то, чем можно подкрутить перо, не пересобирая программу */
     ini_ensure(L"lift", L"15");
-    ini_ensure(L"press", L"0");
+    ini_ensure(L"press", L"5");
     ini_ensure(L"invert", L"1");
+    ini_ensure(L"springmode", L"1");
+    ini_ensure(L"release", L"0");
     ini_ensure(L"zfeedup", L"3000");
     ini_ensure(L"zfeeddown", L"1000");
     ini_ensure(L"settle", L"0.35");
@@ -998,7 +1041,7 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 3.0 — введите текст и нажмите «Печать»", 16, 12, 580);
+    HWND t = mk_label(L"WordPlotter 4.0 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
     mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
@@ -1034,11 +1077,16 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
             logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
-        logmsg(L"WordPlotter 3.0. Кириллица — теми же однолинейными штрихами, что и латиница.");
-        logmsg(L"Перо: вверх G91 + G1 Z%.1f (F%.0f), вниз G1 Z%.1f (F%.0f), пауза %.2f с",
-               fabs(J.lift) * pen_dir(), J.zfeed, -(fabs(J.lift) + J.press) * pen_dir(), J.zfeed_down, J.settle);
-        logmsg(L"Если направление не то — поставьте invert=0 (или 1) в WordPlotter2.ini, "
-               L"пересобирать не нужно.");
+        logmsg(L"WordPlotter 4.0. Перо: пружинный возврат (вниз G1 Z5, вверх — отпустить моторы и G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
+        if (J.spring_mode)
+            logmsg(L"Перо: вниз G1 Z%.1f F%.0f; вверх — пауза %.2f с и G92 Z0 (рессора поднимает). "
+                   L"Если перо не поднимается — проверьте настройку $1 платы: она должна быть "
+                   L"меньше 255 (например 25), иначе моторы держат и рессора не работает.",
+                   fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down, J.settle);
+        else
+            logmsg(L"Перо: вверх G91 + G1 Z%.1f (F%.0f), вниз G1 Z%.1f (F%.0f), пауза %.2f с",
+                   fabs(J.lift) * pen_dir(), J.zfeed, -(fabs(J.lift) + J.press) * pen_dir(),
+                   J.zfeed_down, J.settle);
         logmsg(L"Если перо не поднимается — оставьте поле текста пустым и нажмите «Печать»: программа сама подберёт способ подъёма (спросит «перо поднялось?» на каждом варианте).");
         return 0;
 
@@ -1096,7 +1144,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 3.0 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 4.0 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
