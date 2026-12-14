@@ -41,7 +41,9 @@ public static class PenDrive
     /// </summary>
     public static IReadOnlyList<string> Start(double homeMm, bool invert) => new[]
     {
-        "$1=255 ; моторы держат каретку всё время",
+        // ВАЖНО: у $-команд GRBL не допускает хвостовых пояснений — только «$1=255»,
+        // иначе «error:2» и печать не начинается.
+        "$1=255",
         "G91",
         $"G1 Z{N(HomeDelta(homeMm, invert))} F{N(HomeFeed)} ; медленно до верхнего упора",
         "G90",
