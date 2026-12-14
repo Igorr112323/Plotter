@@ -32,17 +32,14 @@ public sealed class HandwritingEngine
         /// <summary>Сколько страниц занял весь текст.</summary>
         public bool FitsOnOneSheet => Pages <= 1 && RemainingText.Length == 0;
 
-        /// <summary>Страница движка и её размеры в мм — чтобы перерисовать предпросмотр
-        /// под фактический размер панели, не раскладывая текст заново.</summary>
-        internal DrawingGroup? Page { get; init; }
         internal double WidthMm { get; init; }
         internal double HeightMm { get; init; }
 
-        /// <summary>Предпросмотр ровно по размеру панели: лист всегда вписан целиком.</summary>
+        /// <summary>Предпросмотр ровно по размеру панели: тот же лист, те же штрихи.</summary>
         public BitmapSource? RenderPreview(double widthPx, double heightPx)
         {
-            if (Page is null || widthPx < 20 || heightPx < 20) return Preview;
-            return HandwritingEngine.RenderPreview(Page, WidthMm, HeightMm, widthPx, heightPx);
+            if (widthPx < 20 || heightPx < 20) return Preview;
+            return HandwritingEngine.RenderStrokes(Strokes, WidthMm, HeightMm, widthPx, heightPx);
         }
     }
 
@@ -68,12 +65,12 @@ public sealed class HandwritingEngine
         var widthMm = profile.WidthMm!.Value;
         var heightMm = profile.HeightMm!.Value;
 
-        // Размер букв — как в окне «Лист»: крупно, но с гарантией, что строка
-        // целиком влезает в снятый лист. Высота строки = 0.9 шага строк.
-        var fontSizeMm = Math.Max(4.0, lineStepMm * 0.9);
-        var capacityMm = Math.Max(fontSizeMm + 1, heightMm - topInsetMm);
-        fontSizeMm = Math.Min(fontSizeMm, capacityMm);
+        // Шрифт — ровно как в «Рукописи»: 5 мм на строку, ничего не увеличиваем.
+        // Он изначально меньше шага строк, поэтому буквы не наезжают друг на друга
+        // и не выходят за лист.
+        var fontSizeMm = TextRenderer.DefaultFontSizeMm;
         TextRenderer.FontSizeMm = fontSizeMm;
+        var capacityMm = Math.Max(fontSizeMm + 1, heightMm - topInsetMm);
         TextRenderer.PenWidthMm = PenWidthMm;
         // Случайный сдвиг строки вправо убран: именно он выносил строки за край.
         TextRenderer.LeftMarginRandomMm = 0.0;
@@ -106,7 +103,9 @@ public sealed class HandwritingEngine
         // Печатается ровно один лист: страницы друг на друга не накладываются.
         var drawing = pages[0];
         var strokes = Clip(ExtractStrokes(new[] { drawing }), widthMm, heightMm);
-        var preview = RenderPreview(drawing, widthMm, heightMm, 620, 900);
+        // Предпросмотр рисуется по тем же штрихам, что уходят в G-code: если что-то
+        // вылезло за лист, это видно на экране, а не выясняется на бумаге.
+        var preview = RenderStrokes(strokes, widthMm, heightMm, 620, 900);
 
         // Остаток текста — с того символа, который не поместился на этот лист.
         var consumed = renderer.PageConsumedLengths.Count > 0
@@ -126,7 +125,6 @@ public sealed class HandwritingEngine
         {
             Strokes = strokes,
             Preview = preview,
-            Page = drawing,
             WidthMm = widthMm,
             HeightMm = heightMm,
             Pages = 1,
@@ -180,6 +178,9 @@ public sealed class HandwritingEngine
     /// в предпросмотре — та же толщина, без заливки и пятен.
     /// </summary>
     private const double PenWidthMm = 0.3;
+
+    /// <summary>Толщина линии в предпросмотре, мм — как след пера на бумаге.</summary>
+    private const double PreviewPenMm = 0.4;
 
     /// <summary>
     /// Страница движка нарисована в 14.667 px на миллиметр (220×440 px на 1.5×3 см).
@@ -257,29 +258,49 @@ public sealed class HandwritingEngine
     }
 
     /// <summary>
-    /// Предпросмотр: та же страница, что нарисует движок (те же штрихи, те же переносы),
-    /// отмасштабированная в пиксели окна.
+    /// Предпросмотр по штрихам в миллиметрах: ровно то, что пойдёт в G-code.
+    /// Ничего «красивее» движка не рисуем — один в один с тем, что напишет перо.
     /// </summary>
-    private static BitmapSource RenderPreview(DrawingGroup page, double widthMm, double heightMm,
-        double maxWidthPx, double maxHeightPx)
+    private static BitmapSource RenderStrokes(IReadOnlyList<PenStroke> strokes,
+        double widthMm, double heightMm, double maxWidthPx, double maxHeightPx)
     {
         var pxPerMm = Math.Min(maxWidthPx / widthMm, maxHeightPx / heightMm);
         if (pxPerMm <= 0 || double.IsNaN(pxPerMm) || double.IsInfinity(pxPerMm)) pxPerMm = 3.2;
 
         var pixelWidth = Math.Max(1, (int)Math.Round(widthMm * pxPerMm));
         var pixelHeight = Math.Max(1, (int)Math.Round(heightMm * pxPerMm));
-        var scale = pxPerMm / UnitsPerMm;
+
+        var ink = new SolidColorBrush(Color.FromRgb(0x1F, 0x7A, 0xC8));
+        ink.Freeze();
+        var pen = new Pen(ink, Math.Max(1.0, PreviewPenMm * pxPerMm))
+        {
+            StartLineCap = PenLineCap.Round,
+            EndLineCap = PenLineCap.Round,
+            LineJoin = PenLineJoin.Round
+        };
+        pen.Freeze();
 
         var visual = new DrawingVisual();
         using (var ctx = visual.RenderOpen())
         {
             ctx.DrawRectangle(Brushes.White, null, new Rect(0, 0, pixelWidth, pixelHeight));
-            // Клип по листу: всё, что вылезло за границы калибровки, в предпросмотре
-            // не рисуется — сразу видно, если текст не влезает.
             ctx.PushClip(new RectangleGeometry(new Rect(0, 0, pixelWidth, pixelHeight)));
-            ctx.PushTransform(new ScaleTransform(scale, scale));
-            ctx.DrawDrawing(page);
-            ctx.Pop();
+            foreach (var stroke in strokes)
+            {
+                if (stroke.Points.Count < 2) continue;
+                var figure = new PathFigure
+                {
+                    StartPoint = new Point(stroke.Points[0].X * pxPerMm, stroke.Points[0].Y * pxPerMm),
+                    IsClosed = false
+                };
+                var poly = new PolyLineSegment();
+                for (var i = 1; i < stroke.Points.Count; i++)
+                    poly.Points.Add(new Point(stroke.Points[i].X * pxPerMm, stroke.Points[i].Y * pxPerMm));
+                figure.Segments.Add(poly);
+                var geometry = new PathGeometry();
+                geometry.Figures.Add(figure);
+                ctx.DrawGeometry(null, pen, geometry);
+            }
             ctx.Pop();
         }
 

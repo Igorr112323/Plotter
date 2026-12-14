@@ -163,6 +163,9 @@ namespace GrblPilot.Handwriting
         private const bool hyphenateWords = true;
         private const bool connectLetters = true;
 
+        /// <summary>Высота строки по умолчанию, мм — такая же, как в «Рукописи».</summary>
+        public static double DefaultFontSizeMm => defaultFontSizeMm;
+
         /// <summary>Высота строки, мм. Меняется из настроек плоттера.</summary>
         public static double FontSizeMm { get; set; } = defaultFontSizeMm;
 
