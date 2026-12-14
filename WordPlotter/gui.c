@@ -789,35 +789,27 @@ static void z_step(double d)
 static void sweep_z(void)
 {
     char buf[160];
-    int i;
+    int ph, i;
 
     logmsg(L"=== Диагностика привода Z (язычок) ===");
-    logmsg(L"Восемь шагов по +0.5 мм, затем шестнадцать по -0.5 мм, затем восемь по +0.5 мм.");
-    logmsg(L"Смотрите на язычок и на перо. В журнале номера шагов — запомните, на каком "
-           L"шаге язычок трогается, где он упирается, и на каком шаге перо отрывается "
-           L"от бумаги или касается её.");
+    logmsg(L"Четыре прохода по 10 шагов по 1 мм: +, -, +, -. Между ними пауза.");
+    logmsg(L"В журнале номер шага и накопленное смещение. Смотрите на язычок и перо:");
+    logmsg(L"  - двигается ли язычок каждый шаг или «прыгает» через несколько;");
+    logmsg(L"  - идёт ли он в обратную сторону или встаёт посередине;");
+    logmsg(L"  - на каком шаге перо отрывается от бумаги / касается её.");
 
-    for (i = 1; i <= 8; i++) {
-        if (g_stop) return;
-        z_step(0.5);
-        snprintf(buf, sizeof buf, "шаг +%d: Z +0.5 мм (накоплено +%.1f мм)", i, i * 0.5);
-        logmsg_u8(L"  ", buf);
+    for (ph = 0; ph < 4; ph++) {
+        double d = (ph % 2 == 0) ? 1.0 : -1.0;
+        if (ph) emit_line("G4 P1.0");
+        for (i = 1; i <= 10; i++) {
+            if (g_stop) return;
+            z_step(d);
+            snprintf(buf, sizeof buf, "проход %d (%s), шаг %2d: Z %+.1f мм, всего %+.1f мм",
+                     ph + 1, d > 0 ? "+" : "-", i, d, i * d);
+            logmsg_u8(L"  ", buf);
+        }
     }
-    emit_line("G4 P1.0");
-    for (i = 1; i <= 16; i++) {
-        if (g_stop) return;
-        z_step(-0.5);
-        snprintf(buf, sizeof buf, "шаг -%d: Z -0.5 мм (накоплено %+.1f мм)", i, 4.0 - i * 0.5);
-        logmsg_u8(L"  ", buf);
-    }
-    emit_line("G4 P1.0");
-    for (i = 1; i <= 8; i++) {
-        if (g_stop) return;
-        z_step(0.5);
-        snprintf(buf, sizeof buf, "шаг возврат %d: Z +0.5 мм (накоплено %+.1f мм)", i, -4.0 + i * 0.5);
-        logmsg_u8(L"  ", buf);
-    }
-    logmsg(L"=== Диагностика закончена. Z вернулся в исходную точку ===");
+    logmsg(L"=== Диагностика закончена, Z вернулся в исходную точку ===");
 }
 
 static int is_sweep_word(const char *t)
@@ -1186,7 +1178,7 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 5.3 — введите текст и нажмите «Печать»", 16, 12, 580);
+    HWND t = mk_label(L"WordPlotter 5.4 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
     mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
@@ -1222,7 +1214,7 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
             logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
-        logmsg(L"WordPlotter 5.3. Перо: пружинный возврат (вниз G1 Z5; вверх — G1 Z0, отпустить моторы, G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
+        logmsg(L"WordPlotter 5.4. Перо: пружинный возврат (вниз G1 Z5; вверх — G1 Z0, отпустить моторы, G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
         if (J.spring_mode)
             logmsg(L"Перо: вниз G1 Z%.1f F%.0f; вверх — G1 Z0, пауза %.2f с, G92 Z0. "
                    L"Если перо поднимается не полностью — увеличьте settle (0.6) и проверьте, "
@@ -1289,7 +1281,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 5.3 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 5.4 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
