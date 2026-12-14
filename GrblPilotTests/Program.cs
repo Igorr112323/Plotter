@@ -600,31 +600,32 @@ internal static class Program
                 corners.All(c => preview.GetPixel(c.Item1, c.Item2).ToArgb() == System.Drawing.Color.White.ToArgb()));
         }
 
-        // Физический кегль: высота знака на листе — 5 мм (±0.5 мм), то есть ровно FontSizeMm.
+        // Физический кегль: знак «Ш» на листе — 5 мм по высоте (растр и штрихи для G-code).
         var glyph = engine.Build(BoundaryProfiles()[0].Profile, "Ш", 8);
         var glyphStrokes = glyph.StrokesFor(0);
-        Console.WriteLine($"  диагностика «Ш»: штрихов {glyphStrokes.Count}, точек {glyphStrokes.Sum(s => s.Points.Count)}, страниц {glyph.PageCount}");
-        foreach (var st in glyphStrokes.Take(12))
-            Console.WriteLine($"    штрих: точек {st.Points.Count}, X {st.Points.Min(q => q.X):0.00}..{st.Points.Max(q => q.X):0.00}, Y {st.Points.Min(q => q.Y):0.00}..{st.Points.Max(q => q.Y):0.00}");
+        var strokeYs = glyphStrokes.SelectMany(st => st.Points).Select(q => q.Y).ToList();
+        var strokeHeightMm = strokeYs.Count == 0 ? 0 : strokeYs.Max() - strokeYs.Min();
+        Check("кегль: штрихи «Ш» имеют высоту 5 мм (4.0–5.2 мм)",
+            strokeHeightMm >= 4.0 && strokeHeightMm <= 5.2,
+            $"высота штрихов {strokeHeightMm:0.00} мм");
+
         using (var page = glyph.PreviewBitmap(0))
         {
+            var inkRows = new List<int>();
             if (page is not null)
-            {
-                var rows = new List<int>();
                 for (var y = 0; y < page.Height; y++)
                     for (var x = 0; x < page.Width; x++)
-                        if (page.GetPixel(x, y).R < 128) { rows.Add(y); break; }
-                if (rows.Count > 0)
-                    Console.WriteLine($"  диагностика bitmap: чернила по строкам {rows.Min() / pxPerMm:0.00}..{rows.Max() / pxPerMm:0.00} мм из {page.Height / pxPerMm:0.00}");
-            }
+                        if (page.GetPixel(x, y).R < 128) { inkRows.Add(y); break; }
+            var inkHeightMm = inkRows.Count == 0 ? 0 : (inkRows.Max() - inkRows.Min()) / pxPerMm;
+            Check("кегль: чернила «Ш» на предпросмотре 4.0–5.2 мм",
+                inkHeightMm >= 4.0 && inkHeightMm <= 5.2,
+                $"чернила {inkHeightMm:0.00} мм");
+            Check("предпросмотр и G-code: высота знака совпадает (±0.5 мм)",
+                inkRows.Count > 0 && Math.Abs(inkHeightMm - strokeHeightMm) <= 0.5,
+                $"чернила {inkHeightMm:0.00} мм, штрихи {strokeHeightMm:0.00} мм");
         }
-        var ys = glyphStrokes.SelectMany(s => s.Points).Select(p => p.Y).ToList();
-        var inkHeightMm = ys.Count == 0 ? 0 : ys.Max() - ys.Min();
-        // Знак не выше кегля (5 мм) и не ниже 4 мм: иначе масштаб не «Рукописи».
-        Check("кегль: знак «Ш» имеет высоту 5 мм (4.0–5.2 мм)",
-            inkHeightMm >= 4.0 && inkHeightMm <= 5.2 && Math.Abs(TextRenderer.FontSizeMm - 5.0) < 1e-9,
-            $"высота штрихов {inkHeightMm:0.00} мм");
-        Check("кегль: на экране 5 мм = 73.3 px при 14.667 px/мм",
-            Math.Abs(TextRenderer.FontSizeMm * TextRenderer.PixelsPerMillimeter - 73.33) < 0.1);
+        Check("кегль: FontSizeMm = 5 мм и 5 мм = 73.3 px при 14.667 px/мм",
+            Math.Abs(TextRenderer.FontSizeMm - 5.0) < 1e-9
+            && Math.Abs(TextRenderer.FontSizeMm * TextRenderer.PixelsPerMillimeter - 73.33) < 0.1);
     }
 }

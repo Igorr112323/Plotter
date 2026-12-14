@@ -113,27 +113,34 @@ public sealed class HandwritingEngine
     {
         var strokes = new List<PenStroke>();
         foreach (var page in pages)
-            Collect(page, strokes);
+            Collect(page, Matrix.Identity, strokes);
         return strokes;
     }
 
-    private static void Collect(DrawingGroup group, List<PenStroke> strokes)
+    /// <summary>
+    /// Обходит рисунок и переводит каждую точку тем же преобразованием, что и при отрисовке
+    /// (PushTransform у глифов). Без этого штрихи остаются в сырых координатах SVG,
+    /// а на экране буквы стоят правильно.
+    /// </summary>
+    private static void Collect(DrawingGroup group, Matrix parent, List<PenStroke> strokes)
     {
+        var local = group.Transform is { } transform ? transform.Value : Matrix.Identity;
+        var total = local * parent;
         foreach (var child in group.Children)
         {
             switch (child)
             {
                 case DrawingGroup sub:
-                    Collect(sub, strokes);
+                    Collect(sub, total, strokes);
                     break;
                 case GeometryDrawing geometryDrawing:
-                    Flatten(geometryDrawing.Geometry, strokes);
+                    Flatten(geometryDrawing.Geometry, total, strokes);
                     break;
             }
         }
     }
 
-    private static void Flatten(Geometry geometry, List<PenStroke> strokes)
+    private static void Flatten(Geometry geometry, Matrix matrix, List<PenStroke> strokes)
     {
         var flattened = geometry.GetFlattenedPathGeometry(0.02, ToleranceType.Absolute);
         foreach (var figure in flattened.Figures)
@@ -141,7 +148,7 @@ public sealed class HandwritingEngine
             PenStroke? stroke = null;
             foreach (var segment in figure.Segments)
             {
-                stroke ??= Start(figure.StartPoint, strokes);
+                stroke ??= Start(figure.StartPoint, matrix, strokes);
                 switch (segment)
                 {
                     case LineSegment line:
@@ -166,13 +173,19 @@ public sealed class HandwritingEngine
             }
         }
 
-        StrokePoint Pt(Point p) => new(p.X / UnitsPerMm, p.Y / UnitsPerMm);
+        StrokePoint Pt(Point p) => ToMm(p, matrix);
     }
 
-    private static PenStroke Start(Point start, List<PenStroke> strokes)
+    private static StrokePoint ToMm(Point p, Matrix matrix)
+    {
+        var q = matrix.Transform(p);
+        return new StrokePoint(q.X / UnitsPerMm, q.Y / UnitsPerMm);
+    }
+
+    private static PenStroke Start(Point start, Matrix matrix, List<PenStroke> strokes)
     {
         var stroke = new PenStroke();
-        stroke.Points.Add(new StrokePoint(start.X / UnitsPerMm, start.Y / UnitsPerMm));
+        stroke.Points.Add(ToMm(start, matrix));
         strokes.Add(stroke);
         return stroke;
     }
