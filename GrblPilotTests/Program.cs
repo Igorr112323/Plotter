@@ -282,7 +282,7 @@ internal static class Program
         Check("перо: прижим на 5 мм от упора",
             withPen.Any(l => l.StartsWith("G1 Z5.000 F1000", StringComparison.Ordinal)));
         Check("перо: подъём в ноль",
-            withPen.Any(l => l.StartsWith("G1 Z0.000 F3000", StringComparison.Ordinal)));
+            withPen.Any(l => l.StartsWith("G1 Z0 F3000", StringComparison.Ordinal)));
         Check("перо: шпиндельные команды больше не используются",
             !withPen.Contains("M3 S1000") && !withPen.Contains("M5"));
 
