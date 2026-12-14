@@ -122,10 +122,12 @@ public sealed class HandwritingEngine
         var fontSizeMm = TextRenderer.DefaultFontSizeMm;
         var sheet = new Sheet
         {
-            Width = layoutWidthMm / MmPerUnit,
+            // Лист остаётся настоящим (bitmap и граница), а строка сужается правым отступом:
+            // правый край текста = Width − RightMargin.
+            Width = widthMm / MmPerUnit,
             Height = heightMm / MmPerUnit,
             LeftMargin = 0.0,
-            RightMargin = 0.0,
+            RightMargin = (widthMm - layoutWidthMm) / MmPerUnit,
             FirstLineHeight = fontSizeMm / MmPerUnit,
             DistBetweenLines = step / MmPerUnit,
             LineCount = lineCount

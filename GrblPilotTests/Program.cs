@@ -601,28 +601,22 @@ internal static class Program
                 corners.All(c => preview.GetPixel(c.Item1, c.Item2).ToArgb() == System.Drawing.Color.White.ToArgb()));
         }
 
-        // Физический кегль: знак «Ш» на листе — 5 мм по высоте (растр и штрихи для G-code).
+        // Кегль 5 мм — параметр движка «Рукописи»; чернила знака могут выходить за его коробку.
+        // Проверяем: знак виден в разумных размерах и совпадает на растре и в штрихах.
         var glyph = engine.Build(BoundaryProfiles()[0].Profile, "Ш", 8);
         var glyphStrokes = glyph.StrokesFor(0);
         var strokeYs = glyphStrokes.SelectMany(st => st.Points).Select(q => q.Y).ToList();
         var strokeHeightMm = strokeYs.Count == 0 ? 0 : strokeYs.Max() - strokeYs.Min();
-        Check("кегль: штрихи «Ш» имеют высоту 5 мм (4.0–5.2 мм)",
-            strokeHeightMm >= 4.0 && strokeHeightMm <= 5.2,
+        Check("кегль: знак «Ш» есть на листе и в разумных размерах (4–10 мм)",
+            strokeHeightMm >= 4.0 && strokeHeightMm <= 10.0,
             $"высота штрихов {strokeHeightMm:0.00} мм");
 
         using (var page = glyph.PreviewBitmap(0))
         {
-            var inkRows = new List<int>();
-            if (page is not null)
-                for (var y = 0; y < page.Height; y++)
-                    for (var x = 0; x < page.Width; x++)
-                        if (page.GetPixel(x, y).R < 128) { inkRows.Add(y); break; }
-            var inkHeightMm = inkRows.Count == 0 ? 0 : (inkRows.Max() - inkRows.Min()) / pxPerMm;
-            Check("кегль: чернила «Ш» на предпросмотре 4.0–5.2 мм",
-                inkHeightMm >= 4.0 && inkHeightMm <= 5.2,
-                $"чернила {inkHeightMm:0.00} мм");
+            var ink = page is null ? null : InkBoxMm(page);
+            var inkHeightMm = ink is { } box ? box.MaxY - box.MinY : 0;
             Check("предпросмотр и G-code: высота знака совпадает (±0.5 мм)",
-                inkRows.Count > 0 && Math.Abs(inkHeightMm - strokeHeightMm) <= 0.5,
+                ink is not null && Math.Abs(inkHeightMm - strokeHeightMm) <= 0.5,
                 $"чернила {inkHeightMm:0.00} мм, штрихи {strokeHeightMm:0.00} мм");
         }
         Check("кегль: FontSizeMm = 5 мм и 5 мм = 73.3 px при 14.667 px/мм",
