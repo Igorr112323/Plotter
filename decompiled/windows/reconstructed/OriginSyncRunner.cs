@@ -4,6 +4,7 @@
 // команд возврата, ожидая подтверждения по каждой строке.
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -75,6 +76,50 @@ namespace PlotterReverse.Communication
         }
 
         /// <summary>
+        /// Гейт по настройкам платы ПЕРЕД «回笔同步» (реальный код — state machine
+        /// a.ao.b.MoveNext [rid 5643]): читает «$$» и НИЧЕГО не меняет.
+        ///
+        ///  1) $1 (step idle delay) должен быть &lt; 255: при 255 двигатели никогда не
+        ///     отпускаются, и безопасно синхронизировать «пружинный» возврат пера нельзя;
+        ///     если $1 не найден/не парсится — «无法确认主板参数 $1…»;
+        ///  2) $32 (laser mode) должен быть 0 — иначе плата не в «режиме письма».
+        ///
+        /// Тексты — дословно из оригинала; там же сказано «软件未修改参数»:
+        /// приложение параметры НЕ правит, только отказывается работать.
+        /// </summary>
+        public static void ValidateBoardSettings(List<string> settingsLines)
+        {
+            int stepIdleDelay = ReadSetting(settingsLines, "$1");
+            if (stepIdleDelay >= 255)
+                throw new InvalidOperationException(
+                    "主板未启用空闲自动释放（$1=255 或参数无效），无法安全同步弹簧回笔位置。" +
+                    "已停止当前操作，请检查主板设置；软件未修改参数。");
+
+            if (ReadSetting(settingsLines, "$32") != 0)
+                throw new InvalidOperationException("主板不是书写模式，已阻止同步笔头位置。");
+        }
+
+        /// <summary>Найти «$N=значение» в выводе «$$». Отсутствие/мусор — исключение.</summary>
+        private static int ReadSetting(List<string> settingsLines, string name)
+        {
+            foreach (string line in settingsLines ?? new List<string>())
+            {
+                if (line == null) continue;
+                string s = line.Trim();
+                if (!s.StartsWith(name + "=", StringComparison.Ordinal)) continue;
+
+                string value = s.Substring(name.Length + 1).Trim();
+                if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int parsed))
+                    return parsed;
+
+                break;
+            }
+
+            throw new InvalidOperationException(
+                "无法确认主板参数 " + name + "，已取消回笔同步，未修改坐标。");
+        }
+
+        /// <summary>
         /// Проверка «можно ли возвращать перо»: нужен валидный кадр статуса,
         /// подтверждённая позиция и состояние Idle/Run/Jog.
         /// </summary>
@@ -101,6 +146,8 @@ namespace PlotterReverse.Communication
 
             throw new InvalidOperationException(
                 "设备状态不允许回笔同步：" + state + "。请检查设备并设置起点。");
+            // Плюс в оригинале есть отказ после ожидания:
+            // «回笔等待期间设备状态发生变化，已停止当前操作，请待设备停稳后重试。»
         }
 
         private static bool ContainsAny(List<string> lines, params string[] markers)
