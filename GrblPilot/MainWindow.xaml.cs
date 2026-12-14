@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -30,10 +31,19 @@ public partial class MainWindow : Window
     private ImportedWordDocument? _importedWord;
     private string? _importedWordText;
 
+    // Просмотр предпросмотра: колесо — масштаб, ЛКМ — перетаскивание. На G-code не влияет.
+    private const double MaxPreviewZoom = 10.0;
+    private readonly ScaleTransform _previewScale = new();
+    private readonly TranslateTransform _previewPan = new();
+    private double _previewZoom = 1.0;
+    private Point? _panStart;
+    private Vector _panOrigin;
 
     public MainWindow()
     {
         InitializeComponent();
+        PreviewImage.RenderTransformOrigin = new Point(0.5, 0.5);
+        PreviewImage.RenderTransform = new TransformGroup { Children = { _previewScale, _previewPan } };
         RefreshPorts();
         LoadProfiles();
 
@@ -220,6 +230,7 @@ public partial class MainWindow : Window
 
             var pages = result.PageCount;
             _previewPage = Math.Clamp(_previewPage, 0, Math.Max(0, pages - 1));
+            ResetPreviewView();
             PreviewTitle.Text = pages switch
             {
                 0 => "Предпросмотр",
@@ -241,6 +252,87 @@ public partial class MainWindow : Window
     private void ShowPreviewPage()
     {
         PreviewImage.Source = _lastResult?.Preview(_previewPage);
+    }
+
+    /// <summary>Состояние по умолчанию: весь лист вписан в область, по центру.</summary>
+    private void ResetPreviewView()
+    {
+        _previewZoom = 1.0;
+        SetPreviewView(1.0, new Vector(0, 0));
+    }
+
+    private void SetPreviewView(double zoom, Vector pan)
+    {
+        if (zoom <= 1.0)
+        {
+            zoom = 1.0;
+            pan = new Vector(0, 0);
+        }
+        _previewZoom = zoom;
+        _previewScale.ScaleX = zoom;
+        _previewScale.ScaleY = zoom;
+        _previewPan.X = pan.X;
+        _previewPan.Y = pan.Y;
+        PreviewHost.Cursor = zoom > 1.0 ? Cursors.SizeAll : null;
+    }
+
+    private Vector PreviewPan => new(_previewPan.X, _previewPan.Y);
+
+    private void OnPreviewWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (_lastResult is null || _lastResult.PageCount == 0) return;
+        e.Handled = true;
+
+        var factor = e.Delta > 0 ? 1.2 : 1 / 1.2;
+        var zoom = Math.Clamp(_previewZoom * factor, 1.0, MaxPreviewZoom);
+        if (Math.Abs(zoom - _previewZoom) < 1e-9) return;
+
+        // Точка под курсором остаётся на месте: m = C + pan + zoom·(u − C).
+        var center = new Point(PreviewHost.ActualWidth / 2, PreviewHost.ActualHeight / 2);
+        var rel = e.GetPosition(PreviewHost) - center;
+        var pan = rel - (rel - PreviewPan) * (zoom / _previewZoom);
+        SetPreviewView(zoom, pan);
+        ClampPreviewPan();
+    }
+
+    private void OnPreviewMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ClickCount == 2)
+        {
+            ResetPreviewView();
+            e.Handled = true;
+            return;
+        }
+        if (_previewZoom <= 1.0) return;
+
+        _panStart = e.GetPosition(PreviewHost);
+        _panOrigin = PreviewPan;
+        PreviewHost.CaptureMouse();
+        e.Handled = true;
+    }
+
+    private void OnPreviewMouseMove(object sender, MouseEventArgs e)
+    {
+        if (_panStart is not { } start) return;
+        var now = e.GetPosition(PreviewHost);
+        SetPreviewView(_previewZoom, _panOrigin + (now - start));
+        ClampPreviewPan();
+    }
+
+    private void OnPreviewMouseUp(object sender, MouseButtonEventArgs e)
+    {
+        _panStart = null;
+        if (PreviewHost.IsMouseCaptured) PreviewHost.ReleaseMouseCapture();
+    }
+
+    /// <summary>Не даём увести лист слишком далеко за область предпросмотра.</summary>
+    private void ClampPreviewPan()
+    {
+        var limitX = (_previewZoom - 1.0) * PreviewImage.ActualWidth / 2 + PreviewImage.ActualWidth / 4;
+        var limitY = (_previewZoom - 1.0) * PreviewImage.ActualHeight / 2 + PreviewImage.ActualHeight / 4;
+        var pan = PreviewPan;
+        var clamped = new Vector(Math.Clamp(pan.X, -limitX, limitX), Math.Clamp(pan.Y, -limitY, limitY));
+        if (clamped != pan) SetPreviewView(_previewZoom, clamped);
     }
 
     private void UpdatePageNavigation()

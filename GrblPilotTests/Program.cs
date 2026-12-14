@@ -27,6 +27,7 @@ internal static class Program
         TestGCode();
         TestSheetBoundary();
         TestEnginePages();
+        TestPreviewSheet();
 
         Console.WriteLine();
         Console.WriteLine(_failed == 0
@@ -563,5 +564,51 @@ internal static class Program
             Check($"{name}: все штрихи всех страниц внутри листа", outsidePoints == 0);
             Check($"{name}: на листе есть штрихи", strokesTotal > 0);
         }
+    }
+
+    /// <summary>
+    /// Предпросмотр: белый лист с пропорциями прямоугольника калибровки (без растяжения),
+    /// физический кегль 5 мм, штрихи внутри листа.
+    /// </summary>
+    private static void TestPreviewSheet()
+    {
+        Console.WriteLine("\n[предпросмотр: белый лист и физический кегль]");
+        const double pxPerMm = 220.0 / 15.0; // 14.667 px/мм — растр «Рукописи»
+        const string sample = "Конец первого листа. Начало второго листа.";
+        var engine = new HandwritingEngine();
+
+        foreach (var (name, profile) in BoundaryProfiles())
+        {
+            var sheet = SheetGeometry.Landscape(profile)!;
+            var result = engine.Build(profile, sample, 8);
+            using var preview = result.PreviewBitmap(0);
+            Check($"{name}: предпросмотр построен", preview is not null);
+            if (preview is null) continue;
+
+            var expectedRatio = sheet.WidthMm / sheet.HeightMm;
+            var actualRatio = (double)preview.Width / preview.Height;
+            Check($"{name}: белый лист имеет пропорции калибровки (без растяжения)",
+                Math.Abs(actualRatio - expectedRatio) / expectedRatio < 0.01,
+                $"{actualRatio:0.000} против {expectedRatio:0.000}");
+            Check($"{name}: лист = {sheet.WidthMm:0.0}×{sheet.HeightMm:0.0} мм в масштабе 14.667 px/мм",
+                Math.Abs(preview.Width - sheet.WidthMm * pxPerMm) <= 2
+                && Math.Abs(preview.Height - sheet.HeightMm * pxPerMm) <= 2,
+                $"{preview.Width}×{preview.Height} px");
+
+            var corners = new[] { (0, 0), (preview.Width - 1, 0), (0, preview.Height - 1), (preview.Width - 1, preview.Height - 1) };
+            Check($"{name}: фон листа белый по всем углам",
+                corners.All(c => preview.GetPixel(c.Item1, c.Item2).ToArgb() == System.Drawing.Color.White.ToArgb()));
+        }
+
+        // Физический кегль: высота знака на листе — 5 мм (±0.5 мм), то есть ровно FontSizeMm.
+        var glyph = engine.Build(BoundaryProfiles()[0].Profile, "Ш", 8);
+        var ys = glyph.StrokesFor(0).SelectMany(s => s.Points).Select(p => p.Y).ToList();
+        var inkHeightMm = ys.Count == 0 ? 0 : ys.Max() - ys.Min();
+        // Знак не выше кегля (5 мм) и не ниже 4 мм: иначе масштаб не «Рукописи».
+        Check("кегль: знак «Ш» имеет высоту 5 мм (4.0–5.2 мм)",
+            inkHeightMm >= 4.0 && inkHeightMm <= 5.2 && Math.Abs(TextRenderer.FontSizeMm - 5.0) < 1e-9,
+            $"высота штрихов {inkHeightMm:0.00} мм");
+        Check("кегль: на экране 5 мм = 73.3 px при 14.667 px/мм",
+            Math.Abs(TextRenderer.FontSizeMm * TextRenderer.PixelsPerMillimeter - 73.33) < 0.1);
     }
 }

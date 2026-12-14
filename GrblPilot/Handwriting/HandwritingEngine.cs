@@ -29,10 +29,16 @@ public sealed class HandwritingEngine
         /// <summary>Сколько листов займёт текст.</summary>
         public int PageCount => Renderer is null ? 0 : Renderer.GetPageCount();
 
-        /// <summary>Страница предпросмотра — тот же bitmap, что рисует «Рукопись».</summary>
+        /// <summary>Страница предпросмотра: тот же bitmap, что рисует «Рукопись», на белом листе.</summary>
+        internal System.Drawing.Bitmap? PreviewBitmap(int index)
+        {
+            var page = Renderer?.GetPage(index);
+            return page is null ? null : BitmapUtils.OnPaper(page);
+        }
+
         public ImageSource? Preview(int index)
         {
-            var bitmap = Renderer?.GetPage(index);
+            using var bitmap = PreviewBitmap(index);
             return bitmap is null ? null : BitmapUtils.ImageSourceForBitmap(bitmap);
         }
 
