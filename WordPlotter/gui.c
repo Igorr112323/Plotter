@@ -96,8 +96,33 @@ static void w_to_u8(const wchar_t *w, char *out, int n)
 
 /* ------------------------------------------------------------------ лог */
 
+/* Журнал пишется и в файл WordPlotter2.log рядом с программой — его можно
+ * просто переслать, если что-то не работает. */
+static void log_to_file(const wchar_t *s)
+{
+    static FILE *f = NULL;
+    static int tried = 0;
+    if (!tried) {
+        tried = 1;
+        wchar_t path[MAX_PATH];
+        wcscpy(path, g_ini);
+        wchar_t *dot = wcsrchr(path, L'.');
+        if (dot) wcscpy(dot, L".log");
+        else wcscat(path, L".log");
+        f = _wfopen(path, L"ab");
+    }
+    if (!f) return;
+    {
+        char buf[2048];
+        int n = WideCharToMultiByte(CP_UTF8, 0, s, -1, buf, sizeof buf, NULL, NULL);
+        if (n > 1) fwrite(buf, 1, (size_t)(n - 1), f);
+        fflush(f);
+    }
+}
+
 static void log_append_w(const wchar_t *s)
 {
+    log_to_file(s);
     int len = GetWindowTextLengthW(hLog);
     SendMessageW(hLog, EM_SETREADONLY, FALSE, 0);
     if (len > 200000) {
@@ -251,22 +276,42 @@ static int emit_capture(const char *cmd)
     return -1;
 }
 
-/* Печатает в журнал интересные параметры из $$ */
+/* Печатает в журнал всё, что ответила плата на $$, и разбирает главное */
+static double setting_value(const char *key)
+{
+    const char *p = strstr(g_last, key);
+    if (!p) return -1;
+    p += strlen(key);
+    return atof(p);
+}
+
 static void log_settings_from_last(void)
 {
-    const char *keys[] = { "$1=", "$3=", "$32=", "$30=", "$31=", "$110=", "$111=", "$112=" };
+    logmsg(L"Настройки платы (ответ на $$):");
     char *line = g_last;
     while (line && *line) {
         char *nl = strchr(line, '\n');
         if (nl) *nl = 0;
-        for (size_t i = 0; i < sizeof keys / sizeof keys[0]; i++) {
-            if (!strncmp(line, keys[i], strlen(keys[i]))) {
-                logmsg_u8(L"  настройка: ", line);
-                break;
-            }
-        }
+        if (line[0] == '$' && strchr(line, '='))
+            logmsg_u8(L"  ", line);
         if (!nl) break;
         line = nl + 1;
+    }
+
+    {
+        double z_steps = setting_value("$102=");
+        double z_rate  = setting_value("$112=");
+        double idle    = setting_value("$1=");
+        if (z_steps == 0)
+            logmsg(L"ВЫВОД: $102=0 — шагов на мм по Z ноль, ось Z на плате не настроена, "
+                   L"команды Z перо не двигают.");
+        if (z_rate == 0)
+            logmsg(L"ВЫВОД: $112=0 — максимальная скорость по Z ноль, Z не поедет.");
+        if (idle == 255)
+            logmsg(L"ВЫВОД: $1=255 — плата не отпускает моторы, пружинный подъём пера не сработает.");
+        if (z_steps > 0 && z_rate > 0 && idle >= 0 && idle != 255)
+            logmsg(L"Ось Z на плате настроена ($102=%.2f, $112=%.0f), значит дело в значениях "
+                   L"высоты пера или в механике.", z_steps, z_rate);
     }
 }
 
@@ -274,13 +319,19 @@ static int emit_line(const char *line)
 {
     char buf[300];
     DWORD wrote = 0;
+    int r;
 
     if (g_stop) return -1;
     logmsg_u8(L"  ", line);
     snprintf(buf, sizeof buf, "%s\n", line);
     if (!WriteFile(g_port, buf, (DWORD)strlen(buf), &wrote, NULL))
         return 0;
-    return port_wait_reply(8000);
+    r = port_wait_reply(8000);
+    if (r == 0)
+        logmsg_u8(L"     ^ плата ответила ошибкой на ", line);
+    else if (r == -1)
+        logmsg_u8(L"     ^ плата молчит на ", line);
+    return r;
 }
 
 static int emitf(const char *fmt, ...)
@@ -621,27 +672,57 @@ static DWORD WINAPI worker(LPVOID param)
         emit_line("$X");
         emit_line("G21");
         emit_line("G90");
-        logmsg(L"=== Проверка пера. Смотрите на перо.");
-        for (int i = 0; i < 2 && !g_stop; i++) {
-            logmsg(L"1) Поднимаю: G1 Z%.2f F%.0f", J.z_up, J.zfeed);
-            emitf("G1 Z%.2f F%.0f", J.z_up, J.zfeed);
-            Sleep(1500);
-            logmsg(L"2) Опускаю: G1 Z%.2f F%.0f", J.z_down, J.zfeed);
-            emitf("G1 Z%.2f F%.0f", J.z_down, J.zfeed);
-            Sleep(1200);
+        logmsg(L"=== ПРОВЕРКА ПЕРА. Смотрите на перо и запомните НОМЕР, на котором оно шевельнулось.");
+        emit_line("G92 Z0");
+        logmsg(L"Сейчас Z=0 — это точка отсчёта.");
+
+        {
+            struct { const char *cmd; int ms; const wchar_t *what; } steps[] = {
+                { "G1 Z5 F1000",   1600, L"пункт 1: Z=+5  (небольшой ход в плюс)" },
+                { "G1 Z0 F1000",   1200, L"пункт 2: Z=0   (возврат)" },
+                { "G1 Z20 F1000",  2200, L"пункт 3: Z=+20 (большой ход в плюс)" },
+                { "G1 Z0 F1000",   1200, L"пункт 4: Z=0   (возврат)" },
+                { "G1 Z-20 F1000", 2200, L"пункт 5: Z=-20 (ход в минус)" },
+                { "G1 Z0 F1000",   1500, L"пункт 6: Z=0   (возврат)" },
+            };
+            for (int i = 0; i < 6 && !g_stop; i++) {
+                logmsg(L"%ls", steps[i].what);
+                emit_line(steps[i].cmd);
+                Sleep(steps[i].ms);
+            }
         }
-        if (!g_stop) emitf("G1 Z%.2f F%.0f", J.z_up, J.zfeed);
-        Sleep(800);
+
         if (!g_stop) {
-            logmsg(L"3) Проверяю соленоид: M3 S%.0f", J.spin);
+            logmsg(L"пункт 7: M3 S%.0f — 2 секунды, потом M5 (соленоид/шпиндель)", J.spin);
             emitf("M3 S%.0f", J.spin);
-            Sleep(1500);
+            Sleep(2000);
             emit_line("M5");
-            Sleep(600);
+            Sleep(800);
         }
-        logmsg(L"Конец проверки. Если перо двигалось от Z — то, что нужно. "
-               L"Если только от M3 S.. — перо на соленоиде, скажите: включу этот режим. "
-               L"Если не двигалось вообще — напишите, подберём другие значения.");
+        if (!g_stop) {
+            logmsg(L"пункт 8: M4 S%.0f — 2 секунды, потом M5", J.spin);
+            emitf("M4 S%.0f", J.spin);
+            Sleep(2000);
+            emit_line("M5");
+            Sleep(800);
+        }
+        if (!g_stop) {
+            logmsg(L"пункт 9: M3 S500 затем M3 S0 — плавное положение (сервопривод)");
+            emit_line("M3 S500");
+            Sleep(1500);
+            emit_line("M3 S0");
+            Sleep(800);
+        }
+        if (!g_stop) {
+            logmsg(L"пункт 10: M17 (включить моторы), через 2 с M18 (отпустить)");
+            emit_line("M17");
+            Sleep(2000);
+            emit_line("M18");
+            Sleep(800);
+        }
+
+        logmsg(L"Конец проверки. Напишите, на каком пункте перо ПОДНЯЛОСЬ и на каком ОПУСТИЛОСЬ. "
+               L"Журнал целиком сохранён в файл WordPlotter2.log рядом с программой.");
         goto finish;
     }
 
@@ -756,8 +837,9 @@ static void start_job(int mode)
         /* поле пустое — предлагаем проверку пера, чтобы не тратить бумагу наугад */
         port_name_from_ui(J.port, sizeof J.port);
         if (!J.port[0]) return;
-        if (MessageBoxW(hMain, L"Текст пустой.\n\nПроверить перо: поднять/опустить по Z, "
-                        L"потом проверить соленоид M3/M5?",
+        if (MessageBoxW(hMain, L"Текст пустой.\n\nЗапустить проверку пера? Программа по очереди "
+                        L"попробует все способы подъёма (Z в обе стороны, M3/M5, M17/M18) "
+                        L"и запишет в журнал номер каждого шага. Бумага не нужна.",
                         L"WordPlotter", MB_YESNO | MB_ICONQUESTION) != IDYES) {
             SetFocus(hText);
             return;
@@ -825,7 +907,7 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 2.6 — введите текст и нажмите «Печать»", 16, 12, 580);
+    HWND t = mk_label(L"WordPlotter 2.7 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
     mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
@@ -861,7 +943,7 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
             logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
-        logmsg(L"WordPlotter 2.6. Кириллица — теми же однолинейными штрихами, что и латиница.");
+        logmsg(L"WordPlotter 2.7. Кириллица — теми же однолинейными штрихами, что и латиница.");
         logmsg(L"Подъём пера: G1 Z%.2f F%.0f, пауза %.2f с, затем G92 Z%.2f. Опускание: G1 Z%.2f F%.0f.",
                J.z_up, J.zfeed, J.settle, J.z_up, J.z_down, J.zfeed);
         logmsg(L"Проверить перо без бумаги: оставьте поле текста пустым и нажмите «Печать».");
@@ -921,7 +1003,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.6 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.7 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
