@@ -492,20 +492,26 @@ static void pen_cmd(int up)
      * работать при $1=255, потому что тогда моторы не отпускаются). */
     if (J.spring_mode) {
         if (up) {
-            /* Пауза: за это время GRBL обесточит моторы ($1 мс, обычно 25),
-             * рессора поднимет каретку в верхний упор, после чего объявляем Z=0.
-             * Если $1=255 (моторы никогда не отпускают) — release=1: гасим моторы
-             * сами через M18 и сразу включаем обратно M17. */
+            /* Подъём в два приёма — иначе рессора добирает только люфт и перо
+             * остаётся лежать на бумаге:
+             *   1) G1 Z0 — отвести Z к верхнему упору (5 мм хода);
+             *   2) пауза — GRBL обесточит моторы ($1 мс), рессора доведёт каретку
+             *      до упора;
+             *   3) G92 Z0 — «перо снова наверху», плата снова знает, откуда считать.
+             * При $1=255 (моторы никогда не отпускают) release=1 гасит моторы
+             * вручную: M18 → пауза → M17. */
             double sec = J.settle > 0.05 ? J.settle : 0.25;
+            emitf("G1 Z0 F%.0f", J.zfeed);
             if (J.force_release) {
-                emit_line("M18");                    /* обесточить моторы — рессора поднимет перо */
+                emit_line("M18");
                 Sleep((DWORD)(1000.0 * sec));
-                emit_line("M17");                    /* снова держим координаты */
+                emit_line("M17");
                 Sleep(150);
             } else {
                 Sleep((DWORD)(1000.0 * sec));
             }
-            emit_line("G92 Z0");                     /* логический Z: перо наверху */
+            emit_line("G92 Z0");
+            Sleep(60);
         } else {
             emitf("G1 Z%.3f F%.0f", fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down);
         }
@@ -800,8 +806,8 @@ static DWORD WINAPI worker(LPVOID param)
 
     if (J.pen_mode == 0)
         if (J.spring_mode)
-            logmsg(L"Перо: пружинный возврат. Вниз G1 Z%.1f F%.0f, вверх — пауза %.2f с "
-                   L"(моторы отпускают, рессора поднимает) + G92 Z0",
+            logmsg(L"Перо: пружинный возврат. Вниз G1 Z%.1f F%.0f; вверх — G1 Z0, пауза %.2f с "
+                   L"(моторы отпускают, рессора добирает до упора) и G92 Z0",
                    fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down, J.settle);
         else
             logmsg(L"Перо: относительный ход. Вверх %.1f мм по %ls (F%.0f), вниз %.1f мм (F%.0f), пауза %.2f с",
@@ -828,6 +834,15 @@ static DWORD WINAPI worker(LPVOID param)
     if (g_stop) goto finish;
     emit_line("G92 X0 Y0");     /* текущая точка = ноль программы */
     if (g_stop) goto finish;
+
+    if (J.spring_mode) {
+        /* Ставим перо в верхний упор и объявляем это Z=0: моторы отпускают,
+         * рессора подтягивает каретку вверх — от этой точки и считаем глубину. */
+        logmsg(L"Синхронизация: отпускаю моторы, рессора ставит перо в верхний упор, это Z0");
+        Sleep((DWORD)(1000.0 * (J.settle > 0.05 ? J.settle : 0.30)));
+        emit_line("G92 Z0");
+        if (g_stop) goto finish;
+    }
     if (!J.spring_mode && (!g_penup[0] || !g_pendown[0])) {
         logmsg(L"Способ подъёма пера ещё не выбран — сначала калибровка.");
         if (!calibrate_pen()) goto finish;
@@ -909,7 +924,7 @@ static void load_settings(void)
     J.y0 = ini_get_double(L"y0", L"10");
     J.pen_mode = (int)ini_get_double(L"penmode", L"0");
     J.spin = ini_get_double(L"spin", L"1000");
-    J.settle = ini_get_double(L"settle", L"0.35");
+    J.settle = ini_get_double(L"settle", L"0.40");
     J.spring = (int)ini_get_double(L"spring", L"1");
     if (J.settle < 0 || J.settle > 5) J.settle = 0.35;
     if (J.zfeed <= 0) J.zfeed = 3000;
@@ -1041,7 +1056,7 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 4.0 — введите текст и нажмите «Печать»", 16, 12, 580);
+    HWND t = mk_label(L"WordPlotter 4.2 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
     mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
@@ -1077,11 +1092,11 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
             logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
-        logmsg(L"WordPlotter 4.0. Перо: пружинный возврат (вниз G1 Z5, вверх — отпустить моторы и G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
+        logmsg(L"WordPlotter 4.2. Перо: пружинный возврат (вниз G1 Z5; вверх — G1 Z0, отпустить моторы, G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
         if (J.spring_mode)
-            logmsg(L"Перо: вниз G1 Z%.1f F%.0f; вверх — пауза %.2f с и G92 Z0 (рессора поднимает). "
-                   L"Если перо не поднимается — проверьте настройку $1 платы: она должна быть "
-                   L"меньше 255 (например 25), иначе моторы держат и рессора не работает.",
+            logmsg(L"Перо: вниз G1 Z%.1f F%.0f; вверх — G1 Z0, пауза %.2f с, G92 Z0. "
+                   L"Если перо поднимается не полностью — увеличьте settle (0.6) и проверьте, "
+                   L"что $1 на плате меньше 255 (обычно 25).",
                    fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down, J.settle);
         else
             logmsg(L"Перо: вверх G91 + G1 Z%.1f (F%.0f), вниз G1 Z%.1f (F%.0f), пауза %.2f с",
@@ -1144,7 +1159,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 4.0 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 4.2 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
