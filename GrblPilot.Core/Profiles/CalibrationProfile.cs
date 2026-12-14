@@ -61,6 +61,12 @@ public sealed class CalibrationProfile
     /// <summary>Перо опущено постоянно (нет подъёма между штрихами).</summary>
     public bool PenAlwaysDown { get; set; }
 
+    /// <summary>После записи и после «Стоп» вернуть перо и каретку в ноль задания (TopLeft листа).</summary>
+    public bool ReturnToOriginAfterWrite { get; set; } = true;
+
+    /// <summary>Дополнительный подъём пера при возврате, мм (0–3).</summary>
+    public double ReturnToOriginPenLiftMm { get; set; } = 0;
+
     /// <summary>Сколько строк помещается на листе при текущем шаге.</summary>
     public int LineCount =>
         Math.Max(1, (int)Math.Floor(((HeightMm ?? 0) - 2) / Math.Max(1, LineStepMm)));

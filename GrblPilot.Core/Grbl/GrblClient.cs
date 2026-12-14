@@ -170,8 +170,14 @@ public sealed class GrblClient : IDisposable
     /// непрерывно, без остановок между точками (меньше рывков и скрипа моторов).
     /// Возвращает число принятых строк и первую ошибку (или null).
     /// </summary>
+    public const string StoppedByUserMessage = "(остановлено пользователем)";
+
+    /// <summary>
+    /// Потоковая отправка. <paramref name="stopRequested"/> — мягкая остановка: новые строки
+    /// не отправляются, уже отправленные доигрываются до ok (без «!» и без Ctrl-X).
+    /// </summary>
     public async Task<(int Sent, string? Error)> StreamAsync(IReadOnlyList<string> lines,
-        IProgress<int>? progress = null, CancellationToken ct = default)
+        IProgress<int>? progress = null, CancellationToken ct = default, Func<bool>? stopRequested = null)
     {
         await _sendLock.WaitAsync(ct).ConfigureAwait(false);
         var state = new StreamState();
@@ -181,9 +187,11 @@ public sealed class GrblClient : IDisposable
             _stream = state;
 
             var sent = 0;
+            var stopped = false;
             foreach (var line in lines)
             {
                 if (line.Length == 0 || line.StartsWith(';')) continue;
+                if (stopRequested?.Invoke() == true) { stopped = true; break; }   // доигрываем уже отправленное
                 var cost = line.Length + 1;   // + перевод строки
 
                 // Ждём место в буфере станка.
@@ -224,7 +232,7 @@ public sealed class GrblClient : IDisposable
                     drained = state.InFlightBytes == 0;
                 }
                 if (fault is not null) return (sent, fault);
-                if (drained) return (sent, null);
+                if (drained) return (sent, stopped ? StoppedByUserMessage : null);
 
                 if (!await WaitSignalAsync(state, ct).ConfigureAwait(false))
                     return (sent, "(таймаут ожидания ok в конце письма)");

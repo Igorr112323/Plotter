@@ -103,6 +103,37 @@ public static class GCodeWriter
         }
     }
 
+    /// <summary>
+    /// Подъём пера и (опционально) возврат в ноль задания: подъём → доп. подъём (0–3 мм) →
+    /// ход в TopLeft листа с поднятым пером → опускание до PenUpZ. Для режима «перо всегда опущено»
+    /// подъёма нет, поэтому строк пера не выводится.
+    /// </summary>
+    public static List<string> BuildPenUpAndReturn(CalibrationProfile profile, bool returnToOrigin)
+    {
+        var lines = new List<string> { "G21 ; миллиметры", "G90 ; абсолютные координаты" };
+        var pen = PenCommands.From(profile, profile.PenAlwaysDown, profile.PenDownCommand, profile.PenUpCommand);
+        if (pen.Mode == PenMode.AlwaysDown) return lines;
+
+        var feed = profile.ZFeedMmPerMin.ToString("0", CultureInfo.InvariantCulture);
+        var upZ = profile.PenUpZ.ToString("0.000", CultureInfo.InvariantCulture);
+        lines.Add(pen.Mode == PenMode.ZAxis ? $"G0 Z{upZ} F{feed}" : pen.Up);
+        if (!returnToOrigin) return lines;
+
+        var geometry = SheetGeometry.Landscape(profile);
+        if (geometry is null) return lines;
+
+        var lift = Math.Clamp(profile.ReturnToOriginPenLiftMm, 0, 3);
+        if (pen.Mode == PenMode.ZAxis && lift > 0)
+            lines.Add($"G0 Z{(profile.PenUpZ + lift).ToString("0.000", CultureInfo.InvariantCulture)} F{feed}");
+
+        var travel = profile.TravelFeedMmPerMin.ToString("0", CultureInfo.InvariantCulture);
+        var (x0, y0) = geometry.TopLeft;
+        lines.Add($"G1 X{x0.ToString("0.000", CultureInfo.InvariantCulture)} Y{y0.ToString("0.000", CultureInfo.InvariantCulture)} F{travel}");
+        if (pen.Mode == PenMode.ZAxis)
+            lines.Add($"G1 Z{upZ} F{feed}");
+        return lines;
+    }
+
     /// <summary>Перо — ось Z (как в оригинале), пользовательские команды или всегда опущено.</summary>
     internal enum PenMode { AlwaysDown, ZAxis, Custom }
 

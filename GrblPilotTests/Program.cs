@@ -228,8 +228,12 @@ internal static class Program
     private static void TestBoardGuard()
     {
         Console.WriteLine("\n[плата перед записью]");
-        var good = new List<string> { "$0=3", "$1=250", "$32=0", "$130=300.000", "ok" };
-        Check("$1=250 и $32=0 — запись разрешена", BoardGuard.Check(good) is null);
+        var good = new List<string> { "$0=3", "$1=250", "$13=0", "$32=0", "$130=300.000", "ok" };
+        Check("$1=250, $13=0 и $32=0 — запись разрешена", BoardGuard.Check(good) is null);
+        Check("$13=1 (дюймы) — запись запрещена",
+            BoardGuard.Check(new List<string> { "$1=250", "$13=1", "$32=0" }) is { } inch && inch.Contains("дюйм"));
+        Check("нет $13 — запись запрещена",
+            BoardGuard.Check(new List<string> { "$1=250", "$32=0" }) is not null);
 
         var motorsOn = new List<string> { "$1=255", "$32=0" };
         Check("$1=255 — запись запрещена с инструкцией про $1=250",
@@ -281,6 +285,11 @@ internal static class Program
             && !withPen.Any(l => l.StartsWith("M3") || l.StartsWith("M5")));
         Check("перо опускается по Z на dropHeight 5 мм", withPen.Contains("G1 Z5.000 F8000"));
         Check("перо поднимается по Z", withPen.Contains("G0 Z0.000 F8000"));
+        var noReturn = GCodeWriter.BuildPenUpAndReturn(profile, false);
+        Check("подъём без возврата: G21, G90, G0 Z", noReturn.Count == 3 && noReturn[2] == "G0 Z0.000 F8000");
+        var withReturn = GCodeWriter.BuildPenUpAndReturn(profile, true);
+        Check("возврат: ход к нулю задания (TopLeft) с подачей холостого хода",
+            withReturn.Contains("G1 X10.000 Y317.000 F5000") && withReturn.Last() == "G1 Z0.000 F8000");
         CheckPenSequence("перо по Z: состояние пера", withPen, profile);
 
         // Граница жёсткая: лист 200×297 мм. Внутренний нижний правый угол пишется

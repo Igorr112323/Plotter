@@ -490,6 +490,22 @@ public partial class MainWindow : Window
                 return;
             }
 
+            // Перед письмом станок должен стоять в Idle; Z пера задаётся через G92 Z<PenUpZ>
+            // (смещение рабочей СК, настройки платы не меняются). Повторяется при каждом старте.
+            var statusLines = await _client.QueryAsync("?");
+            if (!statusLines.Any(l => l.StartsWith("<Idle", StringComparison.Ordinal)))
+            {
+                Status("Станок не в состоянии Idle — запись отменена. Проверьте станок и повторите.");
+                return;
+            }
+            var upZText = profile.PenUpZ.ToString("0.000", CultureInfo.InvariantCulture);
+            var (zOk, zError) = await _client.SendAsync("G92 Z" + upZText);
+            if (!zOk)
+            {
+                Status("Не удалось задать Z пера (G92): " + zError);
+                return;
+            }
+
             for (var page = startPage; page < pages; page++)
             {
                 _nextWritePage = page;
@@ -514,16 +530,18 @@ public partial class MainWindow : Window
                     if (n % 25 == 0)
                         Status($"Лист {page + 1} из {pages}: отправлено {n} из {lines.Count}");
                 });
-                var (_, streamError) = await _client.StreamAsync(lines, progress, writing.Token);
-                if (streamError is not null)
-                {
-                    Status($"Станок остановился: {streamError}");
-                    return;
-                }
+                var (_, streamError) = await _client.StreamAsync(lines, progress, CancellationToken.None,
+                    () => writing.IsCancellationRequested);
 
                 if (writing.IsCancellationRequested)
                 {
-                    Status("Остановлено.");
+                    await FinishAfterStopAsync(profile);
+                    return;
+                }
+
+                if (streamError is not null)
+                {
+                    Status($"Станок остановился: {streamError}");
                     return;
                 }
 
@@ -536,6 +554,8 @@ public partial class MainWindow : Window
             }
 
             _nextWritePage = 0;
+            if (profile.ReturnToOriginAfterWrite)
+                await FinishReturnAsync(profile, profile.ReturnToOriginAfterWrite);
             Status($"Готово: текст написан на {pages} листах.");
         }
         catch (Exception ex)
@@ -552,6 +572,28 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>После «Стоп»: поднять перо и при включённой опции вернуться в ноль задания.</summary>
+    private async Task FinishAfterStopAsync(CalibrationProfile profile)
+    {
+        var ok = await FinishReturnAsync(profile, profile.ReturnToOriginAfterWrite);
+        Status(ok
+            ? "Остановлено. Перо поднято" + (profile.ReturnToOriginAfterWrite ? ", станок в нуле задания." : ".")
+            : "Остановлено, но поднять перо не удалось — проверьте станок вручную.");
+    }
+
+    /// <summary>Поднять перо и (по флагу) вернуться в ноль задания. Возвращает true при успехе.</summary>
+    private async Task<bool> FinishReturnAsync(CalibrationProfile profile, bool returnToOrigin)
+    {
+        var lines = GCodeWriter.BuildPenUpAndReturn(profile, returnToOrigin);
+        var (_, error) = await _client.StreamAsync(lines);
+        if (error is not null)
+        {
+            Status("Не удалось поднять перо/вернуться: " + error);
+            return false;
+        }
+        return true;
+    }
+
     private void UpdateWriteButtons()
     {
         var pending = _lastResult is { } r && _nextWritePage > 0 && _nextWritePage < r.PageCount;
@@ -560,9 +602,10 @@ public partial class MainWindow : Window
 
     private void OnStopWrite(object sender, RoutedEventArgs e)
     {
+        // Мягкий Стоп: без «!» и без Ctrl-X. Новые строки не отправляются, текущая доигрывается до ok,
+        // затем перо поднимается и (если включено в профиле) станок возвращается в ноль.
         _writing?.Cancel();
         _client.CancelJog();
-        _client.FeedHold();
-        Status("Остановлено.");
+        Status("Останавливаю: дождусь ok текущей строки, подниму перо…");
     }
 }
