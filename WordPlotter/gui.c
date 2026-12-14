@@ -35,14 +35,16 @@
 #define ID_PRINT     1009
 #define ID_TEST      1010
 #define ID_STOP      1011
+#define ID_ZU        1014
+#define ID_SWAPZ     1015
 #define ID_LOG       1012
 
 #define WM_APP_DONE  (WM_APP + 1)
 
 /* ------------------------------------------------------------------ состояние */
 
-static HWND hMain, hText, hPort, hSize, hZd, hFeed, hX0, hY0, hLog;
-static HWND bPrint, bTest, bRefresh, bStop;
+static HWND hMain, hText, hPort, hSize, hZu, hZd, hFeed, hX0, hY0, hLog;
+static HWND bPrint, bTest, bRefresh, bStop, bSwapZ;
 static HFONT hFont, hTitle;
 
 static HANDLE g_thread = NULL;
@@ -562,7 +564,7 @@ static double get_double(HWND h, double def)
 
 static void ini_get(const wchar_t *key, const wchar_t *def, wchar_t *out, DWORD n)
 {
-    GetPrivateProfileStringW(L"plotter", key, def, out, n, g_ini);
+    GetPrivateProfileStringW(L"plotter2", key, def, out, n, g_ini);
 }
 
 static double ini_get_double(const wchar_t *key, const wchar_t *def)
@@ -579,15 +581,14 @@ static void load_settings(void)
     ini_get(L"port", L"", buf, 64);
     w_to_u8(buf, J.port, sizeof J.port);
 
-    J.size = ini_get_double(L"size", L"10");
-    J.z_down = ini_get_double(L"zd", L"5");
-    J.z_up = ini_get_double(L"zu", L"0");
+    J.size = ini_get_double(L"size", L"11.5");   /* 10 мм + 15% */
+    J.z_down = ini_get_double(L"zd", L"0");     /* перо опущено */
+    J.z_up = ini_get_double(L"zu", L"5");       /* перо поднято */
     J.feed = ini_get_double(L"feed", L"1500");
     J.x0 = ini_get_double(L"x0", L"10");
     J.y0 = ini_get_double(L"y0", L"10");
 
     if (J.size <= 0) J.size = 10;
-    if (J.z_down == 0) J.z_down = 5;
     if (J.feed <= 0) J.feed = 1500;
 }
 
@@ -595,7 +596,7 @@ static void ini_put_double(const wchar_t *key, double v)
 {
     wchar_t buf[64];
     swprintf(buf, 64, L"%.2f", v);
-    WritePrivateProfileStringW(L"plotter", key, buf, g_ini);
+    WritePrivateProfileStringW(L"plotter2", key, buf, g_ini);
 }
 
 static void save_settings(void)
@@ -605,9 +606,10 @@ static void save_settings(void)
 
     port_name_from_ui(port, sizeof port);
     u8_to_w(port, wport, 64);
-    WritePrivateProfileStringW(L"plotter", L"port", wport, g_ini);
-    ini_put_double(L"size", get_double(hSize, 10));
-    ini_put_double(L"zd", get_double(hZd, 5));
+    WritePrivateProfileStringW(L"plotter2", L"port", wport, g_ini);
+    ini_put_double(L"size", get_double(hSize, 11.5));
+    ini_put_double(L"zd", get_double(hZd, 0));
+    ini_put_double(L"zu", get_double(hZu, 5));
     ini_put_double(L"feed", get_double(hFeed, 1500));
     ini_put_double(L"x0", get_double(hX0, 10));
     ini_put_double(L"y0", get_double(hY0, 10));
@@ -635,8 +637,9 @@ static void start_job(int test_only)
     }
 
     port_name_from_ui(J.port, sizeof J.port);
-    J.size = get_double(hSize, 10);
-    J.z_down = get_double(hZd, 5);
+    J.size = get_double(hSize, 11.5);
+    J.z_up = get_double(hZu, 5);
+    J.z_down = get_double(hZd, 0);
     J.feed = get_double(hFeed, 1500);
     J.x0 = get_double(hX0, 10);
     J.y0 = get_double(hY0, 10);
@@ -688,43 +691,52 @@ static HWND mk_label(const wchar_t *txt, int x, int y, int w)
 
 static void build_ui(void)
 {
-    hFont = CreateFontW(-15, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET,
+    hFont = CreateFontW(-17, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET,
                         OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                         DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
-    hTitle = CreateFontW(-22, 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET,
+    hTitle = CreateFontW(-25, 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET,
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 2 — введите текст и нажмите «Печать»", 16, 12, 540);
+    HWND t = mk_label(L"WordPlotter 2.1 — введите текст и нажмите «Печать»", 16, 12, 560);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
-    mk_label(L"Текст (русские буквы транслитерируются: Привет → Privet):", 16, 46, 540);
+    mk_label(L"Текст (русские буквы транслитерируются: Привет → Privet):", 16, 50, 600);
     hText = mk(L"EDIT", L"", WS_BORDER | ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL | ES_WANTRETURN,
-               16, 66, 560, 74, ID_TEXT, WS_EX_CLIENTEDGE);
+               16, 74, 600, 84, ID_TEXT, WS_EX_CLIENTEDGE);
 
-    mk_label(L"Порт:", 16, 156, 40);
-    hPort = mk(L"COMBOBOX", L"", CBS_DROPDOWNLIST | WS_VSCROLL, 58, 152, 150, 220, ID_PORT, 0);
-    bRefresh = mk(L"BUTTON", L"Обновить", BS_PUSHBUTTON, 216, 151, 86, 26, ID_REFRESH, 0);
-    bTest = mk(L"BUTTON", L"Проверить связь", BS_PUSHBUTTON, 310, 151, 120, 26, ID_TEST, 0);
-    bPrint = mk(L"BUTTON", L"Печать", BS_DEFPUSHBUTTON, 438, 151, 138, 34, ID_PRINT, 0);
-    bStop = mk(L"BUTTON", L"Стоп", BS_PUSHBUTTON, 438, 189, 138, 24, ID_STOP, 0);
+    /* --- порт и кнопки --- */
+    mk_label(L"Порт:", 16, 176, 48);
+    hPort = mk(L"COMBOBOX", L"", CBS_DROPDOWNLIST | WS_VSCROLL, 70, 172, 150, 240, ID_PORT, 0);
+    bRefresh = mk(L"BUTTON", L"Обновить", BS_PUSHBUTTON, 232, 171, 96, 30, ID_REFRESH, 0);
+    bTest = mk(L"BUTTON", L"Проверить связь", BS_PUSHBUTTON, 336, 171, 142, 30, ID_TEST, 0);
+    bPrint = mk(L"BUTTON", L"Печать", BS_DEFPUSHBUTTON, 486, 171, 130, 42, ID_PRINT, 0);
+    bStop = mk(L"BUTTON", L"Стоп", BS_PUSHBUTTON, 486, 217, 130, 28, ID_STOP, 0);
 
-    mk_label(L"Высота, мм:", 16, 190, 90);
-    hSize = mk(L"EDIT", L"10", WS_BORDER | ES_RIGHT, 108, 187, 60, 24, ID_SIZE, WS_EX_CLIENTEDGE);
-    mk_label(L"Перо вниз, Z:", 184, 190, 96);
-    hZd = mk(L"EDIT", L"5", WS_BORDER | ES_RIGHT, 284, 187, 50, 24, ID_ZD, WS_EX_CLIENTEDGE);
-    mk_label(L"Подача:", 344, 190, 56);
-    hFeed = mk(L"EDIT", L"1500", WS_BORDER | ES_RIGHT, 400, 187, 60, 24, ID_FEED, WS_EX_CLIENTEDGE);
+    /* --- перо: обе высоты видны и редактируются --- */
+    mk_label(L"Высота, мм:", 16, 222, 100);
+    hSize = mk(L"EDIT", L"11", WS_BORDER | ES_RIGHT, 120, 219, 62, 28, ID_SIZE, WS_EX_CLIENTEDGE);
 
-    mk_label(L"Начало X:", 16, 222, 70);
-    hX0 = mk(L"EDIT", L"10", WS_BORDER | ES_RIGHT, 90, 219, 60, 24, ID_X0, WS_EX_CLIENTEDGE);
-    mk_label(L"Начало Y:", 164, 222, 70);
-    hY0 = mk(L"EDIT", L"10", WS_BORDER | ES_RIGHT, 238, 219, 60, 24, ID_Y0, WS_EX_CLIENTEDGE);
-    mk_label(L"мм; ноль — текущее положение каретки", 310, 222, 280);
+    mk_label(L"Перо вверх:", 196, 222, 96);
+    hZu = mk(L"EDIT", L"5", WS_BORDER | ES_RIGHT, 296, 219, 56, 28, ID_ZU, WS_EX_CLIENTEDGE);
+    mk_label(L"Перо вниз:", 364, 222, 90);
+    hZd = mk(L"EDIT", L"0", WS_BORDER | ES_RIGHT, 458, 219, 56, 28, ID_ZD, WS_EX_CLIENTEDGE);
+    bSwapZ = mk(L"BUTTON", L"Z ↑↓", BS_PUSHBUTTON, 522, 219, 94, 28, ID_SWAPZ, 0);
+    mk_label(L"кнопка Z ↑↓ меняет «верх» и «низ» местами", 16, 252, 420);
 
-    mk_label(L"Журнал:", 16, 254, 80);
+    /* --- подача и начало --- */
+    mk_label(L"Подача:", 16, 286, 70);
+    hFeed = mk(L"EDIT", L"1500", WS_BORDER | ES_RIGHT, 92, 283, 70, 28, ID_FEED, WS_EX_CLIENTEDGE);
+    mk_label(L"Начало X:", 180, 286, 84);
+    hX0 = mk(L"EDIT", L"10", WS_BORDER | ES_RIGHT, 268, 283, 70, 28, ID_X0, WS_EX_CLIENTEDGE);
+    mk_label(L"Начало Y:", 352, 286, 84);
+    hY0 = mk(L"EDIT", L"10", WS_BORDER | ES_RIGHT, 440, 283, 70, 28, ID_Y0, WS_EX_CLIENTEDGE);
+    mk_label(L"мм; ноль — текущее положение каретки", 16, 316, 420);
+
+    /* --- журнал --- */
+    mk_label(L"Журнал:", 16, 350, 90);
     hLog = mk(L"EDIT", L"", WS_BORDER | ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL | ES_READONLY,
-              16, 274, 560, 250, ID_LOG, WS_EX_CLIENTEDGE);
+              16, 374, 600, 250, ID_LOG, WS_EX_CLIENTEDGE);
 
     EnableWindow(bStop, FALSE);
 }
@@ -734,6 +746,8 @@ static void set_initial_values(void)
     wchar_t tmp[64];
     swprintf(tmp, 64, L"%.2f", J.size);
     SetWindowTextW(hSize, tmp);
+    swprintf(tmp, 64, L"%.2f", J.z_up);
+    SetWindowTextW(hZu, tmp);
     swprintf(tmp, 64, L"%.2f", J.z_down);
     SetWindowTextW(hZd, tmp);
     swprintf(tmp, 64, L"%.0f", J.feed);
@@ -765,7 +779,7 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
         else
             logmsg(L"Порты найдены. Выберите нужный (обычно CH340 — старший COM) "
                    L"и нажмите «Проверить связь».");
-        logmsg(L"WordPlotter 2 (Unicode)");
+        logmsg(L"WordPlotter 2.1 (Unicode, Z по умолчанию: вверх 5 / вниз 0)");
         return 0;
 
     case WM_COMMAND:
@@ -779,6 +793,14 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             }
             return 0;
         case ID_REFRESH: refresh_ports(); return 0;
+        case ID_SWAPZ: {
+            wchar_t zu[32], zd[32];
+            GetWindowTextW(hZu, zu, 32);
+            GetWindowTextW(hZd, zd, 32);
+            SetWindowTextW(hZu, zd);
+            SetWindowTextW(hZd, zu);
+            return 0;
+        }
         }
         return 0;
 
@@ -831,9 +853,9 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.1 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
-                            CW_USEDEFAULT, CW_USEDEFAULT, 620, 600,
+                            CW_USEDEFAULT, CW_USEDEFAULT, 660, 690,
                             NULL, NULL, hInst, NULL);
     if (!hMain) return 1;
 
