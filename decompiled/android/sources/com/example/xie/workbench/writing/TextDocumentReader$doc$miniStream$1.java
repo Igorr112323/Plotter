@@ -1,0 +1,30 @@
+package com.example.xie.workbench.writing;
+
+import kotlin.Metadata;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: TextDocumentReader.kt */
+/* JADX INFO: loaded from: classes2.dex */
+@Metadata(m445k = 3, m446mv = {2, 2, 0}, m448xi = 48)
+final /* synthetic */ class TextDocumentReader$doc$miniStream$1 extends FunctionReferenceImpl implements Function1<Integer, byte[]> {
+    final /* synthetic */ byte[] $bytes;
+    final /* synthetic */ int $sector;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    TextDocumentReader$doc$miniStream$1(int i, byte[] bArr) {
+        super(1, Intrinsics.Kotlin.class, "block", "doc$block(I[BI)[B", 0);
+        this.$sector = i;
+        this.$bytes = bArr;
+    }
+
+    @Override // kotlin.jvm.functions.Function1
+    public /* bridge */ /* synthetic */ byte[] invoke(Integer num) {
+        return invoke(num.intValue());
+    }
+
+    public final byte[] invoke(int i) {
+        return TextDocumentReader.doc$block(this.$sector, this.$bytes, i);
+    }
+}

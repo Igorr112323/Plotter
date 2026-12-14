@@ -1,0 +1,113 @@
+name: Разбор PC-установщика (exe)
+
+on:
+  push:
+    branches:
+      - arena/8dec4eae-plotter
+    paths:
+      - '.github/workflows/app-pc.yml'
+      - 'tools/recon/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pc:
+    name: exe — распаковка и декомпиляция
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        id: cache-asset
+        with:
+          path: work/1.zip
+          key: asset-xieziji-v1.0-1.zip
+
+      - name: Скачать архив релиза
+        if: steps.cache-asset.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work
+          gh release download xieziji-v1.0 --repo "$GITHUB_REPOSITORY" \
+            --pattern 1.zip --dir work
+
+      - name: Инструменты
+        continue-on-error: true
+        run: |
+          mkdir -p Reports
+          exec > >(tee -a Reports/00-pc-tools.log) 2>&1
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq p7zip-full binutils file unzip \
+            innoextract cabextract mono-utils cmake g++ make pkg-config \
+            libboost-all-dev zlib1g-dev liblzma-dev libbz2-dev \
+            libboost-program-options-dev libboost-iostreams-dev || true
+          pip install --quiet --break-system-packages pyinstxtractor-ng || true
+          which 7z innoextract monodis cmake g++ || true
+          innoextract --version || true
+          exit 0
+
+      - name: Собрать innoextract 1.10 из исходников
+        continue-on-error: true
+        run: bash tools/recon/build_innoextract.sh
+
+      - name: Что за установщик и что внутри
+        run: python3 tools/recon/pc_exe.py
+
+      - name: innoextract с диагностикой разметки
+        continue-on-error: true
+        timeout-minutes: 25
+        run: bash tools/recon/inno_patch.sh
+
+      - name: Разметка Inno Setup вручную (если innoextract не справился)
+        continue-on-error: true
+        run: python3 tools/recon/inno_probe.py
+
+      - name: Восстановить данные из контейнера перебором
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python3 tools/recon/inno_recover.py
+
+      - name: Установить exe под Wine и забрать файлы
+        continue-on-error: true
+        timeout-minutes: 25
+        run: bash tools/recon/wine_install.sh
+
+      - name: Декомпилировать содержимое
+        continue-on-error: true
+        run: python3 tools/recon/pc_decompile.py
+
+      - name: Отчёт
+        if: always()
+        run: |
+          {
+            echo "# Итог по PC-версии"
+            echo
+            cat Reports/11-pc-installer.md 2>/dev/null || echo "нет отчёта об установщике"
+            echo
+            cat Reports/12-pc-decompile.md 2>/dev/null || echo "нет отчёта о декомпиляции"
+          } > Reports/13-pc-summary.md
+          du -sh pc/* 2>/dev/null || true
+
+      - name: Опубликовать в ветку
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A pc Reports
+          git commit -m "Разбор PC-установщика: распаковка и декомпиляция" || echo "нечего коммитить"
+          for i in 1 2 3; do git pull --rebase --quiet && git push && break || sleep 5; done
+
+      - name: Артефакт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pc-decompiled-${{ github.run_id }}
+          path: |
+            pc
+            Reports/1*.md
+          if-no-files-found: warn
+          retention-days: 14

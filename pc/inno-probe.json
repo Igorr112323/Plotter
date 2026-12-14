@@ -1,0 +1,120 @@
+{
+ "file": "work/pe/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe",
+ "sections": [
+  {
+   "name": ".text",
+   "vsize": 717516,
+   "vaddr": 4096,
+   "raw_size": 717824,
+   "raw_ptr": 1024,
+   "va": 4198400
+  },
+  {
+   "name": ".itext",
+   "vsize": 6352,
+   "vaddr": 724992,
+   "raw_size": 6656,
+   "raw_ptr": 718848,
+   "va": 4919296
+  },
+  {
+   "name": ".data",
+   "vsize": 16192,
+   "vaddr": 733184,
+   "raw_size": 16384,
+   "raw_ptr": 725504,
+   "va": 4927488
+  },
+  {
+   "name": ".bss",
+   "vsize": 29716,
+   "vaddr": 749568,
+   "raw_size": 0,
+   "raw_ptr": 0,
+   "va": 4943872
+  },
+  {
+   "name": ".idata",
+   "vsize": 4200,
+   "vaddr": 782336,
+   "raw_size": 4608,
+   "raw_ptr": 741888,
+   "va": 4976640
+  },
+  {
+   "name": ".didata",
+   "vsize": 420,
+   "vaddr": 790528,
+   "raw_size": 512,
+   "raw_ptr": 746496,
+   "va": 4984832
+  },
+  {
+   "name": ".edata",
+   "vsize": 113,
+   "vaddr": 794624,
+   "raw_size": 512,
+   "raw_ptr": 747008,
+   "va": 4988928
+  },
+  {
+   "name": ".tls",
+   "vsize": 24,
+   "vaddr": 798720,
+   "raw_size": 0,
+   "raw_ptr": 0,
+   "va": 4993024
+  },
+  {
+   "name": ".rdata",
+   "vsize": 93,
+   "vaddr": 802816,
+   "raw_size": 512,
+   "raw_ptr": 747520,
+   "va": 4997120
+  },
+  {
+   "name": ".reloc",
+   "vsize": 72028,
+   "vaddr": 806912,
+   "raw_size": 72192,
+   "raw_ptr": 748032,
+   "va": 5001216
+  },
+  {
+   "name": ".rsrc",
+   "vsize": 295080,
+   "vaddr": 880640,
+   "raw_size": 295424,
+   "raw_ptr": 820224,
+   "va": 5074944
+  }
+ ],
+ "loader": {
+  "magic_hits": [
+   {
+    "offset": 740624,
+    "kind": "generic"
+   },
+   {
+    "offset": 122834423,
+    "kind": "generic"
+   }
+  ],
+  "data_pointers": [
+   {
+    "section": ".data",
+    "rel": "0x28",
+    "value": 831,
+    "hex_at_value": "005d00000000400c000002000000680b00000000000000000000000000400000"
+   },
+   {
+    "section": ".data",
+    "rel": "0x2c",
+    "value": 8064,
+    "hex_at_value": "756e7402009c1040000400000002084c6f77426f756e64020002000000000000"
+   }
+  ],
+  "table": null
+ }
+}

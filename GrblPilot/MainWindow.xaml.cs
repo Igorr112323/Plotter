@@ -1,0 +1,391 @@
+using System.Globalization;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using GrblPilot.Dialogs;
+using GrblPilot.Grbl;
+using GrblPilot.Handwriting;
+using GrblPilot.Profiles;
+using GrblPilot.Writing;
+using Microsoft.Win32;
+
+namespace GrblPilot;
+
+/// <summary>
+/// Одно окно: подключение, калибровка и письмо. Текст слева, предпросмотр справа,
+/// «Загрузить Word», «Писать», «Стоп» — в верхней строке после статуса.
+/// </summary>
+public partial class MainWindow : Window
+{
+    private readonly GrblClient _client = new();
+    private readonly ProfileStore _store = new();
+    private readonly DispatcherTimer _portRefreshTimer;
+    private List<PenStroke> _strokes = new();
+    private readonly HandwritingEngine _engine = new();
+    private CancellationTokenSource? _writing;
+    private DispatcherTimer? _previewTimer;
+    private HandwritingEngine.Result? _lastResult;
+
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        RefreshPorts();
+        LoadProfiles();
+
+        _portRefreshTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        _portRefreshTimer.Tick += (_, _) => { if (!_client.IsConnected) RefreshPorts(); };
+        _portRefreshTimer.Start();
+
+        _client.Disconnected += OnDisconnected;
+        _client.LogLine += line =>
+        {
+            if (line.StartsWith("error", StringComparison.OrdinalIgnoreCase))
+                Dispatcher.BeginInvoke(() => Status("Станок ответил ошибкой: " + line));
+        };
+
+        Loaded += (_, _) => UpdatePreview();
+        Closed += (_, _) => _writing?.Cancel();
+    }
+
+    /// <summary>Короткая подпись для выпадающего списка.</summary>
+    private sealed record ProfileItem(CalibrationProfile Profile)
+    {
+        public string Title => Profile.WidthMm is { } w && Profile.HeightMm is { } h
+            ? $"{Profile.Name} — {w:0.#}×{h:0.#} мм"
+            : Profile.Name;
+    }
+
+    private CalibrationProfile? Selected => (ProfileCombo.SelectedItem as ProfileItem)?.Profile;
+
+    // ---------- порт ----------
+
+    private void RefreshPorts()
+    {
+        var ports = GrblClient.GetPorts();
+        var current = PortCombo.SelectedItem as string;
+        PortCombo.ItemsSource = ports;
+        if (ports.Length == 0)
+        {
+            PortCombo.SelectedItem = null;
+            PortCombo.Text = "Нет портов";
+            return;
+        }
+        PortCombo.SelectedItem = current is not null && ports.Contains(current) ? current : ports[0];
+    }
+
+    private async void OnConnectClick(object sender, RoutedEventArgs e)
+    {
+        if (_client.IsConnected)
+        {
+            _client.DisconnectQuietly();
+            SetConnection(false);
+            ConnectButton.Content = "Подключить";
+            return;
+        }
+
+        var port = PortCombo.SelectedItem as string;
+        if (string.IsNullOrWhiteSpace(port))
+        {
+            Status("COM-порт не найден: подключите плоттер USB-кабелем.");
+            return;
+        }
+
+        ConnectButton.IsEnabled = false;
+        ConnectButton.Content = "Подключаю…";
+        try
+        {
+            await _client.ConnectAsync(port, 115200);
+            SetConnection(true);
+            ConnectButton.Content = "Отключить";
+        }
+        catch (Exception ex)
+        {
+            _client.DisconnectQuietly();
+            SetConnection(false);
+            ConnectButton.Content = "Подключить";
+            Status(Explain(ex, port));
+        }
+        finally
+        {
+            ConnectButton.IsEnabled = true;
+        }
+    }
+
+    private static string Explain(Exception ex, string port)
+    {
+        if (ex is UnauthorizedAccessException)
+            return $"Порт {port} занят другой программой. Закройте Candle или терминал.";
+        var message = ex.Message;
+        if (message.Contains("not exist", StringComparison.OrdinalIgnoreCase) ||
+            message.Contains("не существует", StringComparison.OrdinalIgnoreCase) ||
+            message.Contains("denied", StringComparison.OrdinalIgnoreCase))
+            return $"Не удалось открыть {port}. Проверьте кабель и драйвер USB-адаптера.";
+        return "Не удалось подключиться: " + message;
+    }
+
+    private void OnDisconnected(string reason) => Dispatcher.BeginInvoke(() =>
+    {
+        SetConnection(false);
+        ConnectButton.Content = "Подключить";
+        Status("Связь потеряна: " + reason);
+    });
+
+    /// <summary>Короткое сообщение в заголовке окна: отдельной строки статуса в окне нет.</summary>
+    private void Status(string message) => Title = "GrblPilot — " + message;
+
+    private void SetConnection(bool connected)
+    {
+        ConnectionDot.Fill = new SolidColorBrush(connected
+            ? Color.FromRgb(0x34, 0xC7, 0x59)
+            : Color.FromRgb(0xB0, 0xB0, 0xB5));
+        ConnectionText.Text = connected ? "Подключено" : "Не подключено";
+        ConnectionText.Foreground = new SolidColorBrush(connected
+            ? Color.FromRgb(0x1D, 0x1D, 0x1F)
+            : Color.FromRgb(0x9A, 0x9A, 0x9F));
+        PortCombo.IsEnabled = !connected;
+    }
+
+    // ---------- калибровки ----------
+
+    private void LoadProfiles(string? selectId = null)
+    {
+        var items = _store.LoadAll().Select(p => new ProfileItem(p)).ToList();
+        var previous = selectId ?? Selected?.Id;
+        ProfileCombo.ItemsSource = items;
+        ProfileCombo.SelectedItem = items.FirstOrDefault(i => i.Profile.Id == previous)
+                                    ?? items.FirstOrDefault();
+        ProfileCombo.IsEnabled = items.Count > 0;
+        LoadProfileSettings();
+        UpdatePreview();
+    }
+
+    private void OnProfileChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        LoadProfileSettings();
+        UpdatePreview();
+    }
+
+    private void OnCalibrateClick(object sender, RoutedEventArgs e)
+    {
+        if (!_client.IsConnected)
+        {
+            Status("Сначала подключитесь к станку: калибровка двигает каретку.");
+            return;
+        }
+
+        var window = new CalibrationWindow(Selected, _client, _store) { Owner = this };
+        window.ShowDialog();
+        LoadProfiles(window.SavedProfileId);
+    }
+
+    // ---------- параметры письма ----------
+
+    private void LoadProfileSettings()
+    {
+        // Поля параметров убраны из окна: берём сохранённые значения калибровки
+        // (шаг строк, подача, команды пера), которые задаются один раз в профиле.
+        if (Selected is not { } profile) return;
+        if (profile.LineStepMm <= 0) profile.LineStepMm = 8;
+        if (profile.WriteFeedMmPerMin <= 0) profile.WriteFeedMmPerMin = 1200;
+    }
+
+    // ---------- предпросмотр и текст ----------
+
+    private void UpdatePreview()
+    {
+        try
+        {
+            if (Selected is not { } profile)
+            {
+                PreviewImage.Source = null;
+                _lastResult = null;
+                PreviewTitle.Text = "Предпросмотр";
+                return;
+            }
+
+            var step = profile.LineStepMm > 0 ? profile.LineStepMm : 8;
+            var text = PlainText.Text;
+            var result = _engine.Build(profile, text, step);
+            _lastResult = result;
+            _strokes = result.Strokes;
+
+            PreviewTitle.Text = result.RemainingText.Length switch
+            {
+                0 => "Лист · весь текст влез",
+                _ => "Лист · остаток перенесётся на следующий"
+            };
+            PreviewImage.Source = FitPreview(result);
+
+            if (result.Error is not null) Status(result.Error);
+        }
+        catch (Exception ex)
+        {
+            Status("Предпросмотр: " + ex.Message);
+        }
+    }
+
+    /// <summary>Предпросмотр подгоняется под панель: лист вписан целиком, без каши в углу.</summary>
+    private BitmapSource? FitPreview(HandwritingEngine.Result result)
+    {
+        var width = PreviewHost.ActualWidth - 24;
+        var height = PreviewHost.ActualHeight - 24;
+        return result.RenderPreview(width, height);
+    }
+
+    private void OnPreviewSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (_lastResult is null) return;
+        PreviewImage.Source = FitPreview(_lastResult);
+    }
+
+    private void OnTextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+    {
+        if (_previewTimer is null)
+        {
+            _previewTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
+            _previewTimer.Tick += (_, _) =>
+            {
+                _previewTimer?.Stop();
+                UpdatePreview();
+            };
+        }
+        _previewTimer.Stop();
+        _previewTimer.Start();
+    }
+
+    private void OnLoadWord(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Загрузить документ Word",
+            Filter = "Документ Word (*.docx)|*.docx"
+        };
+        if (dialog.ShowDialog(this) != true) return;
+
+        try
+        {
+            PlainText.Text = WordImporter.ReadText(dialog.FileName);
+            UpdatePreview();
+        }
+        catch (Exception ex)
+        {
+            Status("Не удалось прочитать документ: " + ex.Message);
+        }
+    }
+
+    // ---------- письмо ----------
+
+    private async void OnWriteClick(object sender, RoutedEventArgs e)
+    {
+        UpdatePreview();
+
+        if (Selected is not { } profile)
+        {
+            Status("Нет калибровки листа.");
+            return;
+        }
+        if (profile.Corners.Count < 4)
+        {
+            Status("Сначала откалибруйте лист: нужны четыре угла.");
+            return;
+        }
+        if (!_client.IsConnected)
+        {
+            Status("Нет связи со станком.");
+            return;
+        }
+        if (_strokes.Count == 0)
+        {
+            Status("Нет текста для письма.");
+            return;
+        }
+
+        var (lines, error) = GCodeWriter.Build(profile, _strokes,
+            profile.WriteFeedMmPerMin, profile.PenDownCommand, profile.PenUpCommand,
+            profile.PenAlwaysDown);
+        if (error is not null)
+        {
+            Status(error);
+            return;
+        }
+
+        var written = PlainText.Text;
+        var remaining = _lastResult?.RemainingText ?? string.Empty;
+
+        if (MessageBox.Show(
+                "Пишется один лист — потом станок остановится."
+                + (remaining.Length > 0
+                    ? "\n\nОстаток текста останется в поле «Текст»: положите следующий лист и нажмите «Писать» ещё раз."
+                    : string.Empty)
+                + "\n\nНачать?",
+                "Письмо", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+            return;
+
+        _writing = new CancellationTokenSource();
+        WriteButton.IsEnabled = false;
+        StopWriteButton.IsEnabled = true;
+        PlainText.IsEnabled = false;
+
+        try
+        {
+            var sent = 0;
+            foreach (var line in lines)
+            {
+                if (_writing.IsCancellationRequested) break;
+                if (line.StartsWith(';')) continue;
+
+                var (ok, err) = await _client.SendAsync(line);
+                sent++;
+                if (!ok)
+                {
+                    Status($"Станок остановился на «{line}»: {err}");
+                    break;
+                }
+                if (sent % 25 == 0)
+                    Status($"Пишу… отправлено {sent} из {lines.Count}");
+            }
+
+            if (!_writing.IsCancellationRequested && sent >= lines.Count)
+            {
+                if (remaining.Length > 0)
+                {
+                    // Пока писали, текст могли править — тогда поле не трогаем.
+                    if (PlainText.Text == written)
+                    {
+                        // Написанное убираем из поля: остаток встанет на следующий лист
+                        // ровно с того символа, где оборвался этот.
+                        PlainText.Text = remaining;
+                        _lastResult = null;
+                        UpdatePreview();
+                    }
+                    Status("Лист написан. В поле «Текст» — остаток для следующего листа.");
+                }
+                else
+                {
+                    Status("Готово: текст написан.");
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Status("Ошибка письма: " + ex.Message);
+        }
+        finally
+        {
+            _writing = null;
+            WriteButton.IsEnabled = true;
+            StopWriteButton.IsEnabled = false;
+            PlainText.IsEnabled = true;
+        }
+    }
+
+    private void OnStopWrite(object sender, RoutedEventArgs e)
+    {
+        _writing?.Cancel();
+        _client.CancelJog();
+        _client.FeedHold();
+        Status("Остановлено.");
+    }
+}

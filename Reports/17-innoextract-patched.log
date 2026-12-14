@@ -1,0 +1,53 @@
+патчи применены
+work/innoextract-src/src/loader/offsets.cpp:2
+work/innoextract-src/src/setup/version.cpp:2
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+
+Configuration:
+ - Build type: Release
+ - Decryption support: enabled
+ - LZMA decompression: enabled
+ - File time precision: nanoseconds
+ - Charset conversion: iconv, builtin
+
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/runner/work/Plotter/Plotter/work/innoextract-src/build
+[  0%] Built target manpage
+[  2%] Building CXX object CMakeFiles/innoextract.dir/src/loader/offsets.cpp.o
+[  4%] Building CXX object CMakeFiles/innoextract.dir/src/setup/version.cpp.o
+[  6%] Linking CXX executable innoextract
+[100%] Built target innoextract
+-- Install configuration: "Release"
+-- Installing: /home/runner/work/Plotter/Plotter/work/innoextract-patched/bin/innoextract
+-- Installing: /home/runner/work/Plotter/Plotter/work/innoextract-patched/share/man/man1/innoextract.1
+innoextract 1.10-dev + 6e9e34e
+Extracts installers created by Inno Setup 1.2.10 to 6.3.3
+=== innoextract -l с диагностикой ===
+grep: (standard input): binary file matches
+Warning: DIAG loader revision: 2
+Warning: DIAG offsets: exe_offset=0 exe_size=122896578 header_offset=4653568 data_offset=3885304117
+Warning: Setup loader checksum mismatch!
+Warning: DIAG строка версии не содержит 'Inno Setup' — формат нестандартный
+Done with 1 error and 5 warnings.
+=== полный вывод ===
+Warning: DIAG loader revision: 2
+Warning: DIAG offsets: exe_offset=0 exe_size=122896578 header_offset=4653568 data_offset=3885304117
+Warning: Setup loader checksum mismatch!
+Warning: DIAG version string: [U~��//ԯ{�T�?e���ʅ=ꜜ��)e��!t}��/|��$n�W$�o�]
+Warning: DIAG строка версии не содержит 'Inno Setup' — формат нестандартный
+Could not determine setup data version!
+If you are sure the setup file is not corrupted, consider 
+filing a bug report at https://innoextract.constexpr.org/issues
+Done with 1 error and 5 warnings.
+=== попытка распаковки ===
+Warning: DIAG loader revision: 2
+Warning: DIAG offsets: exe_offset=0 exe_size=122896578 header_offset=4653568 data_offset=3885304117
+Warning: Setup loader checksum mismatch!
+Warning: DIAG version string: [U~��//ԯ{�T�?e���ʅ=ꜜ��)e��!t}��/|��$n�W$�o�]
+Warning: DIAG строка версии не содержит 'Inno Setup' — формат нестандартный
+Could not determine setup data version!
+If you are sure the setup file is not corrupted, consider 
+filing a bug report at https://innoextract.constexpr.org/issues
+Done with 1 error and 5 warnings.
+готово

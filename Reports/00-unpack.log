@@ -1,0 +1,50 @@
+work/1.zip: Zip archive data, at least v2.0 to extract, compression method=deflate
+
+7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM
+
+Scanning the drive for archives:
+1 file, 362700677 bytes (346 MiB)
+
+Extracting archive: work/1.zip
+--
+Path = work/1.zip
+Type = zip
+Physical Size = 362700677
+
+Everything is Ok
+
+Folders: 1
+Files: 1
+Size:       362614338
+Compressed: 362700677
+346M	work/app
+work/app
+work/app/写字机
+work/app/写字机/Учебные материалы и программное обеспечение.zip
+[d0] archive: /home/runner/work/Plotter/Plotter/work/app/写字机/Учебные материалы и программное обеспечение.zip -> /home/runner/work/Plotter/Plotter/work/expanded/d0/Учебные_материалы_и_программное_обеспечение
+Traceback (most recent call last):
+  File "/home/runner/work/Plotter/Plotter/tools/recon/unpack.py", line 157, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/Plotter/Plotter/tools/recon/unpack.py", line 150, in main
+    walk(ROOT, 0, [])
+    ~~~~^^^^^^^^^^^^^
+  File "/home/runner/work/Plotter/Plotter/tools/recon/unpack.py", line 113, in walk
+    walk(entry, depth, origin + [entry.name])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Plotter/Plotter/tools/recon/unpack.py", line 142, in walk
+    walk(stage, depth + 1, origin_chain)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Plotter/Plotter/tools/recon/unpack.py", line 113, in walk
+    walk(entry, depth, origin + [entry.name])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Plotter/Plotter/tools/recon/unpack.py", line 113, in walk
+    walk(entry, depth, origin + [entry.name])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Plotter/Plotter/tools/recon/unpack.py", line 122, in walk
+    record.append({"path": str(entry.relative_to(ROOT)), "size": size,
+                               ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 489, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/home/runner/work/Plotter/Plotter/work/expanded/d0/Учебные_материалы_и_программное_обеспечение/写字机教程/app/Ссылка для скачивания.txt' is not in the subpath of '/home/runner/work/Plotter/Plotter/work/app'

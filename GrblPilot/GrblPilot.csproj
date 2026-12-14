@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>GrblPilot</AssemblyName>
+    <RootNamespace>GrblPilot</RootNamespace>
+    <Version>1.0.0</Version>
+    <Company>GrblPilot</Company>
+    <Product>GrblPilot — ручное управление GRBL-плоттером</Product>
+    <Description>Подключение к GRBL-плоттеру, ручное перемещение, перо и профили калибровки.</Description>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en;ru</SatelliteResourceLanguages>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GrblPilot.Core\GrblPilot.Core.csproj" />
+    <!-- System.Drawing нужен движку «Рукописи» (страницы как Bitmap) -->
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <!-- Шрифт Scribbler (MIT, aizenbit): нужен для рукописного текста -->
+    <EmbeddedResource Include="Resources\ScribblerDefaultFont.zip"
+                      LogicalName="GrblPilot.Resources.ScribblerDefaultFont.zip" />
+  </ItemGroup>
+
+</Project>

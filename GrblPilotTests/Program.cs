@@ -1,0 +1,256 @@
+using System.Globalization;
+using GrblPilot.Grbl;
+using GrblPilot.Profiles;
+using GrblPilot.Writing;
+
+namespace GrblPilot.Tests;
+
+/// <summary>
+/// Проверки без железа: разбор состояния станка, формат команд, калибровки
+/// (независимость и сохранение границ листа) и сквозной сценарий на виртуальном GRBL.
+/// Запуск: dotnet run --project GrblPilotTests
+/// </summary>
+internal static class Program
+{
+    private static int _failed;
+
+    private static int Main()
+    {
+        Console.WriteLine("GrblPilot — проверки");
+
+        TestStatusParsing();
+        TestCommands();
+        TestCalibration();
+        TestAxisMapping();
+        EndToEnd();
+        TestGCode();
+
+        Console.WriteLine();
+        Console.WriteLine(_failed == 0
+            ? "Все проверки пройдены."
+            : $"Провалено проверок: {_failed}");
+        return _failed == 0 ? 0 : 1;
+    }
+
+    private static void Check(string name, bool condition, string? detail = null)
+    {
+        if (condition)
+        {
+            Console.WriteLine($"  OK   {name}");
+            return;
+        }
+        _failed++;
+        Console.WriteLine($"  FAIL {name}{(detail is null ? "" : ": " + detail)}");
+    }
+
+    private static void TestStatusParsing()
+    {
+        Console.WriteLine("\n[состояние станка]");
+        var idle = GrblStatus.TryParse("<Idle|MPos:10.000,-2.500,1.000|FS:0,0|Pn:XYZ>");
+        Check("Idle разобран", idle is { State: GrblState.Idle });
+        Check("X = 10", idle!.X == 10);
+        Check("Y = -2.5", idle.Y == -2.5);
+        Check("Z = 1", idle.Z == 1);
+        Check("входы XYZ", idle.Pins == "XYZ");
+        Check("готов к движению", idle.IsReadyForJog);
+
+        var alarm = GrblStatus.TryParse("<Alarm|MPos:0.000,0.000,0.000>");
+        Check("Alarm распознан", alarm is { State: GrblState.Alarm });
+        Check("в Alarm движение запрещено", !alarm!.IsReadyForJog);
+
+        var jog = GrblStatus.TryParse("<Jog|MPos:1.000,1.000,0.000|FS:500,0>");
+        Check("Jog распознан и не блокирует движение", jog is { State: GrblState.Jog } && jog.IsReadyForJog);
+
+        Check("мусор не ломает парсер", GrblStatus.TryParse("ok") is null);
+        Check("ошибка не считается состоянием", GrblStatus.TryParse("error:9") is null);
+    }
+
+    private static void TestCommands()
+    {
+        Console.WriteLine("\n[команды]");
+        var jog = $"$J=G91 G21 X{1d.ToString("0.###", CultureInfo.InvariantCulture)} " +
+                  $"F{1000d.ToString("0", CultureInfo.InvariantCulture)}";
+        Check("джог с G91 и подачей", jog == "$J=G91 G21 X1 F1000");
+        Check("минус сохраняет знак", (-10d).ToString("0.###", CultureInfo.InvariantCulture) == "-10");
+        Check("дробный шаг через точку",
+            (0.5).ToString("0.###", CultureInfo.InvariantCulture) == "0.5");
+
+        var pen = "G90 G21 G1 Z" + (-0.5).ToString("0.###", CultureInfo.InvariantCulture) + " F300";
+        Check("опускание пера по Z", pen == "G90 G21 G1 Z-0.5 F300");
+    }
+
+    private static void TestCalibration()
+    {
+        Console.WriteLine("\n[калибровки]");
+        var dir = Path.Combine(Path.GetTempPath(), "grblpilot-tests-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var store = new ProfileStore(dir);
+            Check("новая папка пуста", store.LoadAll().Count == 0);
+
+            var a4 = new CalibrationProfile { Name = "A4" };
+            var notebook = new CalibrationProfile { Name = "Тетрадь" };
+            store.Save(a4);
+            store.Save(notebook);
+            Check("записи без границ листа в списке не показываются", store.LoadAll().Count == 0);
+
+            a4.Corners = new List<CornerPoint>
+            {
+                new() { X = 10, Y = 20 },
+                new() { X = 220, Y = 20 },
+                new() { X = 220, Y = 317 },
+                new() { X = 10, Y = 317 }
+            };
+            a4.UpdateBounds();
+            store.Save(a4);
+
+            notebook.Corners = new List<CornerPoint>
+            {
+                new() { X = 0, Y = 0 },
+                new() { X = 165, Y = 0 },
+                new() { X = 165, Y = 240 },
+                new() { X = 0, Y = 240 }
+            };
+            notebook.UpdateBounds();
+            store.Save(notebook);
+
+            var afterA4 = store.LoadAll();
+            Check("две калибровки с границами видны", afterA4.Count == 2);
+            Check("у калибровок разные Id", a4.Id != notebook.Id);
+            var savedA4 = afterA4.First(p => p.Id == a4.Id);
+            var savedNb = afterA4.First(p => p.Id == notebook.Id);
+            Check("границы A4 сохранены", savedA4.OriginX == 10 && savedA4.EndX == 220);
+            Check("размер посчитан", savedA4.WidthMm == 210 && savedA4.HeightMm == 297);
+            Check("четыре угла сохранены", savedA4.Corners.Count == 4);
+            Check("размер из углов: 210×297",
+                savedA4.WidthMm == 210 && savedA4.HeightMm == 297);
+            Check("границы тетради из углов", savedNb.WidthMm == 165 && savedNb.HeightMm == 240);
+            Check("калибровка A4 не изменила размеры тетради",
+                savedNb.WidthMm == 165 && savedNb.HeightMm == 240);
+
+            savedNb.OriginX = 0;
+            savedNb.WidthMm = 165;
+            store.Save(savedNb);
+            var afterNb = store.LoadAll();
+            Check("правка тетради не сбросила A4",
+                afterNb.First(p => p.Id == a4.Id).WidthMm == 210);
+            Check("свои данные у тетради",
+                afterNb.First(p => p.Id == notebook.Id).WidthMm == 165);
+
+            Check("строка списка содержит лист",
+                savedA4.Summary.Contains("210") && savedA4.Summary.Contains("297"));
+
+            store.Delete(notebook);
+            var afterDelete = store.LoadAll();
+            Check("удаление работает", afterDelete.All(p => p.Id != notebook.Id));
+            Check("удалённая калибровка не возвращается",
+                afterDelete.Count == 1 && afterDelete[0].Id == a4.Id);
+        }
+        finally
+        {
+            try { Directory.Delete(dir, recursive: true); } catch { }
+        }
+    }
+
+    private static void TestAxisMapping()
+    {
+        Console.WriteLine("\n[направления стрелок]");
+        var mapped = new AxisMapping { XPlusIs = "left", YPlusIs = "back", Verified = true };
+        Check("X+ едет влево → «вправо» даёт минус", mapped.SignForX(wantRight: true) == -1);
+        Check("«влево» даёт плюс", mapped.SignForX(wantRight: false) == 1);
+        Check("Y+ едет вниз → «вверх» даёт минус", mapped.SignForY(wantForward: true) == -1);
+        Check("«вниз» даёт плюс", mapped.SignForY(wantForward: false) == 1);
+
+        var normal = new AxisMapping { XPlusIs = "right", YPlusIs = "forward" };
+        Check("обычная раскладка: вправо = X+", normal.SignForX(true) == 1);
+        Check("обычная раскладка: вверх = Y+", normal.SignForY(true) == 1);
+
+        // Стрелки больше не переворачиваются вручную: шлём плюс/минус как есть.
+        var raw = new AxisMapping { XPlusIs = "right", YPlusIs = "forward" };
+        Check("«→» отправляет плюс по X", raw.SignForX(true) == 1);
+        Check("«←» отправляет минус по X", raw.SignForX(false) == -1);
+        Check("«↑» отправляет плюс по Y", raw.SignForY(true) == 1);
+        Check("«↓» отправляет минус по Y", raw.SignForY(false) == -1);
+        Check("без проверки движение не разрешено",
+            new CalibrationProfile().AxisMapping?.Verified != true);
+    }
+
+    private static void EndToEnd()
+    {
+        Console.WriteLine("\n[сценарий с виртуальным станком]");
+        var fake = new FakeGrbl();
+        var client = new GrblClient((_, _) => new GrblTransport("VIRTUAL", 115200, fake));
+
+        client.ConnectAsync("VIRTUAL", 115200).GetAwaiter().GetResult();
+        Check("подключение установлено", client.IsConnected);
+        Check("состояние получено автоматически", client.Status is { State: GrblState.Idle, X: 0 });
+        Check("версия прошивки прочитана", client.FirmwareVersion?.StartsWith("1.1f") == true);
+        Check("при подключении не было движений",
+            fake.Received.All(c => !c.StartsWith("$H") && !c.StartsWith("$J=") &&
+                                   !c.StartsWith("G1") && !c.StartsWith("G0")));
+
+        var (okX, errX) = client.JogAsync('X', 1, 500).GetAwaiter().GetResult();
+        Check("шаг по X принят", okX, errX);
+        Check("каретка сдвинулась на 1 мм", Math.Abs(fake.X - 1) < 1e-9);
+        Check("команда джога в нужном формате", fake.Received.Contains("$J=G91 G21 X1 F500"));
+
+        var (okPen, _) = client.SendAsync("G90 G21 G1 Z-0.5 F300").GetAwaiter().GetResult();
+        Check("команда по Z принята", okPen);
+        Check("Z = -0.5", Math.Abs(fake.Z + 0.5) < 1e-9);
+
+        var (badOk, badError) = client.SendAsync("$Z").GetAwaiter().GetResult();
+        Check("ошибка станка распознана", !badOk && badError == "error:3");
+
+        var (okHome, _) = client.HomeAsync().GetAwaiter().GetResult();
+        Check("Home только по явной команде", okHome && fake.Received.Count(c => c == "$H") == 1);
+
+        client.DisconnectQuietly();
+        Check("отключение", !client.IsConnected);
+    }
+
+    private static void TestGCode()
+    {
+        Console.WriteLine("\n[письмо: G-code]");
+        var profile = new CalibrationProfile { Name = "Тест" };
+        profile.Corners = new List<CornerPoint>
+        {
+            new() { X = 10, Y = 20 },    // верхний левый
+            new() { X = 210, Y = 20 },   // верхний правый
+            new() { X = 210, Y = 317 },  // нижний правый
+            new() { X = 10, Y = 317 }    // нижний левый
+        };
+        profile.UpdateBounds();
+
+        var stroke = new PenStroke();
+        stroke.Points.Add(new StrokePoint(0, 0));
+        stroke.Points.Add(new StrokePoint(100, 100));
+        var strokes = new List<PenStroke> { stroke };
+
+        var (lines, error) = GCodeWriter.Build(profile, strokes, 1200, null, null, penAlwaysDown: true);
+        Check("G-code построен", error is null, error);
+        Check("есть команда движения", lines.Any(l => l.StartsWith("G1 ")));
+        Check("начало письма — верхний левый угол",
+            lines.Contains("G0 X10.000 Y20.000"));
+        // Лист 210×297 от угла (10;20): точка (100;100) от угла = (110;120) на станке.
+        Check("точка листа переводится в координаты станка",
+            lines.Contains("G1 X110.000 Y120.000"));
+        Check("подача в программе", lines.Any(l => l.StartsWith("F")));
+
+        var (withPen, _) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
+        Check("команды пера вставлены",
+            withPen.Contains("M3 S1000") && withPen.Contains("M5"));
+
+        // G-code строится только из точек внутри листа: клип делается в движке,
+        // а здесь проверяем, что точка ровно в правом нижнем углу листа не выходит за него.
+        var corner = new PenStroke();
+        corner.Points.Add(new StrokePoint(210, 297));
+        var (cornerCode, cornerError) = GCodeWriter.Build(profile, new List<PenStroke> { corner },
+            800, null, null, true);
+        Check("правый нижний угол листа = правый нижний снятый угол",
+            cornerError is null && cornerCode.Contains("G0 X220.000 Y317.000"));
+
+        var broken = new CalibrationProfile();
+        var (_, brokenError) = GCodeWriter.Build(broken, strokes, 800, "M3", "M5", false);
+        Check("без калибровки письмо не строится", brokenError is not null);
+    }
+}

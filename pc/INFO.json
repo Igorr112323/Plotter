@@ -1,0 +1,69 @@
+{
+ "installer": "work/pe/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe",
+ "size": 124208580,
+ "file": "PE32 executable for MS Windows 6.01 (GUI), Intel i386, 11 sections",
+ "md5": "9872977b6082ae5813ffb68a963e875e",
+ "pe_imports": [
+  "advapi32.dll",
+  "comctl32.dll",
+  "kernel32.dll",
+  "oleaut32.dll",
+  "user32.dll"
+ ],
+ "pe_sections": [
+  "0 .text         000af2cc  00401000  00401000  00000400  2**2",
+  "1 .itext        000018d0  004b1000  004b1000  000af800  2**2",
+  "2 .data         00003f40  004b3000  004b3000  000b1200  2**2",
+  "3 .bss          00000000  004b7000  004b7000  00000000  2**2",
+  "4 .idata        00001068  004bf000  004bf000  000b5200  2**2",
+  "5 .didata       000001a4  004c1000  004c1000  000b6400  2**2",
+  "6 .edata        00000071  004c2000  004c2000  000b6600  2**2",
+  "7 .tls          00000000  004c3000  004c3000  00000000  2**2",
+  "8 .rdata        0000005d  004c4000  004c4000  000b6800  2**2",
+  "9 .reloc        0001195c  004c5000  004c5000  000b6a00  2**2",
+  "10 .rsrc         000480a8  004d7000  004d7000  000c8400  2**2"
+ ],
+ "markers": {
+  "Inno Setup": [
+   "Inno Setup",
+   "JR.Inno.Setup"
+  ],
+  "Delphi/Borland": [
+   "Delphi",
+   "Embarcadero"
+  ]
+ },
+ "7z_list_head": "\n7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12\n 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM\n\nScanning the drive for archives:\n1 file, 124208580 bytes (119 MiB)\n\nListing archive: work/pe/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe\n\n--\nPath = work/pe/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe\nType = bzip2\nWARNINGS:\nThere are data after the end of archive\nOffset = 2107770\nPhysical Size = 59691\nTail Size = 122041119\nStreams = 1\nBlocks = 1\n\n----------\nSize = 114247\nPacked Size = 59691\n\n\nWarnings: 1\n",
+ "inno": {
+  "tool": "innoextract",
+  "binary": "work/innoextract/innoextract",
+  "list": "work/innoextract/innoextract: no input files specified\nTry the --help (-h) option for usage information.\n",
+  "list_err": "",
+  "extract_rc": 2,
+  "extract_out": "Warning: Unexpected setup loader revision: 2\nWarning: Setup loader checksum mismatch!\nCould not determine setup data version!\nIf you are sure the setup file is not corrupted, consider \nfiling a bug report at https://innoextract.constexpr.org/issues\nDone with 1 error and 2 warnings.\n",
+  "files": 0
+ },
+ "seven": {
+  "tool": "7z",
+  "rc": 2,
+  "files": 1,
+  "out": "\n7-Zip 26.00 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12\n 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:65536, ASM\n\nScanning the drive for archives:\n1 file, 124208580 bytes (119 MiB)\n\nExtracting archive: work/pe/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe\n\nWARNINGS:\nThere are data after the end of archive\n\n--\nPath = work/pe/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe\nType = bzip2\nWARNINGS:\nThere are data after the end of archive\nOffset = 2107770\nPhysical Size = 59691\nTail Size = 122041119\nStreams = 1\nBlocks = 1\n\n\nSub items Errors: 1\n\nArchives with Errors: 1\n\nWarnings: 1\n\nSub items Errors: 1\nERROR: CRC Failed : 金干书写-1.0.0.5-基础安装包\n",
+  "list": [
+   "      114247 金干书写-1.0.0.5-基础安装包"
+  ]
+ },
+ "nested": [],
+ "ext_counts": {
+  ".5-基础安装包": 1
+ },
+ "total_files": 1,
+ "dotnet": [],
+ "asar": [],
+ "js_sample": [],
+ "python": [],
+ "qt": [],
+ "delphi": [],
+ "export": {
+  "copied_count": 0
+ }
+}

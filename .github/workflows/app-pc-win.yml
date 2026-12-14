@@ -1,0 +1,111 @@
+name: Разбор PC-установщика на Windows
+
+on:
+  push:
+    branches:
+      - arena/8dec4eae-plotter
+    paths:
+      - '.github/workflows/app-pc-win.yml'
+      - 'tools/recon/win_extract.ps1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Установка exe на Windows и разбор файлов
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        id: cache-asset
+        with:
+          path: work\1.zip
+          key: asset-win-xieziji-v1.0-1
+
+      - name: Скачать архив релиза
+        if: steps.cache-asset.outputs.cache-hit != 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force work | Out-Null
+          gh release download xieziji-v1.0 --repo "$env:GITHUB_REPOSITORY" --pattern 1.zip --dir work
+          Get-ChildItem work | Format-Table Name, Length
+
+      - name: Распаковать матрёшку
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force work\app | Out-Null
+          & 7z x -y -owork\app work\1.zip | Select-Object -Last 5
+          Get-ChildItem work\app -Recurse -Filter *.zip | ForEach-Object {
+            $dest = Join-Path $_.DirectoryName ($_.BaseName + '_x')
+            & 7z x -y "-o$dest" $_.FullName | Select-Object -Last 3
+          }
+          Get-ChildItem work -Recurse -Filter *.exe | Select-Object FullName, Length
+
+      - name: Установить тихо и собрать файлы
+        shell: pwsh
+        timeout-minutes: 40
+        run: .\tools\recon\win_extract.ps1
+
+      - name: Декомпилировать .NET (если есть)
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          dotnet tool install -g ilspycmd
+          $env:PATH += ";$env:USERPROFILE\.dotnet\tools"
+          $out = "pc\decompiled\dotnet"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Get-ChildItem pc\installed -Recurse -Include *.dll,*.exe -ErrorAction SilentlyContinue | ForEach-Object {
+            $bytes = [IO.File]::ReadAllBytes($_.FullName)[0..4095]
+            $text = [Text.Encoding]::ASCII.GetString($bytes)
+            if ($text -match 'BSJB|mscoree') {
+              Write-Host "NET: $($_.FullName)"
+              ilspycmd -p -o (Join-Path $out $_.BaseName) $_.FullName 2>&1 | Select-Object -Last 3
+            }
+          }
+          Get-ChildItem $out -Recurse -Filter *.cs -ErrorAction SilentlyContinue | Measure-Object | Select-Object Count
+
+      - name: Отчёт и публикация
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force Reports | Out-Null
+          @"
+          # PC-версия на Windows
+
+          Файлы после установки:
+
+          ```
+          $(Get-ChildItem pc\installed -Recurse -File -ErrorAction SilentlyContinue |
+            ForEach-Object { "{0,12} {1}" -f $_.Length, $_.FullName.Replace((Get-Location).Path + '\', '') } |
+            Select-Object -First 200 | Out-String)
+          ```
+          "@ | Set-Content -Encoding UTF8 Reports\19-pc-windows.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A pc Reports
+          git commit -m "PC-версия: установка на Windows и разбор файлов" 2>&1 | Out-String
+          for ($i=0; $i -lt 3; $i++) {
+            git pull --rebase --quiet
+            git push
+            if ($LASTEXITCODE -eq 0) { break }
+            Start-Sleep -Seconds 5
+          }
+
+      - name: Артефакт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pc-windows-${{ github.run_id }}
+          path: |
+            pc
+            Reports/19-pc-windows.md
+          if-no-files-found: warn
+          retention-days: 14

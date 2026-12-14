@@ -1,0 +1,33 @@
+{
+ "android": {
+  "apk": "work/inner/写字机教程/app/金干书写-1.0.34-安卓基础包.apk.1",
+  "size": 167458604,
+  "app_files": 685,
+  "app_bytes": 18769620,
+  "dex": [],
+  "native_libs": [
+   "libandroidx.graphics.path.so",
+   "libc++_shared.so",
+   "libmlkit_google_ocr_pipeline.so",
+   "libopencv_java4.so"
+  ],
+  "assets_top": [
+   "auth",
+   "capture-page-compat.js",
+   "com",
+   "dexopt",
+   "fonts",
+   "licenses",
+   "localization",
+   "membership",
+   "mlkit-google-ocr-models"
+  ]
+ },
+ "pc": {
+  "installer": "work/inner/写字机教程/pc/金干书写-1.0.0.5-基础安装包.exe",
+  "size": 124208580,
+  "file": "PE32 executable for MS Windows 6.01 (GUI), Intel i386, 11 sections",
+  "seven": false,
+  "extract": "не удалось распаковать установщик"
+ }
+}
