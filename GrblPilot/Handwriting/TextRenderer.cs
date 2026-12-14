@@ -16,6 +16,7 @@ using BitmapData = System.Drawing.Imaging.BitmapData;
 using ImageLockMode = System.Drawing.Imaging.ImageLockMode;
 using PixelFormat32 = System.Drawing.Imaging.PixelFormat;
 using WpfPoint = System.Windows.Point;
+using GrblPilot.Writing;
 
 namespace GrblPilot.Handwriting
 {
@@ -186,6 +187,7 @@ namespace GrblPilot.Handwriting
         private readonly List<Bitmap> renderedText = new List<Bitmap>();
         private readonly List<DrawingGroup> pageDrawings = new List<DrawingGroup>();
         private readonly List<int> pageConsumedLengths = new List<int>();
+        private readonly List<(int X, int Y)> pageShiftsPx = new List<(int X, int Y)>();
         private bool done;
 
         /// <summary>
@@ -202,6 +204,18 @@ namespace GrblPilot.Handwriting
                 Render();
                 return pageDrawings;
             }
+        }
+
+        /// <summary>
+        /// Сдвиг страницы в миллиметрах от левого верхнего угла листа. Один и тот же сдвиг
+        /// применён и к bitmap предпросмотра, и к штрихам G-code.
+        /// </summary>
+        public (double X, double Y) PageShiftMm(int index)
+        {
+            Render();
+            if (index < 0 || index >= pageShiftsPx.Count) return (0.0, 0.0);
+            var shift = pageShiftsPx[index];
+            return (shift.X / PixelsPerMillimeter, shift.Y / PixelsPerMillimeter);
         }
 
         /// <summary>Текст после нормализации: по нему считается остаток после листа.</summary>
@@ -404,8 +418,35 @@ namespace GrblPilot.Handwriting
 
         private void RenderPages()
         {
+            pageShiftsPx.Clear();
             for (int i = 0; i < notebook.Count; i++)
-                renderedText[i] = CreateSheetImage(notebook[i], pageDrawings[i]);
+            {
+                // Текст должен целиком стоять внутри листа: верх и левый край штрихов
+                // прижимаются к краю (с половиной ширины пера), а не уходят в минус.
+                var shift = PageShiftPx(pageDrawings[i]);
+                pageShiftsPx.Add(shift);
+                renderedText[i] = CreateSheetImage(notebook[i], pageDrawings[i], shift);
+            }
+        }
+
+        private static (int X, int Y) PageShiftPx(DrawingGroup pageDrawing)
+        {
+            double minX = double.MaxValue;
+            double minY = double.MaxValue;
+            foreach (PenStroke stroke in PageGeometry.ExtractStrokes(pageDrawing))
+                foreach (StrokePoint point in stroke.Points)
+                {
+                    minX = Math.Min(minX, point.X);
+                    minY = Math.Min(minY, point.Y);
+                }
+
+            if (minX == double.MaxValue || minY == double.MaxValue)
+                return (0, 0);
+
+            double inset = PenWidthMm / 2.0;
+            int shiftX = (int)Math.Ceiling((inset - minX) * PixelsPerMillimeter);
+            int shiftY = (int)Math.Ceiling((inset - minY) * PixelsPerMillimeter);
+            return (shiftX, shiftY);
         }
 
         private PageRenderResult RenderTextOnSheet(
@@ -987,7 +1028,7 @@ namespace GrblPilot.Handwriting
             }
         }
 
-        private static Bitmap CreateSheetImage(Sheet sheet, DrawingGroup pageDrawing)
+        private static Bitmap CreateSheetImage(Sheet sheet, DrawingGroup pageDrawing, (int X, int Y) shiftPx)
         {
             int width = (int)(sheet.Width * FontMetrics.PixelsPerCmH);
             int height = (int)(sheet.Height * FontMetrics.PixelsPerCmV);
@@ -996,7 +1037,11 @@ namespace GrblPilot.Handwriting
 
             DrawingVisual visual = new DrawingVisual();
             using (DrawingContext context = visual.RenderOpen())
+            {
+                context.PushTransform(new TranslateTransform(shiftPx.X, shiftPx.Y));
                 context.DrawDrawing(pageDrawing);
+                context.Pop();
+            }
 
             RenderTargetBitmap rendered = new RenderTargetBitmap(
                 width, height, 96, 96, PixelFormats.Pbgra32);

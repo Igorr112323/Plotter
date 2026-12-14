@@ -28,6 +28,7 @@ internal static class Program
         TestSheetBoundary();
         TestEnginePages();
         TestPreviewSheet();
+        TestAutoLayout();
 
         Console.WriteLine();
         Console.WriteLine(_failed == 0
@@ -627,5 +628,123 @@ internal static class Program
         Check("кегль: FontSizeMm = 5 мм и 5 мм = 73.3 px при 14.667 px/мм",
             Math.Abs(TextRenderer.FontSizeMm - 5.0) < 1e-9
             && Math.Abs(TextRenderer.FontSizeMm * TextRenderer.PixelsPerMillimeter - 73.33) < 0.1);
+    }
+
+    /// <summary>Прямоугольник калибровки w×h мм (угол снят в точке (10;20)).</summary>
+    private static CalibrationProfile RectProfile(double w, double h)
+    {
+        var profile = new CalibrationProfile { Name = "прямоугольник" };
+        profile.Corners = new List<CornerPoint>
+        {
+            new() { X = 10, Y = 20 },
+            new() { X = 10 + w, Y = 20 },
+            new() { X = 10 + w, Y = 20 + h },
+            new() { X = 10, Y = 20 + h }
+        };
+        profile.UpdateBounds();
+        return profile;
+    }
+
+    private static bool AllInside(IEnumerable<PenStroke> strokes, SheetGeometry sheet) =>
+        strokes.All(st => st.Points.All(p => SheetBounds.InsideRect(p.X, p.Y, sheet.WidthMm, sheet.HeightMm)));
+
+    /// <summary>Границы чернил на bitmap страницы в миллиметрах (по пикселям растра).</summary>
+    private static (double MinX, double MinY, double MaxX, double MaxY)? InkBoxMm(System.Drawing.Bitmap bitmap)
+    {
+        int minX = int.MaxValue, minY = int.MaxValue, maxX = -1, maxY = -1;
+        for (var y = 0; y < bitmap.Height; y++)
+            for (var x = 0; x < bitmap.Width; x++)
+            {
+                if (bitmap.GetPixel(x, y).R >= 128) continue;
+                minX = Math.Min(minX, x); maxX = Math.Max(maxX, x);
+                minY = Math.Min(minY, y); maxY = Math.Max(maxY, y);
+            }
+        if (maxX < 0) return null;
+        const double pxPerMm = 220.0 / 15.0;
+        return ((minX) / pxPerMm, (minY) / pxPerMm, (maxX + 1) / pxPerMm, (maxY + 1) / pxPerMm);
+    }
+
+    /// <summary>
+    /// Авто-размещение: текст целиком внутри листа, перенос слов, переход на следующие листы;
+    /// предпросмотр и штрихи G-code имеют общий origin.
+    /// </summary>
+    private static void TestAutoLayout()
+    {
+        Console.WriteLine("\n[авто-размещение: привет, переносы, страницы]");
+        var engine = new HandwritingEngine();
+        var halfPen = TextRenderer.PenWidthMm / 2.0;
+
+        // Сценарий скриншота: «привет» на листе 100×50 мм, кегль 5 мм.
+        var sheetProfile = RectProfile(100, 50);
+        var sheet = SheetGeometry.Landscape(sheetProfile)!;
+        var privet = engine.Build(sheetProfile, "привет", 8);
+        Check("привет: раскладка построена", privet.Error is null && privet.PageCount == 1, privet.Error);
+        if (privet.Error is null)
+        {
+            var unclipped = privet.UnclippedStrokesFor(0);
+            var points = unclipped.SelectMany(st => st.Points).ToList();
+            Check("привет: ВСЕ точки внутри листа 100×50 (верх первой строки включён)",
+                AllInside(unclipped, sheet));
+            Check("привет: при обрезке ничего не отброшено",
+                SheetBounds.ClipToRect(unclipped, sheet.WidthMm, sheet.HeightMm).Sum(st => st.Points.Count) == points.Count);
+            var minX = points.Min(q => q.X);
+            var minY = points.Min(q => q.Y);
+            Check("привет: верх первой строки касается верхнего края",
+                minY >= 0 && minY <= halfPen + 0.1, $"верх {minY:0.000} мм");
+            Check("привет: левый край касается левого края",
+                minX >= 0 && minX <= halfPen + 0.1, $"лево {minX:0.000} мм");
+
+            // Origin: чернила bitmap = штрихи G-code (с учётом половины ширины пера).
+            using var bitmap = privet.PreviewBitmap(0);
+            var ink = bitmap is null ? null : InkBoxMm(bitmap);
+            Check("привет: чернила на белом листе есть", ink is not null);
+            if (ink is { } box)
+            {
+                Check("привет: чернила на предпросмотре внутри листа",
+                    box.MinX >= 0 && box.MinY >= 0 && box.MaxX <= sheet.WidthMm + 1e-6 && box.MaxY <= sheet.HeightMm + 1e-6,
+                    $"чернила {box.MinX:0.00};{box.MinY:0.00} – {box.MaxX:0.00};{box.MaxY:0.00} мм");
+
+                var strokeMinX = minX; var strokeMinY = minY;
+                var strokeMaxX = points.Max(q => q.X); var strokeMaxY = points.Max(q => q.Y);
+                Check("привет: предпросмотр и G-code совпадают по origin и размеру (±0.5 мм)",
+                    Math.Abs(box.MinX - strokeMinX) <= 0.5 && Math.Abs(box.MinY - strokeMinY) <= 0.5
+                    && Math.Abs(box.MaxX - strokeMaxX) <= 0.5 && Math.Abs(box.MaxY - strokeMaxY) <= 0.5,
+                    $"чернила {box.MinX:0.00};{box.MinY:0.00}–{box.MaxX:0.00};{box.MaxY:0.00}, штрихи {strokeMinX:0.00};{strokeMinY:0.00}–{strokeMaxX:0.00};{strokeMaxY:0.00}");
+            }
+        }
+
+        // Перенос: слово не влезает в строку 30 мм — текст переносится, но остаётся внутри.
+        var narrowProfile = RectProfile(30, 20);
+        var narrow = SheetGeometry.Landscape(narrowProfile)!;
+        var wrapped = engine.Build(narrowProfile, "привет мир большой", 8);
+        Check("перенос: раскладка построена", wrapped.Error is null, wrapped.Error);
+        if (wrapped.Error is null)
+        {
+            var all = Enumerable.Range(0, wrapped.PageCount).SelectMany(i => wrapped.UnclippedStrokesFor(i)).ToList();
+            Check("перенос: все точки внутри листа 30×20", AllInside(all, narrow));
+            var spread = all.SelectMany(st => st.Points).Select(q => q.Y).ToList();
+            Check("перенос: текст занимает несколько строк или листов",
+                wrapped.PageCount > 1 || (spread.Count > 0 && spread.Max() - spread.Min() > 6.0));
+        }
+
+        // Страницы: длинный текст уходит на следующие листы, ничего не вылезает.
+        var longText = string.Join(" ", Enumerable.Repeat("привет мир", 60));
+        var longResult = engine.Build(sheetProfile, longText, 8);
+        Check("страницы: длинный текст разбит на листы", longResult.Error is null && longResult.PageCount > 1,
+            longResult.Error ?? $"листов {longResult.PageCount}");
+        if (longResult.Error is null)
+        {
+            var allPages = Enumerable.Range(0, longResult.PageCount)
+                .All(i => AllInside(longResult.UnclippedStrokesFor(i), sheet));
+            Check("страницы: на каждом листе все точки внутри", allPages);
+        }
+
+        // Лист очень маленький: либо честная ошибка, либо всё внутри — но без вылезания.
+        var tiny = RectProfile(4, 4);
+        var tinySheet = SheetGeometry.Landscape(tiny)!;
+        var tinyResult = engine.Build(tiny, "привет", 8);
+        Check("крошечный лист: без исключения и без выхода за край",
+            tinyResult.Error is not null || Enumerable.Range(0, tinyResult.PageCount)
+                .All(i => AllInside(tinyResult.UnclippedStrokesFor(i), tinySheet)));
     }
 }

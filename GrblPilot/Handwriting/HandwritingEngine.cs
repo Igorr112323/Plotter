@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using GrblPilot.Profiles;
@@ -10,14 +10,17 @@ namespace GrblPilot.Handwriting;
 /// Обёртка над движком «Рукописи» (TextRenderer + Scribbler-шрифт, MIT © aizenbit).
 /// Раскладка, переносы, дефисы, соединение букв, вариативность и выравнивание абзацев —
 /// тот же код, что в «Рукописи». Здесь только:
-///   • лист = снятый прямоугольник калибровки, без полей и отступов;
-///   • страницы делятся по листам тем же механизмом, что в «Рукописи»;
-///   • штрихи каждой страницы обрезаются по границе калибровки и переводятся в G-code.
+///   • лист = снятый прямоугольник калибровки, без полей;
+///   • текст целиком внутри листа: раскладка подгоняется под фактический размер штрихов;
+///   • bitmap предпросмотра и штрихи G-code используют один и тот же сдвиг и масштаб.
 /// </summary>
 public sealed class HandwritingEngine
 {
     /// <summary>Движок «Рукописи» считает сантиметры; калибровка — в миллиметрах.</summary>
     private const double MmPerUnit = 10.0;
+
+    /// <summary>Сколько раз можно пересчитать раскладку, чтобы текст влез на лист.</summary>
+    private const int MaxLayoutAttempts = 200;
 
     public sealed class Result
     {
@@ -42,20 +45,29 @@ public sealed class HandwritingEngine
             return bitmap is null ? null : BitmapUtils.ImageSourceForBitmap(bitmap);
         }
 
+        /// <summary>Штрихи страницы в мм от угла листа, без обрезки по границе.</summary>
+        internal List<PenStroke> UnclippedStrokesFor(int index)
+        {
+            if (Renderer is null || index < 0 || index >= PageCount)
+                return new List<PenStroke>();
+
+            var (shiftX, shiftY) = Renderer.PageShiftMm(index);
+            return PageGeometry.ExtractStrokes(Renderer.PageDrawings[index],
+                (int)Math.Round(shiftX * TextRenderer.PixelsPerMillimeter),
+                (int)Math.Round(shiftY * TextRenderer.PixelsPerMillimeter));
+        }
+
         /// <summary>Штрихи страницы для станка: только то, что целиком внутри листа.</summary>
         public List<PenStroke> StrokesFor(int index)
         {
-            if (Renderer is null || index < 0 || index >= Renderer.PageDrawings.Count)
-                return new List<PenStroke>();
-
-            var strokes = ExtractStrokes(new[] { Renderer.PageDrawings[index] });
-            return SheetBounds.ClipToRect(strokes, WidthMm, HeightMm);
+            return SheetBounds.ClipToRect(UnclippedStrokesFor(index), WidthMm, HeightMm);
         }
     }
 
     /// <summary>
     /// Текст (или импортированный документ Word с абзацами и разрывами) → страницы.
-    /// Лист — прямоугольник калибровки целиком: отступы нулевые, случайного сдвига строк нет.
+    /// Лист — прямоугольник калибровки: текст начинается в левом верхнем углу,
+    /// верхний и левый край первой строки касаются края листа, ничего не выходит за край.
     /// </summary>
     internal Result Build(CalibrationProfile profile, string text, double lineStepMm,
         ImportedWordDocument? document = null)
@@ -74,13 +86,43 @@ public sealed class HandwritingEngine
         TextRenderer.FontSizeMm = fontSizeMm;
         TextRenderer.LeftMarginRandomMm = 0.0;
 
-        // Строк на листе столько, чтобы низ последней строки оставался внутри прямоугольника.
         var step = Math.Max(1, lineStepMm);
         var lineCount = Math.Max(1, (int)Math.Floor((heightMm - fontSizeMm) / step) + 1);
+        var layoutWidthMm = widthMm;
 
+        for (var attempt = 0; attempt < MaxLayoutAttempts; attempt++)
+        {
+            var candidate = Layout(text, document, layoutWidthMm, lineCount, step, widthMm, heightMm);
+            var (overX, overY) = Overflow(candidate, widthMm, heightMm);
+            if (overX <= 0 && overY <= 0)
+                return candidate;
+
+            // Штрих вылез: сужаем строку (перенос уйдёт раньше) или убираем строку по высоте.
+            if (overY > 0)
+            {
+                if (lineCount <= 1)
+                    return Fail("Лист слишком мал для строки текста.", widthMm, heightMm);
+                lineCount--;
+            }
+
+            if (overX > 0)
+            {
+                layoutWidthMm -= overX + 0.05;
+                if (layoutWidthMm < fontSizeMm * 0.5)
+                    return Fail("Лист слишком узкий для этого текста.", widthMm, heightMm);
+            }
+        }
+
+        return Fail("Текст не удалось разместить на листе.", widthMm, heightMm);
+    }
+
+    private static Result Layout(string text, ImportedWordDocument? document, double layoutWidthMm,
+        int lineCount, double step, double widthMm, double heightMm)
+    {
+        var fontSizeMm = TextRenderer.DefaultFontSizeMm;
         var sheet = new Sheet
         {
-            Width = widthMm / MmPerUnit,
+            Width = layoutWidthMm / MmPerUnit,
             Height = heightMm / MmPerUnit,
             LeftMargin = 0.0,
             RightMargin = 0.0,
@@ -103,90 +145,24 @@ public sealed class HandwritingEngine
     }
 
     /// <summary>
-    /// Страница движка нарисована в 14.667 px на миллиметр (220×440 px на 1.5×3 см).
-    /// Именно на этот масштаб делим штрихи, чтобы получить миллиметры от левого
-    /// верхнего угла листа — независимо от «точек» логики движка.
+    /// На сколько штрихы выходят за лист (мм). Точки считаются с половиной ширины пера,
+    /// чтобы видимый след пера тоже оставался внутри листа.
     /// </summary>
-    private static readonly double UnitsPerMm = TextRenderer.PixelsPerMillimeter;
-
-    private static List<PenStroke> ExtractStrokes(IReadOnlyList<DrawingGroup> pages)
+    private static (double OverX, double OverY) Overflow(Result result, double widthMm, double heightMm)
     {
-        var strokes = new List<PenStroke>();
-        foreach (var page in pages)
-            Collect(page, Matrix.Identity, strokes);
-        return strokes;
-    }
-
-    /// <summary>
-    /// Обходит рисунок и переводит каждую точку тем же преобразованием, что и при отрисовке
-    /// (PushTransform у глифов). Без этого штрихи остаются в сырых координатах SVG,
-    /// а на экране буквы стоят правильно.
-    /// </summary>
-    private static void Collect(DrawingGroup group, Matrix parent, List<PenStroke> strokes)
-    {
-        var local = group.Transform is { } transform ? transform.Value : Matrix.Identity;
-        var total = local * parent;
-        foreach (var child in group.Children)
-        {
-            switch (child)
-            {
-                case DrawingGroup sub:
-                    Collect(sub, total, strokes);
-                    break;
-                case GeometryDrawing geometryDrawing:
-                    Flatten(geometryDrawing.Geometry, total, strokes);
-                    break;
-            }
-        }
-    }
-
-    private static void Flatten(Geometry geometry, Matrix matrix, List<PenStroke> strokes)
-    {
-        var flattened = geometry.GetFlattenedPathGeometry(0.02, ToleranceType.Absolute);
-        foreach (var figure in flattened.Figures)
-        {
-            PenStroke? stroke = null;
-            foreach (var segment in figure.Segments)
-            {
-                stroke ??= Start(figure.StartPoint, matrix, strokes);
-                switch (segment)
+        var inset = TextRenderer.PenWidthMm / 2.0;
+        double overX = 0.0;
+        double overY = 0.0;
+        for (var page = 0; page < result.PageCount; page++)
+            foreach (var stroke in result.UnclippedStrokesFor(page))
+                foreach (var point in stroke.Points)
                 {
-                    case LineSegment line:
-                        stroke.Points.Add(Pt(line.Point));
-                        break;
-                    case PolyLineSegment poly:
-                        foreach (var p in poly.Points) stroke.Points.Add(Pt(p));
-                        break;
-                    case BezierSegment bezier:
-                        stroke.Points.Add(Pt(bezier.Point3));
-                        break;
-                    case PolyBezierSegment polyBezier:
-                        foreach (var p in polyBezier.Points) stroke.Points.Add(Pt(p));
-                        break;
-                    case QuadraticBezierSegment quad:
-                        stroke.Points.Add(Pt(quad.Point2));
-                        break;
-                    case PolyQuadraticBezierSegment polyQuad:
-                        foreach (var p in polyQuad.Points) stroke.Points.Add(Pt(p));
-                        break;
+                    overX = Math.Max(overX, Math.Max(inset - point.X, point.X - (widthMm - inset)));
+                    overY = Math.Max(overY, Math.Max(inset - point.Y, point.Y - (heightMm - inset)));
                 }
-            }
-        }
-
-        StrokePoint Pt(Point p) => ToMm(p, matrix);
+        return (overX, overY);
     }
 
-    private static StrokePoint ToMm(Point p, Matrix matrix)
-    {
-        var q = matrix.Transform(p);
-        return new StrokePoint(q.X / UnitsPerMm, q.Y / UnitsPerMm);
-    }
-
-    private static PenStroke Start(Point start, Matrix matrix, List<PenStroke> strokes)
-    {
-        var stroke = new PenStroke();
-        stroke.Points.Add(ToMm(start, matrix));
-        strokes.Add(stroke);
-        return stroke;
-    }
+    private static Result Fail(string message, double widthMm, double heightMm) =>
+        new() { Error = message, WidthMm = widthMm, HeightMm = heightMm };
 }
