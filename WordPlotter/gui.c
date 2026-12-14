@@ -75,6 +75,7 @@ typedef struct {
     int    invert;        /* 1 = направление хода Z поменять местами */
     int    spring_mode;   /* 1 = пружинный возврат: вверх = отпустить моторы + G92 Z0 */
     int    force_release; /* 1 = гасить моторы через M18 при подъёме (если $1=255) */
+    double home;          /* мм «доводки» до верхнего упора при поиске нуля Z */
 } Job;
 
 static Job J;
@@ -288,6 +289,8 @@ static double setting_value(const char *key)
     return atof(p);
 }
 
+static double g_idle_ms = -1;   /* $1 из $$: через сколько мс плата отпускает моторы */
+
 static void log_settings_from_last(void)
 {
     logmsg(L"Настройки платы (ответ на $$):");
@@ -310,6 +313,7 @@ static void log_settings_from_last(void)
                    L"команды Z перо не двигают.");
         if (z_rate == 0)
             logmsg(L"ВЫВОД: $112=0 — максимальная скорость по Z ноль, Z не поедет.");
+        if (idle >= 0) g_idle_ms = idle;
         if (idle == 255)
             logmsg(L"ВЫВОД: $1=255 — плата не отпускает моторы, пружинный подъём пера не сработает.");
         if (z_steps > 0 && z_rate > 0 && idle >= 0 && idle != 255)
@@ -490,18 +494,34 @@ static void pen_cmd(int up)
      *           после чего объявить G92 Z0 — «перо снова наверху».
      * Так же делает вендорская программа (у неё в строках: «弹簧回笔» и отказ
      * работать при $1=255, потому что тогда моторы не отпускаются). */
-    if (J.spring_mode) {
+    /* ── Пружинный возврат: рессора тянет каретку ВВЕРХ, Z-мотор её ПРИЖИМАЕТ ──
+     * Режим 1 (по умолчанию) — «держать у упора»: главное здесь не команда Z,
+     * а то, что положение шагов и физическое положение должны совпадать.
+     * Поэтому в начале работы каретка выставляется в верхний упор (рессора +
+     * короткая доводка мотором) и это объявляется G92 Z0. Дальше перо считается
+     * обычной осью: Z0 = верх (перо поднято), Z<press> = прижим к бумаге.
+     * Любая «пауза с отпусканием моторов» сбивает это соответствие — мотор потом
+     * тянет каретку назад, к своему счётчику шагов, и перо опускается, оставляя
+     * линию между буквами. Именно это и было в 4.0–4.2.
+     *
+     * Режим 2 — «отпускать»: вверх = отойти на press и дать плате обесточить
+     * моторы, рессора домчит до упора, затем G92 Z0. Работает, но положение
+     * шагов остаётся произвольным, поэтому подходит только если $1=255. */
+    if (J.spring_mode == 1) {
         if (up) {
-            /* Подъём в два приёма — иначе рессора добирает только люфт и перо
-             * остаётся лежать на бумаге:
-             *   1) G1 Z0 — отвести Z к верхнему упору (5 мм хода);
-             *   2) пауза — GRBL обесточит моторы ($1 мс), рессора доведёт каретку
-             *      до упора;
-             *   3) G92 Z0 — «перо снова наверху», плата снова знает, откуда считать.
-             * При $1=255 (моторы никогда не отпускают) release=1 гасит моторы
-             * вручную: M18 → пауза → M17. */
-            double sec = J.settle > 0.05 ? J.settle : 0.25;
             emitf("G1 Z0 F%.0f", J.zfeed);
+        } else {
+            emitf("G1 Z%.3f F%.0f", fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down);
+        }
+        return;
+    }
+    if (J.spring_mode == 2) {
+        if (up) {
+            double p = fabs(J.press) > 0.01 ? fabs(J.press) : 5.0;
+            double sec = J.settle > 0.05 ? J.settle : 0.25;
+            emit_line("G91");
+            emitf("G1 Z%.3f F%.0f", p, J.zfeed);
+            emit_line("G90");
             if (J.force_release) {
                 emit_line("M18");
                 Sleep((DWORD)(1000.0 * sec));
@@ -560,7 +580,9 @@ static void pen_down(void)
 {
     if (g_pen_down) return;
     pen_cmd(0);
-    pen_settle(J.settle * 0.6);
+    /* В пружинном режиме паузу после прижима делаем короткой: при $1<255 моторы
+     * в паузе обесточиваются и рессора успевает подтянуть перо вверх. */
+    pen_settle(J.spring_mode ? 0.1 : J.settle * 0.6);
     g_pen_down = 1;
 }
 
@@ -806,9 +828,9 @@ static DWORD WINAPI worker(LPVOID param)
 
     if (J.pen_mode == 0)
         if (J.spring_mode)
-            logmsg(L"Перо: пружинный возврат. Вниз G1 Z%.1f F%.0f; вверх — G1 Z0, пауза %.2f с "
-                   L"(моторы отпускают, рессора добирает до упора) и G92 Z0",
-                   fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down, J.settle);
+            logmsg(L"Перо: пружинный возврат, режим «держать у упора». Вниз G1 Z%.1f F%.0f, "
+                   L"вверх G1 Z0 F%.0f (Z0 = верхний упор, найден в начале работы)",
+                   fabs(J.press) > 0.01 ? fabs(J.press) : 5.0, J.zfeed_down, J.zfeed);
         else
             logmsg(L"Перо: относительный ход. Вверх %.1f мм по %ls (F%.0f), вниз %.1f мм (F%.0f), пауза %.2f с",
                    fabs(J.lift), pen_dir() > 0 ? L"плюсу" : L"минусу", J.zfeed,
@@ -835,9 +857,22 @@ static DWORD WINAPI worker(LPVOID param)
     emit_line("G92 X0 Y0");     /* текущая точка = ноль программы */
     if (g_stop) goto finish;
 
-    if (J.spring_mode) {
-        /* Ставим перо в верхний упор и объявляем это Z=0: моторы отпускают,
-         * рессора подтягивает каретку вверх — от этой точки и считаем глубину. */
+    if (J.spring_mode == 1) {
+        /* Ищем верхний упор: отпускаем моторы (рессора ставит каретку наверх),
+         * затем медленно доводим мотором до упора и объявляем это Z=0.
+         * Совпадение «шаги = физика» — то, без чего перо не держится наверху. */
+        logmsg(L"Ноль Z: отпускаю моторы, рессора ставит каретку наверх, затем медленно довожу до упора");
+        Sleep((DWORD)(1000.0 * (J.settle > 0.05 ? J.settle : 0.30)));
+        emit_line("G91");
+        emitf("G1 Z%.3f F180", J.home > 0.2 ? J.home : 2.0);
+        emit_line("G90");
+        emit_line("G92 Z0");
+        if (g_idle_ms >= 0 && g_idle_ms < 255)
+            logmsg(L"ВНИМАНИЕ: $1=%.0f — плата отпускает моторы в паузах, рессора будет "
+                   L"поддёргивать перо. Для стабильного подъёма выставьте в плате $1=255 "
+                   L"(или springmode=2).", g_idle_ms);
+        if (g_stop) goto finish;
+    } else if (J.spring_mode == 2) {
         logmsg(L"Синхронизация: отпускаю моторы, рессора ставит перо в верхний упор, это Z0");
         Sleep((DWORD)(1000.0 * (J.settle > 0.05 ? J.settle : 0.30)));
         emit_line("G92 Z0");
@@ -925,6 +960,7 @@ static void load_settings(void)
     J.pen_mode = (int)ini_get_double(L"penmode", L"0");
     J.spin = ini_get_double(L"spin", L"1000");
     J.settle = ini_get_double(L"settle", L"0.40");
+    J.home = ini_get_double(L"home", L"2");          /* мм доводки до верхнего упора */
     J.spring = (int)ini_get_double(L"spring", L"1");
     if (J.settle < 0 || J.settle > 5) J.settle = 0.35;
     if (J.zfeed <= 0) J.zfeed = 3000;
@@ -933,6 +969,7 @@ static void load_settings(void)
     /* показать в ini то, чем можно подкрутить перо, не пересобирая программу */
     ini_ensure(L"lift", L"15");
     ini_ensure(L"press", L"5");
+    ini_ensure(L"home", L"2");
     ini_ensure(L"invert", L"1");
     ini_ensure(L"springmode", L"1");
     ini_ensure(L"release", L"0");
@@ -1056,7 +1093,7 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 4.2 — введите текст и нажмите «Печать»", 16, 12, 580);
+    HWND t = mk_label(L"WordPlotter 5.0 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
     mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
@@ -1092,7 +1129,7 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
             logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
-        logmsg(L"WordPlotter 4.2. Перо: пружинный возврат (вниз G1 Z5; вверх — G1 Z0, отпустить моторы, G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
+        logmsg(L"WordPlotter 5.0. Перо: пружинный возврат (вниз G1 Z5; вверх — G1 Z0, отпустить моторы, G92 Z0). Кириллица — теми же однолинейными штрихами, что и латиница.");
         if (J.spring_mode)
             logmsg(L"Перо: вниз G1 Z%.1f F%.0f; вверх — G1 Z0, пауза %.2f с, G92 Z0. "
                    L"Если перо поднимается не полностью — увеличьте settle (0.6) и проверьте, "
@@ -1159,7 +1196,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 4.2 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 5.0 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
