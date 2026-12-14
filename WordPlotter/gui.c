@@ -457,8 +457,32 @@ static int g_pen_down;
  * invert=1 меняет направление местами (если «вверх» у станка — это минус). */
 static double pen_dir(void) { return J.invert ? -1.0 : 1.0; }
 
+/* Команды пера, найденные калибровкой: хранятся строками G-кода в ini.
+ * В строке может быть несколько команд через ';'. */
+static char g_penup[96], g_pendown[96];
+
+static void emit_cmds(const char *src)
+{
+    char buf[160];
+    char *p;
+    snprintf(buf, sizeof buf, "%s", src);
+    p = buf;
+    while (p && *p) {
+        char *semi = strchr(p, ';');
+        if (semi) *semi = 0;
+        while (*p == ' ') p++;
+        if (*p) emit_line(p);
+        if (!semi) break;
+        p = semi + 1;
+    }
+}
+
 static void pen_cmd(int up)
 {
+    if (g_penup[0] && g_pendown[0]) {      /* калибровка уже пройдена */
+        emit_cmds(up ? g_penup : g_pendown);
+        return;
+    }
     if (J.pen_mode == 0) {
         double L = fabs(J.lift);                 /* значение из ini может быть с любым знаком */
         double d = up ? L : -(L + J.press);
@@ -611,6 +635,78 @@ static void plot_text(const char *utf8)
     }
 }
 
+/* ------------------------------------------------------------------ калибровка пера */
+
+typedef struct { const char *up; const char *down; const char *what; } PenCand;
+
+/* Порядок: сначала ось Z в обе стороны с разным ходом, потом шпиндель/соленоид. */
+static const PenCand g_cand[] = {
+    { "G91;G1 Z-5 F3000;G90",  "G91;G1 Z5 F1000;G90",  "ось Z: минус 5 мм" },
+    { "G91;G1 Z5 F3000;G90",   "G91;G1 Z-5 F1000;G90", "ось Z: плюс 5 мм"  },
+    { "G91;G1 Z-15 F3000;G90", "G91;G1 Z15 F1000;G90", "ось Z: минус 15 мм" },
+    { "G91;G1 Z15 F3000;G90",  "G91;G1 Z-15 F1000;G90","ось Z: плюс 15 мм"  },
+    { "M3 S1000", "M5",        "M3 S1000 (вверх) / M5 (вниз)" },
+    { "M5", "M3 S1000",        "M5 (вверх) / M3 S1000 (вниз)" },
+    { "M4 S1000", "M5",        "M4 S1000 (вверх) / M5 (вниз)" },
+    { "M5", "M4 S1000",        "M5 (вверх) / M4 S1000 (вниз)" },
+    { "M3 S500", "M3 S0",      "M3 S500 (вверх) / M3 S0 (вниз)" },
+    { "M3 S0", "M3 S500",      "M3 S0 (вверх) / M3 S500 (вниз)" },
+    { "M17", "M18",            "M17 (вверх) / M18 (вниз)" },
+    { "M18", "M17",            "M18 (вверх) / M17 (вниз)" },
+};
+
+/* Возвращает 1 — способ найден и записан в ini, 0 — отменено/не нашли. */
+static int calibrate_pen(void)
+{
+    int n = (int)(sizeof g_cand / sizeof g_cand[0]);
+
+    logmsg(L"=== Калибровка пера: %d вариантов, на каждый — вопрос. Можно отменить.", n);
+    for (int i = 0; i < n && !g_stop; i++) {
+        wchar_t wup[160], wdown[160], wwhat[160], q[900];
+        int r;
+
+        u8_to_w((char *)g_cand[i].up, wup, 160);
+        u8_to_w((char *)g_cand[i].down, wdown, 160);
+        u8_to_w((char *)g_cand[i].what, wwhat, 160);
+
+        logmsg(L"Вариант %d из %d: %ls", i + 1, n, wwhat);
+        emit_cmds(g_cand[i].up);
+        Sleep(800);
+
+        swprintf(q, 900,
+                 L"Вариант %d из %d\n\nОтправлено: %ls\n\n"
+                 L"ПЕРО ПОДНЯЛОСЬ над бумагой?\n\n"
+                 L"«Да» — запомнить этот способ и больше не спрашивать.\n"
+                 L"«Нет» — попробовать следующий вариант.\n"
+                 L"«Отмена» — выйти из калибровки.",
+                 i + 1, n, wwhat);
+        r = MessageBoxW(hMain, q, L"WordPlotter — калибровка пера",
+                        MB_YESNOCANCEL | MB_ICONQUESTION | MB_TOPMOST | MB_SETFOREGROUND);
+
+        if (r == IDYES) {
+            snprintf(g_penup, sizeof g_penup, "%s", g_cand[i].up);
+            snprintf(g_pendown, sizeof g_pendown, "%s", g_cand[i].down);
+            WritePrivateProfileStringW(L"plotter2", L"penup", wup, g_ini);
+            WritePrivateProfileStringW(L"plotter2", L"pendown", wdown, g_ini);
+            logmsg(L"Найдено: %ls. Вверх — «%ls», вниз — «%ls». Записано в ini.",
+                   wwhat, wup, wdown);
+            emit_cmds(g_cand[i].down);          /* вернуть перо на бумагу */
+            Sleep(600);
+            return 1;
+        }
+        if (r == IDCANCEL) {
+            emit_cmds(g_cand[i].down);
+            logmsg(L"Калибровка отменена.");
+            return 0;
+        }
+        emit_cmds(g_cand[i].down);              /* «нет» — вернуть как было */
+        Sleep(600);
+    }
+    logmsg(L"Калибровка не нашла способа. Напишите, что происходило с пером "
+           L"(журнал сохранён в WordPlotter2.log).");
+    return 0;
+}
+
 /* ------------------------------------------------------------------ рабочий поток */
 
 static DWORD WINAPI worker(LPVOID param)
@@ -677,34 +773,11 @@ static DWORD WINAPI worker(LPVOID param)
                J.pen_mode == 1 ? L"вниз M3 / вверх M5" : L"вниз M5 / вверх M3");
 
 
-    if (mode == 5) {            /* проверка пера: пустое поле + «Печать» */
+    if (mode == 5) {            /* пустое поле + «Печать» = калибровка пера */
         emit_line("$X");
         emit_line("G21");
         emit_line("G90");
-        logmsg(L"=== ПРОВЕРКА ПЕРА: вверх %.1f мм по %ls, вниз %.1f мм",
-               fabs(J.lift), pen_dir() > 0 ? L"плюсу" : L"минусу", fabs(J.lift) + J.press);
-        for (int i = 1; i <= 3 && !g_stop; i++) {
-            logmsg(L"%d) ВВЕРХ (%ls) — перо должно оторваться от бумаги на 2 секунды",
-                   i, pen_dir() > 0 ? L"Z+" : L"Z-");
-            pen_cmd(1);
-            pen_settle(J.settle);
-            Sleep(2000);
-            if (g_stop) break;
-            logmsg(L"%d) ВНИЗ — перо возвращается на место", i);
-            pen_cmd(0);
-            pen_settle(J.settle * 0.6);
-            Sleep(1000);
-        }
-        if (!g_stop) {
-            logmsg(L"Дополнительно: M3 S%.0f (2 с) и M5 — если перо реагирует только на это, "
-                   L"значит оно на соленоиде", J.spin);
-            emitf("M3 S%.0f", J.spin);
-            Sleep(2000);
-            emit_line("M5");
-            Sleep(600);
-        }
-        logmsg(L"Конец проверки. Если перо не оторвалось — поменяйте invert на 0 (или на 1) "
-               L"в WordPlotter2.ini: направление хода Z на разных станках разное.");
+        calibrate_pen();
         goto finish;
     }
 
@@ -716,6 +789,11 @@ static DWORD WINAPI worker(LPVOID param)
     if (g_stop) goto finish;
     emit_line("G92 X0 Y0");     /* текущая точка = ноль программы */
     if (g_stop) goto finish;
+    if (!g_penup[0] || !g_pendown[0]) {
+        logmsg(L"Способ подъёма пера ещё не выбран — сначала калибровка.");
+        if (!calibrate_pen()) goto finish;
+    }
+
     /* поднять перо тем способом, который выбран, и дать ему реально подняться */
     g_px = J.x0;
     g_py = J.y0;
@@ -773,6 +851,11 @@ static void load_settings(void)
 
     ini_get(L"port", L"", buf, 64);
     w_to_u8(buf, J.port, sizeof J.port);
+
+    ini_get(L"penup", L"", buf, 64);
+    w_to_u8(buf, g_penup, sizeof g_penup);
+    ini_get(L"pendown", L"", buf, 64);
+    w_to_u8(buf, g_pendown, sizeof g_pendown);
 
     J.size = ini_get_double(L"size", L"11.5");   /* 10 мм + 15% */
     J.lift = ini_get_double(L"lift", L"15");        /* на сколько мм уводим перо вверх */
@@ -839,12 +922,15 @@ static void start_job(int mode)
         free(w);
     }
     if (!J.text[0]) {
-        /* поле пустое — предлагаем проверку пера, чтобы не тратить бумагу наугад */
         port_name_from_ui(J.port, sizeof J.port);
-        if (!J.port[0]) return;
-        if (MessageBoxW(hMain, L"Текст пустой.\n\nЗапустить проверку пера? Программа по очереди "
-                        L"попробует все способы подъёма (Z в обе стороны, M3/M5, M17/M18) "
-                        L"и запишет в журнал номер каждого шага. Бумага не нужна.",
+        if (!J.port[0]) {
+            MessageBoxW(hMain, L"Не видно ни одного COM-порта. Подключите плоттер и перезапустите.",
+                        L"WordPlotter", MB_OK | MB_ICONWARNING);
+            return;
+        }
+        if (MessageBoxW(hMain, L"Текст пустой.\n\nЗапустить калибровку пера? Программа будет "
+                        L"отправлять разные команды подъёма и спрашивать: «перо поднялось?». "
+                        L"Найденный способ запомнится и будет использоваться при печати.",
                         L"WordPlotter", MB_YESNO | MB_ICONQUESTION) != IDYES) {
             SetFocus(hText);
             return;
@@ -912,7 +998,7 @@ static void build_ui(void)
                          OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY,
                          DEFAULT_PITCH | FF_SWISS, L"Segoe UI");
 
-    HWND t = mk_label(L"WordPlotter 2.9 — введите текст и нажмите «Печать»", 16, 12, 580);
+    HWND t = mk_label(L"WordPlotter 3.0 — введите текст и нажмите «Печать»", 16, 12, 580);
     SendMessageW(t, WM_SETFONT, (WPARAM)hTitle, TRUE);
 
     mk_label(L"Текст (русский и латиница — настоящими буквами):", 16, 50, 580);
@@ -948,12 +1034,12 @@ static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lPara
             logmsg(L"Портов не видно. Подключите плоттер USB и запустите программу заново.");
         else
             logmsg(L"Порт выбран автоматически — если плоттер на другом, поменяйте в списке.");
-        logmsg(L"WordPlotter 2.9. Кириллица — теми же однолинейными штрихами, что и латиница.");
+        logmsg(L"WordPlotter 3.0. Кириллица — теми же однолинейными штрихами, что и латиница.");
         logmsg(L"Перо: вверх G91 + G1 Z%.1f (F%.0f), вниз G1 Z%.1f (F%.0f), пауза %.2f с",
                fabs(J.lift) * pen_dir(), J.zfeed, -(fabs(J.lift) + J.press) * pen_dir(), J.zfeed_down, J.settle);
         logmsg(L"Если направление не то — поставьте invert=0 (или 1) в WordPlotter2.ini, "
                L"пересобирать не нужно.");
-        logmsg(L"Проверить перо без бумаги: оставьте поле текста пустым и нажмите «Печать».");
+        logmsg(L"Если перо не поднимается — оставьте поле текста пустым и нажмите «Печать»: программа сама подберёт способ подъёма (спросит «перо поднялось?» на каждом варианте).");
         return 0;
 
     case WM_COMMAND:
@@ -1010,7 +1096,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmd, int show)
     wc.hIcon = LoadIconW(NULL, (LPCWSTR)IDI_APPLICATION);
     RegisterClassW(&wc);
 
-    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 2.9 — плоттер пишет текст",
+    hMain = CreateWindowExW(0, L"WordPlotterWnd", L"WordPlotter 3.0 — плоттер пишет текст",
                             WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                             CW_USEDEFAULT, CW_USEDEFAULT, 636, 690,
                             NULL, NULL, hInst, NULL);
