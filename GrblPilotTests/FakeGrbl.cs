@@ -24,6 +24,7 @@ internal sealed class FakeGrbl : Stream
 
     /// <summary>$1 (step idle delay) — можно менять в тестах, чтобы проверить BoardGuard.</summary>
     public int StepIdleDelay { get; set; } = 25;
+    public int SoftResetCount { get; private set; }
 
     /// <summary>$32 (laser mode).</summary>
     public int LaserMode { get; set; }
@@ -101,6 +102,7 @@ internal sealed class FakeGrbl : Stream
                 State = "Idle";
                 return;
             case (char)0x18:
+                SoftResetCount++;
                 State = "Idle";
                 Write("\r\nGrbl 1.1f ['$' for help]\r\n");
                 return;

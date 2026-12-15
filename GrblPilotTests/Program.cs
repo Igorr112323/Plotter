@@ -227,6 +227,8 @@ internal static class Program
         Check("ошибка станка распознана", !badOk && badError == "error:3");
 
         Check("команда $H (homing платы) не отправляется никогда", !fake.Received.Contains("$H"));
+        client.SoftReset();
+        Check("мягкий Ctrl-X reset отправлен один раз", fake.SoftResetCount == 1);
 
         client.DisconnectQuietly();
         Check("отключение", !client.IsConnected);
