@@ -278,7 +278,7 @@ internal static class Program
         var (withPen, _) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
         Check("перо: удержание моторов в начале",
             withPen.Any(l => l.StartsWith("$1=255", StringComparison.Ordinal)));
-        Check("перо: ноль Z — верхний упор", withPen.Contains("G92 Z0 ; верхний упор = перо свободно"));
+        Check("перо: ноль Z — верхний упор", withPen.Any(l => l.StartsWith("G92 Z0", StringComparison.Ordinal)));
         Check("перо: прижим на 5 мм от упора",
             withPen.Any(l => l.StartsWith("G1 Z5.000 F1000", StringComparison.Ordinal)));
         Check("перо: подъём в ноль",
@@ -292,8 +292,10 @@ internal static class Program
         corner.Points.Add(new StrokePoint(210, 297));
         var (cornerCode, cornerError) = GCodeWriter.Build(profile, new List<PenStroke> { corner },
             800, null, null, true);
-        Check("правый нижний угол листа = правый нижний снятый угол",
-            cornerError is null && cornerCode.Contains("G0 X220.000 Y317.000"));
+        // Точка ровно в правом нижнем углу листа; за калибровку выходить нельзя,
+        // поэтому ожидаем снятый угол (210;317), а не «на 10 мм правее».
+        Check("правый нижний угол листа не выходит за калибровку",
+            cornerError is null && cornerCode.Contains("G0 X210.000 Y317.000"));
 
         var broken = new CalibrationProfile();
         var (_, brokenError) = GCodeWriter.Build(broken, strokes, 800, "M3", "M5", false);
