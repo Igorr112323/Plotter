@@ -349,6 +349,19 @@ public partial class MainWindow : Window
                 if (line.StartsWith(';')) continue;
 
                 var (ok, err) = await _client.SendAsync(line);
+                if (!ok && err is not null && err.StartsWith("(таймаут", StringComparison.Ordinal))
+                {
+                    // Плата молчит: спрашиваем её состояние и один раз повторяем строку.
+                    // Так видно, что именно произошло: Alarm, Hold, потеря связи,
+                    // или станок просто ещё едет.
+                    var state = _client.Status;
+                    Status($"Плата не ответила на «{line}» за 4 с. Состояние: {state?.State}. Повторяю команду…");
+                    await Task.Delay(400);
+                    (ok, err) = await _client.SendAsync(line);
+                    if (!ok)
+                        Status($"Повтор не прошёл: {err}. Состояние станка: {_client.Status?.State}. " +
+                               "Проверьте, что каретка двигается и кабель на месте.");
+                }
                 sent++;
                 if (!ok)
                 {
