@@ -28,15 +28,13 @@ public sealed record BoardCheckResult(bool CanWrite, IReadOnlyList<BoardProblem>
 /// останавливаемся и объясняем, что поправить руками.
 ///
 /// Набор правил повторяет эталон (WindowsFormsApp1) плюс одно наше дополнение:
-///   • $1 (step idle delay) должен существовать и быть &lt; 255;
 ///   • $32 (laser mode) должен быть 0 — иначе это лазерный режим, а не перо;
+///   • $13 (дюймы) должен быть 0;
+///   • $1 не проверяется: моторы держит наше управление пером ($1=255);
 ///   • $13 (report inches) должен быть 0 — иначе координаты в дюймах (наше правило).
 /// </summary>
 public static class BoardGuard
 {
-    /// <summary>Значение $1, при котором двигатели не отпускаются (GRBL: 255 = всегда включены).</summary>
-    public const int StepIdleDelayAlwaysOn = 255;
-
     public static BoardCheckResult Check(GrblSettings? settings)
     {
         if (settings is null || settings.Count == 0)
@@ -51,22 +49,10 @@ public static class BoardGuard
 
         var problems = new List<BoardProblem>();
 
-        // $1 — сколько миллисекунд двигатели держат ток после последнего шага.
-        if (!settings.TryGetInt("$1", out var stepIdleDelay))
-        {
-            problems.Add(new BoardProblem("no-$1", BoardIssueSeverity.Blocking,
-                "В ответе на «$$» нет строки «$1=…» (step idle delay). " +
-                "Запись отменена, плата не изменена."));
-        }
-        else if (stepIdleDelay >= StepIdleDelayAlwaysOn)
-        {
-            // Раньше это блокировало запись. Проверено на станке: для привода с
-            // рессорой всё наоборот — моторы ДОЛЖНЫ держать каретку, иначе перо
-            // падает в паузах. Поэтому теперь это не запрет, а пояснение.
-            problems.Add(new BoardProblem("$1-always-on", BoardIssueSeverity.Warning,
-                $"$1={stepIdleDelay}: двигатели не отпускаются. Для привода с рессорой это " +
-                "правильно — прижим не «съезжает» в паузах. Начало письма выставит $1=255."));
-        }
+        // $1 (step idle delay) здесь НЕ проверяется и не блокирует запись:
+        // удержание моторов — часть нашего управления пером. Начало письма
+        // само выставляет $1=255 (PenDrive.Start), никаких «отпустите моторы»
+        // и «поставьте $1=250» в программе больше нет.
 
         // $32 — режим лазера. Для пера должен быть 0.
         if (!settings.TryGetInt("$32", out var laserMode))

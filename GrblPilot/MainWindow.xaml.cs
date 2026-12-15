@@ -307,6 +307,7 @@ public partial class MainWindow : Window
         }
         foreach (var warning in board.Problems.Where(p => p.Severity == BoardIssueSeverity.Warning))
             Status(warning.Message);
+        Status("Пишу. Наше управление пером: моторы держим ($1=255), Z0 — перо поднято, Z+5 — прижим.");
         if (_strokes.Count == 0)
         {
             Status("Нет текста для письма.");

@@ -97,9 +97,9 @@ internal static class Program
 
         fake.StepIdleDelay = 255;
         var alwaysOn = client.CheckBoardAsync().GetAwaiter().GetResult();
-        Check("$1=255 больше не блокирует письмо", alwaysOn.CanWrite, alwaysOn.FirstBlocking);
-        Check("про $1=255 есть пояснение",
-            alwaysOn.Problems.Any(p => p.Message.Contains("$1=255", StringComparison.Ordinal)));
+        Check("$1=255 не блокирует письмо", alwaysOn.CanWrite, alwaysOn.FirstBlocking);
+        Check("про $1 моторов больше нет замечаний",
+            !alwaysOn.Problems.Any(p => p.Code.Contains("$1", StringComparison.Ordinal)));
 
         fake.StepIdleDelay = 25;
         fake.LaserMode = 1;
