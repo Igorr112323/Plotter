@@ -1,5 +1,7 @@
 using System.Globalization;
+using System.IO.Compression;
 using GrblPilot.Grbl;
+using GrblPilot.Handwriting;
 using GrblPilot.Profiles;
 using GrblPilot.Writing;
 
@@ -23,6 +25,7 @@ internal static class Program
         TestPenDrive();
         TestCalibration();
         TestAxisMapping();
+        TestWordImporter();
         EndToEnd();
         TestGCode();
 
@@ -234,6 +237,52 @@ internal static class Program
         Check("отключение", !client.IsConnected);
     }
 
+    private static void TestWordImporter()
+    {
+        string path = Path.Combine(Path.GetTempPath(), $"grblpilot-word-{Guid.NewGuid():N}.docx");
+        try
+        {
+            using (var file = File.Create(path))
+            using (var archive = new ZipArchive(file, ZipArchiveMode.Create))
+            {
+                var entry = archive.CreateEntry("word/document.xml");
+                using var writer = new StreamWriter(entry.Open());
+                writer.Write("""
+                    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                    <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+                      <w:body>
+                        <w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Centered</w:t></w:r></w:p>
+                        <w:p><w:pPr><w:pageBreakBefore/></w:pPr><w:r><w:t>Next page</w:t><w:br w:type="page"/><w:t>Last line</w:t></w:r></w:p>
+                      </w:body>
+                    </w:document>
+                    """);
+            }
+
+            ImportedWordDocument imported = WordImporter.ReadDocument(path);
+            int nextPage = imported.Text.IndexOf("Next page", StringComparison.Ordinal);
+            int lastLine = imported.Text.IndexOf("Last line", StringComparison.Ordinal);
+            Check("Word importer preserves text", imported.Text == "Centered\nNext pageLast line");
+            Check("Word importer preserves centered paragraph",
+                imported.AlignmentPerCharacter.Take("Centered".Length)
+                    .All(alignment => alignment == ImportedParagraphAlignment.Center));
+            Check("Word importer preserves paragraph page break",
+                nextPage >= 0 && imported.PageBreakBefore[nextPage]);
+            Check("Word importer preserves explicit page break",
+                lastLine >= 0 && imported.PageBreakBefore[lastLine]);
+            Check("Word importer metadata matches text",
+                imported.AlignmentPerCharacter.Length == imported.Text.Length
+                && imported.PageBreakBefore.Length == imported.Text.Length);
+        }
+        catch (Exception ex)
+        {
+            Check("Word importer DOCX metadata", false, ex.Message);
+        }
+        finally
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+    }
+
     private static void TestGCode()
     {
         Console.WriteLine("\n[письмо: G-code]");
@@ -361,6 +410,7 @@ internal static class Program
             fitError is null && fittedStrokes.Count == 1 && fittedStrokes[0].Points.Count == 2
             && fittedStrokes[0].Points.Min(p => p.X) >= 5
             && fittedStrokes[0].Points.Max(p => p.X) <= 95
+            && Math.Abs(fittedStrokes[0].Points.Min(p => p.Y) - 5) < 1e-6
             && fittedStrokes[0].Points[0] != oversizedWord.Points[0]);
 
         var smallTrapezoid = new List<CornerPoint>

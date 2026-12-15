@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     private CancellationTokenSource? _writing;
     private DispatcherTimer? _previewTimer;
     private HandwritingEngine.Result? _lastResult;
+    private ImportedWordDocument? _importedWordDocument;
     private readonly List<HandwritingEngine.Result> _pageResults = new();
     private int _previewPageIndex;
     private int _nextPageToWrite;
@@ -221,7 +222,8 @@ public partial class MainWindow : Window
 
             var step = profile.LineStepMm > 0 ? profile.LineStepMm : 8;
             var text = PlainText.Text;
-            var pageSetKey = BuildPageSetKey(profile, text, step);
+            var wordDocument = _importedWordDocument?.Text == text ? _importedWordDocument : null;
+            var pageSetKey = BuildPageSetKey(profile, text, step, wordDocument);
             if (!string.Equals(pageSetKey, _pageSetKey, StringComparison.Ordinal))
             {
                 _pageSetKey = pageSetKey;
@@ -231,10 +233,11 @@ public partial class MainWindow : Window
 
                 const int maxPreviewPages = 100;
                 var remaining = text;
+                var remainingDocument = wordDocument;
                 for (int pageNumber = 0; pageNumber < maxPreviewPages
                     && !string.IsNullOrWhiteSpace(remaining); pageNumber++)
                 {
-                    HandwritingEngine.Result page = _engine.Build(profile, remaining, step);
+                    HandwritingEngine.Result page = _engine.Build(profile, remaining, step, remainingDocument);
                     _pageResults.Add(page);
                     if (page.Error is not null)
                     {
@@ -249,6 +252,7 @@ public partial class MainWindow : Window
                         break;
                     }
                     remaining = page.RemainingText;
+                    remainingDocument = page.RemainingDocument;
                 }
 
                 if (_pageResults.Count == maxPreviewPages
@@ -275,7 +279,8 @@ public partial class MainWindow : Window
         }
     }
 
-    private static string BuildPageSetKey(CalibrationProfile profile, string text, double lineStepMm)
+    private static string BuildPageSetKey(CalibrationProfile profile, string text, double lineStepMm,
+        ImportedWordDocument? wordDocument)
     {
         static string Number(double? value) =>
             value?.ToString("R", CultureInfo.InvariantCulture) ?? string.Empty;
@@ -283,7 +288,7 @@ public partial class MainWindow : Window
         var corners = string.Join(";", profile.Corners.Select(c =>
             Number(c.X) + "," + Number(c.Y)));
         return string.Join("\\n", profile.Id, text, Number(profile.WidthMm),
-            Number(profile.HeightMm), Number(lineStepMm), corners);
+            Number(profile.HeightMm), Number(lineStepMm), corners, wordDocument?.FormatKey ?? string.Empty);
     }
 
     private void ShowPreviewPage()
@@ -353,6 +358,10 @@ public partial class MainWindow : Window
 
     private void OnTextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
     {
+        if (_importedWordDocument is not null
+            && !string.Equals(PlainText.Text, _importedWordDocument.Text, StringComparison.Ordinal))
+            _importedWordDocument = null;
+
         if (_previewTimer is null)
         {
             _previewTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
@@ -377,7 +386,8 @@ public partial class MainWindow : Window
 
         try
         {
-            PlainText.Text = WordImporter.ReadText(dialog.FileName);
+            _importedWordDocument = WordImporter.ReadDocument(dialog.FileName);
+            PlainText.Text = _importedWordDocument.Text;
             UpdatePreview();
         }
         catch (Exception ex)

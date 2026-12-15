@@ -25,14 +25,6 @@ namespace GrblPilot.Handwriting
     /// cursor movement, wrapping, hyphenation, seeded variation, and connections
     /// follow svgview.cpp.
     /// </summary>
-    /// <summary>Выравнивание абзаца во входном документе (Word).</summary>
-    internal enum ImportedParagraphAlignment
-    {
-        Left,
-        Center,
-        Right
-    }
-
     /// <summary>Плотность растра, в котором «Рукопись» считала страницы: 220×440 px на 1.5×3 см.</summary>
     internal static class FontMetrics
     {
@@ -242,14 +234,23 @@ namespace GrblPilot.Handwriting
         }
 
         public TextRenderer(string text, List<Sheet> notebook, bool autoGeneratePages)
-            : this(NormalizeAndTrimText(text), notebook, autoGeneratePages, null, null)
+            : this(NormalizeAndTrimText(text), notebook, autoGeneratePages, null, null, true)
+        {
+        }
+
+        /// <summary>Render Word text with its paragraph alignment and hard page breaks preserved.</summary>
+        public TextRenderer(string text, List<Sheet> notebook, bool autoGeneratePages,
+            ImportedParagraphAlignment[] characterAlignments, bool[] pageBreaksBefore)
+            : this(text ?? string.Empty, notebook, autoGeneratePages,
+                characterAlignments, pageBreaksBefore, true)
         {
         }
 
         private TextRenderer(string normalizedText, List<Sheet> notebook,
-            bool autoGeneratePages, ImportedParagraphAlignment[] characterAlignments,
-            bool[] pageBreaksBefore)
+            bool autoGeneratePages, ImportedParagraphAlignment[]? characterAlignments,
+            bool[]? pageBreaksBefore, bool inputIsNormalized)
         {
+            _ = inputIsNormalized; // Distinguishes the raw imported-text overload from normalized plain input.
             text = normalizedText ?? string.Empty;
             this.characterAlignments = characterAlignments;
             this.pageBreaksBefore = pageBreaksBefore;

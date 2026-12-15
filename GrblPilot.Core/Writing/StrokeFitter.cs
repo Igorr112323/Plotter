@@ -78,7 +78,9 @@ public static class StrokeFitter
             // Center only if the composition had to be reduced; otherwise preserve
             // the renderer's natural top-left placement and nudge only as needed.
             offsetX = (widthMm - (minX + maxX) * scale) / 2;
-            offsetY = (heightMm - (minY + maxY) * scale) / 2;
+            // Keep the first row near the top inset; do not vertically center a
+            // short or scaled text block deep down the page.
+            offsetY = contentInsetMm - minY * scale;
         }
         else
         {
@@ -107,7 +109,7 @@ public static class StrokeFitter
                 var point = fitted[s].Points[p];
                 fitted[s].Points[p] = new StrokePoint(
                     widthMm / 2 + (point.X - widthMm / 2) * shrink,
-                    heightMm / 2 + (point.Y - heightMm / 2) * shrink);
+                    contentInsetMm + (point.Y - contentInsetMm) * shrink);
             }
         }
 

@@ -28,6 +28,7 @@ public sealed class HandwritingEngine
 
         /// <summary>Текст, который не влез в лист: его печатают на следующем листе.</summary>
         public string RemainingText { get; init; } = string.Empty;
+        public ImportedWordDocument? RemainingDocument { get; init; }
 
         /// <summary>Сколько страниц занял весь текст.</summary>
         public bool FitsOnOneSheet => Pages <= 1 && RemainingText.Length == 0;
@@ -48,12 +49,13 @@ public sealed class HandwritingEngine
     /// всегда на один лист: станок пишет лист, останавливается, а недописанный
     /// остаток возвращается вызывающей стороне (RemainingText) для следующего листа.
     /// </summary>
-    public Result Build(CalibrationProfile profile, string text, double lineStepMm)
-        => BuildSheet(profile, text, lineStepMm, TopInsetMm);
+    public Result Build(CalibrationProfile profile, string text, double lineStepMm,
+        ImportedWordDocument? wordDocument = null)
+        => BuildSheet(profile, text, lineStepMm, TopInsetMm, wordDocument);
 
     /// <summary>Один лист с заданным отступом сверху, мм.</summary>
     public Result BuildSheet(CalibrationProfile profile, string text, double lineStepMm,
-        double topInsetMm)
+        double topInsetMm, ImportedWordDocument? wordDocument = null)
     {
         if (text.Trim().Length == 0) return new Result();
 
@@ -72,6 +74,8 @@ public sealed class HandwritingEngine
         if (!double.IsFinite(lineStepMm) || lineStepMm <= 0
             || !double.IsFinite(topInsetMm) || topInsetMm < 0)
             return new Result { Error = "Шаг строк или верхний отступ некорректен." };
+        if (wordDocument is not null && !string.Equals(wordDocument.Text, text, StringComparison.Ordinal))
+            return new Result { Error = "Разметка Word не соответствует текущему тексту." };
 
         // Шрифт — ровно как в «Рукописи»: 5 мм на строку, ничего не увеличиваем.
         // Он изначально меньше шага строк, поэтому буквы не наезжают друг на друга
@@ -105,7 +109,10 @@ public sealed class HandwritingEngine
             LineCount = lines
         };
 
-        var renderer = new TextRenderer(text, new List<Sheet> { sheet }, false);
+        var renderer = wordDocument is null
+            ? new TextRenderer(text, new List<Sheet> { sheet }, false)
+            : new TextRenderer(text, new List<Sheet> { sheet }, false,
+                wordDocument.AlignmentPerCharacter, wordDocument.PageBreakBefore);
         var pages = renderer.PageDrawings;
         if (pages.Count == 0)
             return new Result { Error = "Не удалось разложить текст." };
@@ -127,14 +134,30 @@ public sealed class HandwritingEngine
             ? renderer.PageConsumedLengths[0]
             : 0;
         var normalized = renderer.NormalizedText;
-        var remaining = consumed < normalized.Length
-            ? normalized.Substring(consumed).TrimStart()
-            : string.Empty;
+        int remainingStart = Math.Clamp(consumed, 0, normalized.Length);
+        var rawRemaining = normalized.Substring(remainingStart);
+        int skippedLeadingWhitespace = rawRemaining.Length - rawRemaining.TrimStart().Length;
+        var remaining = rawRemaining.Substring(skippedLeadingWhitespace);
 
         // Перед остатком убираем висящий дефис переноса, чтобы на следующем листе
         // слово начиналось целиком, а не с «-хвоста».
         if (remaining.StartsWith('-') && remaining.Length > 1)
-            remaining = remaining.Substring(1).TrimStart();
+        {
+            remaining = remaining.Substring(1);
+            skippedLeadingWhitespace++;
+            int extraWhitespace = remaining.Length - remaining.TrimStart().Length;
+            remaining = remaining.Substring(extraWhitespace);
+            skippedLeadingWhitespace += extraWhitespace;
+        }
+
+        ImportedWordDocument? remainingDocument = null;
+        if (wordDocument is not null)
+        {
+            int metadataStart = Math.Min(remainingStart + skippedLeadingWhitespace, wordDocument.Text.Length);
+            remainingDocument = new ImportedWordDocument(remaining,
+                wordDocument.AlignmentPerCharacter.Skip(metadataStart).Take(remaining.Length).ToArray(),
+                wordDocument.PageBreakBefore.Skip(metadataStart).Take(remaining.Length).ToArray());
+        }
 
         return new Result
         {
@@ -143,7 +166,8 @@ public sealed class HandwritingEngine
             WidthMm = widthMm,
             HeightMm = heightMm,
             Pages = 1,
-            RemainingText = remaining
+            RemainingText = remaining,
+            RemainingDocument = remainingDocument
         };
     }
 
