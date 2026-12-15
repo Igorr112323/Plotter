@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using GrblPilot.Grbl;
 using GrblPilot.Profiles;
+using GrblPilot.Writing;
 
 namespace GrblPilot.Dialogs;
 
@@ -18,6 +19,7 @@ public partial class CalibrationWindow : Window
     private readonly bool _isNew;
     private readonly CalibrationProfile _profile;
     private readonly List<CornerPoint> _corners = new();
+    private bool _isTracingOutline;
 
     /// <summary>Id сохранённой калибровки — чтобы главное окно выбрало её в списке.</summary>
     public string? SavedProfileId { get; private set; }
@@ -36,6 +38,7 @@ public partial class CalibrationWindow : Window
         DeleteButton.Visibility = _isNew ? Visibility.Collapsed : Visibility.Visible;
 
         _client.StatusChanged += OnStatusChanged;
+        Closing += OnClosing;
         Closed += (_, _) => _client.StatusChanged -= OnStatusChanged;
 
         RefreshCorners();
@@ -55,13 +58,23 @@ public partial class CalibrationWindow : Window
             ? $"Координаты станка: X {x:0.00} · Y {y:0.00} мм"
             : "Координаты станка: —";
 
-        var canMove = _client.IsConnected && status.IsReadyForJog;
+        UpdateControls(status);
+    });
+
+    private void UpdateControls(GrblStatus status)
+    {
+        var canMove = _client.IsConnected && status.IsReadyForJog && !_isTracingOutline;
         BtnXLeft.IsEnabled = canMove;
         BtnXRight.IsEnabled = canMove;
         BtnYForward.IsEnabled = canMove;
         BtnYBack.IsEnabled = canMove;
         StepCombo.IsEnabled = canMove;
-    });
+        CaptureCornerButton.IsEnabled = canMove && _corners.Count < 4;
+        UndoCornerButton.IsEnabled = !_isTracingOutline && _corners.Count > 0;
+        ResetCornersButton.IsEnabled = !_isTracingOutline && _corners.Count > 0;
+        SaveProfileButton.IsEnabled = !_isTracingOutline;
+        TraceOutlineButton.IsEnabled = canMove && _corners.Count == 4;
+    }
 
     private (double X, double Y)? Position =>
         _client.Status is { X: { } x, Y: { } y } ? (x, y) : null;
@@ -108,6 +121,13 @@ public partial class CalibrationWindow : Window
         ErrorText.Foreground = new SolidColorBrush(Color.FromRgb(0x9B, 0x1C, 0x1C));
     }
 
+    private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        if (!_isTracingOutline) return;
+        e.Cancel = true;
+        ShowError("Станок ещё обводит контур. Дождитесь завершения команды и затем закройте окно.");
+    }
+
     // ---------- углы листа ----------
 
     private void OnCaptureCorner(object sender, RoutedEventArgs e)
@@ -125,9 +145,94 @@ public partial class CalibrationWindow : Window
 
         _corners.Add(new CornerPoint { X = Math.Round(p.X, 3), Y = Math.Round(p.Y, 3) });
         RefreshCorners();
+        UpdateControls(_client.Status ?? new GrblStatus());
         ShowHint(_corners.Count == 4
             ? "Четыре угла сняты — проверьте размер и нажмите «Сохранить»."
             : $"Снято {_corners.Count} из 4. Дальше — {CornerHints[_corners.Count]} угол.");
+    }
+
+    private async void OnTraceOutline(object sender, RoutedEventArgs e)
+    {
+        if (_isTracingOutline) return;
+        if (!_client.IsConnected || _client.Status is not { IsReadyForJog: true })
+        {
+            ShowError("Для обводки станок должен быть подключён и неподвижен.");
+            return;
+        }
+
+        var outlineProfile = new CalibrationProfile
+        {
+            Corners = _corners.Select(c => new CornerPoint { X = c.X, Y = c.Y }).ToList(),
+            WriteFeedMmPerMin = _profile.WriteFeedMmPerMin,
+            PenHomeMm = _profile.PenHomeMm,
+            PenPressMm = _profile.PenPressMm,
+            PenInvertZ = _profile.PenInvertZ
+        };
+        var (lines, error) = GCodeWriter.BuildOutline(outlineProfile);
+        if (error is not null)
+        {
+            ShowError(error);
+            return;
+        }
+
+        if (MessageBox.Show(
+                $"Перо нарисует чернильную рамку внутри снятого контура (отступ {GCodeWriter.OutlineInsetMm:0.#} мм). Уберите посторонние предметы со стола и убедитесь, что перо установлено.\n\nНачать обводку?",
+                "Обвести края листа", MessageBoxButton.YesNo, MessageBoxImage.Warning)
+            != MessageBoxResult.Yes)
+            return;
+
+        _isTracingOutline = true;
+        UpdateControls(_client.Status ?? new GrblStatus());
+        ShowHint("Обводка выполняется. Не перемещайте лист и не закрывайте окно…");
+        bool zZeroEstablished = false;
+
+        try
+        {
+            foreach (string line in lines)
+            {
+                if (!_client.IsConnected)
+                    throw new InvalidOperationException("Связь со станком потеряна во время обводки.");
+                if (line.StartsWith(';')) continue;
+
+                var (accepted, commandError) = await _client.SendAsync(line, 6000);
+                if (!accepted)
+                    throw new InvalidOperationException($"Команда «{line}» отклонена: {commandError}");
+                if (line.StartsWith("G92 Z0", StringComparison.Ordinal))
+                    zZeroEstablished = true;
+            }
+
+            var (released, releaseError) = await _client.SendAsync(PenDrive.ReleaseMotors());
+            ShowHint(released
+                ? "Контур обведён чернилами. Перо поднято, моторы отпущены."
+                : "Контур обведён и перо поднято, но отпускание моторов не подтверждено: "
+                    + (releaseError ?? "нет ответа"));
+        }
+        catch (Exception ex)
+        {
+            ShowError("Обводка остановлена: " + ex.Message);
+            if (zZeroEstablished && _client.IsConnected)
+            {
+                try
+                {
+                    var (lifted, liftError) = await _client.SendAsync(PenDrive.Up(), 6000);
+                    if (!lifted)
+                        ShowError("Обводка остановлена; подъём пера не подтверждён: "
+                            + (liftError ?? "нет ответа") + ". Поднимите перо вручную.");
+                }
+                catch (Exception liftException)
+                {
+                    ShowError("Обводка остановлена; не удалось поднять перо: "
+                        + liftException.Message + ". Проверьте его положение вручную.");
+                }
+            }
+            else
+                ShowError("Обводка остановлена; Z0 не подтверждён. Проверьте положение пера вручную.");
+        }
+        finally
+        {
+            _isTracingOutline = false;
+            UpdateControls(_client.Status ?? new GrblStatus());
+        }
     }
 
     private void OnUndoCorner(object sender, RoutedEventArgs e)

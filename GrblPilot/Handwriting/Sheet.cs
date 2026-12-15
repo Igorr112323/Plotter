@@ -93,14 +93,15 @@ namespace GrblPilot.Handwriting
 
         public static Sheet A4Sheet()
         {
-            // Requested A4 layout: 30 mm left, 10 mm right, and 10 mm top/bottom.
+            // The plotter starts at the calibrated top-left edge; no 30 mm left
+            // margin is applied. Keep a small right inset for printed output.
             // A 9 mm baseline pitch fits 31 lines while keeping the final glyph
             // inside the 10 mm bottom margin; FirstLineHeight includes glyph height.
             Sheet sheet = new Sheet()
             {
                 Width = 21.0,
                 Height = 29.7,
-                LeftMargin = 3.0,
+                LeftMargin = 0.0,
                 RightMargin = 1.0,
                 FirstLineHeight = 1.5,
                 DistBetweenLines = 0.9,

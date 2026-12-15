@@ -309,5 +309,30 @@ internal static class Program
         var broken = new CalibrationProfile();
         var (_, brokenError) = GCodeWriter.Build(broken, strokes, 800, "M3", "M5", false);
         Check("без калибровки письмо не строится", brokenError is not null);
+
+        Console.WriteLine("\n[чернильная рамка по калибровке]");
+        var (outline, outlineError) = GCodeWriter.BuildOutline(profile);
+        Check("рамка строится по четырём углам", outlineError is null, outlineError);
+        Check("рамка начинает на 2 мм внутри верхнего левого угла",
+            outline.Contains("G0 X12.000 Y22.000 ; старт рамки"));
+        Check("рамка проходит внутри правого и нижнего краёв",
+            outline.Contains("G1 X208.000 Y22.000 ; сторона рамки") &&
+            outline.Contains("G1 X208.000 Y315.000 ; сторона рамки"));
+        Check("рамка замыкается чернилами и поднимает перо в конце",
+            outline.Count(l => l.StartsWith("G1 X", StringComparison.Ordinal)) == 4 &&
+            outline[^2].StartsWith("G1 Z0 F3000", StringComparison.Ordinal));
+        Check("рамка включает установку Z0",
+            outline.Any(l => l.StartsWith("G92 Z0", StringComparison.Ordinal)));
+
+        var concave = new CalibrationProfile
+        {
+            Corners = new List<CornerPoint>
+            {
+                new() { X = 0, Y = 0 }, new() { X = 210, Y = 0 },
+                new() { X = 100, Y = 100 }, new() { X = 0, Y = 297 }
+            }
+        };
+        var (_, concaveError) = GCodeWriter.BuildOutline(concave);
+        Check("невыпуклый контур отклоняется до отправки станку", concaveError is not null);
     }
 }

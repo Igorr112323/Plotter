@@ -41,7 +41,7 @@
                     Margin="8,0,0,0" IsEnabled="False" Click="OnStopWrite" />
 
             <!-- Справа: лист и калибровка -->
-            <Button DockPanel.Dock="Right" Content="Калибровка" Style="{StaticResource BaseButton}"
+            <Button x:Name="CalibrationButton" DockPanel.Dock="Right" Content="Калибровка" Style="{StaticResource BaseButton}"
                     Height="38" Width="126" Margin="8,0,0,0" Click="OnCalibrateClick" />
             <ComboBox x:Name="ProfileCombo" DockPanel.Dock="Right" Width="220" Height="38"
                       VerticalContentAlignment="Center" DisplayMemberPath="Title"
@@ -81,8 +81,28 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" x:Name="PreviewTitle" Text="Предпросмотр"
-                               Style="{StaticResource H2}" Margin="0,0,0,10" />
+                    <DockPanel Grid.Row="0" Margin="0,0,0,10" LastChildFill="False">
+                        <TextBlock x:Name="PreviewTitle" DockPanel.Dock="Left" Text="Предпросмотр"
+                                   Style="{StaticResource H2}" VerticalAlignment="Center" />
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
+                                    VerticalAlignment="Center">
+                            <Button x:Name="PreviousPreviewPageButton" Content="‹"
+                                    Style="{StaticResource BaseButton}" Width="34" Height="30"
+                                    Margin="4,0,0,0" ToolTip="Предыдущий лист"
+                                    Click="OnPreviousPreviewPage" />
+                            <TextBlock x:Name="PreviewPageCountText" Text="0 / 0"
+                                       Style="{StaticResource Caption}" Width="48"
+                                       TextAlignment="Center" VerticalAlignment="Center" />
+                            <Button x:Name="NextPreviewPageButton" Content="›"
+                                    Style="{StaticResource BaseButton}" Width="34" Height="30"
+                                    Margin="0,0,8,0" ToolTip="Следующий лист предпросмотра"
+                                    Click="OnNextPreviewPage" />
+                            <Button x:Name="NextSheetButton" Content="Дальше"
+                                    Style="{StaticResource PrimaryButton}" Width="86" Height="30"
+                                    ToolTip="Написать следующий лист после его замены"
+                                    Visibility="Collapsed" Click="OnNextSheetClick" />
+                        </StackPanel>
+                    </DockPanel>
 
                     <Border x:Name="PreviewHost" Grid.Row="1" Background="#F7F7F9"
                             CornerRadius="10" Padding="12" SizeChanged="OnPreviewSizeChanged">

@@ -26,7 +26,10 @@ public partial class MainWindow : Window
     private CancellationTokenSource? _writing;
     private DispatcherTimer? _previewTimer;
     private HandwritingEngine.Result? _lastResult;
-
+    private readonly List<HandwritingEngine.Result> _pageResults = new();
+    private int _previewPageIndex;
+    private int _nextPageToWrite;
+    private string? _pageSetKey;
 
     public MainWindow()
     {
@@ -204,31 +207,134 @@ public partial class MainWindow : Window
         {
             if (Selected is not { } profile)
             {
-                PreviewImage.Source = null;
+                _pageResults.Clear();
+                _pageSetKey = null;
+                _nextPageToWrite = 0;
+                _previewPageIndex = 0;
                 _lastResult = null;
+                _strokes.Clear();
+                PreviewImage.Source = null;
                 PreviewTitle.Text = "Предпросмотр";
+                UpdatePageControls();
                 return;
             }
 
             var step = profile.LineStepMm > 0 ? profile.LineStepMm : 8;
             var text = PlainText.Text;
-            var result = _engine.Build(profile, text, step);
-            _lastResult = result;
-            _strokes = result.Strokes;
-
-            PreviewTitle.Text = result.RemainingText.Length switch
+            var pageSetKey = BuildPageSetKey(profile, text, step);
+            if (!string.Equals(pageSetKey, _pageSetKey, StringComparison.Ordinal))
             {
-                0 => "Лист · весь текст влез",
-                _ => "Лист · остаток перенесётся на следующий"
-            };
-            PreviewImage.Source = FitPreview(result);
+                _pageSetKey = pageSetKey;
+                _nextPageToWrite = 0;
+                _previewPageIndex = 0;
+                _pageResults.Clear();
 
-            if (result.Error is not null) Status(result.Error);
+                const int maxPreviewPages = 100;
+                var remaining = text;
+                for (int pageNumber = 0; pageNumber < maxPreviewPages
+                    && !string.IsNullOrWhiteSpace(remaining); pageNumber++)
+                {
+                    HandwritingEngine.Result page = _engine.Build(profile, remaining, step);
+                    _pageResults.Add(page);
+                    if (page.Error is not null)
+                    {
+                        Status(page.Error);
+                        break;
+                    }
+                    if (string.IsNullOrWhiteSpace(page.RemainingText))
+                        break;
+                    if (string.Equals(page.RemainingText, remaining, StringComparison.Ordinal))
+                    {
+                        Status("Не удалось разбить текст на страницы: следующий лист не продвинул текст.");
+                        break;
+                    }
+                    remaining = page.RemainingText;
+                }
+
+                if (_pageResults.Count == maxPreviewPages
+                    && !string.IsNullOrWhiteSpace(_pageResults[^1].RemainingText))
+                    Status("Предпросмотр ограничен 100 листами. Разделите документ на части.");
+            }
+
+            if (_pageResults.Count == 0)
+            {
+                _lastResult = null;
+                _strokes.Clear();
+                PreviewImage.Source = null;
+                PreviewTitle.Text = "Предпросмотр";
+                UpdatePageControls();
+                return;
+            }
+
+            _previewPageIndex = Math.Clamp(_previewPageIndex, 0, _pageResults.Count - 1);
+            ShowPreviewPage();
         }
         catch (Exception ex)
         {
             Status("Предпросмотр: " + ex.Message);
         }
+    }
+
+    private static string BuildPageSetKey(CalibrationProfile profile, string text, double lineStepMm)
+    {
+        static string Number(double? value) =>
+            value?.ToString("R", CultureInfo.InvariantCulture) ?? string.Empty;
+
+        var corners = string.Join(";", profile.Corners.Select(c =>
+            Number(c.X) + "," + Number(c.Y)));
+        return string.Join("\\n", profile.Id, text, Number(profile.WidthMm),
+            Number(profile.HeightMm), Number(lineStepMm), corners);
+    }
+
+    private void ShowPreviewPage()
+    {
+        if (_pageResults.Count == 0)
+            return;
+
+        _previewPageIndex = Math.Clamp(_previewPageIndex, 0, _pageResults.Count - 1);
+        _lastResult = _pageResults[_previewPageIndex];
+        _strokes = _lastResult.Strokes;
+        PreviewImage.Source = FitPreview(_lastResult);
+        PreviewTitle.Text = _lastResult.Error is not null
+            ? $"Лист {_previewPageIndex + 1} · ошибка"
+            : $"Лист {_previewPageIndex + 1} из {_pageResults.Count}";
+        PreviewPageCountText.Text = $"{_previewPageIndex + 1} / {_pageResults.Count}";
+        UpdatePageControls();
+    }
+
+    private void UpdatePageControls()
+    {
+        var hasPages = _pageResults.Count > 0;
+        PreviousPreviewPageButton.IsEnabled = hasPages && _previewPageIndex > 0 && _writing is null;
+        NextPreviewPageButton.IsEnabled = hasPages
+            && _previewPageIndex < _pageResults.Count - 1 && _writing is null;
+        PreviewPageCountText.Text = hasPages ? $"{_previewPageIndex + 1} / {_pageResults.Count}" : "0 / 0";
+
+        bool hasUnwrittenNextPage = _nextPageToWrite > 0 && _nextPageToWrite < _pageResults.Count;
+        NextSheetButton.Visibility = hasUnwrittenNextPage ? Visibility.Visible : Visibility.Collapsed;
+        NextSheetButton.IsEnabled = hasUnwrittenNextPage && _writing is null;
+        WriteButton.IsEnabled = _writing is null && _nextPageToWrite == 0 && hasPages;
+        if (_nextPageToWrite == _pageResults.Count && _pageResults.Count > 0)
+        {
+            WriteButton.Content = "Заново";
+            WriteButton.IsEnabled = _writing is null;
+        }
+        else
+            WriteButton.Content = "Писать";
+    }
+
+    private void OnPreviousPreviewPage(object sender, RoutedEventArgs e)
+    {
+        if (_previewPageIndex <= 0) return;
+        _previewPageIndex--;
+        ShowPreviewPage();
+    }
+
+    private void OnNextPreviewPage(object sender, RoutedEventArgs e)
+    {
+        if (_previewPageIndex >= _pageResults.Count - 1) return;
+        _previewPageIndex++;
+        ShowPreviewPage();
     }
 
     /// <summary>Предпросмотр подгоняется под панель: лист вписан целиком, без каши в углу.</summary>
@@ -285,6 +391,54 @@ public partial class MainWindow : Window
     private async void OnWriteClick(object sender, RoutedEventArgs e)
     {
         UpdatePreview();
+        if (_pageResults.Count == 0)
+        {
+            Status("Нет готовых страниц для письма.");
+            return;
+        }
+        if (_nextPageToWrite > 0 && _nextPageToWrite < _pageResults.Count)
+        {
+            Status("Лист уже написан. Замените бумагу и нажмите «Дальше».");
+            return;
+        }
+        if (_nextPageToWrite >= _pageResults.Count && _pageResults.Count > 0)
+        {
+            if (MessageBox.Show("Все листы уже написаны. Начать заново с первого листа?",
+                    "Повторная печать", MessageBoxButton.YesNo, MessageBoxImage.Question)
+                != MessageBoxResult.Yes)
+                return;
+            _nextPageToWrite = 0;
+            _previewPageIndex = 0;
+        }
+
+        await WritePageAsync(_nextPageToWrite);
+    }
+
+    private async void OnNextSheetClick(object sender, RoutedEventArgs e)
+    {
+        UpdatePreview();
+        if (_nextPageToWrite <= 0 || _nextPageToWrite >= _pageResults.Count)
+            return;
+
+        await WritePageAsync(_nextPageToWrite);
+    }
+
+    private async Task WritePageAsync(int pageIndex)
+    {
+        if (pageIndex < 0 || pageIndex >= _pageResults.Count)
+        {
+            Status("Номер листа вне диапазона.");
+            return;
+        }
+
+        var pageResult = _pageResults[pageIndex];
+        if (pageResult.Error is not null)
+        {
+            Status(pageResult.Error);
+            return;
+        }
+        _previewPageIndex = pageIndex;
+        ShowPreviewPage();
 
         if (Selected is not { } profile)
         {
@@ -311,7 +465,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        var (lines, error) = GCodeWriter.Build(profile, _strokes,
+        var (lines, error) = GCodeWriter.Build(profile, pageResult.Strokes,
             profile.WriteFeedMmPerMin, profile.PenDownCommand, profile.PenUpCommand,
             profile.PenAlwaysDown);
         if (error is not null)
@@ -320,23 +474,26 @@ public partial class MainWindow : Window
             return;
         }
 
-        var written = PlainText.Text;
-        var remaining = _lastResult?.RemainingText ?? string.Empty;
-
+        var nextPageHint = pageIndex + 1 < _pageResults.Count
+            ? " После листа станок остановится; замените бумагу в том же положении и нажмите «Дальше»."
+            : string.Empty;
+        var paperHint = pageIndex > 0
+            ? "\n\nУстановите чистый лист точно в ту же калиброванную позицию."
+            : string.Empty;
         if (MessageBox.Show(
-                "Пишется один лист — потом станок остановится."
-                + (remaining.Length > 0
-                    ? "\n\nОстаток текста останется в поле «Текст»: положите следующий лист и нажмите «Писать» ещё раз."
-                    : string.Empty)
-                + "\n\nВо время письма программа удерживает моторы. После полного завершения будет установлено $1=0 и отправлен мягкий reset GRBL (Ctrl-X), чтобы снять питание с драйверов. Контроллер перезапустится; перед следующим письмом проверьте его состояние и калибровку. При отмене или ошибке reset не отправляется, моторы остаются удерживаться. Проверьте физическую кнопку аварийной остановки."
+                $"Печатается лист {pageIndex + 1} из {_pageResults.Count}." + nextPageHint + paperHint
+                + "\n\nВо время письма программа удерживает моторы. После завершения будет установлено $1=0 и отправлен мягкий reset GRBL, чтобы снять питание с драйверов. Перед следующим листом контроллер проверит Z0 заново. При отмене или ошибке reset не отправляется; проверьте физическую кнопку аварийной остановки."
                 + "\n\nНачать?",
                 "Письмо", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
             return;
 
         _writing = new CancellationTokenSource();
-        WriteButton.IsEnabled = false;
+        UpdatePageControls();
         StopWriteButton.IsEnabled = true;
         PlainText.IsEnabled = false;
+        ProfileCombo.IsEnabled = false;
+        LoadWordButton.IsEnabled = false;
+        CalibrationButton.IsEnabled = false;
 
         var penCoordinateEstablished = false;
         var writeFailed = false;
@@ -371,24 +528,7 @@ public partial class MainWindow : Window
             if (!_writing.IsCancellationRequested && !writeFailed)
             {
                 completed = true;
-                if (remaining.Length > 0)
-                {
-                    // Пока писали, текст могли править — тогда поле не трогаем.
-                    if (PlainText.Text == written)
-                    {
-                        // Написанное убираем из поля: остаток встанет на следующий лист
-                        // ровно с того символа, где оборвался этот.
-                        PlainText.Text = remaining;
-                        _lastResult = null;
-                        UpdatePreview();
-                    }
-                    Status("Лист написан. " + PenState() +
-                           " В поле «Текст» — остаток для следующего листа.");
-                }
-                else
-                {
-                    Status("Готово: текст написан. " + PenState());
-                }
+                Status($"Лист {pageIndex + 1} из {_pageResults.Count} написан. " + PenState());
             }
         }
         catch (Exception ex)
@@ -456,9 +596,31 @@ public partial class MainWindow : Window
             }
 
             _writing = null;
-            WriteButton.IsEnabled = true;
             StopWriteButton.IsEnabled = false;
-            PlainText.IsEnabled = true;
+
+            if (completed)
+            {
+                _nextPageToWrite = pageIndex + 1;
+                if (_nextPageToWrite < _pageResults.Count)
+                {
+                    _previewPageIndex = _nextPageToWrite;
+                    ShowPreviewPage();
+                    Status($"Лист {pageIndex + 1} из {_pageResults.Count} готов. Замените лист и нажмите «Дальше». " + PenState());
+                }
+                else
+                {
+                    _previewPageIndex = Math.Min(pageIndex, _pageResults.Count - 1);
+                    ShowPreviewPage();
+                    Status($"Готово: все {_pageResults.Count} листов написаны. " + PenState());
+                }
+            }
+
+            bool waitingForNextSheet = _nextPageToWrite > 0 && _nextPageToWrite < _pageResults.Count;
+            PlainText.IsEnabled = !waitingForNextSheet;
+            ProfileCombo.IsEnabled = !waitingForNextSheet && _store.LoadAll().Count > 0;
+            LoadWordButton.IsEnabled = !waitingForNextSheet;
+            CalibrationButton.IsEnabled = !waitingForNextSheet && _client.IsConnected;
+            UpdatePageControls();
         }
     }
 
