@@ -29,6 +29,9 @@ internal sealed class FakeGrbl : Stream
     public int LaserMode { get; set; }
     public List<string> Received { get; } = new();
 
+    /// <summary>Модальный режим: true после «G91» (приложение двигает относительно).</summary>
+    private bool _relative;
+
     public FakeGrbl()
     {
         Write("Grbl 1.1f ['$' for help]\r\n");
@@ -126,6 +129,9 @@ internal sealed class FakeGrbl : Stream
     {
         Received.Add(command);
 
+        if (command == "G91") { _relative = true; Write("ok\r\n"); return; }
+        if (command == "G90") { _relative = false; Write("ok\r\n"); return; }
+
         if (command == "$I")
         {
             Write("[VER:1.1f.20170801:]\r\n[OPT:V,15,128]\r\nok\r\n");
@@ -198,7 +204,7 @@ internal sealed class FakeGrbl : Stream
     {
         State = "Jog";
         // G91-джоги приходят одним смещением: X<d> / Y<d>
-        var relative = body.Contains("G91");
+        var relative = body.Contains("G91") || _relative;
         foreach (var token in body.Split(' ', StringSplitOptions.RemoveEmptyEntries))
         {
             if (token.Length < 2) continue;

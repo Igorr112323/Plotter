@@ -165,8 +165,6 @@ public sealed class GrblTransport : IDisposable
     }
 
     /// <summary>Мягкий сброс контроллера (Ctrl-X).</summary>
-    public void SoftReset() => WriteByte(0x18);
-
     public void Dispose()
     {
         if (_disposed) return;

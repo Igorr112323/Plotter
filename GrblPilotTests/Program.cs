@@ -20,7 +20,6 @@ internal static class Program
 
         TestStatusParsing();
         TestCommands();
-        TestBoardGuard();
         TestCalibration();
         TestAxisMapping();
         EndToEnd();
@@ -69,50 +68,15 @@ internal static class Program
     private static void TestCommands()
     {
         Console.WriteLine("\n[команды]");
-        var jog = $"$J=G91 G21 X{1d.ToString("0.###", CultureInfo.InvariantCulture)} " +
-                  $"F{1000d.ToString("0", CultureInfo.InvariantCulture)}";
-        Check("джог с G91 и подачей", jog == "$J=G91 G21 X1 F1000");
+        var move = $"G1 X{1d.ToString("0.###", CultureInfo.InvariantCulture)} " +
+                   $"F{1000d.ToString("0", CultureInfo.InvariantCulture)}";
+        Check("перемещение в нашем формате", move == "G1 X1 F1000");
         Check("минус сохраняет знак", (-10d).ToString("0.###", CultureInfo.InvariantCulture) == "-10");
         Check("дробный шаг через точку",
             (0.5).ToString("0.###", CultureInfo.InvariantCulture) == "0.5");
 
         var pen = "G90 G21 G1 Z" + (-0.5).ToString("0.###", CultureInfo.InvariantCulture) + " F300";
         Check("опускание пера по Z", pen == "G90 G21 G1 Z-0.5 F300");
-    }
-
-    private static void TestBoardGuard()
-    {
-        Console.WriteLine("\n[проверка платы перед записью]");
-
-        var fake = new FakeGrbl();
-        var client = new GrblClient((_, _) => new GrblTransport("VIRTUAL", 115200, fake));
-        client.ConnectAsync("VIRTUAL", 115200).GetAwaiter().GetResult();
-
-        var settings = client.ReadSettingsAsync().GetAwaiter().GetResult();
-        Check("ответ на $$ разобран", settings.LooksLikeSettingsDump, $"строк: {settings.Count}");
-        Check("$1 прочитан", settings.TryGetInt("$1", out var delay) && delay == 25);
-
-        var good = client.CheckBoardAsync().GetAwaiter().GetResult();
-        Check("плата годна к записи", good.CanWrite, good.FirstBlocking);
-
-        fake.StepIdleDelay = 255;
-        var alwaysOn = client.CheckBoardAsync().GetAwaiter().GetResult();
-        Check("$1=255 не блокирует письмо", alwaysOn.CanWrite, alwaysOn.FirstBlocking);
-        Check("про $1 моторов больше нет замечаний",
-            !alwaysOn.Problems.Any(p => p.Code.Contains("$1", StringComparison.Ordinal)));
-
-        fake.StepIdleDelay = 25;
-        fake.LaserMode = 1;
-        var laser = client.CheckBoardAsync().GetAwaiter().GetResult();
-        Check("$32=1 запрещает запись", !laser.CanWrite);
-        fake.LaserMode = 0;
-
-        var empty = BoardGuard.Check(GrblSettings.Empty);
-        Check("пустой $$ запрещает запись", !empty.CanWrite);
-        Check("отказ пустого $$ упоминает $1",
-            empty.BlockingMessages.Any(m => m.Contains("$1", StringComparison.Ordinal)));
-
-        client.DisconnectQuietly();
     }
 
     private static void TestCalibration()
@@ -228,7 +192,10 @@ internal static class Program
         var (okX, errX) = client.JogAsync('X', 1, 500).GetAwaiter().GetResult();
         Check("шаг по X принят", okX, errX);
         Check("каретка сдвинулась на 1 мм", Math.Abs(fake.X - 1) < 1e-9);
-        Check("команда джога в нужном формате", fake.Received.Contains("$J=G91 G21 X1 F500"));
+        Check("перемещение наше: относительный блок, без $J=",
+            fake.Received.Contains("G91") &&
+            fake.Received.Any(c => c.StartsWith("G1 X1", StringComparison.Ordinal)) &&
+            !fake.Received.Any(c => c.StartsWith("$J=", StringComparison.Ordinal)));
 
         var (okPen, _) = client.SendAsync("G90 G21 G1 Z-0.5 F300").GetAwaiter().GetResult();
         Check("команда по Z принята", okPen);
@@ -237,8 +204,7 @@ internal static class Program
         var (badOk, badError) = client.SendAsync("$Z").GetAwaiter().GetResult();
         Check("ошибка станка распознана", !badOk && badError == "error:3");
 
-        var (okHome, _) = client.HomeAsync().GetAwaiter().GetResult();
-        Check("Home только по явной команде", okHome && fake.Received.Count(c => c == "$H") == 1);
+        Check("команда $H (homing платы) не отправляется никогда", !fake.Received.Contains("$H"));
 
         client.DisconnectQuietly();
         Check("отключение", !client.IsConnected);

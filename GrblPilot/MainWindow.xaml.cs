@@ -63,7 +63,12 @@ public partial class MainWindow : Window
 
     private void RefreshPorts()
     {
-        var ports = GrblClient.GetPorts();
+        // COM1/COM2 — порты материнской платы, плоттера там не бывает:
+        // ставим их в конец, чтобы первым выбирался реальный адаптер станка.
+        var ports = GrblClient.GetPorts()
+            .OrderBy(p => p is "COM1" or "COM2" ? 1 : 0)
+            .ThenBy(p => p)
+            .ToArray();
         var current = PortCombo.SelectedItem as string;
         PortCombo.ItemsSource = ports;
         if (ports.Length == 0)
@@ -297,17 +302,9 @@ public partial class MainWindow : Window
             return;
         }
 
-        // Гейт платы: только чтение «$$». Ничего не пишем, но и не начинаем,
-        // если двигатели не отпускаются ($1=255) или включён лазерный режим ($32≠0).
-        var board = await _client.CheckBoardAsync();
-        if (!board.CanWrite)
-        {
-            Status("Запись отменена: " + board.FirstBlocking);
-            return;
-        }
-        foreach (var warning in board.Problems.Where(p => p.Severity == BoardIssueSeverity.Warning))
-            Status(warning.Message);
-        Status("Пишу. Наше управление пером: моторы держим ($1=255), Z0 — перо поднято, Z+5 — прижим.");
+        // Никаких проверок платы и никаких «$$» перед письмом: управление станком
+        // наше, все команды движения выдаёт PenDrive (удержание моторов, Z0, прижим).
+        Status($"Пишу. Прижим {PressText(profile)} мм, Z0 — перо поднято.");
         if (_strokes.Count == 0)
         {
             Status("Нет текста для письма.");
@@ -429,11 +426,24 @@ public partial class MainWindow : Window
             : $"Z={z.Value.ToString("0.000", CultureInfo.InvariantCulture)} — перо НЕ в нуле, поднимите ручным пультом.";
     }
 
-    private void OnStopWrite(object sender, RoutedEventArgs e)
+    private async void OnStopWrite(object sender, RoutedEventArgs e)
     {
+        // Наша остановка: перестаём отправлять строки и поднимаем перо.
+        // Никаких «!» (feed hold), отмены джога и сбросов платы — это чужое управление.
         _writing?.Cancel();
-        _client.CancelJog();
-        _client.FeedHold();
-        Status("Остановлено.");
+        Status("Останавливаю: поднимаю перо…");
+        try
+        {
+            await _client.SendAsync(PenDrive.Up());
+            Status("Остановлено. " + PenState());
+        }
+        catch (Exception ex)
+        {
+            Status("Остановлено, но перо поднять не удалось: " + ex.Message);
+        }
     }
+
+    private static string PressText(CalibrationProfile profile) =>
+        (profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm)
+            .ToString("0.##", CultureInfo.InvariantCulture);
 }

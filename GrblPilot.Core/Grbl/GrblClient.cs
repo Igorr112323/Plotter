@@ -58,14 +58,10 @@ public sealed class GrblClient : IDisposable
         }
         _transport = transport;
 
-        // Arduino после открытия порта перезагружается: даём ей время и ждём приветствие.
-        await Task.Delay(1200, ct);
-        try
-        {
-            transport.SoftReset();
-        }
-        catch { /* не критично */ }
-        await Task.Delay(700, ct);
+        // Плата после открытия порта перезагружается сама — ждём приветствие.
+        // Сброс 0x18 не отправляем: он перезапускает GRBL, теряет Z0 и обесточивает
+        // двигатели (перо падает). Управление станком наше — без сбросов.
+        await Task.Delay(1500, ct);
 
         // Только read-only опрос версии и состояния. Никаких движений и Home.
         await QueryAsync("$I", 3000, ct).ConfigureAwait(false);
@@ -164,20 +160,6 @@ public sealed class GrblClient : IDisposable
         _inboxSignal.Release();
     }
 
-    /// <summary>Прочитать «$$» — параметры прошивки. Ничего не пишет в плату.</summary>
-    public async Task<GrblSettings> ReadSettingsAsync(int timeoutMs = 5000, CancellationToken ct = default)
-    {
-        var lines = await QueryAsync("$$", timeoutMs, ct).ConfigureAwait(false);
-        return new GrblSettings(lines);
-    }
-
-    /// <summary>Проверка платы перед записью: «$$» + правила BoardGuard (только чтение).</summary>
-    public async Task<BoardCheckResult> CheckBoardAsync(CancellationToken ct = default)
-    {
-        var settings = await ReadSettingsAsync(5000, ct).ConfigureAwait(false);
-        return BoardGuard.Check(settings);
-    }
-
     /// <summary>
     /// Отправить команду движения с ожиданием ok/error.
     /// Возвращает true, если станок принял команду.
@@ -195,28 +177,25 @@ public sealed class GrblClient : IDisposable
         return (true, null);
     }
 
-    /// <summary>Джог по одной оси. Использует $J= (GRBL 1.1) с явным G91.</summary>
-    public Task<(bool Accepted, string? Error)> JogAsync(char axis, double distanceMm,
+    /// <summary>
+    /// Перемещение по одной оси — наше: относительный блок <c>G91</c>, движение,
+    /// возврат в <c>G90</c>. Команда <c>$J=</c> не используется: джог живёт своей
+    /// жизнью (сбрасывается, требует Idle, умеет «отмену»), а нам нужно ровно
+    /// «сдвинуть каретку на N мм» теми же командами, что и при письме.
+    /// </summary>
+    public async Task<(bool Accepted, string? Error)> JogAsync(char axis, double distanceMm,
         double feedMmPerMin, CancellationToken ct = default)
     {
         var dist = distanceMm.ToString("0.###", CultureInfo.InvariantCulture);
         var feed = feedMmPerMin.ToString("0", CultureInfo.InvariantCulture);
-        var command = $"$J=G91 G21 {axis}{dist} F{feed}";
-        return SendAsync(command, 4000, ct);
+
+        var (relative, relativeError) = await SendAsync("G91", 4000, ct).ConfigureAwait(false);
+        if (!relative) return (false, relativeError);
+
+        var result = await SendAsync($"G1 {axis}{dist} F{feed}", 4000, ct).ConfigureAwait(false);
+        await SendAsync("G90", 4000, ct).ConfigureAwait(false);
+        return result;
     }
-
-    /// <summary>Отмена джога (0x85) — работает мгновенно.</summary>
-    public void CancelJog() => _transport?.WriteByte(0x85);
-
-    public void FeedHold() => _transport?.WriteByte((byte)'!');
-    public void Resume() => _transport?.WriteByte((byte)'~');
-    public void SoftReset() => _transport?.SoftReset();
-
-    public Task<(bool Accepted, string? Error)> UnlockAlarmAsync(CancellationToken ct = default)
-        => SendAsync("$X", 4000, ct);
-
-    public Task<(bool Accepted, string? Error)> HomeAsync(CancellationToken ct = default)
-        => SendAsync("$H", 120000, ct);
 
     private void OnLine(string line)
     {
