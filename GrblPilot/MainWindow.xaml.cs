@@ -467,7 +467,7 @@ public partial class MainWindow : Window
 
         var (lines, error) = GCodeWriter.Build(profile, pageResult.Strokes,
             profile.WriteFeedMmPerMin, profile.PenDownCommand, profile.PenUpCommand,
-            profile.PenAlwaysDown);
+            profile.PenAlwaysDown, GCodeWriter.MinimumWritingBoundaryDistanceMm);
         if (error is not null)
         {
             Status(error);

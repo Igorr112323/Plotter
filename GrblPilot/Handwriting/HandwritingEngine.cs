@@ -57,39 +57,49 @@ public sealed class HandwritingEngine
     {
         if (text.Trim().Length == 0) return new Result();
 
-        // Размер листа — только из калибровки. Без снятых углов размеров нет,
-        // и подставлять «A4 по паспорту» нельзя: письмо ушло бы мимо листа.
-        if (profile.WidthMm is not > 0 || profile.HeightMm is not > 0)
-            return new Result { Error = "Сначала откалибруйте лист: нет размеров." };
+        // Размеры берём по реальным сторонам снятого четырёхугольника, а не по
+        // его осевому bounding box: при повороте/трапеции эти значения различаются.
+        if (profile.Corners.Count < 4)
+            return new Result { Error = "Сначала откалибруйте лист: нужны четыре угла." };
 
-        var widthMm = profile.WidthMm!.Value;
-        var heightMm = profile.HeightMm!.Value;
+        var topLeft = profile.Corners[0];
+        var topRight = profile.Corners[1];
+        var bottomLeft = profile.Corners[3];
+        var widthMm = Distance(topLeft.X, topLeft.Y, topRight.X, topRight.Y);
+        var heightMm = Distance(topLeft.X, topLeft.Y, bottomLeft.X, bottomLeft.Y);
+        if (!double.IsFinite(widthMm) || !double.IsFinite(heightMm) || widthMm < 10 || heightMm < 10)
+            return new Result { Error = "Размеры калиброванного листа некорректны." };
+        if (!double.IsFinite(lineStepMm) || lineStepMm <= 0
+            || !double.IsFinite(topInsetMm) || topInsetMm < 0)
+            return new Result { Error = "Шаг строк или верхний отступ некорректен." };
 
         // Шрифт — ровно как в «Рукописи»: 5 мм на строку, ничего не увеличиваем.
         // Он изначально меньше шага строк, поэтому буквы не наезжают друг на друга
         // и не выходят за лист.
         var fontSizeMm = TextRenderer.DefaultFontSizeMm;
         TextRenderer.FontSizeMm = fontSizeMm;
-        var capacityMm = Math.Max(fontSizeMm + 1, heightMm - topInsetMm);
+        var firstLineBottomMm = topInsetMm + fontSizeMm;
+        var lastAllowedGlyphBottomMm = heightMm - ContentInsetMm;
+        if (firstLineBottomMm > lastAllowedGlyphBottomMm)
+            return new Result { Error = "Лист слишком короткий для безопасного поля текста." };
         TextRenderer.PenWidthMm = PenWidthMm;
         // Случайный сдвиг строки вправо убран: именно он выносил строки за край.
         TextRenderer.LeftMarginRandomMm = 0.0;
 
-        // Столько строк, чтобы низ последней строки был ещё на листе: иначе движок
-        // разложил бы текст за край, и он бы молча пропал при обрезке.
+        // Последняя строка должна полностью остаться на безопасной стороне рамки.
         var lines = Math.Max(1,
-            (int)Math.Floor((capacityMm - fontSizeMm) / Math.Max(1, lineStepMm)) + 1);
-        var firstLineBottomMm = Math.Min(topInsetMm + fontSizeMm, heightMm);
+            (int)Math.Floor((lastAllowedGlyphBottomMm - firstLineBottomMm)
+                / Math.Max(1, lineStepMm)) + 1);
 
-        // Лист — ровно снятый четырёхугольник, полей нет: письмо начинается от
-        // левого верхнего угла. FirstLineHeight у движка — низ базовой линии
-        // первой строки, отсчитанный от верха листа.
+        // Письмо отступает от всех сторон рамки на 3 мм: рамка внутри листа ещё
+        // на 2 мм, поэтому контуры букв не касаются и не пересекают чернила рамки.
+        // FirstLineHeight — низ глифа первой строки от верхнего края листа.
         var sheet = new Sheet
         {
             Width = widthMm / 10.0,
             Height = heightMm / 10.0,
-            LeftMargin = 0.0,
-            RightMargin = 0.0,
+            LeftMargin = ContentInsetMm / 10.0,
+            RightMargin = ContentInsetMm / 10.0,
             FirstLineHeight = firstLineBottomMm / MmPerUnit,
             DistBetweenLines = lineStepMm / MmPerUnit,
             LineCount = lines
@@ -102,7 +112,7 @@ public sealed class HandwritingEngine
 
         // Печатается ровно один лист: страницы друг на друга не накладываются.
         var drawing = pages[0];
-        var strokes = Clip(ExtractStrokes(new[] { drawing }), widthMm, heightMm);
+        var strokes = Clip(ExtractStrokes(new[] { drawing }), widthMm, heightMm, ContentInsetMm);
         // Предпросмотр рисуется по тем же штрихам, что уходят в G-code: если что-то
         // вылезло за лист, это видно на экране, а не выясняется на бумаге.
         var preview = RenderStrokes(strokes, widthMm, heightMm, 620, 900);
@@ -137,7 +147,7 @@ public sealed class HandwritingEngine
     /// Штрих не прижимается к краю (иначе по краю листа остался бы след пера),
     /// а обрезается: части вне листа отбрасываются, штрих делится на куски.
     /// </summary>
-    private static List<PenStroke> Clip(List<PenStroke> strokes, double widthMm, double heightMm)
+    private static List<PenStroke> Clip(List<PenStroke> strokes, double widthMm, double heightMm, double insetMm)
     {
         var result = new List<PenStroke>(strokes.Count);
         foreach (var stroke in strokes)
@@ -145,7 +155,8 @@ public sealed class HandwritingEngine
             PenStroke? current = null;
             foreach (var p in stroke.Points)
             {
-                if (p.X < 0 || p.Y < 0 || p.X > widthMm || p.Y > heightMm)
+                if (p.X < insetMm || p.Y < insetMm
+                    || p.X > widthMm - insetMm || p.Y > heightMm - insetMm)
                 {
                     if (current is not null && current.Points.Count > 1) result.Add(current);
                     current = null;
@@ -172,6 +183,16 @@ public sealed class HandwritingEngine
     /// первая строка начинается не от самого края листа, а с запасом.
     /// </summary>
     public const double TopInsetMm = 6.0;
+
+    /// <summary>Геометрическое поле текста от листа; чернильная рамка отступает на 2 мм.</summary>
+    public const double ContentInsetMm = 5.0;
+
+    private static double Distance(double x1, double y1, double x2, double y2)
+    {
+        double dx = x2 - x1;
+        double dy = y2 - y1;
+        return Math.Sqrt(dx * dx + dy * dy);
+    }
 
     /// <summary>
     /// Толщина штриха на экране, мм. Перо плоттера оставляет линию ~0.3 мм, поэтому

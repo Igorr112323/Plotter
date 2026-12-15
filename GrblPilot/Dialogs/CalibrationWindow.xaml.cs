@@ -176,7 +176,7 @@ public partial class CalibrationWindow : Window
         }
 
         if (MessageBox.Show(
-                $"Перо нарисует чернильную рамку внутри снятого контура (отступ {GCodeWriter.OutlineInsetMm:0.#} мм). Уберите посторонние предметы со стола и убедитесь, что перо установлено.\n\nНачать обводку?",
+                $"Перо нарисует чернильную рамку внутри снятого контура (отступ {GCodeWriter.OutlineInsetMm:0.#} мм). После замыкания рамки перо останется опущенным в конечной точке, а моторы будут отпущены. Уберите посторонние предметы со стола и убедитесь, что перо установлено.\n\nНачать обводку?",
                 "Обвести края листа", MessageBoxButton.YesNo, MessageBoxImage.Warning)
             != MessageBoxResult.Yes)
             return;
@@ -203,8 +203,8 @@ public partial class CalibrationWindow : Window
 
             var (released, releaseError) = await _client.SendAsync(PenDrive.ReleaseMotors());
             ShowHint(released
-                ? "Контур обведён чернилами. Перо поднято, моторы отпущены."
-                : "Контур обведён и перо поднято, но отпускание моторов не подтверждено: "
+                ? "Контур обведён чернилами. Перо осталось опущенным, моторы отпущены."
+                : "Контур обведён, перо осталось опущенным, но отпускание моторов не подтверждено: "
                     + (releaseError ?? "нет ответа"));
         }
         catch (Exception ex)

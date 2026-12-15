@@ -318,11 +318,35 @@ internal static class Program
         Check("рамка проходит внутри правого и нижнего краёв",
             outline.Contains("G1 X208.000 Y22.000 ; сторона рамки") &&
             outline.Contains("G1 X208.000 Y315.000 ; сторона рамки"));
-        Check("рамка замыкается чернилами и поднимает перо в конце",
+        Check("рамка замыкается чернилами и не поднимает перо после обводки",
             outline.Count(l => l.StartsWith("G1 X", StringComparison.Ordinal)) == 4 &&
-            outline[^2].StartsWith("G1 Z0 F3000", StringComparison.Ordinal));
+            !outline.SkipWhile(l => !l.StartsWith("G1 X", StringComparison.Ordinal))
+                .Skip(4).Any(l => l.StartsWith("G1 Z0", StringComparison.Ordinal)) &&
+            outline[^1].StartsWith("G4 P0.1", StringComparison.Ordinal));
         Check("рамка включает установку Z0",
             outline.Any(l => l.StartsWith("G92 Z0", StringComparison.Ordinal)));
+
+        var (unsafeTextCode, unsafeTextError) = GCodeWriter.Build(profile,
+            new List<PenStroke> { stroke }, 800, null, null, false,
+            minimumBoundaryDistanceMm: GCodeWriter.MinimumWritingBoundaryDistanceMm);
+        Check("строки за пределами безопасного поля отклоняются",
+            unsafeTextError is not null && unsafeTextCode.Count == 0);
+
+        var trapezoid = new CalibrationProfile
+        {
+            Corners = new List<CornerPoint>
+            {
+                new() { X = 10, Y = 20 }, new() { X = 210, Y = 20 },
+                new() { X = 190, Y = 317 }, new() { X = 10, Y = 317 }
+            }
+        };
+        var trapezoidStroke = new PenStroke();
+        trapezoidStroke.Points.Add(new StrokePoint(100, 100));
+        trapezoidStroke.Points.Add(new StrokePoint(101, 101));
+        var (trapezoidCode, trapezoidError) = GCodeWriter.Build(trapezoid,
+            new List<PenStroke> { trapezoidStroke }, 800, null, null, false);
+        Check("трапециевидная калибровка отображается билинейно",
+            trapezoidError is null && trapezoidCode.Contains("G0 X106.633 Y120.000"));
 
         var concave = new CalibrationProfile
         {
