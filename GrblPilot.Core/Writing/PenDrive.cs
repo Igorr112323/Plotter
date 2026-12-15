@@ -8,8 +8,8 @@ namespace GrblPilot.Writing;
 /// последовательность:
 ///
 ///   1. во время письма моторы держат каретку (<c>$1=255</c>), чтобы оси не
-///      сместились под нагрузкой; после штатного завершения <c>$1=250</c> возвращает
-///      короткий idle timeout, и моторы отпускаются через 250 мс простоя;
+///      сместились под нагрузкой; после штатного завершения <c>$1=0</c> просит
+///      GRBL отпустить моторы сразу при переходе в простой;
 ///   2. ноль Z — верхний упор, найденный медленной доводкой (<c>F180</c>).
 ///      В этом положении перо свободно (не касается бумаги);
 ///   3. перо вверх — <c>G1 Z0</c>, перо вниз — <c>G1 Z±press</c>. Никаких пауз
@@ -27,8 +27,8 @@ public static class PenDrive
     public const double UpFeed = 3000;
     public const double DownFeed = 1000;
     public const double HomeFeed = 180;
-    /// <summary>После штатного письма отпустить моторы через 250 мс простоя.</summary>
-    public const int MotorIdleDelayMs = 250;
+    /// <summary>После штатного письма отпустить моторы сразу при простое.</summary>
+    public const int MotorIdleDelayMs = 0;
     public static string ReleaseMotors() => $"$1={MotorIdleDelayMs}";
 
     /// <summary>Координата прижима: при invert «вниз» — это плюс Z.</summary>
