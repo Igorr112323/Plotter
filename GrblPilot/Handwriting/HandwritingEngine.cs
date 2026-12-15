@@ -231,7 +231,15 @@ public sealed class HandwritingEngine
     {
         // Flatten даёт уже сглаженную геометрию в её собственных координатах;
         // дальше переводим точки в координаты страницы (пиксели растра движка).
-        var flattened = geometry.GetFlattenedPathGeometry(0.02, ToleranceType.Absolute);
+        // SVG outlines are in local viewBox units, then scaled down to page pixels.
+        // Flatten to a quarter page-pixel of error (about 0.017 mm on the sheet),
+        // rather than the old 0.02 local-unit tolerance which generated thousands
+        // of unresolvable G1 micro-segments and made the plotter chatter and crawl.
+        var xScale = Math.Sqrt(matrix.M11 * matrix.M11 + matrix.M12 * matrix.M12);
+        var yScale = Math.Sqrt(matrix.M21 * matrix.M21 + matrix.M22 * matrix.M22);
+        var pageScale = Math.Max(xScale, yScale);
+        var flattenTolerance = pageScale > 1e-9 ? 0.25 / pageScale : 0.1;
+        var flattened = geometry.GetFlattenedPathGeometry(flattenTolerance, ToleranceType.Absolute);
 
         foreach (var figure in flattened.Figures)
         {

@@ -161,10 +161,9 @@ namespace GrblPilot.Handwriting
         private const bool letterSpacingRandomEnabled = true;
         private const bool wordWrapEnabled = true;
         private const bool hyphenateWords = true;
-        // The original handwriting renderer draws straight links between glyphs.
-        // In a plotter those become extra G-code strokes that can cross finished letters;
-        // each glyph/stroke must instead be a separate pen-down/up operation.
-        private const bool connectLetters = false;
+        // Keep the font's cursive links; DrawConnections below rejects unusually
+        // long links so a gap cannot be bridged by a line through the word.
+        private const bool connectLetters = true;
 
         /// <summary>Высота строки по умолчанию, мм — такая же, как в «Рукописи».</summary>
         public static double DefaultFontSizeMm => defaultFontSizeMm;
@@ -983,6 +982,14 @@ namespace GrblPilot.Handwriting
                         current.CursorY * scaleY,
                         fontHeight,
                         false);
+
+                    // A connector should bridge adjacent glyphs, not span a large gap
+                    // that could cut across the word. The font uses ~1 mm spacing.
+                    var dx = input.X - output.X;
+                    var dy = input.Y - output.Y;
+                    if (dx * dx + dy * dy > fontHeight * fontHeight * 0.16)
+                        continue;
+
                     context.DrawLine(connectorPen, output, input);
                 }
             }
