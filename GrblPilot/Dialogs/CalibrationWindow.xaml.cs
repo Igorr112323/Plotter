@@ -184,6 +184,8 @@ public partial class CalibrationWindow : Window
         _isTracingOutline = true;
         UpdateControls(_client.Status ?? new GrblStatus());
         ShowHint("Обводка выполняется. Не перемещайте лист и не закрывайте окно…");
+        int acceptedContourSides = 0;
+        int motionTimeoutMs = EstimateOutlineMotionTimeoutMs(outlineProfile);
         try
         {
             foreach (string line in lines)
@@ -192,9 +194,14 @@ public partial class CalibrationWindow : Window
                     throw new InvalidOperationException("Связь со станком потеряна во время обводки.");
                 if (line.StartsWith(';')) continue;
 
-                var (accepted, commandError) = await _client.SendAsync(line, 6000);
+                int timeoutMs = line.StartsWith("G4 P0.1", StringComparison.Ordinal)
+                    ? motionTimeoutMs
+                    : 6000;
+                var (accepted, commandError) = await _client.SendAsync(line, timeoutMs);
                 if (!accepted)
                     throw new InvalidOperationException($"Команда «{line}» отклонена: {commandError}");
+                if (line.StartsWith("G1 X", StringComparison.Ordinal))
+                    acceptedContourSides++;
             }
 
             var (released, releaseError) = await _client.SendAsync(PenDrive.ReleaseMotors());
@@ -205,14 +212,59 @@ public partial class CalibrationWindow : Window
         }
         catch (Exception ex)
         {
-            ShowError("Обводка остановлена: " + ex.Message
-                + " Перо автоматически не поднималось; проверьте положение станка вручную.");
+            string recoveryNote = string.Empty;
+            if (acceptedContourSides == 4 && _client.IsConnected
+                && await WaitForIdleAsync(motionTimeoutMs))
+            {
+                var (released, releaseError) = await _client.SendAsync(PenDrive.ReleaseMotors(), 6000);
+                recoveryNote = released
+                    ? " Станок завершил контур; моторы отпущены."
+                    : " Моторы не удалось отпустить: " + (releaseError ?? "нет ответа") + ".";
+            }
+            else
+                recoveryNote = " Движение не подтверждено как завершённое; моторы не отпускались, проверьте станок вручную.";
+
+            ShowError("Обводка: " + ex.Message + recoveryNote
+                + " Перо автоматически не поднималось.");
         }
         finally
         {
             _isTracingOutline = false;
             UpdateControls(_client.Status ?? new GrblStatus());
         }
+    }
+
+    private int EstimateOutlineMotionTimeoutMs(CalibrationProfile profile)
+    {
+        double perimeter = 0;
+        for (int i = 0; i < 4; i++)
+        {
+            var a = _corners[i];
+            var b = _corners[(i + 1) % 4];
+            double dx = b.X - a.X;
+            double dy = b.Y - a.Y;
+            perimeter += Math.Sqrt(dx * dx + dy * dy);
+        }
+
+        double feed = profile.WriteFeedMmPerMin > 0 ? profile.WriteFeedMmPerMin : 1200;
+        double estimatedMs = perimeter / feed * 60_000 + 30_000;
+        return (int)Math.Clamp(estimatedMs, 30_000, 600_000);
+    }
+
+    private async Task<bool> WaitForIdleAsync(int timeoutMs)
+    {
+        // Let the periodic GRBL status poll observe the final queued motion first.
+        await Task.Delay(500);
+        var deadline = DateTime.UtcNow.AddMilliseconds(timeoutMs);
+        while (DateTime.UtcNow < deadline)
+        {
+            if (!_client.IsConnected || _client.Status?.State == GrblState.Alarm)
+                return false;
+            if (_client.Status?.State == GrblState.Idle)
+                return true;
+            await Task.Delay(250);
+        }
+        return false;
     }
 
     private void OnUndoCorner(object sender, RoutedEventArgs e)
