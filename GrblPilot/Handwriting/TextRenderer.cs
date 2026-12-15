@@ -161,7 +161,10 @@ namespace GrblPilot.Handwriting
         private const bool letterSpacingRandomEnabled = true;
         private const bool wordWrapEnabled = true;
         private const bool hyphenateWords = true;
-        private const bool connectLetters = true;
+        // The original handwriting renderer draws straight links between glyphs.
+        // In a plotter those become extra G-code strokes that can cross finished letters;
+        // each glyph/stroke must instead be a separate pen-down/up operation.
+        private const bool connectLetters = false;
 
         /// <summary>Высота строки по умолчанию, мм — такая же, как в «Рукописи».</summary>
         public static double DefaultFontSizeMm => defaultFontSizeMm;
