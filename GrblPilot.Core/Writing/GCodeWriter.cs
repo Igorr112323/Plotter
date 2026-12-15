@@ -67,11 +67,13 @@ public static class GCodeWriter
         }
 
         var placed = false;
+        StrokePoint? writingStart = null;
         foreach (var stroke in strokes)
         {
             if (stroke.Points.Count == 0) continue;
 
             var first = Map(stroke.Points[0]);
+            writingStart ??= first;
             lines.Add($"G0 X{F(first.X)} Y{F(first.Y)}");
             // Перо уже прижато в начале программы; между штрихами поднимаем и опускаем.
             if (!penAlwaysDown)
@@ -93,14 +95,15 @@ public static class GCodeWriter
         if (!placed)
             return (new List<string>(), "Нет текста для письма.");
 
-        if (!penAlwaysDown)
-        {
-            // Хвост программы: явный подъём пера в конце листа. Он нужен даже тогда,
-            // когда последний штрих уже поднял перо: так перо гарантированно вверху,
-            // и по состоянию станка видно, что печать закончена.
-            lines.Add($"F{PenDrive.UpFeed.ToString("0", CultureInfo.InvariantCulture)} ; подача подъёма");
-            lines.Add(PenDrive.Up());
-        }
+        // После последнего штриха всегда поднять перо, даже в режиме «перо постоянно
+        // опущено»: возврат к первому месту письма должен пройти без следа на листе.
+        lines.Add($"F{PenDrive.UpFeed.ToString("0", CultureInfo.InvariantCulture)} ; подача подъёма");
+        lines.Add(PenDrive.Up());
+
+        // Как WordPlotter, возвращаемся в начало задания. В GrblPilot это первая
+        // точка первого штриха на листе (не машинный ноль и не точка калибровки).
+        if (writingStart is { } start)
+            lines.Add($"G0 X{F(start.X)} Y{F(start.Y)} ; возврат в начало письма");
 
         return (lines, null);
 
