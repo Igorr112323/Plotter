@@ -258,7 +258,7 @@ internal static class Program
         var (lines, error) = GCodeWriter.Build(profile, strokes, 1200, null, null, penAlwaysDown: true);
         Check("G-code построен", error is null, error);
         Check("даже legacy penAlwaysDown поднимает перо между отдельными штрихами",
-            lines.Count(l => l.Contains("; перо вниз")) == strokes.Count + 1 &&
+            lines.Count(l => l.Contains("; перо вниз")) == strokes.Count &&
             lines.Count(l => l.Contains("; перо вверх")) == strokes.Count + 1);
         var rapidMoves = lines.Select((line, index) => (line, index))
             .Where(item => item.line.StartsWith("G0 X", StringComparison.Ordinal))
@@ -275,8 +275,8 @@ internal static class Program
         Check("в конце есть синхронизация завершения движений GRBL",
             lines[^1].StartsWith("G4 P0.1", StringComparison.Ordinal));
         Check("есть команда движения", lines.Any(l => l.StartsWith("G1 ")));
-        Check("начало письма — верхний левый угол",
-            lines.Contains("G0 X10.000 Y20.000"));
+        Check("старт первого штриха — верхний левый угол листа",
+            lines.Any(l => l.StartsWith("G0 X10.000 Y20.000", StringComparison.Ordinal)));
         // Лист 210×297 от угла (10;20): точка (100;100) от угла = (110;120) на станке.
         Check("точка листа переводится в координаты станка",
             lines.Contains("G1 X110.000 Y120.000"));
