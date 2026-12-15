@@ -250,8 +250,8 @@ internal static class Program
 
         var (lines, error) = GCodeWriter.Build(profile, strokes, 1200, null, null, penAlwaysDown: true);
         Check("G-code построен", error is null, error);
-        Check("penAlwaysDown опускает перо один раз и поднимает перед возвратом",
-            lines.Count(l => l.Contains("; перо вниз")) == 1 &&
+        Check("penAlwaysDown: опускает для письма и повторно после возврата",
+            lines.Count(l => l.Contains("; перо вниз")) == 2 &&
             lines.Count(l => l.Contains("; перо вверх")) == 1);
         Check("после письма возвращается к началу первого штриха",
             lines[^2].StartsWith("G0 X10.000 Y20.000", StringComparison.Ordinal));
