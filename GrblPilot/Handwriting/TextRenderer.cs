@@ -949,7 +949,28 @@ namespace GrblPilot.Handwriting
                 double scaleY = bitmapPixelsPerMillimeterY / dotsPerMillimeter;
                 double fontHeight = state.FontHeight * scaleY;
                 double glyphStrokeWidth = penWidthLogical * scaleY;
+                var connectorPen = new Pen(inkBrush, connectorWidthLogical * scaleY)
+                {
+                    StartLineCap = PenLineCap.Round,
+                    EndLineCap = PenLineCap.Round,
+                    LineJoin = PenLineJoin.Round
+                };
+                if (connectorPen.CanFreeze)
+                    connectorPen.Freeze();
 
+                var connectionAfter = new Dictionary<GlyphPlacement, GlyphPlacement>();
+                if (connectLetters)
+                {
+                    foreach (List<GlyphPlacement> word in state.StoredWordItems)
+                    {
+                        for (int symbolIndex = 1; symbolIndex < word.Count; symbolIndex++)
+                            connectionAfter[word[symbolIndex - 1]] = word[symbolIndex];
+                    }
+                }
+
+                // Emit glyphs and their outgoing cursive joins in reading order.
+                // Previously every glyph was drawn first and all joins were appended
+                // afterward, making the plotter traverse the page a second time.
                 for (int i = 0; i < state.PlacedSymbols.Count; i++)
                 {
                     GlyphPlacement placement = state.PlacedSymbols[i];
@@ -962,70 +983,53 @@ namespace GrblPilot.Handwriting
                         fontHeight,
                         inkBrush,
                         glyphStrokeWidth);
-                }
 
-                if (connectLetters)
-                    DrawConnections(context, state, scaleX, scaleY, fontHeight);
+                    if (connectionAfter.TryGetValue(placement, out var next))
+                        DrawConnection(context, placement, next, connectorPen,
+                            scaleX, scaleY, fontHeight);
+                }
             }
             return drawing;
         }
 
-        private static void DrawConnections(DrawingContext context, PageState state,
-            double scaleX, double scaleY, double fontHeight)
+        private static void DrawConnection(DrawingContext context, GlyphPlacement previous,
+            GlyphPlacement current, Pen connectorPen, double scaleX, double scaleY, double fontHeight)
         {
-            var connectorPen = new Pen(inkBrush, connectorWidthLogical * scaleY)
-            {
-                StartLineCap = PenLineCap.Round,
-                EndLineCap = PenLineCap.Round,
-                LineJoin = PenLineJoin.Round
-            };
-            if (connectorPen.CanFreeze)
-                connectorPen.Freeze();
+            if (!previous.IsActive || !current.IsActive)
+                return;
 
-            for (int wordIndex = 0; wordIndex < state.StoredWordItems.Count; wordIndex++)
-            {
-                List<GlyphPlacement> word = state.StoredWordItems[wordIndex];
-                for (int symbolIndex = 1; symbolIndex < word.Count; symbolIndex++)
-                {
-                    GlyphPlacement previous = word[symbolIndex - 1];
-                    GlyphPlacement current = word[symbolIndex];
-                    if (!previous.IsActive || !current.IsActive)
-                        continue;
+            WpfPoint output = previous.Glyph.GetConnectionPoint(
+                previous.CursorX * scaleX,
+                previous.CursorY * scaleY,
+                fontHeight,
+                true);
+            WpfPoint input = current.Glyph.GetConnectionPoint(
+                current.CursorX * scaleX,
+                current.CursorY * scaleY,
+                fontHeight,
+                false);
 
-                    WpfPoint output = previous.Glyph.GetConnectionPoint(
-                        previous.CursorX * scaleX,
-                        previous.CursorY * scaleY,
-                        fontHeight,
-                        true);
-                    WpfPoint input = current.Glyph.GetConnectionPoint(
-                        current.CursorX * scaleX,
-                        current.CursorY * scaleY,
-                        fontHeight,
-                        false);
+            // Join in reading direction only. Long/backwards links can cross
+            // a glyph or bridge a word, so leave those as separate strokes.
+            double dx = input.X - output.X;
+            double dy = input.Y - output.Y;
+            double maxLength = fontHeight * 1.25;
+            if (dx <= 0.0 || dx * dx + dy * dy > maxLength * maxLength)
+                return;
 
-                    // Join in reading direction only. Long/backwards links can cross
-                    // a glyph or bridge a word, so leave those as separate strokes.
-                    double dx = input.X - output.X;
-                    double dy = input.Y - output.Y;
-                    double maxLength = fontHeight * 1.25;
-                    if (dx <= 0.0 || dx * dx + dy * dy > maxLength * maxLength)
-                        continue;
-
-                    // A cubic with mostly horizontal end tangents follows a cursive
-                    // connector through the inter-glyph gap instead of slicing across
-                    // the letter bodies like a direct anchor-to-anchor line.
-                    double lead = Math.Min(dx * 0.35, fontHeight * 0.2);
-                    var figure = new PathFigure { StartPoint = output, IsClosed = false };
-                    figure.Segments.Add(new BezierSegment(
-                        new WpfPoint(output.X + lead, output.Y + dy * 0.08),
-                        new WpfPoint(input.X - lead, input.Y - dy * 0.08),
-                        input,
-                        true));
-                    var connector = new PathGeometry();
-                    connector.Figures.Add(figure);
-                    context.DrawGeometry(null, connectorPen, connector);
-                }
-            }
+            // A cubic with mostly horizontal end tangents follows a cursive
+            // connector through the inter-glyph gap instead of slicing across
+            // the letter bodies like a direct anchor-to-anchor line.
+            double lead = Math.Min(dx * 0.35, fontHeight * 0.2);
+            var figure = new PathFigure { StartPoint = output, IsClosed = false };
+            figure.Segments.Add(new BezierSegment(
+                new WpfPoint(output.X + lead, output.Y + dy * 0.08),
+                new WpfPoint(input.X - lead, input.Y - dy * 0.08),
+                input,
+                true));
+            var connector = new PathGeometry();
+            connector.Figures.Add(figure);
+            context.DrawGeometry(null, connectorPen, connector);
         }
 
         private static Bitmap CreateSheetImage(Sheet sheet, DrawingGroup pageDrawing)
