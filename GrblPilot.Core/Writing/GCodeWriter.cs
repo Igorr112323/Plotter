@@ -99,19 +99,22 @@ public static class GCodeWriter
                 return (new List<string>(), "Не удалось построить безопасную рамку внутри контура.");
         }
 
+        // Corners are captured from GRBL MPos, so every XY block must use G53;
+        // G90 alone addresses the active work coordinate system (G54) and can shift
+        // the entire drawing by WCO from the calibrated physical paper position.
         var lines = new List<string> { "G21 ; миллиметры", "G90 ; абсолютные координаты" };
         lines.AddRange(PenDrive.Start(
             profile.PenHomeMm >= 0 ? profile.PenHomeMm : PenDrive.DefaultHomeMm,
             profile.PenInvertZ));
         lines.Add($"F{profile.WriteFeedMmPerMin.ToString("0", CultureInfo.InvariantCulture)} ; подача контура");
-        lines.Add($"G0 X{F(outline[0].X)} Y{F(outline[0].Y)} ; старт рамки");
+        lines.Add($"G53 G0 X{F(outline[0].X)} Y{F(outline[0].Y)} ; старт рамки");
         lines.Add(PenDrive.Down(
             profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm,
             profile.PenInvertZ));
         for (int i = 1; i <= outline.Length; i++)
         {
             StrokePoint point = outline[i % outline.Length];
-            lines.Add($"G1 X{F(point.X)} Y{F(point.Y)} ; сторона рамки");
+            lines.Add($"G53 G1 X{F(point.X)} Y{F(point.Y)} ; сторона рамки");
         }
         // Leave Z at writing pressure as requested after tracing; the caller releases
         // the motors after the final XY move has completed.
@@ -195,6 +198,8 @@ public static class GCodeWriter
                 .Any(point => !IsAtLeastDistanceInside(Map(point), minimumBoundaryDistanceMm)))
             return (new List<string>(), "Текст не помещается внутри безопасной зоны листа; печать отменена, за рамку ничего не выйдет.");
 
+        // Calibration stores MPos coordinates. Use G53 for every XY move so the
+        // active G54/WCO cannot offset text or the final return to corner 1.
         var lines = new List<string>
         {
             "G21 ; миллиметры",
@@ -226,7 +231,7 @@ public static class GCodeWriter
             if (stroke.Points.Count == 0) continue;
 
             var first = Map(stroke.Points[0]);
-            lines.Add($"G0 X{F(first.X)} Y{F(first.Y)}");
+            lines.Add($"G53 G0 X{F(first.X)} Y{F(first.Y)}");
             // Каждый раздельный штрих начинается с поднятым пером на холостом ходе.
             lines.Add(PenDrive.Down(
                 profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm,
@@ -236,7 +241,7 @@ public static class GCodeWriter
             for (var i = 1; i < stroke.Points.Count; i++)
             {
                 var p = Map(stroke.Points[i]);
-                lines.Add($"G1 X{F(p.X)} Y{F(p.Y)}");
+                lines.Add($"G53 G1 X{F(p.X)} Y{F(p.Y)}");
             }
 
             lines.Add(PenDrive.Up());
@@ -251,7 +256,7 @@ public static class GCodeWriter
         // дополнительную точку чернил на начале слова.
         lines.Add($"F{PenDrive.UpFeed.ToString("0", CultureInfo.InvariantCulture)} ; подача подъёма");
         lines.Add(PenDrive.Up());
-        lines.Add($"G0 X{F(c1.X)} Y{F(c1.Y)} ; возврат в угол листа");
+        lines.Add($"G53 G0 X{F(c1.X)} Y{F(c1.Y)} ; возврат в угол листа");
 
         // GRBL acknowledges buffered moves before they physically finish. Dwell
         // synchronizes with the planner before end-of-job motor settings are sent.

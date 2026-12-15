@@ -202,7 +202,7 @@ public partial class CalibrationWindow : Window
                 var (accepted, commandError) = await _client.SendAsync(line, timeoutMs);
                 if (!accepted)
                     throw new InvalidOperationException($"Команда «{line}» отклонена: {commandError}");
-                if (line.StartsWith("G1 X", StringComparison.Ordinal))
+                if (line.StartsWith("G53 G1 X", StringComparison.Ordinal))
                     acceptedContourSides++;
             }
 

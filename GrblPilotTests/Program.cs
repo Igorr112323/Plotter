@@ -306,11 +306,18 @@ internal static class Program
 
         var (lines, error) = GCodeWriter.Build(profile, strokes, 1200, null, null, penAlwaysDown: true);
         Check("G-code построен", error is null, error);
+        Check("XY-команды письма используют машинные координаты калибровки (G53)",
+            lines.Where(line => line.Contains(" X", StringComparison.Ordinal)
+                    && (line.StartsWith("G0 ", StringComparison.Ordinal)
+                        || line.StartsWith("G1 ", StringComparison.Ordinal)
+                        || line.StartsWith("G53 ", StringComparison.Ordinal)))
+                .All(line => line.StartsWith("G53 G0 ", StringComparison.Ordinal)
+                    || line.StartsWith("G53 G1 ", StringComparison.Ordinal)));
         Check("даже legacy penAlwaysDown поднимает перо между отдельными штрихами",
             lines.Count(l => l.Contains("; перо вниз")) == strokes.Count &&
             lines.Count(l => l.Contains("; перо вверх")) == strokes.Count + 1);
         var rapidMoves = lines.Select((line, index) => (line, index))
-            .Where(item => item.line.StartsWith("G0 X", StringComparison.Ordinal))
+            .Where(item => item.line.StartsWith("G53 G0 X", StringComparison.Ordinal))
             .Select(item => item.index)
             .ToList();
         Check("между первым и вторым штрихом G0 идёт только после подъёма пера",
@@ -318,17 +325,17 @@ internal static class Program
             lines[rapidMoves[1] - 1].StartsWith("G1 Z0 F3000", StringComparison.Ordinal) &&
             lines[rapidMoves[1] + 1].StartsWith("G1 Z5.000 F1000", StringComparison.Ordinal));
         Check("после письма с поднятым пером возвращается в угол листа",
-            lines[^2].StartsWith("G0 X10.000 Y20.000 ; возврат в угол листа", StringComparison.Ordinal));
+            lines[^2].StartsWith("G53 G0 X10.000 Y20.000 ; возврат в угол листа", StringComparison.Ordinal));
         Check("в углу листа перо остаётся поднятым, повторного опускания нет",
             !lines.Skip(lines.Count - 2).Any(l => l.StartsWith("G1 Z5.000", StringComparison.Ordinal)));
         Check("в конце есть синхронизация завершения движений GRBL",
             lines[^1].StartsWith("G4 P0.1", StringComparison.Ordinal));
         Check("есть команда движения", lines.Any(l => l.StartsWith("G1 ")));
         Check("старт первого штриха — верхний левый угол листа",
-            lines.Any(l => l.StartsWith("G0 X10.000 Y20.000", StringComparison.Ordinal)));
+            lines.Any(l => l.StartsWith("G53 G0 X10.000 Y20.000", StringComparison.Ordinal)));
         // Лист 210×297 от угла (10;20): точка (100;100) от угла = (110;120) на станке.
         Check("точка листа переводится в координаты станка",
-            lines.Contains("G1 X110.000 Y120.000"));
+            lines.Contains("G53 G1 X110.000 Y120.000"));
         Check("подача в программе", lines.Any(l => l.StartsWith("F")));
 
         var (withPen, _) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
@@ -351,7 +358,7 @@ internal static class Program
         // Точка ровно в правом нижнем углу листа; за калибровку выходить нельзя,
         // поэтому ожидаем снятый угол (210;317), а не «на 10 мм правее».
         Check("правый нижний угол листа не выходит за калибровку",
-            cornerError is null && cornerCode.Contains("G0 X210.000 Y317.000"));
+            cornerError is null && cornerCode.Contains("G53 G0 X210.000 Y317.000"));
 
         var broken = new CalibrationProfile();
         var (_, brokenError) = GCodeWriter.Build(broken, strokes, 800, "M3", "M5", false);
@@ -361,13 +368,13 @@ internal static class Program
         var (outline, outlineError) = GCodeWriter.BuildOutline(profile);
         Check("рамка строится по четырём углам", outlineError is null, outlineError);
         Check("рамка начинает на 2 мм внутри верхнего левого угла",
-            outline.Contains("G0 X12.000 Y22.000 ; старт рамки"));
+            outline.Contains("G53 G0 X12.000 Y22.000 ; старт рамки"));
         Check("рамка проходит внутри правого и нижнего краёв",
-            outline.Contains("G1 X208.000 Y22.000 ; сторона рамки") &&
-            outline.Contains("G1 X208.000 Y315.000 ; сторона рамки"));
+            outline.Contains("G53 G1 X208.000 Y22.000 ; сторона рамки") &&
+            outline.Contains("G53 G1 X208.000 Y315.000 ; сторона рамки"));
         Check("рамка замыкается чернилами и не поднимает перо после обводки",
-            outline.Count(l => l.StartsWith("G1 X", StringComparison.Ordinal)) == 4 &&
-            !outline.SkipWhile(l => !l.StartsWith("G1 X", StringComparison.Ordinal))
+            outline.Count(l => l.StartsWith("G53 G1 X", StringComparison.Ordinal)) == 4 &&
+            !outline.SkipWhile(l => !l.StartsWith("G53 G1 X", StringComparison.Ordinal))
                 .Skip(4).Any(l => l.StartsWith("G1 Z0", StringComparison.Ordinal)) &&
             outline[^1].StartsWith("G4 P0.1", StringComparison.Ordinal));
         Check("рамка включает установку Z0",
@@ -393,7 +400,7 @@ internal static class Program
         var (trapezoidCode, trapezoidError) = GCodeWriter.Build(trapezoid,
             new List<PenStroke> { trapezoidStroke }, 800, null, null, false);
         Check("трапециевидная калибровка отображается билинейно",
-            trapezoidError is null && trapezoidCode.Contains("G0 X106.633 Y120.000"));
+            trapezoidError is null && trapezoidCode.Contains("G53 G0 X106.633 Y120.000"));
 
         var smallPaper = new List<CornerPoint>
         {
