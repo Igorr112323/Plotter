@@ -410,8 +410,20 @@ internal static class Program
             fitError is null && fittedStrokes.Count == 1 && fittedStrokes[0].Points.Count == 2
             && Math.Abs(fittedStrokes[0].Points.Min(p => p.X) - 5) < 1e-6
             && fittedStrokes[0].Points.Max(p => p.X) <= 95
-            && Math.Abs(fittedStrokes[0].Points.Min(p => p.Y) - 5) < 1e-6
+            && fittedStrokes[0].Points.Min(p => p.Y) >= 5
+            && fittedStrokes[0].Points.Max(p => p.Y) <= 45
             && fittedStrokes[0].Points[0] != oversizedWord.Points[0]);
+
+        var tallWideStroke = new PenStroke();
+        tallWideStroke.Points.Add(new StrokePoint(0, 0));
+        tallWideStroke.Points.Add(new StrokePoint(100, 60));
+        var (axisFitted, axisFitError) = StrokeFitter.FitToSheet(
+            new List<PenStroke> { tallWideStroke }, 100, 50, smallPaper, 5,
+            GCodeWriter.MinimumWritingBoundaryDistanceMm);
+        Check("высота не уменьшает ширину и не создаёт пустое поле справа",
+            axisFitError is null && axisFitted.Count == 1
+            && Math.Abs(axisFitted[0].Points.Min(p => p.X) - 5) < 1e-6
+            && Math.Abs(axisFitted[0].Points.Max(p => p.X) - 95) < 1e-6);
 
         var smallTrapezoid = new List<CornerPoint>
         {

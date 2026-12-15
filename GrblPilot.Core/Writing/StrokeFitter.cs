@@ -3,8 +3,8 @@ using GrblPilot.Profiles;
 namespace GrblPilot.Writing;
 
 /// <summary>
-/// Repositions and uniformly scales complete pen strokes to fit the calibrated
-/// sheet's safe interior. Geometry is never clipped or discarded.
+/// Repositions and scales complete pen strokes to fit the calibrated sheet's
+/// safe interior. Geometry is never clipped or discarded.
 /// </summary>
 public static class StrokeFitter
 {
@@ -68,31 +68,21 @@ public static class StrokeFitter
         if (targetWidth <= 0 || targetHeight <= 0)
             return (new List<PenStroke>(), "Лист слишком мал для безопасного размещения текста.");
 
-        double scale = Math.Min(1.0, Math.Min(
-            sourceWidth > 0 ? targetWidth / sourceWidth : 1.0,
-            sourceHeight > 0 ? targetHeight / sourceHeight : 1.0));
-        double offsetX;
-        double offsetY;
-        if (scale < 1.0)
-        {
-            // Scale from the left safe inset instead of centering the whole block.
-            // Centering here created a fake paragraph indent (often ~2 cm) whenever
-            // any dimension forced the text block to shrink.
-            offsetX = contentInsetMm - minX * scale;
-            // Keep the first row near the top inset; do not vertically center a
-            // short or scaled text block deep down the page.
-            offsetY = contentInsetMm - minY * scale;
-        }
-        else
-        {
-            offsetX = minX < contentInsetMm ? contentInsetMm - minX
-                : maxX > widthMm - contentInsetMm ? widthMm - contentInsetMm - maxX : 0;
-            offsetY = minY < contentInsetMm ? contentInsetMm - minY
-                : maxY > heightMm - contentInsetMm ? heightMm - contentInsetMm - maxY : 0;
-        }
+        // Fit each axis independently. A vertical overflow must not shrink the
+        // line width and leave a large, artificial margin at the right edge.
+        double scaleX = Math.Min(1.0, sourceWidth > 0 ? targetWidth / sourceWidth : 1.0);
+        double scaleY = Math.Min(1.0, sourceHeight > 0 ? targetHeight / sourceHeight : 1.0);
+        double offsetX = scaleX < 1.0
+            ? contentInsetMm - minX * scaleX
+            : minX < contentInsetMm ? contentInsetMm - minX
+            : maxX > widthMm - contentInsetMm ? widthMm - contentInsetMm - maxX : 0;
+        double offsetY = scaleY < 1.0
+            ? contentInsetMm - minY * scaleY
+            : minY < contentInsetMm ? contentInsetMm - minY
+            : maxY > heightMm - contentInsetMm ? heightMm - contentInsetMm - maxY : 0;
 
         var fitted = source.Select(stroke => Transform(stroke,
-            point => new StrokePoint(point.X * scale + offsetX, point.Y * scale + offsetY))).ToList();
+            point => new StrokePoint(point.X * scaleX + offsetX, point.Y * scaleY + offsetY))).ToList();
 
         // A rectangular inset is conservative for normal sheets. On a skewed
         // quadrilateral shrink the whole composition until every point is safely
