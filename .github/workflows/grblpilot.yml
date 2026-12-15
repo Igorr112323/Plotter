@@ -133,9 +133,13 @@ jobs:
           if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
             gh release delete "$tag" --repo "$GH_REPO" --yes --cleanup-tag
           fi
+          # Ссылка на скачивание работает только у ОПУБЛИКОВАННОГО релиза:
+          # созданную сборку принудительно публикуем (иначе 404 у пользователя).
           gh release create "$tag" dist/GrblPilot.exe \
             --repo "$GH_REPO" \
             --title "GrblPilot — ручное управление GRBL-плоттером ${GITHUB_SHA:0:7}" \
             --notes "Один exe для Windows x64. Подключение к COM-порту, ручное перемещение осями, перо, профили калибровки (A4 и тетрадный лист). Движения выполняются только по нажатию; направления проверяются мастером." \
             --target "$GITHUB_SHA"
+          gh release edit "$tag" --draft=false --latest --repo "$GH_REPO"
+          gh release view "$tag" --repo "$GH_REPO" --json isDraft --jq '"draft: "+(.isDraft|tostring)'
           echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
