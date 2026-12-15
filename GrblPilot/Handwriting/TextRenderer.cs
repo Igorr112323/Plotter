@@ -137,7 +137,9 @@ namespace GrblPilot.Handwriting
         // Scribbler v1.1.1 Settings.ini defaults.
         /// <summary>Высота строки по умолчанию, мм (Scribbler v1.1.1).</summary>
         private const double defaultFontSizeMm = 5.0;
-        private const double letterSpacingMm = 1.0;
+        // Narrower spacing lets this single-line font read as joined cursive even
+        // without unsafe straight connector lines between glyphs.
+        private const double letterSpacingMm = 0.2;
         private const double wordSpacingMm = 3.0;
         /// <summary>
         /// Толщина штриха, мм. Это не только вид линий: перекрывающиеся штрихи
@@ -157,13 +159,15 @@ namespace GrblPilot.Handwriting
         private const int dotsPerMillimeter = (int)(scribblerDpi / 25.4); // SvgView stores dpmm as int.
         private const int randomSeed = 12345678;
         private static bool leftMarginRandomEnabled => LeftMarginRandomMm > 0.0;
-        private const bool symbolJumpRandomEnabled = true;
-        private const bool letterSpacingRandomEnabled = true;
+        // Disable per-glyph baseline/spacing jitter for predictable plotter joins.
+        private const bool symbolJumpRandomEnabled = false;
+        private const bool letterSpacingRandomEnabled = false;
         private const bool wordWrapEnabled = true;
         private const bool hyphenateWords = true;
-        // Keep the font's cursive links; DrawConnections below rejects unusually
-        // long links so a gap cannot be bridged by a line through the word.
-        private const bool connectLetters = true;
+        // The font's straight anchor-to-anchor links cut through the letter bodies
+        // on the plotter. Keep links off; close, aligned glyphs and real space width
+        // preserve word legibility without drawing strike-through lines.
+        private const bool connectLetters = false;
 
         /// <summary>Высота строки по умолчанию, мм — такая же, как в «Рукописи».</summary>
         public static double DefaultFontSizeMm => defaultFontSizeMm;
