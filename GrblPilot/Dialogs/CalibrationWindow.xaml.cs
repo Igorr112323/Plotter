@@ -20,6 +20,7 @@ public partial class CalibrationWindow : Window
     private readonly CalibrationProfile _profile;
     private readonly List<CornerPoint> _corners = new();
     private bool _isTracingOutline;
+    private bool _calibrationChanged;
 
     /// <summary>Id сохранённой калибровки — чтобы главное окно выбрало её в списке.</summary>
     public string? SavedProfileId { get; private set; }
@@ -144,6 +145,7 @@ public partial class CalibrationWindow : Window
         }
 
         _corners.Add(new CornerPoint { X = Math.Round(p.X, 3), Y = Math.Round(p.Y, 3) });
+        _calibrationChanged = true;
         RefreshCorners();
         UpdateControls(_client.Status ?? new GrblStatus());
         ShowHint(_corners.Count == 4
@@ -287,6 +289,7 @@ public partial class CalibrationWindow : Window
     {
         if (_corners.Count == 0) return;
         _corners.RemoveAt(_corners.Count - 1);
+        _calibrationChanged = true;
         RefreshCorners();
         ShowHint("Последний угол отменён.");
     }
@@ -295,6 +298,7 @@ public partial class CalibrationWindow : Window
     {
         if (_corners.Count == 0) return;
         _corners.Clear();
+        _calibrationChanged = true;
         RefreshCorners();
         ShowHint("Углы очищены, обойдите лист заново.");
     }
@@ -329,20 +333,33 @@ public partial class CalibrationWindow : Window
                 : isNext ? "тут →" : "не снят";
         }
 
+        SheetSizeText.Text = _corners.Count == 4
+            ? $"Область {Distance(_corners[0], _corners[1]):0.#} × {Distance(_corners[0], _corners[3]):0.#} мм"
+            : $"Размер области: {_corners.Count}/4 угла";
+
         StepProgressText.Text = _corners.Count == 4
             ? "все четыре угла сняты"
             : $"угол {_corners.Count + 1} из 4";
 
         if (_corners.Count >= 4)
         {
-            CenterTitle.Text = "Готово";
-            CenterHint.Text = "нажмите «Сохранить»";
+            CenterTitle.Text = _calibrationChanged ? "Не сохранено" : "Сохранено";
+            CenterHint.Text = _calibrationChanged
+                ? "нажмите «Сохранить», чтобы обновить предпросмотр"
+                : "это активные сохранённые границы листа";
         }
         else
         {
             CenterTitle.Text = $"Угол {_corners.Count + 1}";
             CenterHint.Text = CornerHints[_corners.Count];
         }
+    }
+
+    private static double Distance(CornerPoint first, CornerPoint second)
+    {
+        double dx = second.X - first.X;
+        double dy = second.Y - first.Y;
+        return Math.Sqrt(dx * dx + dy * dy);
     }
 
     private static readonly string[] CornerHints =
@@ -376,6 +393,7 @@ public partial class CalibrationWindow : Window
             .ToList();
         _profile.UpdateBounds();
         _store.Save(_profile);
+        _calibrationChanged = false;
 
         SavedProfileId = _profile.Id;
         DialogResult = true;

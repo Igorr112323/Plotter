@@ -39,11 +39,11 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
-                        <!-- Схема листа A4: видно, какой угол снимать следующим -->
+                        <!-- Схема области: видно порядок углов; размер показывается по фактическим координатам. -->
                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                <TextBlock Text="Лист A4 · 210 × 297 мм" FontWeight="SemiBold"
-                                           FontSize="14" />
+                                <TextBlock x:Name="SheetSizeText" Text="Размер области: не определён"
+                                           FontWeight="SemiBold" FontSize="14" />
                                 <TextBlock x:Name="StepProgressText" Style="{StaticResource Caption}"
                                            Margin="10,2,0,0" />
                             </StackPanel>

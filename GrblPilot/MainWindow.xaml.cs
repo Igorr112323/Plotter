@@ -187,6 +187,8 @@ public partial class MainWindow : Window
         var window = new CalibrationWindow(Selected, _client, _store) { Owner = this };
         window.ShowDialog();
         LoadProfiles(window.SavedProfileId);
+        if (window.SavedProfileId is not null)
+            Status("Калибровка сохранена; предпросмотр пересчитан по новым углам.");
     }
 
     // ---------- параметры письма ----------
