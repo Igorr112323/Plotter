@@ -204,11 +204,10 @@ public partial class CalibrationWindow : Window
                     acceptedContourSides++;
             }
 
-            var (released, releaseError) = await _client.SendAsync(PenDrive.ReleaseMotors());
-            ShowHint(released
-                ? "Контур обведён чернилами. Перо осталось опущенным, моторы отпущены."
-                : "Контур обведён, перо осталось опущенным, но отпускание моторов не подтверждено: "
-                    + (releaseError ?? "нет ответа"));
+            string? releaseError = await ReleaseOutlineMotorsAsync();
+            ShowHint(releaseError is null
+                ? "Контур обведён. Перо не поднималось; моторы отпущены после сброса GRBL."
+                : "Контур обведён, но моторы не удалось гарантированно отпустить: " + releaseError);
         }
         catch (Exception ex)
         {
@@ -216,10 +215,10 @@ public partial class CalibrationWindow : Window
             if (acceptedContourSides == 4 && _client.IsConnected
                 && await WaitForIdleAsync(motionTimeoutMs))
             {
-                var (released, releaseError) = await _client.SendAsync(PenDrive.ReleaseMotors(), 6000);
-                recoveryNote = released
-                    ? " Станок завершил контур; моторы отпущены."
-                    : " Моторы не удалось отпустить: " + (releaseError ?? "нет ответа") + ".";
+                string? releaseError = await ReleaseOutlineMotorsAsync();
+                recoveryNote = releaseError is null
+                    ? " Станок завершил контур; моторы отпущены после сброса GRBL."
+                    : " Моторы не удалось отпустить: " + releaseError + ".";
             }
             else
                 recoveryNote = " Движение не подтверждено как завершённое; моторы не отпускались, проверьте станок вручную.";
@@ -232,6 +231,23 @@ public partial class CalibrationWindow : Window
             _isTracingOutline = false;
             UpdateControls(_client.Status ?? new GrblStatus());
         }
+    }
+
+    private async Task<string?> ReleaseOutlineMotorsAsync()
+    {
+        var (released, releaseError) = await _client.SendAsync(PenDrive.ReleaseMotors(), 6000);
+        if (!released)
+            return releaseError ?? "команда $1=0 не подтверждена";
+
+        var settingReply = await _client.QueryAsync("$1", 4000);
+        if (!settingReply.Any(line => line.Trim() == "$1=0"))
+            return "GRBL не подтвердил $1=0: " + string.Join("; ", settingReply);
+
+        // На используемой плате одного $1=0 недостаточно для отключения драйверов;
+        // мягкий reset снимает их enable. Перо вверх командой не двигаем.
+        _client.SoftReset();
+        await Task.Delay(300);
+        return null;
     }
 
     private int EstimateOutlineMotionTimeoutMs(CalibrationProfile profile)

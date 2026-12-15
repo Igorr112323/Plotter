@@ -221,13 +221,11 @@ public static class GCodeWriter
         _ = penAlwaysDown;
 
         var placed = false;
-        StrokePoint? writingStart = null;
         foreach (var stroke in strokes)
         {
             if (stroke.Points.Count == 0) continue;
 
             var first = Map(stroke.Points[0]);
-            writingStart ??= first;
             lines.Add($"G0 X{F(first.X)} Y{F(first.Y)}");
             // Каждый раздельный штрих начинается с поднятым пером на холостом ходе.
             lines.Add(PenDrive.Down(
@@ -248,24 +246,15 @@ public static class GCodeWriter
         if (!placed)
             return (new List<string>(), "Нет текста для письма.");
 
-        // После последнего штриха всегда поднять перо, даже в режиме «перо постоянно
-        // опущено»: возврат к первому месту письма должен пройти без следа на листе.
+        // После последнего штриха поднять перо и вернуться в верхний левый угол
+        // листа с поднятым пером. Не возвращаемся к первой букве и не оставляем
+        // дополнительную точку чернил на начале слова.
         lines.Add($"F{PenDrive.UpFeed.ToString("0", CultureInfo.InvariantCulture)} ; подача подъёма");
         lines.Add(PenDrive.Up());
+        lines.Add($"G0 X{F(c1.X)} Y{F(c1.Y)} ; возврат в угол листа");
 
-        // Возвращаемся с поднятым пером к первой точке первого штриха (не к
-        // машинному нулю и не к точке калибровки), затем опускаем перо там.
-        if (writingStart is { } start)
-        {
-            lines.Add($"G0 X{F(start.X)} Y{F(start.Y)} ; возврат в начало письма");
-            lines.Add(PenDrive.Down(
-                profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm,
-                profile.PenInvertZ));
-        }
-
-        // GRBL acknowledges buffered moves before they physically finish. A dwell
-        // synchronizes with the planner, so end-of-job settings are sent only once
-        // the return and final Z movement are actually complete.
+        // GRBL acknowledges buffered moves before they physically finish. Dwell
+        // synchronizes with the planner before end-of-job motor settings are sent.
         lines.Add("G4 P0.1 ; дождаться завершения движений перед освобождением моторов");
 
         return (lines, null);
