@@ -91,6 +91,8 @@ internal static class Program
             start[3] == "G90" && start[4].StartsWith("G92 Z0", StringComparison.Ordinal));
         Check("вниз = +Z при invert", PenDrive.Down(5, invert: true).StartsWith("G1 Z5.000 F1000"));
         Check("вверх = Z0", PenDrive.Up().StartsWith("G1 Z0 F3000"));
+        Check("после письма задаётся отпускание моторов через 250 мс",
+            PenDrive.ReleaseMotors() == "$1=250");
         Check("invert меняет знак вниз", PenDrive.Down(5, invert: false).StartsWith("G1 Z-5.000 F1000"));
     }
 
