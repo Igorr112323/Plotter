@@ -39,16 +39,27 @@ public static class PenDrive
     /// <summary>
     /// Начало работы: включить удержание моторов, найти верхний упор, объявить его Z0.
     /// </summary>
-    public static IReadOnlyList<string> Start(double homeMm, bool invert) => new[]
+    public static IReadOnlyList<string> Start(double homeMm, bool invert)
     {
-        // ВАЖНО: у $-команд GRBL не допускает хвостовых пояснений — только «$1=255»,
-        // иначе «error:2» и печать не начинается.
-        "$1=255",
-        "G91",
-        $"G1 Z{N(HomeDelta(homeMm, invert))} F{N(HomeFeed)} ; медленно до верхнего упора",
-        "G90",
-        "G92 Z0 ; верхний упор = перо свободно"
-    };
+        var lines = new List<string>
+        {
+            // ВАЖНО: у $-команд GRBL не допускает хвостовых пояснений — только «$1=255»,
+            // иначе «error:2» и печать не начинается.
+            "$1=255"
+        };
+
+        if (homeMm > 0.05)
+        {
+            // Ищем верхний упор: это движение ТОЛЬКО по Z (перо вверх-вниз).
+            // Каретка по XY при этом стоит на месте, за границы листа ничего не уходит.
+            lines.Add("G91");
+            lines.Add($"G1 Z{N(HomeDelta(homeMm, invert))} F{N(HomeFeed)} ; перо к верхнему упору (только Z)");
+            lines.Add("G90");
+        }
+
+        lines.Add("G92 Z0 ; здесь перо свободно");
+        return lines;
+    }
 
     public static string Down(double pressMm, bool invert) =>
         $"G1 Z{N(DownZ(pressMm, invert))} F{N(DownFeed)} ; перо вниз";

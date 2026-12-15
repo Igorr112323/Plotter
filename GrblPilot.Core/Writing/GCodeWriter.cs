@@ -50,8 +50,10 @@ public static class GCodeWriter
         _ = penDownCommand;
         _ = penUpCommand;
 
+        // PenHomeMm = 0 → поиск упора выключен: Z0 берётся там, где перо стоит сейчас
+        // (перо должно быть поднято). По умолчанию — 2 мм медленной доводки.
         lines.AddRange(PenDrive.Start(
-            profile.PenHomeMm > 0 ? profile.PenHomeMm : PenDrive.DefaultHomeMm,
+            profile.PenHomeMm >= 0 ? profile.PenHomeMm : PenDrive.DefaultHomeMm,
             profile.PenInvertZ));
 
         lines.Add($"F{feedMmPerMin.ToString("0", CultureInfo.InvariantCulture)} ; подача письма");
@@ -95,8 +97,10 @@ public static class GCodeWriter
 
         StrokePoint Map(StrokePoint page)
         {
-            var u = page.X / width;    // 0..1 вправо по листу
-            var v = page.Y / height;   // 0..1 вниз по листу
+            // Строго внутри снятого четырёхугольника: u и v ограничены 0..1.
+            // Даже если лист стоит криво, ни одна точка не выйдет за калибровку.
+            var u = Math.Clamp(page.X / width, 0.0, 1.0);    // 0..1 вправо по листу
+            var v = Math.Clamp(page.Y / height, 0.0, 1.0);   // 0..1 вниз по листу
             return new StrokePoint(
                 c1.X + rightX * u + downX * v,
                 c1.Y + rightY * u + downY * v);
