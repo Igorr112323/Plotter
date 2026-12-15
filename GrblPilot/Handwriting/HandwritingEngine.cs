@@ -112,9 +112,14 @@ public sealed class HandwritingEngine
 
         // Печатается ровно один лист: страницы друг на друга не накладываются.
         var drawing = pages[0];
-        var strokes = Clip(ExtractStrokes(new[] { drawing }), widthMm, heightMm, ContentInsetMm);
-        // Предпросмотр рисуется по тем же штрихам, что уходят в G-code: если что-то
-        // вылезло за лист, это видно на экране, а не выясняется на бумаге.
+        var (strokes, fitError) = StrokeFitter.FitToSheet(
+            ExtractStrokes(new[] { drawing }), widthMm, heightMm, profile.Corners,
+            ContentInsetMm, GCodeWriter.MinimumWritingBoundaryDistanceMm);
+        if (fitError is not null)
+            return new Result { Error = fitError };
+
+        // Preview and machine code use the same complete, fitted strokes. No glyph
+        // geometry is clipped away at the page/frame edge.
         var preview = RenderStrokes(strokes, widthMm, heightMm, 620, 900);
 
         // Остаток текста — с того символа, который не поместился на этот лист.
@@ -140,42 +145,6 @@ public sealed class HandwritingEngine
             Pages = 1,
             RemainingText = remaining
         };
-    }
-
-    /// <summary>
-    /// Жёсткая страховка: за снятые границы листа не выходит ни одна точка.
-    /// Штрих не прижимается к краю (иначе по краю листа остался бы след пера),
-    /// а обрезается: части вне листа отбрасываются, штрих делится на куски.
-    /// </summary>
-    private static List<PenStroke> Clip(List<PenStroke> strokes, double widthMm, double heightMm, double insetMm)
-    {
-        var result = new List<PenStroke>(strokes.Count);
-        foreach (var stroke in strokes)
-        {
-            PenStroke? current = null;
-            foreach (var p in stroke.Points)
-            {
-                if (p.X < insetMm || p.Y < insetMm
-                    || p.X > widthMm - insetMm || p.Y > heightMm - insetMm)
-                {
-                    if (current is not null && current.Points.Count > 1) result.Add(current);
-                    current = null;
-                    continue;
-                }
-
-                if (current is null)
-                {
-                    current = new PenStroke();
-                    current.Points.Add(new StrokePoint(p.X, p.Y));
-                    continue;
-                }
-
-                current.Points.Add(new StrokePoint(p.X, p.Y));
-            }
-
-            if (current is not null && current.Points.Count > 1) result.Add(current);
-        }
-        return result;
     }
 
     /// <summary>

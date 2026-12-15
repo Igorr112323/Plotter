@@ -43,11 +43,12 @@ public static class GCodeWriter
             StrokePoint a = corners[i];
             StrokePoint b = corners[(i + 1) % corners.Length];
             signedArea += a.X * b.Y - b.X * a.Y;
-            if (Distance(a, b) < OutlineInsetMm * 2.5)
-                return (new List<string>(), "Стороны листа слишком короткие для безопасной рамки.");
+            double edgeLength = Distance(a, b);
+            if (!double.IsFinite(edgeLength) || edgeLength < OutlineInsetMm * 2.5)
+                return (new List<string>(), "Стороны листа слишком короткие или некорректны для безопасной рамки.");
         }
-        if (Math.Abs(signedArea) < 200.0)
-            return (new List<string>(), "Калибровка образует слишком маленькую или вырожденную область.");
+        if (!double.IsFinite(signedArea) || Math.Abs(signedArea) < 200.0)
+            return (new List<string>(), "Калибровка образует некорректную или вырожденную область.");
 
         double orientation = Math.Sign(signedArea);
         for (int i = 0; i < corners.Length; i++)
@@ -168,6 +169,8 @@ public static class GCodeWriter
             var b = corners[(i + 1) % corners.Length];
             signedArea += a.X * b.Y - b.X * a.Y;
         }
+        if (!double.IsFinite(signedArea))
+            return (new List<string>(), "Площадь калибровки не является конечным числом.");
         double orientation = Math.Sign(signedArea);
         for (int i = 0; i < corners.Length; i++)
         {
@@ -182,8 +185,8 @@ public static class GCodeWriter
 
         var width = Distance(c1.X, c1.Y, c2.X, c2.Y);
         var height = Distance(c1.X, c1.Y, c4.X, c4.Y);
-        if (width < 10 || height < 10)
-            return (new List<string>(), "Снятые углы слишком близко друг к другу — откалибруйте лист заново.");
+        if (!double.IsFinite(width) || !double.IsFinite(height) || width < 10 || height < 10)
+            return (new List<string>(), "Снятые углы слишком близко друг к другу или имеют некорректные координаты — откалибруйте лист заново.");
         if (!double.IsFinite(minimumBoundaryDistanceMm) || minimumBoundaryDistanceMm < 0)
             return (new List<string>(), "Некорректный безопасный отступ от границы листа.");
 

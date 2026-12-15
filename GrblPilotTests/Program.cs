@@ -348,6 +348,44 @@ internal static class Program
         Check("трапециевидная калибровка отображается билинейно",
             trapezoidError is null && trapezoidCode.Contains("G0 X106.633 Y120.000"));
 
+        var smallPaper = new List<CornerPoint>
+        {
+            new() { X = 0, Y = 0 }, new() { X = 100, Y = 0 },
+            new() { X = 100, Y = 50 }, new() { X = 0, Y = 50 }
+        };
+        var oversizedWord = new PenStroke();
+        oversizedWord.Points.Add(new StrokePoint(-10, 10));
+        oversizedWord.Points.Add(new StrokePoint(110, 10));
+        var (fittedStrokes, fitError) = StrokeFitter.FitToSheet(
+            new List<PenStroke> { oversizedWord }, 100, 50, smallPaper, 5,
+            GCodeWriter.MinimumWritingBoundaryDistanceMm);
+        Check("слово за границами страницы целиком масштабируется и переносится, не обрезается",
+            fitError is null && fittedStrokes.Count == 1 && fittedStrokes[0].Points.Count == 2
+            && fittedStrokes[0].Points.Min(p => p.X) >= 5
+            && fittedStrokes[0].Points.Max(p => p.X) <= 95
+            && fittedStrokes[0].Points[0] != oversizedWord.Points[0]);
+
+        var smallTrapezoid = new List<CornerPoint>
+        {
+            new() { X = 0, Y = 0 }, new() { X = 100, Y = 0 },
+            new() { X = 80, Y = 50 }, new() { X = 0, Y = 50 }
+        };
+        var allEdgesWord = new PenStroke();
+        allEdgesWord.Points.Add(new StrokePoint(5, 5));
+        allEdgesWord.Points.Add(new StrokePoint(95, 5));
+        allEdgesWord.Points.Add(new StrokePoint(95, 45));
+        allEdgesWord.Points.Add(new StrokePoint(5, 45));
+        var (trapezoidFit, trapezoidFitError) = StrokeFitter.FitToSheet(
+            new List<PenStroke> { allEdgesWord }, 100, 50, smallTrapezoid, 5,
+            GCodeWriter.MinimumWritingBoundaryDistanceMm);
+        var (safeTrapezoidGCode, safeTrapezoidError) = GCodeWriter.Build(
+            new CalibrationProfile { Corners = smallTrapezoid }, trapezoidFit,
+            800, null, null, false, GCodeWriter.MinimumWritingBoundaryDistanceMm);
+        Check("перекошенная калибровка сдвигает целый текст внутрь и проходит safety-проверку",
+            trapezoidFitError is null && safeTrapezoidError is null
+            && trapezoidFit[0].Points.Count == allEdgesWord.Points.Count
+            && safeTrapezoidGCode.Count > 0);
+
         var concave = new CalibrationProfile
         {
             Corners = new List<CornerPoint>

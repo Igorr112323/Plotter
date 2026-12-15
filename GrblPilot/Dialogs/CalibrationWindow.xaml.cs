@@ -184,8 +184,6 @@ public partial class CalibrationWindow : Window
         _isTracingOutline = true;
         UpdateControls(_client.Status ?? new GrblStatus());
         ShowHint("Обводка выполняется. Не перемещайте лист и не закрывайте окно…");
-        bool zZeroEstablished = false;
-
         try
         {
             foreach (string line in lines)
@@ -197,8 +195,6 @@ public partial class CalibrationWindow : Window
                 var (accepted, commandError) = await _client.SendAsync(line, 6000);
                 if (!accepted)
                     throw new InvalidOperationException($"Команда «{line}» отклонена: {commandError}");
-                if (line.StartsWith("G92 Z0", StringComparison.Ordinal))
-                    zZeroEstablished = true;
             }
 
             var (released, releaseError) = await _client.SendAsync(PenDrive.ReleaseMotors());
@@ -209,24 +205,8 @@ public partial class CalibrationWindow : Window
         }
         catch (Exception ex)
         {
-            ShowError("Обводка остановлена: " + ex.Message);
-            if (zZeroEstablished && _client.IsConnected)
-            {
-                try
-                {
-                    var (lifted, liftError) = await _client.SendAsync(PenDrive.Up(), 6000);
-                    if (!lifted)
-                        ShowError("Обводка остановлена; подъём пера не подтверждён: "
-                            + (liftError ?? "нет ответа") + ". Поднимите перо вручную.");
-                }
-                catch (Exception liftException)
-                {
-                    ShowError("Обводка остановлена; не удалось поднять перо: "
-                        + liftException.Message + ". Проверьте его положение вручную.");
-                }
-            }
-            else
-                ShowError("Обводка остановлена; Z0 не подтверждён. Проверьте положение пера вручную.");
+            ShowError("Обводка остановлена: " + ex.Message
+                + " Перо автоматически не поднималось; проверьте положение станка вручную.");
         }
         finally
         {
