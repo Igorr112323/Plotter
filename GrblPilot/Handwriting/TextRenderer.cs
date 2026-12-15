@@ -165,10 +165,9 @@ namespace GrblPilot.Handwriting
         private const bool letterSpacingRandomEnabled = false;
         private const bool wordWrapEnabled = true;
         private const bool hyphenateWords = true;
-        // The font's straight anchor-to-anchor links cut through the letter bodies
-        // on the plotter. Keep links off; close, aligned glyphs and real space width
-        // preserve word legibility without drawing strike-through lines.
-        private const bool connectLetters = false;
+        // Join nearby glyph anchors with a smooth forward curve, not a straight
+        // line through the letter bodies. Spaces and line breaks split word groups.
+        private const bool connectLetters = true;
 
         /// <summary>Высота строки по умолчанию, мм — такая же, как в «Рукописи».</summary>
         public static double DefaultFontSizeMm => defaultFontSizeMm;
@@ -1003,14 +1002,27 @@ namespace GrblPilot.Handwriting
                         fontHeight,
                         false);
 
-                    // A connector should bridge adjacent glyphs, not span a large gap
-                    // that could cut across the word. The font uses ~1 mm spacing.
-                    var dx = input.X - output.X;
-                    var dy = input.Y - output.Y;
-                    if (dx * dx + dy * dy > fontHeight * fontHeight * 0.16)
+                    // Join in reading direction only. Long/backwards links can cross
+                    // a glyph or bridge a word, so leave those as separate strokes.
+                    double dx = input.X - output.X;
+                    double dy = input.Y - output.Y;
+                    double maxLength = fontHeight * 1.25;
+                    if (dx <= 0.0 || dx * dx + dy * dy > maxLength * maxLength)
                         continue;
 
-                    context.DrawLine(connectorPen, output, input);
+                    // A cubic with mostly horizontal end tangents follows a cursive
+                    // connector through the inter-glyph gap instead of slicing across
+                    // the letter bodies like a direct anchor-to-anchor line.
+                    double lead = Math.Min(dx * 0.35, fontHeight * 0.2);
+                    var figure = new PathFigure { StartPoint = output, IsClosed = false };
+                    figure.Segments.Add(new BezierSegment(
+                        new WpfPoint(output.X + lead, output.Y + dy * 0.08),
+                        new WpfPoint(input.X - lead, input.Y - dy * 0.08),
+                        input,
+                        true));
+                    var connector = new PathGeometry();
+                    connector.Figures.Add(figure);
+                    context.DrawGeometry(null, connectorPen, connector);
                 }
             }
         }
