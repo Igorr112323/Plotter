@@ -58,13 +58,10 @@ public static class GCodeWriter
 
         lines.Add($"F{feedMmPerMin.ToString("0", CultureInfo.InvariantCulture)} ; подача письма");
 
-        if (penAlwaysDown)
-        {
-            // Перо опущено постоянно: прижимаем один раз в начале и больше не трогаем Z.
-            lines.Add(PenDrive.Down(
-                profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm,
-                profile.PenInvertZ));
-        }
+        // Легаси-флаг PenAlwaysDown намеренно не применяется: штрихи символов и
+        // пробелы разделены холостыми переездами, а перо обязано подниматься перед
+        // каждым таким переездом. Иначе G0 рисует прямые линии между буквами/словами.
+        _ = penAlwaysDown;
 
         var placed = false;
         StrokePoint? writingStart = null;
@@ -75,11 +72,10 @@ public static class GCodeWriter
             var first = Map(stroke.Points[0]);
             writingStart ??= first;
             lines.Add($"G0 X{F(first.X)} Y{F(first.Y)}");
-            // Перо уже прижато в начале программы; между штрихами поднимаем и опускаем.
-            if (!penAlwaysDown)
-                lines.Add(PenDrive.Down(
-                    profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm,
-                    profile.PenInvertZ));
+            // Каждый раздельный штрих начинается с поднятым пером на холостом ходе.
+            lines.Add(PenDrive.Down(
+                profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm,
+                profile.PenInvertZ));
 
             // Точки подряд: непрерывное движение пера.
             for (var i = 1; i < stroke.Points.Count; i++)
@@ -88,7 +84,7 @@ public static class GCodeWriter
                 lines.Add($"G1 X{F(p.X)} Y{F(p.Y)}");
             }
 
-            if (!penAlwaysDown) lines.Add(PenDrive.Up());
+            lines.Add(PenDrive.Up());
             placed = true;
         }
 

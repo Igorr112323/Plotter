@@ -140,7 +140,8 @@ namespace GrblPilot.Handwriting
         // Narrower spacing lets this single-line font read as joined cursive even
         // without unsafe straight connector lines between glyphs.
         private const double letterSpacingMm = 0.2;
-        private const double wordSpacingMm = 3.0;
+        // Make a word boundary unmistakable at this font's 5 mm line height.
+        private const double wordSpacingMm = 5.0;
         /// <summary>
         /// Толщина штриха, мм. Это не только вид линий: перекрывающиеся штрихи
         /// в предпросмотре закрашиваются, а в G-code пера нет. Для плоттера берём
@@ -483,7 +484,22 @@ namespace GrblPilot.Handwriting
 
                 // SvgView chooses a variant before attempting to wrap the current
                 // symbol, and consumes a random value even when wrapping moves it.
-                ScribblerGlyph glyph = variants[state.Random.Next() % variants.Count];
+                int selectedVariant = state.Random.Next() % variants.Count;
+                ScribblerGlyph glyph = variants[selectedVariant];
+                if (symbol == 'П')
+                {
+                    // The seeded random choice selected UP_П.svg, whose wide flourishes
+                    // make the initial capital look like a tangle. Use the clearer
+                    // handwritten UP_П_3.svg variant shown in the requested reference.
+                    for (int variantIndex = 0; variantIndex < variants.Count; variantIndex++)
+                    {
+                        if (string.Equals(variants[variantIndex].Name, "UP_П_3.svg", StringComparison.Ordinal))
+                        {
+                            glyph = variants[variantIndex];
+                            break;
+                        }
+                    }
+                }
                 double symbolWidth = glyph.GetAdvanceWidth(state.FontHeight);
                 PreventGoingBeyondRightMargin(state, symbolWidth, currentSymbolNumber, font);
 

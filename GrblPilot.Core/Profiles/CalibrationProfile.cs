@@ -37,7 +37,7 @@ public sealed class CalibrationProfile
     /// <summary>Команда подъёма пера (например M5).</summary>
     public string? PenUpCommand { get; set; }
 
-    /// <summary>Перо опущено постоянно (нет подъёма между штрихами).</summary>
+    /// <summary>Устаревший флаг совместимости; в G-code перо всегда поднимается между штрихами.</summary>
     public bool PenAlwaysDown { get; set; }
 
     /// <summary>Глубина прижима пера от верхнего упора, мм (проверено: 5).</summary>
