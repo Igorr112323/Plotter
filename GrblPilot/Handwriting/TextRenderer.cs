@@ -61,8 +61,8 @@ namespace GrblPilot.Handwriting
         {
             public string Text;
             public QtRandom Random;
-            public ImportedParagraphAlignment[] CharacterAlignments;
-            public bool[] PageBreaksBefore;
+            public ImportedParagraphAlignment[]? CharacterAlignments;
+            public bool[]? PageBreaksBefore;
             public int SourceOffset;
             public double InitialCursorY;
             public readonly List<GlyphPlacement> PlacedSymbols = new List<GlyphPlacement>();
@@ -184,8 +184,8 @@ namespace GrblPilot.Handwriting
         private static readonly Regex[] hyphenationRules = CreateHyphenationRules();
 
         private readonly string text;
-        private readonly ImportedParagraphAlignment[] characterAlignments;
-        private readonly bool[] pageBreaksBefore;
+        private readonly ImportedParagraphAlignment[]? characterAlignments;
+        private readonly bool[]? pageBreaksBefore;
         private readonly List<Sheet> notebook;
         private readonly List<Sheet> sheetTemplates;
         private readonly bool autoGeneratePages;
