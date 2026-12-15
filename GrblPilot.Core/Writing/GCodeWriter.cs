@@ -93,6 +93,15 @@ public static class GCodeWriter
         if (!placed)
             return (new List<string>(), "Нет текста для письма.");
 
+        if (!penAlwaysDown)
+        {
+            // Хвост программы: явный подъём пера в конце листа. Он нужен даже тогда,
+            // когда последний штрих уже поднял перо: так перо гарантированно вверху,
+            // и по состоянию станка видно, что печать закончена.
+            lines.Add($"F{PenDrive.UpFeed.ToString("0", CultureInfo.InvariantCulture)} ; подача подъёма");
+            lines.Add(PenDrive.Up());
+        }
+
         return (lines, null);
 
         StrokePoint Map(StrokePoint page)

@@ -385,11 +385,12 @@ public partial class MainWindow : Window
                         _lastResult = null;
                         UpdatePreview();
                     }
-                    Status("Лист написан. В поле «Текст» — остаток для следующего листа.");
+                    Status("Лист написан. " + PenState() +
+                           " В поле «Текст» — остаток для следующего листа.");
                 }
                 else
                 {
-                    Status("Готово: текст написан.");
+                    Status("Готово: текст написан. " + PenState());
                 }
             }
         }
@@ -399,11 +400,33 @@ public partial class MainWindow : Window
         }
         finally
         {
+            // Печать закончилась (или её остановили) — перо должно остаться поднятым.
+            try
+            {
+                var (lifted, liftErr) = await _client.SendAsync(PenDrive.Up());
+                if (!lifted && liftErr is not null)
+                    Status("Перо не поднялось: " + liftErr + ". Поднимите перо ручным пультом, прежде чем двигать станок.");
+            }
+            catch
+            {
+                // Связь уже могла оборваться — тогда просто выходим.
+            }
+
             _writing = null;
             WriteButton.IsEnabled = true;
             StopWriteButton.IsEnabled = false;
             PlainText.IsEnabled = true;
         }
+    }
+
+    /// <summary>Что сейчас с пером: Z по данным станка. Z=0 — перо поднято.</summary>
+    private string PenState()
+    {
+        var z = _client.Status?.MachinePosition is { Length: > 2 } mpos ? mpos[2] : (double?)null;
+        if (z is null) return "Положение Z станок не сообщил.";
+        return Math.Abs(z.Value) < 0.05
+            ? "Z=0.000 — перо поднято."
+            : $"Z={z.Value.ToString("0.000", CultureInfo.InvariantCulture)} — перо НЕ в нуле, поднимите ручным пультом.";
     }
 
     private void OnStopWrite(object sender, RoutedEventArgs e)
