@@ -1,15 +1,14 @@
-name: GrblPilot — сборка exe
+name: GrblPilot — сборка Windows exe
 
 on:
   push:
     branches:
-      - arena/8dec4eae-plotter
+      - arena/2099bd9d-plotter
     paths:
       - 'GrblPilot/**'
       - 'GrblPilot.Core/**'
       - 'GrblPilotTests/**'
       - '.github/workflows/grblpilot.yml'
-      - 'build-grblpilot.sh'
   workflow_dispatch:
 
 permissions:
@@ -17,7 +16,7 @@ permissions:
 
 jobs:
   build:
-    name: Собрать и проверить
+    name: Собрать и проверить GrblPilot
     runs-on: windows-2022
     timeout-minutes: 40
     steps:
@@ -28,86 +27,37 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Тесты ядра (без железа)
-        continue-on-error: true
-        shell: bash
-        run: |
-          set -o pipefail
-          dotnet run --project GrblPilotTests/GrblPilotTests.csproj -c Release 2>&1 \
-            | tee GrblPilotTests/output.log
-
-      - name: Итог проверок
-        if: always()
+      - name: Тесты ядра (без станка)
         shell: pwsh
-        run: |
-          $log = 'GrblPilotTests/output.log'
-          if (-not (Test-Path $log)) { Write-Output "::error::лог тестов отсутствует"; exit 1 }
-          $text = Get-Content $log
-          $fails = $text | Select-String -Pattern '^\s*FAIL'
-          $summary = ($text | Select-String -Pattern 'Все проверки пройдены|Провалено проверок').ToString()
-          Write-Output $summary
-          if ($fails) {
-            foreach ($f in $fails) { Write-Output "::error::$($f.ToString().Trim())" }
-            throw "проверки не пройдены"
-          }
+        run: dotnet run --project GrblPilotTests/GrblPilotTests.csproj -c Release
 
-      - name: Лог проверок в комментарий к коммиту
-        if: always()
-        continue-on-error: true
+      - name: Собрать self-contained exe
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $log = 'GrblPilotTests/output.log'
-          if (-not (Test-Path $log)) { exit 0 }
-          $ticks = [string]::new([char]96, 3)
-          $body = "### Проверки GrblPilot`n" + $ticks + "`n" + (Get-Content $log -Raw) + "`n" + $ticks
-          $body | Set-Content -Path body.md -Encoding utf8
-          Get-Content body.md -Raw | gh api -X POST "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" -F body=@- | Out-Null
-          Write-Output "лог опубликован"
+        run: >-
+          dotnet publish GrblPilot/GrblPilot.csproj -c Release -r win-x64
+          --self-contained true -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true -o dist
 
-      - name: Сборка exe
-        continue-on-error: true
-        shell: pwsh
-        run: |
-          dotnet publish GrblPilot/GrblPilot.csproj -c Release -r win-x64 `
-            --self-contained true -p:PublishSingleFile=true `
-            -p:IncludeNativeLibrariesForSelfExtract=true -o dist *>&1 |
-            Tee-Object -FilePath publish.log
-          if (Test-Path dist) { Get-ChildItem dist | Select-Object Name, Length }
-
-      - name: Диагностика сборки (аннотации в check run)
-        if: always()
-        shell: pwsh
-        run: |
-          if (Test-Path publish.log) {
-            $lines = Get-Content publish.log
-            $bad = $lines | Select-String -Pattern 'error|Error|ошибка' -SimpleMatch:$false
-            $show = if ($bad) { $bad | Select-Object -First 40 } else { $lines | Select-Object -Last 40 }
-            foreach ($l in $show) {
-              $t = $l.ToString().Replace('%','%25').Replace("`r",'')
-              if ($t.Length -gt 300) { $t = $t.Substring(0,300) }
-              Write-Output "::error::$t"
-            }
-          } else {
-            Write-Output "publish.log нет: шаг сборки не выполнялся (проверки не прошли)."
-          }
-
-      - name: Проверка запуска (запуск и корректный выход)
+      - name: Проверка файла
         shell: pwsh
         run: |
           $exe = Join-Path $PWD 'dist\GrblPilot.exe'
           if (-not (Test-Path $exe)) { throw 'GrblPilot.exe не собран' }
+          Get-Item $exe | Select-Object Name, Length
+          $hash = Get-FileHash $exe -Algorithm SHA256
+          Write-Output "SHA-256: $($hash.Hash)"
+
+      - name: Проверка запуска
+        shell: pwsh
+        run: |
+          $exe = Join-Path $PWD 'dist\GrblPilot.exe'
           $p = Start-Process -FilePath $exe -PassThru
           Start-Sleep -Seconds 8
-          if ($p.HasExited) {
-            throw "приложение завершилось сразу с кодом $($p.ExitCode)"
-          }
-          Write-Host "Приложение запустилось, процесс живёт (PID $($p.Id))"
+          if ($p.HasExited) { throw "приложение завершилось с кодом $($p.ExitCode)" }
           Stop-Process -Id $p.Id -Force
-          Write-Host "Запуск подтверждён"
+          Write-Host 'GrblPilot запустился и оставался активным 8 секунд.'
 
-      - name: Артефакт
+      - name: Артефакт сборки
         uses: actions/upload-artifact@v4
         with:
           name: GrblPilot-win-x64
@@ -115,26 +65,22 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Опубликовать релиз
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+      # Создаём отдельный релиз для этой версии; официальный grblpilot-latest
+      # и предыдущие релизы не удаляем и не перезаписываем.
+      - name: Опубликовать версионную загрузку
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          # один актуальный релиз: старые сборки GrblPilot убираем
-          for t in $(gh release list --repo "$GH_REPO" --limit 50 --json tagName -q '.[].tagName' \
-                       | grep '^grblpilot-' | grep -v '^grblpilot-latest$'); do
-            echo "удаляю старый релиз $t"
-            gh release delete "$t" --repo "$GH_REPO" --yes --cleanup-tag || true
-          done
-          tag="grblpilot-latest"
+          tag="grblpilot-control-${GITHUB_SHA:0:7}"
           if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
-            gh release delete "$tag" --repo "$GH_REPO" --yes --cleanup-tag
+            gh release upload "$tag" dist/GrblPilot.exe --repo "$GH_REPO" --clobber
+          else
+            gh release create "$tag" dist/GrblPilot.exe \
+              --repo "$GH_REPO" \
+              --title "GrblPilot — обновлённое управление ${GITHUB_SHA:0:7}" \
+              --notes "Windows x64, self-contained. Управление GRBL переписано по схеме WordPlotter 6.2. Исходный коммит: $GITHUB_SHA. Интерфейс и расположение кнопок не менялись." \
+              --target "$GITHUB_SHA"
           fi
-          gh release create "$tag" dist/GrblPilot.exe \
-            --repo "$GH_REPO" \
-            --title "GrblPilot — ручное управление GRBL-плоттером ${GITHUB_SHA:0:7}" \
-            --notes "Один exe для Windows x64. Подключение к COM-порту, ручное перемещение осями, перо, профили калибровки (A4 и тетрадный лист). Движения выполняются только по нажатию; направления проверяются мастером." \
-            --target "$GITHUB_SHA"
-          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
+          echo "Загрузка: https://github.com/$GH_REPO/releases/download/$tag/GrblPilot.exe"

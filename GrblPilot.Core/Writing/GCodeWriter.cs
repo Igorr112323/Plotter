@@ -41,15 +41,30 @@ public static class GCodeWriter
         var lines = new List<string>
         {
             "G21 ; миллиметры",
-            "G90 ; абсолютные координаты",
-            $"F{feedMmPerMin.ToString("0", CultureInfo.InvariantCulture)} ; подача письма"
+            "G90 ; абсолютные координаты"
         };
 
-        if (!penAlwaysDown && string.IsNullOrWhiteSpace(penDownCommand))
-            return (lines, "Укажите команду опускания пера или включите «перо опущено постоянно».");
+        // Привод пера: удержание моторов, верхний упор как Z0, прижим на press мм.
+        // Команды пера из калибровки (M3/M5 и подобные) больше не используются:
+        // на этом станке перо поднимает и опускает Z, а не шпиндель.
+        _ = penDownCommand;
+        _ = penUpCommand;
 
-        if (!penAlwaysDown)
-            lines.Add(penUpCommand!.Trim());
+        // PenHomeMm = 0 → поиск упора выключен: Z0 берётся там, где перо стоит сейчас
+        // (перо должно быть поднято). По умолчанию — 2 мм медленной доводки.
+        lines.AddRange(PenDrive.Start(
+            profile.PenHomeMm >= 0 ? profile.PenHomeMm : PenDrive.DefaultHomeMm,
+            profile.PenInvertZ));
+
+        lines.Add($"F{feedMmPerMin.ToString("0", CultureInfo.InvariantCulture)} ; подача письма");
+
+        if (penAlwaysDown)
+        {
+            // Перо опущено постоянно: прижимаем один раз в начале и больше не трогаем Z.
+            lines.Add(PenDrive.Down(
+                profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm,
+                profile.PenInvertZ));
+        }
 
         var placed = false;
         foreach (var stroke in strokes)
@@ -58,7 +73,11 @@ public static class GCodeWriter
 
             var first = Map(stroke.Points[0]);
             lines.Add($"G0 X{F(first.X)} Y{F(first.Y)}");
-            if (!penAlwaysDown) lines.Add(penDownCommand!.Trim());
+            // Перо уже прижато в начале программы; между штрихами поднимаем и опускаем.
+            if (!penAlwaysDown)
+                lines.Add(PenDrive.Down(
+                    profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm,
+                    profile.PenInvertZ));
 
             // Точки подряд: непрерывное движение пера.
             for (var i = 1; i < stroke.Points.Count; i++)
@@ -67,19 +86,30 @@ public static class GCodeWriter
                 lines.Add($"G1 X{F(p.X)} Y{F(p.Y)}");
             }
 
-            if (!penAlwaysDown) lines.Add(penUpCommand!.Trim());
+            if (!penAlwaysDown) lines.Add(PenDrive.Up());
             placed = true;
         }
 
         if (!placed)
             return (new List<string>(), "Нет текста для письма.");
 
+        if (!penAlwaysDown)
+        {
+            // Хвост программы: явный подъём пера в конце листа. Он нужен даже тогда,
+            // когда последний штрих уже поднял перо: так перо гарантированно вверху,
+            // и по состоянию станка видно, что печать закончена.
+            lines.Add($"F{PenDrive.UpFeed.ToString("0", CultureInfo.InvariantCulture)} ; подача подъёма");
+            lines.Add(PenDrive.Up());
+        }
+
         return (lines, null);
 
         StrokePoint Map(StrokePoint page)
         {
-            var u = page.X / width;    // 0..1 вправо по листу
-            var v = page.Y / height;   // 0..1 вниз по листу
+            // Строго внутри снятого четырёхугольника: u и v ограничены 0..1.
+            // Даже если лист стоит криво, ни одна точка не выйдет за калибровку.
+            var u = Math.Clamp(page.X / width, 0.0, 1.0);    // 0..1 вправо по листу
+            var v = Math.Clamp(page.Y / height, 0.0, 1.0);   // 0..1 вниз по листу
             return new StrokePoint(
                 c1.X + rightX * u + downX * v,
                 c1.Y + rightY * u + downY * v);

@@ -63,7 +63,12 @@ public partial class MainWindow : Window
 
     private void RefreshPorts()
     {
-        var ports = GrblClient.GetPorts();
+        // COM1/COM2 — порты материнской платы, плоттера там не бывает:
+        // ставим их в конец, чтобы первым выбирался реальный адаптер станка.
+        var ports = GrblClient.GetPorts()
+            .OrderBy(p => p is "COM1" or "COM2" ? 1 : 0)
+            .ThenBy(p => p)
+            .ToArray();
         var current = PortCombo.SelectedItem as string;
         PortCombo.ItemsSource = ports;
         if (ports.Length == 0)
@@ -296,6 +301,10 @@ public partial class MainWindow : Window
             Status("Нет связи со станком.");
             return;
         }
+
+        // Никаких проверок платы и никаких «$$» перед письмом: управление станком
+        // наше, все команды движения выдаёт PenDrive (удержание моторов, Z0, прижим).
+        Status($"Пишу. Прижим {PressText(profile)} мм, Z0 — перо поднято.");
         if (_strokes.Count == 0)
         {
             Status("Нет текста для письма.");
@@ -319,8 +328,9 @@ public partial class MainWindow : Window
                 + (remaining.Length > 0
                     ? "\n\nОстаток текста останется в поле «Текст»: положите следующий лист и нажмите «Писать» ещё раз."
                     : string.Empty)
+                + "\n\nВажно: программа отправит $1=255, чтобы удерживать моторы. Это настройка платы; после работы она автоматически не восстанавливается. Убедитесь, что это допустимо для вашего станка, и проверьте физическую кнопку аварийной остановки."
                 + "\n\nНачать?",
-                "Письмо", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                "Письмо", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
             return;
 
         _writing = new CancellationTokenSource();
@@ -328,6 +338,7 @@ public partial class MainWindow : Window
         StopWriteButton.IsEnabled = true;
         PlainText.IsEnabled = false;
 
+        var penCoordinateEstablished = false;
         try
         {
             var sent = 0;
@@ -340,9 +351,16 @@ public partial class MainWindow : Window
                 sent++;
                 if (!ok)
                 {
-                    Status($"Станок остановился на «{line}»: {err}");
+                    // После таймаута неизвестно, успела ли плата выполнить движение.
+                    // Повтор G91/G1 мог бы сдвинуть ось второй раз и ударить в упор.
+                    var uncertain = err is not null && err.StartsWith("(таймаут", StringComparison.Ordinal);
+                    Status(uncertain
+                        ? $"Нет подтверждения на «{line}»: команда могла выполниться. Повторять движение небезопасно; проверьте станок вручную. Состояние: {_client.Status?.State}."
+                        : $"Станок остановился на «{line}»: {err}");
                     break;
                 }
+                if (line.StartsWith("G92 Z0", StringComparison.Ordinal))
+                    penCoordinateEstablished = true;
                 if (sent % 25 == 0)
                     Status($"Пишу… отправлено {sent} из {lines.Count}");
             }
@@ -360,11 +378,12 @@ public partial class MainWindow : Window
                         _lastResult = null;
                         UpdatePreview();
                     }
-                    Status("Лист написан. В поле «Текст» — остаток для следующего листа.");
+                    Status("Лист написан. " + PenState() +
+                           " В поле «Текст» — остаток для следующего листа.");
                 }
                 else
                 {
-                    Status("Готово: текст написан.");
+                    Status("Готово: текст написан. " + PenState());
                 }
             }
         }
@@ -374,6 +393,28 @@ public partial class MainWindow : Window
         }
         finally
         {
+            // Поднимать Z командой «абсолютный ноль» можно только после того,
+            // как программа успешно установила Z0. Иначе движение может быть непредсказуемым.
+            if (penCoordinateEstablished && _client.IsConnected)
+            {
+                try
+                {
+                    var (lifted, liftErr) = await _client.SendAsync(PenDrive.Up());
+                    if (!lifted)
+                        Status("Не удалось подтвердить подъём пера: " + (liftErr ?? "нет ответа") +
+                               ". Проверьте положение и поднимите перо вручную перед следующим движением.");
+                }
+                catch (Exception ex)
+                {
+                    Status("Не удалось проверить подъём пера: " + ex.Message +
+                           ". Проверьте положение вручную перед следующим движением.");
+                }
+            }
+            else if (!penCoordinateEstablished)
+            {
+                Status("Z0 не подтверждён; автоматический подъём не отправлен. Проверьте перо вручную.");
+            }
+
             _writing = null;
             WriteButton.IsEnabled = true;
             StopWriteButton.IsEnabled = false;
@@ -381,11 +422,26 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>Что сейчас с пером: Z по данным станка. Z=0 — перо поднято.</summary>
+    private string PenState()
+    {
+        var z = _client.Status?.MachinePosition is { Length: > 2 } mpos ? mpos[2] : (double?)null;
+        if (z is null) return "Положение Z станок не сообщил.";
+        return Math.Abs(z.Value) < 0.05
+            ? "Z=0.000 — перо поднято."
+            : $"Z={z.Value.ToString("0.000", CultureInfo.InvariantCulture)} — перо НЕ в нуле, поднимите ручным пультом.";
+    }
+
     private void OnStopWrite(object sender, RoutedEventArgs e)
     {
+        // Остановить выдачу следующих строк. Текущая строка сначала получит ответ,
+        // после чего основной цикл выполнит безопасную очистку и подъём только при установленном Z0.
+        // Это не аппаратный E-stop и не мгновенная остановка движения.
         _writing?.Cancel();
-        _client.CancelJog();
-        _client.FeedHold();
-        Status("Остановлено.");
+        Status("Останавливаю после текущей команды…");
     }
+
+    private static string PressText(CalibrationProfile profile) =>
+        (profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm)
+            .ToString("0.##", CultureInfo.InvariantCulture);
 }

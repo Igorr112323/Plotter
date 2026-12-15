@@ -20,6 +20,7 @@ internal static class Program
 
         TestStatusParsing();
         TestCommands();
+        TestPenDrive();
         TestCalibration();
         TestAxisMapping();
         EndToEnd();
@@ -68,15 +69,29 @@ internal static class Program
     private static void TestCommands()
     {
         Console.WriteLine("\n[команды]");
-        var jog = $"$J=G91 G21 X{1d.ToString("0.###", CultureInfo.InvariantCulture)} " +
-                  $"F{1000d.ToString("0", CultureInfo.InvariantCulture)}";
-        Check("джог с G91 и подачей", jog == "$J=G91 G21 X1 F1000");
+        var move = $"G1 X{1d.ToString("0.###", CultureInfo.InvariantCulture)} " +
+                   $"F{1000d.ToString("0", CultureInfo.InvariantCulture)}";
+        Check("перемещение в нашем формате", move == "G1 X1 F1000");
         Check("минус сохраняет знак", (-10d).ToString("0.###", CultureInfo.InvariantCulture) == "-10");
         Check("дробный шаг через точку",
             (0.5).ToString("0.###", CultureInfo.InvariantCulture) == "0.5");
 
         var pen = "G90 G21 G1 Z" + (-0.5).ToString("0.###", CultureInfo.InvariantCulture) + " F300";
         Check("опускание пера по Z", pen == "G90 G21 G1 Z-0.5 F300");
+    }
+
+    private static void TestPenDrive()
+    {
+        Console.WriteLine("\n[привод пера WordPlotter-style]");
+        var start = PenDrive.Start(2, invert: true);
+        Check("начало удерживает моторы", start[0] == "$1=255");
+        Check("начало пера переключает G91 → медленный ход Z → G90 → Z0",
+            start.Count == 5 && start[1] == "G91" &&
+            start[2].StartsWith("G1 Z-2.000 F180", StringComparison.Ordinal) &&
+            start[3] == "G90" && start[4].StartsWith("G92 Z0", StringComparison.Ordinal));
+        Check("вниз = +Z при invert", PenDrive.Down(5, invert: true).StartsWith("G1 Z5.000 F1000"));
+        Check("вверх = Z0", PenDrive.Up().StartsWith("G1 Z0 F3000"));
+        Check("invert меняет знак вниз", PenDrive.Down(5, invert: false).StartsWith("G1 Z-5.000 F1000"));
     }
 
     private static void TestCalibration()
@@ -192,7 +207,15 @@ internal static class Program
         var (okX, errX) = client.JogAsync('X', 1, 500).GetAwaiter().GetResult();
         Check("шаг по X принят", okX, errX);
         Check("каретка сдвинулась на 1 мм", Math.Abs(fake.X - 1) < 1e-9);
-        Check("команда джога в нужном формате", fake.Received.Contains("$J=G91 G21 X1 F500"));
+        Check("перемещение наше: относительный блок, без $J=",
+            fake.Received.Contains("G91") &&
+            fake.Received.Any(c => c.StartsWith("G1 X1", StringComparison.Ordinal)) &&
+            !fake.Received.Any(c => c.StartsWith("$J=", StringComparison.Ordinal)));
+        Check("после относительного перемещения восстановлен G90",
+            fake.Received.Last() == "G90");
+        var beforeInvalidAxis = fake.Received.Count;
+        var (badAxisAccepted, _) = client.JogAsync('Z', 10, 500).GetAwaiter().GetResult();
+        Check("ручной джог Z не допускается", !badAxisAccepted && fake.Received.Count == beforeInvalidAxis);
 
         var (okPen, _) = client.SendAsync("G90 G21 G1 Z-0.5 F300").GetAwaiter().GetResult();
         Check("команда по Z принята", okPen);
@@ -201,8 +224,7 @@ internal static class Program
         var (badOk, badError) = client.SendAsync("$Z").GetAwaiter().GetResult();
         Check("ошибка станка распознана", !badOk && badError == "error:3");
 
-        var (okHome, _) = client.HomeAsync().GetAwaiter().GetResult();
-        Check("Home только по явной команде", okHome && fake.Received.Count(c => c == "$H") == 1);
+        Check("команда $H (homing платы) не отправляется никогда", !fake.Received.Contains("$H"));
 
         client.DisconnectQuietly();
         Check("отключение", !client.IsConnected);
@@ -228,6 +250,9 @@ internal static class Program
 
         var (lines, error) = GCodeWriter.Build(profile, strokes, 1200, null, null, penAlwaysDown: true);
         Check("G-code построен", error is null, error);
+        Check("перо опущено один раз в начале (penAlwaysDown)",
+            lines.Count(l => l.Contains("; перо вниз")) == 1 &&
+            lines.Count(l => l.Contains("; перо вверх")) == 0);
         Check("есть команда движения", lines.Any(l => l.StartsWith("G1 ")));
         Check("начало письма — верхний левый угол",
             lines.Contains("G0 X10.000 Y20.000"));
@@ -237,8 +262,15 @@ internal static class Program
         Check("подача в программе", lines.Any(l => l.StartsWith("F")));
 
         var (withPen, _) = GCodeWriter.Build(profile, strokes, 800, "M3 S1000", "M5", false);
-        Check("команды пера вставлены",
-            withPen.Contains("M3 S1000") && withPen.Contains("M5"));
+        Check("перо: удержание моторов в начале",
+            withPen.Any(l => l.StartsWith("$1=255", StringComparison.Ordinal)));
+        Check("перо: ноль Z — верхний упор", withPen.Any(l => l.StartsWith("G92 Z0", StringComparison.Ordinal)));
+        Check("перо: прижим на 5 мм от упора",
+            withPen.Any(l => l.StartsWith("G1 Z5.000 F1000", StringComparison.Ordinal)));
+        Check("перо: подъём в ноль",
+            withPen.Any(l => l.StartsWith("G1 Z0 F3000", StringComparison.Ordinal)));
+        Check("перо: шпиндельные команды больше не используются",
+            !withPen.Contains("M3 S1000") && !withPen.Contains("M5"));
 
         // G-code строится только из точек внутри листа: клип делается в движке,
         // а здесь проверяем, что точка ровно в правом нижнем углу листа не выходит за него.
@@ -246,8 +278,10 @@ internal static class Program
         corner.Points.Add(new StrokePoint(210, 297));
         var (cornerCode, cornerError) = GCodeWriter.Build(profile, new List<PenStroke> { corner },
             800, null, null, true);
-        Check("правый нижний угол листа = правый нижний снятый угол",
-            cornerError is null && cornerCode.Contains("G0 X220.000 Y317.000"));
+        // Точка ровно в правом нижнем углу листа; за калибровку выходить нельзя,
+        // поэтому ожидаем снятый угол (210;317), а не «на 10 мм правее».
+        Check("правый нижний угол листа не выходит за калибровку",
+            cornerError is null && cornerCode.Contains("G0 X210.000 Y317.000"));
 
         var broken = new CalibrationProfile();
         var (_, brokenError) = GCodeWriter.Build(broken, strokes, 800, "M3", "M5", false);
