@@ -339,6 +339,8 @@ public partial class MainWindow : Window
         PlainText.IsEnabled = false;
 
         var penCoordinateEstablished = false;
+        var writeFailed = false;
+        var completed = false;
         try
         {
             var sent = 0;
@@ -351,6 +353,7 @@ public partial class MainWindow : Window
                 sent++;
                 if (!ok)
                 {
+                    writeFailed = true;
                     // После таймаута неизвестно, успела ли плата выполнить движение.
                     // Повтор G91/G1 мог бы сдвинуть ось второй раз и ударить в упор.
                     var uncertain = err is not null && err.StartsWith("(таймаут", StringComparison.Ordinal);
@@ -365,8 +368,9 @@ public partial class MainWindow : Window
                     Status($"Пишу… отправлено {sent} из {lines.Count}");
             }
 
-            if (!_writing.IsCancellationRequested && sent >= lines.Count)
+            if (!_writing.IsCancellationRequested && !writeFailed)
             {
+                completed = true;
                 if (remaining.Length > 0)
                 {
                     // Пока писали, текст могли править — тогда поле не трогаем.
@@ -395,7 +399,9 @@ public partial class MainWindow : Window
         {
             // Поднимать Z командой «абсолютный ноль» можно только после того,
             // как программа успешно установила Z0. Иначе движение может быть непредсказуемым.
-            if (penCoordinateEstablished && _client.IsConnected)
+            // При штатном завершении пера оставляем его опущенным в начальной точке,
+            // как задано последней командой G-code. Поднимаем только при отмене/ошибке.
+            if (!completed && penCoordinateEstablished && _client.IsConnected)
             {
                 try
                 {
