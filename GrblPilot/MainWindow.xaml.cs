@@ -434,7 +434,14 @@ public partial class MainWindow : Window
                                (releaseErr ?? "нет ответа") +
                                ". Моторы могут остаться под током; проверьте плату вручную.");
                     else
-                        Status("Письмо завершено. Моторы отпустятся после 250 мс простоя.");
+                    {
+                        var settingReply = await _client.QueryAsync("$1");
+                        if (settingReply.Any(line => line.Trim() == "$1=250"))
+                            Status("Письмо завершено. GRBL подтвердил $1=250; моторы должны отпуститься через 250 мс простоя.");
+                        else
+                            Status("Письмо завершено, но GRBL не подтвердил значение $1=250. Ответ: " +
+                                   string.Join("; ", settingReply));
+                    }
                 }
                 catch (Exception ex)
                 {

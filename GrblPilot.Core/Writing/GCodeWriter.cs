@@ -110,6 +110,11 @@ public static class GCodeWriter
                 profile.PenInvertZ));
         }
 
+        // GRBL acknowledges buffered moves before they physically finish. A dwell
+        // synchronizes with the planner, so end-of-job settings are sent only once
+        // the return and final Z movement are actually complete.
+        lines.Add("G4 P0.1 ; дождаться завершения движений перед освобождением моторов");
+
         return (lines, null);
 
         StrokePoint Map(StrokePoint page)

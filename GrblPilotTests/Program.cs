@@ -255,12 +255,14 @@ internal static class Program
         Check("penAlwaysDown: опускает для письма и повторно после возврата",
             lines.Count(l => l.Contains("; перо вниз")) == 2 &&
             lines.Count(l => l.Contains("; перо вверх")) == 1);
-        Check("после письма возвращается к началу первого штриха",
-            lines[^2].StartsWith("G0 X10.000 Y20.000", StringComparison.Ordinal));
-        Check("после возврата перо опускается в начальной точке",
-            lines.Last().StartsWith("G1 Z5.000 F1000", StringComparison.Ordinal));
         Check("перед возвратом перо поднимается",
-            lines[^3].StartsWith("G1 Z0 F3000", StringComparison.Ordinal));
+            lines[^4].StartsWith("G1 Z0 F3000", StringComparison.Ordinal));
+        Check("после письма возвращается к началу первого штриха",
+            lines[^3].StartsWith("G0 X10.000 Y20.000", StringComparison.Ordinal));
+        Check("после возврата перо опускается в начальной точке",
+            lines[^2].StartsWith("G1 Z5.000 F1000", StringComparison.Ordinal));
+        Check("в конце есть синхронизация завершения движений GRBL",
+            lines[^1].StartsWith("G4 P0.1", StringComparison.Ordinal));
         Check("есть команда движения", lines.Any(l => l.StartsWith("G1 ")));
         Check("начало письма — верхний левый угол",
             lines.Contains("G0 X10.000 Y20.000"));
