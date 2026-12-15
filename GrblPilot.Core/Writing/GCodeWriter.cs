@@ -100,10 +100,15 @@ public static class GCodeWriter
         lines.Add($"F{PenDrive.UpFeed.ToString("0", CultureInfo.InvariantCulture)} ; подача подъёма");
         lines.Add(PenDrive.Up());
 
-        // Как WordPlotter, возвращаемся в начало задания. В GrblPilot это первая
-        // точка первого штриха на листе (не машинный ноль и не точка калибровки).
+        // Возвращаемся с поднятым пером к первой точке первого штриха (не к
+        // машинному нулю и не к точке калибровки), затем опускаем перо там.
         if (writingStart is { } start)
+        {
             lines.Add($"G0 X{F(start.X)} Y{F(start.Y)} ; возврат в начало письма");
+            lines.Add(PenDrive.Down(
+                profile.PenPressMm > 0 ? profile.PenPressMm : PenDrive.DefaultPressMm,
+                profile.PenInvertZ));
+        }
 
         return (lines, null);
 
