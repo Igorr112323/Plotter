@@ -408,7 +408,7 @@ internal static class Program
             GCodeWriter.MinimumWritingBoundaryDistanceMm);
         Check("слово за границами страницы целиком масштабируется и переносится, не обрезается",
             fitError is null && fittedStrokes.Count == 1 && fittedStrokes[0].Points.Count == 2
-            && fittedStrokes[0].Points.Min(p => p.X) >= 5
+            && Math.Abs(fittedStrokes[0].Points.Min(p => p.X) - 5) < 1e-6
             && fittedStrokes[0].Points.Max(p => p.X) <= 95
             && Math.Abs(fittedStrokes[0].Points.Min(p => p.Y) - 5) < 1e-6
             && fittedStrokes[0].Points[0] != oversizedWord.Points[0]);

@@ -75,9 +75,10 @@ public static class StrokeFitter
         double offsetY;
         if (scale < 1.0)
         {
-            // Center only if the composition had to be reduced; otherwise preserve
-            // the renderer's natural top-left placement and nudge only as needed.
-            offsetX = (widthMm - (minX + maxX) * scale) / 2;
+            // Scale from the left safe inset instead of centering the whole block.
+            // Centering here created a fake paragraph indent (often ~2 cm) whenever
+            // any dimension forced the text block to shrink.
+            offsetX = contentInsetMm - minX * scale;
             // Keep the first row near the top inset; do not vertically center a
             // short or scaled text block deep down the page.
             offsetY = contentInsetMm - minY * scale;
