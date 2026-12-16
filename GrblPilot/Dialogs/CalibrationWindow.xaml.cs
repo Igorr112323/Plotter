@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using GrblPilot.Grbl;
 using GrblPilot.Profiles;
+using GrblPilot.Writing;
 
 namespace GrblPilot.Dialogs;
 
@@ -18,6 +19,8 @@ public partial class CalibrationWindow : Window
     private readonly bool _isNew;
     private readonly CalibrationProfile _profile;
     private readonly List<CornerPoint> _corners = new();
+    private bool _isTracingOutline;
+    private bool _calibrationChanged;
 
     /// <summary>Id сохранённой калибровки — чтобы главное окно выбрало её в списке.</summary>
     public string? SavedProfileId { get; private set; }
@@ -36,6 +39,7 @@ public partial class CalibrationWindow : Window
         DeleteButton.Visibility = _isNew ? Visibility.Collapsed : Visibility.Visible;
 
         _client.StatusChanged += OnStatusChanged;
+        Closing += OnClosing;
         Closed += (_, _) => _client.StatusChanged -= OnStatusChanged;
 
         RefreshCorners();
@@ -55,13 +59,23 @@ public partial class CalibrationWindow : Window
             ? $"Координаты станка: X {x:0.00} · Y {y:0.00} мм"
             : "Координаты станка: —";
 
-        var canMove = _client.IsConnected && status.IsReadyForJog;
+        UpdateControls(status);
+    });
+
+    private void UpdateControls(GrblStatus status)
+    {
+        var canMove = _client.IsConnected && status.IsReadyForJog && !_isTracingOutline;
         BtnXLeft.IsEnabled = canMove;
         BtnXRight.IsEnabled = canMove;
         BtnYForward.IsEnabled = canMove;
         BtnYBack.IsEnabled = canMove;
         StepCombo.IsEnabled = canMove;
-    });
+        CaptureCornerButton.IsEnabled = canMove && _corners.Count < 4;
+        UndoCornerButton.IsEnabled = !_isTracingOutline && _corners.Count > 0;
+        ResetCornersButton.IsEnabled = !_isTracingOutline && _corners.Count > 0;
+        SaveProfileButton.IsEnabled = !_isTracingOutline;
+        TraceOutlineButton.IsEnabled = canMove && _corners.Count == 4;
+    }
 
     private (double X, double Y)? Position =>
         _client.Status is { X: { } x, Y: { } y } ? (x, y) : null;
@@ -108,6 +122,13 @@ public partial class CalibrationWindow : Window
         ErrorText.Foreground = new SolidColorBrush(Color.FromRgb(0x9B, 0x1C, 0x1C));
     }
 
+    private void OnClosing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        if (!_isTracingOutline) return;
+        e.Cancel = true;
+        ShowError("Станок ещё обводит контур. Дождитесь завершения команды и затем закройте окно.");
+    }
+
     // ---------- углы листа ----------
 
     private void OnCaptureCorner(object sender, RoutedEventArgs e)
@@ -124,16 +145,151 @@ public partial class CalibrationWindow : Window
         }
 
         _corners.Add(new CornerPoint { X = Math.Round(p.X, 3), Y = Math.Round(p.Y, 3) });
+        _calibrationChanged = true;
         RefreshCorners();
+        UpdateControls(_client.Status ?? new GrblStatus());
         ShowHint(_corners.Count == 4
             ? "Четыре угла сняты — проверьте размер и нажмите «Сохранить»."
             : $"Снято {_corners.Count} из 4. Дальше — {CornerHints[_corners.Count]} угол.");
+    }
+
+    private async void OnTraceOutline(object sender, RoutedEventArgs e)
+    {
+        if (_isTracingOutline) return;
+        if (!_client.IsConnected || _client.Status is not { IsReadyForJog: true })
+        {
+            ShowError("Для обводки станок должен быть подключён и неподвижен.");
+            return;
+        }
+
+        var outlineProfile = new CalibrationProfile
+        {
+            Corners = _corners.Select(c => new CornerPoint { X = c.X, Y = c.Y }).ToList(),
+            WriteFeedMmPerMin = _profile.WriteFeedMmPerMin,
+            PenHomeMm = _profile.PenHomeMm,
+            PenPressMm = _profile.PenPressMm,
+            PenInvertZ = _profile.PenInvertZ
+        };
+        var (lines, error) = GCodeWriter.BuildOutline(outlineProfile);
+        if (error is not null)
+        {
+            ShowError(error);
+            return;
+        }
+
+        if (MessageBox.Show(
+                $"Перо нарисует чернильную рамку внутри снятого контура (отступ {GCodeWriter.OutlineInsetMm:0.#} мм). После замыкания рамки перо останется опущенным в конечной точке, а моторы будут отпущены. Уберите посторонние предметы со стола и убедитесь, что перо установлено.\n\nНачать обводку?",
+                "Обвести края листа", MessageBoxButton.YesNo, MessageBoxImage.Warning)
+            != MessageBoxResult.Yes)
+            return;
+
+        _isTracingOutline = true;
+        UpdateControls(_client.Status ?? new GrblStatus());
+        ShowHint("Обводка выполняется. Не перемещайте лист и не закрывайте окно…");
+        int acceptedContourSides = 0;
+        int motionTimeoutMs = EstimateOutlineMotionTimeoutMs(outlineProfile);
+        try
+        {
+            foreach (string line in lines)
+            {
+                if (!_client.IsConnected)
+                    throw new InvalidOperationException("Связь со станком потеряна во время обводки.");
+                if (line.StartsWith(';')) continue;
+
+                int timeoutMs = line.StartsWith("G4 P0.1", StringComparison.Ordinal)
+                    ? motionTimeoutMs
+                    : 6000;
+                var (accepted, commandError) = await _client.SendAsync(line, timeoutMs);
+                if (!accepted)
+                    throw new InvalidOperationException($"Команда «{line}» отклонена: {commandError}");
+                if (line.StartsWith("G53 G1 X", StringComparison.Ordinal))
+                    acceptedContourSides++;
+            }
+
+            string? releaseError = await ReleaseOutlineMotorsAsync();
+            ShowHint(releaseError is null
+                ? "Контур обведён. Перо не поднималось; моторы отпущены после сброса GRBL."
+                : "Контур обведён, но моторы не удалось гарантированно отпустить: " + releaseError);
+        }
+        catch (Exception ex)
+        {
+            string recoveryNote = string.Empty;
+            if (acceptedContourSides == 4 && _client.IsConnected
+                && await WaitForIdleAsync(motionTimeoutMs))
+            {
+                string? releaseError = await ReleaseOutlineMotorsAsync();
+                recoveryNote = releaseError is null
+                    ? " Станок завершил контур; моторы отпущены после сброса GRBL."
+                    : " Моторы не удалось отпустить: " + releaseError + ".";
+            }
+            else
+                recoveryNote = " Движение не подтверждено как завершённое; моторы не отпускались, проверьте станок вручную.";
+
+            ShowError("Обводка: " + ex.Message + recoveryNote
+                + " Перо автоматически не поднималось.");
+        }
+        finally
+        {
+            _isTracingOutline = false;
+            UpdateControls(_client.Status ?? new GrblStatus());
+        }
+    }
+
+    private async Task<string?> ReleaseOutlineMotorsAsync()
+    {
+        var (released, releaseError) = await _client.SendAsync(PenDrive.ReleaseMotors(), 6000);
+        if (!released)
+            return releaseError ?? "команда $1=0 не подтверждена";
+
+        var settingReply = await _client.QueryAsync("$1", 4000);
+        if (!settingReply.Any(line => line.Trim() == "$1=0"))
+            return "GRBL не подтвердил $1=0: " + string.Join("; ", settingReply);
+
+        // На используемой плате одного $1=0 недостаточно для отключения драйверов;
+        // мягкий reset снимает их enable. Перо вверх командой не двигаем.
+        _client.SoftReset();
+        await Task.Delay(300);
+        return null;
+    }
+
+    private int EstimateOutlineMotionTimeoutMs(CalibrationProfile profile)
+    {
+        double perimeter = 0;
+        for (int i = 0; i < 4; i++)
+        {
+            var a = _corners[i];
+            var b = _corners[(i + 1) % 4];
+            double dx = b.X - a.X;
+            double dy = b.Y - a.Y;
+            perimeter += Math.Sqrt(dx * dx + dy * dy);
+        }
+
+        double feed = profile.WriteFeedMmPerMin > 0 ? profile.WriteFeedMmPerMin : 1200;
+        double estimatedMs = perimeter / feed * 60_000 + 30_000;
+        return (int)Math.Clamp(estimatedMs, 30_000, 600_000);
+    }
+
+    private async Task<bool> WaitForIdleAsync(int timeoutMs)
+    {
+        // Let the periodic GRBL status poll observe the final queued motion first.
+        await Task.Delay(500);
+        var deadline = DateTime.UtcNow.AddMilliseconds(timeoutMs);
+        while (DateTime.UtcNow < deadline)
+        {
+            if (!_client.IsConnected || _client.Status?.State == GrblState.Alarm)
+                return false;
+            if (_client.Status?.State == GrblState.Idle)
+                return true;
+            await Task.Delay(250);
+        }
+        return false;
     }
 
     private void OnUndoCorner(object sender, RoutedEventArgs e)
     {
         if (_corners.Count == 0) return;
         _corners.RemoveAt(_corners.Count - 1);
+        _calibrationChanged = true;
         RefreshCorners();
         ShowHint("Последний угол отменён.");
     }
@@ -142,6 +298,7 @@ public partial class CalibrationWindow : Window
     {
         if (_corners.Count == 0) return;
         _corners.Clear();
+        _calibrationChanged = true;
         RefreshCorners();
         ShowHint("Углы очищены, обойдите лист заново.");
     }
@@ -176,20 +333,33 @@ public partial class CalibrationWindow : Window
                 : isNext ? "тут →" : "не снят";
         }
 
+        SheetSizeText.Text = _corners.Count == 4
+            ? $"Область {Distance(_corners[0], _corners[1]):0.#} × {Distance(_corners[0], _corners[3]):0.#} мм"
+            : $"Размер области: {_corners.Count}/4 угла";
+
         StepProgressText.Text = _corners.Count == 4
             ? "все четыре угла сняты"
             : $"угол {_corners.Count + 1} из 4";
 
         if (_corners.Count >= 4)
         {
-            CenterTitle.Text = "Готово";
-            CenterHint.Text = "нажмите «Сохранить»";
+            CenterTitle.Text = _calibrationChanged ? "Не сохранено" : "Сохранено";
+            CenterHint.Text = _calibrationChanged
+                ? "нажмите «Сохранить», чтобы обновить предпросмотр"
+                : "это активные сохранённые границы листа";
         }
         else
         {
             CenterTitle.Text = $"Угол {_corners.Count + 1}";
             CenterHint.Text = CornerHints[_corners.Count];
         }
+    }
+
+    private static double Distance(CornerPoint first, CornerPoint second)
+    {
+        double dx = second.X - first.X;
+        double dy = second.Y - first.Y;
+        return Math.Sqrt(dx * dx + dy * dy);
     }
 
     private static readonly string[] CornerHints =
@@ -223,6 +393,7 @@ public partial class CalibrationWindow : Window
             .ToList();
         _profile.UpdateBounds();
         _store.Save(_profile);
+        _calibrationChanged = false;
 
         SavedProfileId = _profile.Id;
         DialogResult = true;

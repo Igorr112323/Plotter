@@ -14,7 +14,12 @@ public sealed class GrblClient : IDisposable
     private readonly Func<string, int, GrblTransport> _transportFactory;
     private GrblTransport? _transport;
     private CancellationTokenSource? _pollerCts;
-    private TaskCompletionSource<string?>? _ack;
+
+    // Приём строк от станка: очередь, а не «одно ожидание».
+    // Раньше строка терялась, если приходила между await'ами (ответ «$$» — это
+    // тридцать строк подряд), из-за чего $1 «не читался».
+    private readonly Queue<string> _inbox = new();
+    private readonly SemaphoreSlim _inboxSignal = new(0);
 
     public GrblClient() : this((port, baud) => new GrblTransport(port, baud)) { }
 
@@ -53,14 +58,10 @@ public sealed class GrblClient : IDisposable
         }
         _transport = transport;
 
-        // Arduino после открытия порта перезагружается: даём ей время и ждём приветствие.
-        await Task.Delay(1200, ct);
-        try
-        {
-            transport.SoftReset();
-        }
-        catch { /* не критично */ }
-        await Task.Delay(700, ct);
+        // Плата после открытия порта перезагружается сама — ждём приветствие.
+        // Сброс 0x18 не отправляем: он перезапускает GRBL, теряет Z0 и обесточивает
+        // двигатели (перо падает). Управление станком наше — без сбросов.
+        await Task.Delay(1500, ct);
 
         // Только read-only опрос версии и состояния. Никаких движений и Home.
         await QueryAsync("$I", 3000, ct).ConfigureAwait(false);
@@ -92,7 +93,11 @@ public sealed class GrblClient : IDisposable
         }
     }
 
-    /// <summary>Отправить команду и дождаться строкового ответа (ok/error или данных).</summary>
+    /// <summary>
+    /// Отправить команду и собрать ответ до «ok»/«error»/«alarm».
+    /// Строки складываются в очередь приёмника, поэтому «$$» (десятки строк подряд)
+    /// не теряет середину — именно из-за такой потери раньше не находился «$1».
+    /// </summary>
     public async Task<List<string>> QueryAsync(string command, int timeoutMs = 3000,
         CancellationToken ct = default)
     {
@@ -102,7 +107,7 @@ public sealed class GrblClient : IDisposable
         {
             if (_transport is not { IsOpen: true }) throw new InvalidOperationException("Порт не открыт");
 
-            _ack = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            DrainInbox();
             _transport.WriteLine(command);
 
             using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -111,28 +116,48 @@ public sealed class GrblClient : IDisposable
             {
                 while (true)
                 {
-                    var result = await _ack.Task.WaitAsync(timeoutCts.Token).ConfigureAwait(false);
-                    if (result is null) break; // ok
-                    collected.Add(result);
-                    _ack = new TaskCompletionSource<string?>(
-                        TaskCreationOptions.RunContinuationsAsynchronously);
+                    await _inboxSignal.WaitAsync(timeoutCts.Token).ConfigureAwait(false);
+
+                    string line;
+                    lock (_inbox) line = _inbox.Dequeue();
+
+                    if (line == "ok") break;
+
+                    collected.Add(line);
+
+                    if (line.StartsWith("error", StringComparison.OrdinalIgnoreCase) ||
+                        line.StartsWith("ALARM", StringComparison.OrdinalIgnoreCase))
+                        break;   // отказ: ждать «ok» бессмысленно
                 }
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
                 collected.Add($"(таймаут ожидания ответа на «{command}»)");
             }
-            catch (TaskCanceledException)
-            {
-                collected.Add($"(таймаут ожидания ответа на «{command}»)");
-            }
         }
         finally
         {
-            _ack = null;
+            DrainInbox();
             _sendLock.Release();
         }
+
         return collected;
+    }
+
+    /// <summary>Выбросить всё, что осталось в приёмнике от прошлых команд.</summary>
+    private void DrainInbox()
+    {
+        lock (_inbox) _inbox.Clear();
+        while (_inboxSignal.Wait(0))
+        {
+            // пусто — просто сбрасываем счётчик сигналов
+        }
+    }
+
+    private void Enqueue(string line)
+    {
+        lock (_inbox) _inbox.Enqueue(line);
+        _inboxSignal.Release();
     }
 
     /// <summary>
@@ -152,28 +177,44 @@ public sealed class GrblClient : IDisposable
         return (true, null);
     }
 
-    /// <summary>Джог по одной оси. Использует $J= (GRBL 1.1) с явным G91.</summary>
-    public Task<(bool Accepted, string? Error)> JogAsync(char axis, double distanceMm,
-        double feedMmPerMin, CancellationToken ct = default)
+    /// <summary>
+    /// Мягкий reset GRBL (Ctrl-X). Используется только после завершённого задания,
+    /// чтобы физически снять enable с драйверов на платах, где одного $1=0 недостаточно.
+    /// Перезапуск может сбросить состояние координат/режимов контроллера.
+    /// </summary>
+    public void SoftReset()
     {
-        var dist = distanceMm.ToString("0.###", CultureInfo.InvariantCulture);
-        var feed = feedMmPerMin.ToString("0", CultureInfo.InvariantCulture);
-        var command = $"$J=G91 G21 {axis}{dist} F{feed}";
-        return SendAsync(command, 4000, ct);
+        if (_transport is not { IsOpen: true })
+            throw new InvalidOperationException("Порт не открыт");
+        _transport.WriteByte(0x18);
     }
 
-    /// <summary>Отмена джога (0x85) — работает мгновенно.</summary>
-    public void CancelJog() => _transport?.WriteByte(0x85);
+    /// <summary>
+    /// Перемещение по одной оси — наше: относительный блок <c>G91</c>, движение,
+    /// возврат в <c>G90</c>. Команда <c>$J=</c> не используется: джог живёт своей
+    /// жизнью (сбрасывается, требует Idle, умеет «отмену»), а нам нужно ровно
+    /// «сдвинуть каретку на N мм» теми же командами, что и при письме.
+    /// </summary>
+    public async Task<(bool Accepted, string? Error)> JogAsync(char axis, double distanceMm,
+        double feedMmPerMin, CancellationToken ct = default)
+    {
+        if (axis is not ('X' or 'Y'))
+            return (false, "Для ручного перемещения разрешены только оси X и Y.");
+        if (!double.IsFinite(distanceMm) || !double.IsFinite(feedMmPerMin) || feedMmPerMin <= 0)
+            return (false, "Некорректная дистанция или подача перемещения.");
 
-    public void FeedHold() => _transport?.WriteByte((byte)'!');
-    public void Resume() => _transport?.WriteByte((byte)'~');
-    public void SoftReset() => _transport?.SoftReset();
+        var dist = distanceMm.ToString("0.###", CultureInfo.InvariantCulture);
+        var feed = feedMmPerMin.ToString("0", CultureInfo.InvariantCulture);
 
-    public Task<(bool Accepted, string? Error)> UnlockAlarmAsync(CancellationToken ct = default)
-        => SendAsync("$X", 4000, ct);
+        var (relative, relativeError) = await SendAsync("G91", 4000, ct).ConfigureAwait(false);
+        if (!relative) return (false, relativeError);
 
-    public Task<(bool Accepted, string? Error)> HomeAsync(CancellationToken ct = default)
-        => SendAsync("$H", 120000, ct);
+        var result = await SendAsync($"G1 {axis}{dist} F{feed}", 4000, ct).ConfigureAwait(false);
+        var (absolute, absoluteError) = await SendAsync("G90", 4000, ct).ConfigureAwait(false);
+        if (!absolute)
+            return (false, "Не удалось восстановить абсолютный режим G90: " + absoluteError);
+        return result;
+    }
 
     private void OnLine(string line)
     {
@@ -206,19 +247,12 @@ public sealed class GrblClient : IDisposable
         // ok / error / alarm — закрывают ожидание
         if (line.StartsWith("ok", StringComparison.OrdinalIgnoreCase))
         {
-            _ack?.TrySetResult(null);
+            Enqueue("ok");
             return;
         }
 
-        if (line.StartsWith("error", StringComparison.OrdinalIgnoreCase) ||
-            line.StartsWith("ALARM", StringComparison.OrdinalIgnoreCase))
-        {
-            _ack?.TrySetResult(line);
-            return;
-        }
-
-        // всё остальное (данные $$/$I/…) отдаём ожидающему запросу
-        _ack?.TrySetResult(line);
+        // error/ALARM и данные ($$/$I/$G/…) — в очередь ожидающего запроса
+        Enqueue(line);
     }
 
     private void OnFault(string message)

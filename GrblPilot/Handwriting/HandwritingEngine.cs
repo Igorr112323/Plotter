@@ -28,6 +28,7 @@ public sealed class HandwritingEngine
 
         /// <summary>Текст, который не влез в лист: его печатают на следующем листе.</summary>
         public string RemainingText { get; init; } = string.Empty;
+        public ImportedWordDocument? RemainingDocument { get; init; }
 
         /// <summary>Сколько страниц занял весь текст.</summary>
         public bool FitsOnOneSheet => Pages <= 1 && RemainingText.Length == 0;
@@ -48,63 +49,84 @@ public sealed class HandwritingEngine
     /// всегда на один лист: станок пишет лист, останавливается, а недописанный
     /// остаток возвращается вызывающей стороне (RemainingText) для следующего листа.
     /// </summary>
-    public Result Build(CalibrationProfile profile, string text, double lineStepMm)
-        => BuildSheet(profile, text, lineStepMm, TopInsetMm);
+    public Result Build(CalibrationProfile profile, string text, double lineStepMm,
+        ImportedWordDocument? wordDocument = null)
+        => BuildSheet(profile, text, lineStepMm, TopInsetMm, wordDocument);
 
     /// <summary>Один лист с заданным отступом сверху, мм.</summary>
     public Result BuildSheet(CalibrationProfile profile, string text, double lineStepMm,
-        double topInsetMm)
+        double topInsetMm, ImportedWordDocument? wordDocument = null)
     {
         if (text.Trim().Length == 0) return new Result();
 
-        // Размер листа — только из калибровки. Без снятых углов размеров нет,
-        // и подставлять «A4 по паспорту» нельзя: письмо ушло бы мимо листа.
-        if (profile.WidthMm is not > 0 || profile.HeightMm is not > 0)
-            return new Result { Error = "Сначала откалибруйте лист: нет размеров." };
+        // Размеры берём по реальным сторонам снятого четырёхугольника, а не по
+        // его осевому bounding box: при повороте/трапеции эти значения различаются.
+        if (profile.Corners.Count < 4)
+            return new Result { Error = "Сначала откалибруйте лист: нужны четыре угла." };
 
-        var widthMm = profile.WidthMm!.Value;
-        var heightMm = profile.HeightMm!.Value;
+        var topLeft = profile.Corners[0];
+        var topRight = profile.Corners[1];
+        var bottomLeft = profile.Corners[3];
+        var widthMm = Distance(topLeft.X, topLeft.Y, topRight.X, topRight.Y);
+        var heightMm = Distance(topLeft.X, topLeft.Y, bottomLeft.X, bottomLeft.Y);
+        if (!double.IsFinite(widthMm) || !double.IsFinite(heightMm) || widthMm < 10 || heightMm < 10)
+            return new Result { Error = "Размеры калиброванного листа некорректны." };
+        if (!double.IsFinite(lineStepMm) || lineStepMm <= 0
+            || !double.IsFinite(topInsetMm) || topInsetMm < 0)
+            return new Result { Error = "Шаг строк или верхний отступ некорректен." };
+        if (wordDocument is not null && !string.Equals(wordDocument.Text, text, StringComparison.Ordinal))
+            return new Result { Error = "Разметка Word не соответствует текущему тексту." };
 
         // Шрифт — ровно как в «Рукописи»: 5 мм на строку, ничего не увеличиваем.
         // Он изначально меньше шага строк, поэтому буквы не наезжают друг на друга
         // и не выходят за лист.
         var fontSizeMm = TextRenderer.DefaultFontSizeMm;
         TextRenderer.FontSizeMm = fontSizeMm;
-        var capacityMm = Math.Max(fontSizeMm + 1, heightMm - topInsetMm);
+        var firstLineBottomMm = topInsetMm + fontSizeMm;
+        var lastAllowedGlyphBottomMm = heightMm - ContentInsetMm;
+        if (firstLineBottomMm > lastAllowedGlyphBottomMm)
+            return new Result { Error = "Лист слишком короткий для безопасного поля текста." };
         TextRenderer.PenWidthMm = PenWidthMm;
         // Случайный сдвиг строки вправо убран: именно он выносил строки за край.
         TextRenderer.LeftMarginRandomMm = 0.0;
 
-        // Столько строк, чтобы низ последней строки был ещё на листе: иначе движок
-        // разложил бы текст за край, и он бы молча пропал при обрезке.
+        // Последняя строка должна полностью остаться на безопасной стороне рамки.
         var lines = Math.Max(1,
-            (int)Math.Floor((capacityMm - fontSizeMm) / Math.Max(1, lineStepMm)) + 1);
-        var firstLineBottomMm = Math.Min(topInsetMm + fontSizeMm, heightMm);
+            (int)Math.Floor((lastAllowedGlyphBottomMm - firstLineBottomMm)
+                / Math.Max(1, lineStepMm)) + 1);
 
-        // Лист — ровно снятый четырёхугольник, полей нет: письмо начинается от
-        // левого верхнего угла. FirstLineHeight у движка — низ базовой линии
-        // первой строки, отсчитанный от верха листа.
+        // Письмо отступает от всех сторон рамки на 3 мм: рамка внутри листа ещё
+        // на 2 мм, поэтому контуры букв не касаются и не пересекают чернила рамки.
+        // FirstLineHeight — низ глифа первой строки от верхнего края листа.
         var sheet = new Sheet
         {
             Width = widthMm / 10.0,
             Height = heightMm / 10.0,
-            LeftMargin = 0.0,
-            RightMargin = 0.0,
+            LeftMargin = ContentInsetMm / 10.0,
+            RightMargin = ContentInsetMm / 10.0,
             FirstLineHeight = firstLineBottomMm / MmPerUnit,
             DistBetweenLines = lineStepMm / MmPerUnit,
             LineCount = lines
         };
 
-        var renderer = new TextRenderer(text, new List<Sheet> { sheet }, false);
+        var renderer = wordDocument is null
+            ? new TextRenderer(text, new List<Sheet> { sheet }, false)
+            : new TextRenderer(text, new List<Sheet> { sheet }, false,
+                wordDocument.AlignmentPerCharacter, wordDocument.PageBreakBefore);
         var pages = renderer.PageDrawings;
         if (pages.Count == 0)
             return new Result { Error = "Не удалось разложить текст." };
 
         // Печатается ровно один лист: страницы друг на друга не накладываются.
         var drawing = pages[0];
-        var strokes = Clip(ExtractStrokes(new[] { drawing }), widthMm, heightMm);
-        // Предпросмотр рисуется по тем же штрихам, что уходят в G-code: если что-то
-        // вылезло за лист, это видно на экране, а не выясняется на бумаге.
+        var (strokes, fitError) = StrokeFitter.FitToSheet(
+            ExtractStrokes(new[] { drawing }), widthMm, heightMm, profile.Corners,
+            ContentInsetMm, GCodeWriter.MinimumWritingBoundaryDistanceMm);
+        if (fitError is not null)
+            return new Result { Error = fitError };
+
+        // Preview and machine code use the same complete, fitted strokes. No glyph
+        // geometry is clipped away at the page/frame edge.
         var preview = RenderStrokes(strokes, widthMm, heightMm, 620, 900);
 
         // Остаток текста — с того символа, который не поместился на этот лист.
@@ -112,14 +134,30 @@ public sealed class HandwritingEngine
             ? renderer.PageConsumedLengths[0]
             : 0;
         var normalized = renderer.NormalizedText;
-        var remaining = consumed < normalized.Length
-            ? normalized.Substring(consumed).TrimStart()
-            : string.Empty;
+        int remainingStart = Math.Clamp(consumed, 0, normalized.Length);
+        var rawRemaining = normalized.Substring(remainingStart);
+        int skippedLeadingWhitespace = rawRemaining.Length - rawRemaining.TrimStart().Length;
+        var remaining = rawRemaining.Substring(skippedLeadingWhitespace);
 
         // Перед остатком убираем висящий дефис переноса, чтобы на следующем листе
         // слово начиналось целиком, а не с «-хвоста».
         if (remaining.StartsWith('-') && remaining.Length > 1)
-            remaining = remaining.Substring(1).TrimStart();
+        {
+            remaining = remaining.Substring(1);
+            skippedLeadingWhitespace++;
+            int extraWhitespace = remaining.Length - remaining.TrimStart().Length;
+            remaining = remaining.Substring(extraWhitespace);
+            skippedLeadingWhitespace += extraWhitespace;
+        }
+
+        ImportedWordDocument? remainingDocument = null;
+        if (wordDocument is not null)
+        {
+            int metadataStart = Math.Min(remainingStart + skippedLeadingWhitespace, wordDocument.Text.Length);
+            remainingDocument = new ImportedWordDocument(remaining,
+                wordDocument.AlignmentPerCharacter.Skip(metadataStart).Take(remaining.Length).ToArray(),
+                wordDocument.PageBreakBefore.Skip(metadataStart).Take(remaining.Length).ToArray());
+        }
 
         return new Result
         {
@@ -128,43 +166,9 @@ public sealed class HandwritingEngine
             WidthMm = widthMm,
             HeightMm = heightMm,
             Pages = 1,
-            RemainingText = remaining
+            RemainingText = remaining,
+            RemainingDocument = remainingDocument
         };
-    }
-
-    /// <summary>
-    /// Жёсткая страховка: за снятые границы листа не выходит ни одна точка.
-    /// Штрих не прижимается к краю (иначе по краю листа остался бы след пера),
-    /// а обрезается: части вне листа отбрасываются, штрих делится на куски.
-    /// </summary>
-    private static List<PenStroke> Clip(List<PenStroke> strokes, double widthMm, double heightMm)
-    {
-        var result = new List<PenStroke>(strokes.Count);
-        foreach (var stroke in strokes)
-        {
-            PenStroke? current = null;
-            foreach (var p in stroke.Points)
-            {
-                if (p.X < 0 || p.Y < 0 || p.X > widthMm || p.Y > heightMm)
-                {
-                    if (current is not null && current.Points.Count > 1) result.Add(current);
-                    current = null;
-                    continue;
-                }
-
-                if (current is null)
-                {
-                    current = new PenStroke();
-                    current.Points.Add(new StrokePoint(p.X, p.Y));
-                    continue;
-                }
-
-                current.Points.Add(new StrokePoint(p.X, p.Y));
-            }
-
-            if (current is not null && current.Points.Count > 1) result.Add(current);
-        }
-        return result;
     }
 
     /// <summary>
@@ -172,6 +176,16 @@ public sealed class HandwritingEngine
     /// первая строка начинается не от самого края листа, а с запасом.
     /// </summary>
     public const double TopInsetMm = 6.0;
+
+    /// <summary>Геометрическое поле текста от листа; чернильная рамка отступает на 2 мм.</summary>
+    public const double ContentInsetMm = 5.0;
+
+    private static double Distance(double x1, double y1, double x2, double y2)
+    {
+        double dx = x2 - x1;
+        double dy = y2 - y1;
+        return Math.Sqrt(dx * dx + dy * dy);
+    }
 
     /// <summary>
     /// Толщина штриха на экране, мм. Перо плоттера оставляет линию ~0.3 мм, поэтому
@@ -197,31 +211,56 @@ public sealed class HandwritingEngine
         return strokes;
     }
 
+    /// <summary>
+    /// Обход готовой страницы движка. Каждая буква рисуется со своим
+    /// <c>PushTransform</c> (масштаб глифа + сдвиг курсора), поэтому трансформации
+    /// обязательно применяются — без этого все глифы «сваливаются» в левый верхний
+    /// угол в своих внутренних координатах SVG и предпросмотр превращается в кашу
+    /// из гигантских петель.
+    /// </summary>
     private static void Collect(DrawingGroup group, List<PenStroke> strokes)
+        => Collect(group, Matrix.Identity, strokes);
+
+    private static void Collect(DrawingGroup group, Matrix parent, List<PenStroke> strokes)
     {
+        var matrix = parent;
+        if (group.Transform is { } transform && !transform.Value.IsIdentity)
+            matrix = Matrix.Multiply(transform.Value, matrix);   // сначала глиф, потом родитель
+
         foreach (var child in group.Children)
         {
             switch (child)
             {
                 case DrawingGroup sub:
-                    Collect(sub, strokes);
+                    Collect(sub, matrix, strokes);
                     break;
                 case GeometryDrawing geometryDrawing:
-                    Flatten(geometryDrawing.Geometry, strokes);
+                    Flatten(geometryDrawing.Geometry, matrix, strokes);
                     break;
             }
         }
     }
 
-    private static void Flatten(Geometry geometry, List<PenStroke> strokes)
+    private static void Flatten(Geometry geometry, Matrix matrix, List<PenStroke> strokes)
     {
-        var flattened = geometry.GetFlattenedPathGeometry(0.02, ToleranceType.Absolute);
+        // Flatten даёт уже сглаженную геометрию в её собственных координатах;
+        // дальше переводим точки в координаты страницы (пиксели растра движка).
+        // SVG outlines are in local viewBox units, then scaled down to page pixels.
+        // Flatten to a quarter page-pixel of error (about 0.017 mm on the sheet),
+        // rather than the old 0.02 local-unit tolerance which generated thousands
+        // of unresolvable G1 micro-segments and made the plotter chatter and crawl.
+        var xScale = Math.Sqrt(matrix.M11 * matrix.M11 + matrix.M12 * matrix.M12);
+        var yScale = Math.Sqrt(matrix.M21 * matrix.M21 + matrix.M22 * matrix.M22);
+        var pageScale = Math.Max(xScale, yScale);
+        var flattenTolerance = pageScale > 1e-9 ? 0.25 / pageScale : 0.1;
+        var flattened = geometry.GetFlattenedPathGeometry(flattenTolerance, ToleranceType.Absolute);
+
         foreach (var figure in flattened.Figures)
         {
             PenStroke? stroke = null;
+            stroke ??= Start(Pt(figure.StartPoint), strokes);
             foreach (var segment in figure.Segments)
             {
-                stroke ??= Start(figure.StartPoint, strokes);
                 switch (segment)
                 {
                     case LineSegment line:
@@ -246,13 +285,18 @@ public sealed class HandwritingEngine
             }
         }
 
-        StrokePoint Pt(Point p) => new(p.X / UnitsPerMm, p.Y / UnitsPerMm);
+        // Пиксели растра движка → миллиметры от левого верхнего угла листа.
+        StrokePoint Pt(Point p)
+        {
+            Point page = matrix.IsIdentity ? p : matrix.Transform(p);
+            return new StrokePoint(page.X / UnitsPerMm, page.Y / UnitsPerMm);
+        }
     }
 
-    private static PenStroke Start(Point start, List<PenStroke> strokes)
+    private static PenStroke Start(StrokePoint start, List<PenStroke> strokes)
     {
         var stroke = new PenStroke();
-        stroke.Points.Add(new StrokePoint(start.X / UnitsPerMm, start.Y / UnitsPerMm));
+        stroke.Points.Add(start);
         strokes.Add(stroke);
         return stroke;
     }

@@ -39,11 +39,11 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
-                        <!-- Схема листа A4: видно, какой угол снимать следующим -->
+                        <!-- Схема области: видно порядок углов; размер показывается по фактическим координатам. -->
                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                <TextBlock Text="Лист A4 · 210 × 297 мм" FontWeight="SemiBold"
-                                           FontSize="14" />
+                                <TextBlock x:Name="SheetSizeText" Text="Размер области: не определён"
+                                           FontWeight="SemiBold" FontSize="14" />
                                 <TextBlock x:Name="StepProgressText" Style="{StaticResource Caption}"
                                            Margin="10,2,0,0" />
                             </StackPanel>
@@ -166,12 +166,15 @@
 
             <!-- Кнопки справа -->
             <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Top" Width="210">
-                <Button Content="Зафиксировать угол" Style="{StaticResource PrimaryButton}"
+                <Button x:Name="CaptureCornerButton" Content="Зафиксировать угол" Style="{StaticResource PrimaryButton}"
                         Height="52" FontSize="14" Click="OnCaptureCorner" />
-                <Button Content="Отменить последний угол" Style="{StaticResource BaseButton}"
+                <Button x:Name="UndoCornerButton" Content="Отменить последний угол" Style="{StaticResource BaseButton}"
                         Height="40" Margin="0,8,0,0" Click="OnUndoCorner" />
-                <Button Content="Начать заново" Style="{StaticResource BaseButton}"
+                <Button x:Name="ResetCornersButton" Content="Начать заново" Style="{StaticResource BaseButton}"
                         Height="40" Margin="0,8,0,0" Click="OnResetCorners" />
+                <Button x:Name="TraceOutlineButton" Content="Обвести края листа"
+                        Style="{StaticResource BaseButton}"
+                        Height="40" Margin="0,8,0,0" Click="OnTraceOutline" />
                 <TextBlock x:Name="ProgressText" Style="{StaticResource Caption}"
                            Margin="0,12,0,0" TextWrapping="Wrap" />
             </StackPanel>
@@ -193,7 +196,7 @@
             <Button Grid.Column="1" x:Name="DeleteButton" Content="Удалить"
                     Style="{StaticResource BaseButton}" Height="38" Margin="10,18,0,0"
                     Click="OnDelete" />
-            <Button Grid.Column="2" Content="Сохранить" Style="{StaticResource PrimaryButton}"
+            <Button Grid.Column="2" x:Name="SaveProfileButton" Content="Сохранить" Style="{StaticResource PrimaryButton}"
                     Height="38" Margin="8,18,0,0" Width="140" Click="OnSave" />
         </Grid>
     </Grid>

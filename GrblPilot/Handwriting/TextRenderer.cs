@@ -25,14 +25,6 @@ namespace GrblPilot.Handwriting
     /// cursor movement, wrapping, hyphenation, seeded variation, and connections
     /// follow svgview.cpp.
     /// </summary>
-    /// <summary>Выравнивание абзаца во входном документе (Word).</summary>
-    internal enum ImportedParagraphAlignment
-    {
-        Left,
-        Center,
-        Right
-    }
-
     /// <summary>Плотность растра, в котором «Рукопись» считала страницы: 220×440 px на 1.5×3 см.</summary>
     internal static class FontMetrics
     {
@@ -69,8 +61,8 @@ namespace GrblPilot.Handwriting
         {
             public string Text;
             public QtRandom Random;
-            public ImportedParagraphAlignment[] CharacterAlignments;
-            public bool[] PageBreaksBefore;
+            public ImportedParagraphAlignment[]? CharacterAlignments;
+            public bool[]? PageBreaksBefore;
             public int SourceOffset;
             public double InitialCursorY;
             public readonly List<GlyphPlacement> PlacedSymbols = new List<GlyphPlacement>();
@@ -137,8 +129,11 @@ namespace GrblPilot.Handwriting
         // Scribbler v1.1.1 Settings.ini defaults.
         /// <summary>Высота строки по умолчанию, мм (Scribbler v1.1.1).</summary>
         private const double defaultFontSizeMm = 5.0;
-        private const double letterSpacingMm = 1.0;
-        private const double wordSpacingMm = 3.0;
+        // Narrower spacing lets this single-line font read as joined cursive even
+        // without unsafe straight connector lines between glyphs.
+        private const double letterSpacingMm = 0.2;
+        // Make a word boundary unmistakable at this font's 5 mm line height.
+        private const double wordSpacingMm = 5.0;
         /// <summary>
         /// Толщина штриха, мм. Это не только вид линий: перекрывающиеся штрихи
         /// в предпросмотре закрашиваются, а в G-code пера нет. Для плоттера берём
@@ -157,10 +152,13 @@ namespace GrblPilot.Handwriting
         private const int dotsPerMillimeter = (int)(scribblerDpi / 25.4); // SvgView stores dpmm as int.
         private const int randomSeed = 12345678;
         private static bool leftMarginRandomEnabled => LeftMarginRandomMm > 0.0;
-        private const bool symbolJumpRandomEnabled = true;
-        private const bool letterSpacingRandomEnabled = true;
+        // Disable per-glyph baseline/spacing jitter for predictable plotter joins.
+        private const bool symbolJumpRandomEnabled = false;
+        private const bool letterSpacingRandomEnabled = false;
         private const bool wordWrapEnabled = true;
         private const bool hyphenateWords = true;
+        // Join nearby glyph anchors with a smooth forward curve, not a straight
+        // line through the letter bodies. Spaces and line breaks split word groups.
         private const bool connectLetters = true;
 
         /// <summary>Высота строки по умолчанию, мм — такая же, как в «Рукописи».</summary>
@@ -186,8 +184,8 @@ namespace GrblPilot.Handwriting
         private static readonly Regex[] hyphenationRules = CreateHyphenationRules();
 
         private readonly string text;
-        private readonly ImportedParagraphAlignment[] characterAlignments;
-        private readonly bool[] pageBreaksBefore;
+        private readonly ImportedParagraphAlignment[]? characterAlignments;
+        private readonly bool[]? pageBreaksBefore;
         private readonly List<Sheet> notebook;
         private readonly List<Sheet> sheetTemplates;
         private readonly bool autoGeneratePages;
@@ -236,14 +234,23 @@ namespace GrblPilot.Handwriting
         }
 
         public TextRenderer(string text, List<Sheet> notebook, bool autoGeneratePages)
-            : this(NormalizeAndTrimText(text), notebook, autoGeneratePages, null, null)
+            : this(NormalizeAndTrimText(text), notebook, autoGeneratePages, null, null, true)
+        {
+        }
+
+        /// <summary>Render Word text with its paragraph alignment and hard page breaks preserved.</summary>
+        public TextRenderer(string text, List<Sheet> notebook, bool autoGeneratePages,
+            ImportedParagraphAlignment[] characterAlignments, bool[] pageBreaksBefore)
+            : this(text ?? string.Empty, notebook, autoGeneratePages,
+                characterAlignments, pageBreaksBefore, true)
         {
         }
 
         private TextRenderer(string normalizedText, List<Sheet> notebook,
-            bool autoGeneratePages, ImportedParagraphAlignment[] characterAlignments,
-            bool[] pageBreaksBefore)
+            bool autoGeneratePages, ImportedParagraphAlignment[]? characterAlignments,
+            bool[]? pageBreaksBefore, bool inputIsNormalized)
         {
+            _ = inputIsNormalized; // Distinguishes the raw imported-text overload from normalized plain input.
             text = normalizedText ?? string.Empty;
             this.characterAlignments = characterAlignments;
             this.pageBreaksBefore = pageBreaksBefore;
@@ -477,7 +484,22 @@ namespace GrblPilot.Handwriting
 
                 // SvgView chooses a variant before attempting to wrap the current
                 // symbol, and consumes a random value even when wrapping moves it.
-                ScribblerGlyph glyph = variants[state.Random.Next() % variants.Count];
+                int selectedVariant = state.Random.Next() % variants.Count;
+                ScribblerGlyph glyph = variants[selectedVariant];
+                if (symbol == 'П')
+                {
+                    // The seeded random choice selected UP_П.svg, whose wide flourishes
+                    // make the initial capital look like a tangle. Use the clearer
+                    // handwritten UP_П_3.svg variant shown in the requested reference.
+                    for (int variantIndex = 0; variantIndex < variants.Count; variantIndex++)
+                    {
+                        if (string.Equals(variants[variantIndex].Name, "UP_П_3.svg", StringComparison.Ordinal))
+                        {
+                            glyph = variants[variantIndex];
+                            break;
+                        }
+                    }
+                }
                 double symbolWidth = glyph.GetAdvanceWidth(state.FontHeight);
                 PreventGoingBeyondRightMargin(state, symbolWidth, currentSymbolNumber, font);
 
@@ -927,7 +949,28 @@ namespace GrblPilot.Handwriting
                 double scaleY = bitmapPixelsPerMillimeterY / dotsPerMillimeter;
                 double fontHeight = state.FontHeight * scaleY;
                 double glyphStrokeWidth = penWidthLogical * scaleY;
+                var connectorPen = new Pen(inkBrush, connectorWidthLogical * scaleY)
+                {
+                    StartLineCap = PenLineCap.Round,
+                    EndLineCap = PenLineCap.Round,
+                    LineJoin = PenLineJoin.Round
+                };
+                if (connectorPen.CanFreeze)
+                    connectorPen.Freeze();
 
+                var connectionAfter = new Dictionary<GlyphPlacement, GlyphPlacement>();
+                if (connectLetters)
+                {
+                    foreach (List<GlyphPlacement> word in state.StoredWordItems)
+                    {
+                        for (int symbolIndex = 1; symbolIndex < word.Count; symbolIndex++)
+                            connectionAfter[word[symbolIndex - 1]] = word[symbolIndex];
+                    }
+                }
+
+                // Emit glyphs and their outgoing cursive joins in reading order.
+                // Previously every glyph was drawn first and all joins were appended
+                // afterward, making the plotter traverse the page a second time.
                 for (int i = 0; i < state.PlacedSymbols.Count; i++)
                 {
                     GlyphPlacement placement = state.PlacedSymbols[i];
@@ -940,49 +983,53 @@ namespace GrblPilot.Handwriting
                         fontHeight,
                         inkBrush,
                         glyphStrokeWidth);
-                }
 
-                if (connectLetters)
-                    DrawConnections(context, state, scaleX, scaleY, fontHeight);
+                    if (connectionAfter.TryGetValue(placement, out var next))
+                        DrawConnection(context, placement, next, connectorPen,
+                            scaleX, scaleY, fontHeight);
+                }
             }
             return drawing;
         }
 
-        private static void DrawConnections(DrawingContext context, PageState state,
-            double scaleX, double scaleY, double fontHeight)
+        private static void DrawConnection(DrawingContext context, GlyphPlacement previous,
+            GlyphPlacement current, Pen connectorPen, double scaleX, double scaleY, double fontHeight)
         {
-            var connectorPen = new Pen(inkBrush, connectorWidthLogical * scaleY)
-            {
-                StartLineCap = PenLineCap.Round,
-                EndLineCap = PenLineCap.Round,
-                LineJoin = PenLineJoin.Round
-            };
-            if (connectorPen.CanFreeze)
-                connectorPen.Freeze();
+            if (!previous.IsActive || !current.IsActive)
+                return;
 
-            for (int wordIndex = 0; wordIndex < state.StoredWordItems.Count; wordIndex++)
-            {
-                List<GlyphPlacement> word = state.StoredWordItems[wordIndex];
-                for (int symbolIndex = 1; symbolIndex < word.Count; symbolIndex++)
-                {
-                    GlyphPlacement previous = word[symbolIndex - 1];
-                    GlyphPlacement current = word[symbolIndex];
-                    if (!previous.IsActive || !current.IsActive)
-                        continue;
+            WpfPoint output = previous.Glyph.GetConnectionPoint(
+                previous.CursorX * scaleX,
+                previous.CursorY * scaleY,
+                fontHeight,
+                true);
+            WpfPoint input = current.Glyph.GetConnectionPoint(
+                current.CursorX * scaleX,
+                current.CursorY * scaleY,
+                fontHeight,
+                false);
 
-                    WpfPoint output = previous.Glyph.GetConnectionPoint(
-                        previous.CursorX * scaleX,
-                        previous.CursorY * scaleY,
-                        fontHeight,
-                        true);
-                    WpfPoint input = current.Glyph.GetConnectionPoint(
-                        current.CursorX * scaleX,
-                        current.CursorY * scaleY,
-                        fontHeight,
-                        false);
-                    context.DrawLine(connectorPen, output, input);
-                }
-            }
+            // Join in reading direction only. Long/backwards links can cross
+            // a glyph or bridge a word, so leave those as separate strokes.
+            double dx = input.X - output.X;
+            double dy = input.Y - output.Y;
+            double maxLength = fontHeight * 1.25;
+            if (dx <= 0.0 || dx * dx + dy * dy > maxLength * maxLength)
+                return;
+
+            // A cubic with mostly horizontal end tangents follows a cursive
+            // connector through the inter-glyph gap instead of slicing across
+            // the letter bodies like a direct anchor-to-anchor line.
+            double lead = Math.Min(dx * 0.35, fontHeight * 0.2);
+            var figure = new PathFigure { StartPoint = output, IsClosed = false };
+            figure.Segments.Add(new BezierSegment(
+                new WpfPoint(output.X + lead, output.Y + dy * 0.08),
+                new WpfPoint(input.X - lead, input.Y - dy * 0.08),
+                input,
+                true));
+            var connector = new PathGeometry();
+            connector.Figures.Add(figure);
+            context.DrawGeometry(null, connectorPen, connector);
         }
 
         private static Bitmap CreateSheetImage(Sheet sheet, DrawingGroup pageDrawing)
