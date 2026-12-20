@@ -35,7 +35,7 @@ jobs:
 
       - name: Проверить предпросмотр и G-code всех почерков
         shell: pwsh
-        run: dotnet run --project GrblPilotHandwritingTests/GrblPilotHandwritingTests.csproj -c Release
+        run: dotnet run --project GrblPilotHandwritingTests/GrblPilotHandwritingTests.csproj -c Release -r win-x64
 
       - name: Собрать self-contained exe
         shell: pwsh

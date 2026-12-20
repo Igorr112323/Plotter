@@ -138,7 +138,7 @@ Different-handwriting на момент переноса не было отде�
 
 ```powershell
 dotnet run --project GrblPilotTests/GrblPilotTests.csproj -c Release
-dotnet run --project GrblPilotHandwritingTests/GrblPilotHandwritingTests.csproj -c Release
+dotnet run --project GrblPilotHandwritingTests/GrblPilotHandwritingTests.csproj -c Release -r win-x64
 dotnet publish GrblPilot/GrblPilot.csproj -c Release -r win-x64 --self-contained true `
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o dist
 ```
