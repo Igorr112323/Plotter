@@ -35,7 +35,15 @@ jobs:
 
       - name: Проверить предпросмотр и G-code всех почерков
         shell: pwsh
-        run: dotnet run --project GrblPilotHandwritingTests/GrblPilotHandwritingTests.csproj -c Release -r win-x64
+        run: |
+          $output = & dotnet run --project GrblPilotHandwritingTests/GrblPilotHandwritingTests.csproj -c Release -r win-x64 2>&1
+          $exitCode = $LASTEXITCODE
+          $output | ForEach-Object { Write-Host $_ }
+          if ($exitCode -ne 0) {
+            $details = ($output -join ' | ') -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+            Write-Output "::error title=Проверка почерков::$details"
+            exit $exitCode
+          }
 
       - name: Собрать self-contained exe
         shell: pwsh
