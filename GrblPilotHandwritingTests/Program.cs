@@ -30,8 +30,11 @@ internal static class Program
                 styleId: style.Id);
             if (result.Error is not null)
                 return Fail(style.Name + ": " + result.Error);
-            if (result.Strokes.Count == 0 || result.Strokes.All(stroke => stroke.Points.Count < 2))
-                return Fail(style.Name + ": не получены траектории пера.");
+            int pointCount = result.Strokes.Sum(stroke => stroke.Points.Count);
+            int drawableStrokeCount = result.Strokes.Count(stroke => stroke.Points.Count >= 2);
+            if (result.Strokes.Count == 0 || drawableStrokeCount == 0)
+                return Fail($"{style.Name}: получено {result.Strokes.Count} штрихов / {pointCount} точек, "
+                    + "но нет ни одного рисуемого штриха.");
             if (result.Preview is null || result.RenderPreview(320, 440) is null)
                 return Fail(style.Name + ": предпросмотр не сформирован.");
 
