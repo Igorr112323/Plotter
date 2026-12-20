@@ -282,7 +282,7 @@ public sealed class HandwritingEngine
 
         foreach (var figure in flattened.Figures)
         {
-            Point startPoint = Pt(figure.StartPoint);
+            StrokePoint startPoint = Pt(figure.StartPoint);
             var stroke = Start(startPoint, strokes);
             foreach (var segment in figure.Segments)
             {

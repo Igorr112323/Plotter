@@ -54,7 +54,7 @@ namespace GrblPilot.Handwriting.DifferentHandwriting
             new Hand("comicrelief", "Быстрый", 26);
             new Hand("hachimarupop", "Широкий", 24, false, true);
 
-            Trails.Load();
+            global::GrblPilot.Handwriting.DifferentHandwriting.Trails.Load();
             using (var stream = Application.GetResourceStream(Resource("variants.dat")).Stream)
             using (var reader = new StreamReader(stream))
             {
