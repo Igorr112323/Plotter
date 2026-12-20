@@ -40,7 +40,8 @@ jobs:
           $exitCode = $LASTEXITCODE
           $output | ForEach-Object { Write-Host $_ }
           if ($exitCode -ne 0) {
-            $details = ($output -join ' | ') -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+            $details = ($output | Select-Object -Last 8) -join ' | '
+            $details = $details -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
             Write-Output "::error title=Проверка почерков::$details"
             exit $exitCode
           }
