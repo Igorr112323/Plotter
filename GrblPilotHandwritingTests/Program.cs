@@ -50,6 +50,13 @@ internal static class Program
             Console.WriteLine($"  OK  {style.Name}: {result.Strokes.Count} штрихов, {gcode.Count} команд");
         }
 
+        HandwritingEngine.Result connectedPair = engine.Build(profile, "оо", 8, styleId: "pen");
+        if (connectedPair.Error is not null)
+            return Fail("Связный (пара букв): " + connectedPair.Error);
+        if (!HasTouchingStrokeEndpoints(connectedPair.Strokes, 0.01))
+            return Fail("Связный: межбуквенный соединительный штрих не дошёл до итоговой геометрии.");
+        Console.WriteLine("  OK  Связный: соединение пары букв присутствует в штрихах.");
+
         if (HandwritingEngine.AvailableStyles.Count != 17)
             return Fail("Список должен включать Scribbler по умолчанию и 16 новых стилей.");
         if (signatures.Count < 16)
@@ -58,6 +65,38 @@ internal static class Program
         application.Shutdown();
         Console.WriteLine("Все стили сформировали предпросмотр и G-code.");
         return 0;
+    }
+
+    private static bool HasTouchingStrokeEndpoints(IReadOnlyList<PenStroke> strokes, double toleranceMm)
+    {
+        for (int first = 0; first < strokes.Count; first++)
+        {
+            if (strokes[first].Points.Count < 2) continue;
+            StrokePoint[] firstEnds =
+            {
+                strokes[first].Points[0],
+                strokes[first].Points[^1]
+            };
+
+            for (int second = first + 1; second < strokes.Count; second++)
+            {
+                if (strokes[second].Points.Count < 2) continue;
+                StrokePoint[] secondEnds =
+                {
+                    strokes[second].Points[0],
+                    strokes[second].Points[^1]
+                };
+                foreach (StrokePoint a in firstEnds)
+                foreach (StrokePoint b in secondEnds)
+                {
+                    double dx = a.X - b.X;
+                    double dy = a.Y - b.Y;
+                    if (dx * dx + dy * dy <= toleranceMm * toleranceMm)
+                        return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static string Signature(IReadOnlyList<PenStroke> strokes)

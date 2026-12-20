@@ -556,7 +556,10 @@ namespace GrblPilot.Handwriting.DifferentHandwriting
                         var c=m.Control1;
                         var d=m.Control2;
                         c.Offset(x+m.Lead,baseline); d.Offset(x+m.Lead,baseline);
-                        path.BeginFigure(from,false,false);
+                        // ExtractStrokes flattens WPF geometries; keep the open
+                        // connector in that path by marking it fillable (no fill
+                        // brush is supplied for these monoline strokes).
+                        path.BeginFigure(from,true,false);
                         path.BezierTo(c,d,to,true,true);
                     }
                     if (m.Form!=null)
@@ -571,7 +574,7 @@ namespace GrblPilot.Handwriting.DifferentHandwriting
                             head.Offset(x+m.Lead,baseline);
                             double lift=(3.1+m.Tip)*m.Finish;
                             double reach=lift*m.Lean+2.4;
-                            path.BeginFigure(head+new Vector(-reach,lift),false,false);
+                            path.BeginFigure(head+new Vector(-reach,lift),true,false);
                             path.QuadraticBezierTo(head+new Vector(-reach*.28,lift*.42),head,true,true);
                         }
                         // Finish a word or a lifted stroke with a short release.
@@ -583,7 +586,7 @@ namespace GrblPilot.Handwriting.DifferentHandwriting
                             {
                                 dir.Normalize();
                                 a.Offset(x+m.Lead,baseline);
-                                path.BeginFigure(a,false,false);
+                                path.BeginFigure(a,true,false);
                                 double reach=(1.65+m.Tip)*m.Finish;
                                 path.QuadraticBezierTo(a+dir*(reach*.5),
                                     a+new Vector(reach,(-.64+m.Loop)*m.Finish),true,true);
