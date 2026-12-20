@@ -89,6 +89,7 @@ internal static class Program
 
             int groups = 0, geometryDrawings = 0, figures = 0, segments = 0;
             Rect bounds = Rect.Empty;
+            var geometrySamples = new List<string>();
             void Visit(Drawing current)
             {
                 if (current is DrawingGroup group)
@@ -100,16 +101,25 @@ internal static class Program
                 {
                     geometryDrawings++;
                     bounds.Union(geometryDrawing.Bounds);
-                    PathGeometry path = geometryDrawing.Geometry.GetFlattenedPathGeometry();
+                    Geometry geometry = geometryDrawing.Geometry;
+                    PathGeometry path = geometry.GetFlattenedPathGeometry();
                     figures += path.Figures.Count;
                     segments += path.Figures.Sum(figure => figure.Segments.Count);
+                    if (geometrySamples.Count < 2)
+                    {
+                        string value = geometry.ToString();
+                        geometrySamples.Add($"{geometry.GetType().Name}(empty={geometry.IsEmpty}, "
+                            + $"bounds={geometry.Bounds}, flattened={path.Figures.Count}, "
+                            + $"text={value[..Math.Min(value.Length, 100)]})");
+                    }
                 }
             }
 
             Visit(drawing);
             return $"renderer: error={error ?? "none"}; textLength={normalizedText?.Length ?? -1}; "
                 + $"consumed={consumedLength}; groups={groups}; drawings={geometryDrawings}; "
-                + $"figures={figures}; segments={segments}; bounds={bounds}.";
+                + $"figures={figures}; segments={segments}; bounds={bounds}; "
+                + string.Join("; ", geometrySamples);
         }
         catch (Exception exception)
         {
