@@ -596,7 +596,14 @@ namespace GrblPilot.Handwriting.DifferentHandwriting
                         {
                             Point q = m.PointAt(stroke[j]);
                             q.Offset(x+m.Lead,baseline);
-                            if (j==0) path.BeginFigure(q,!shape.Monoline,!shape.Monoline);
+                            if (j == 0)
+                            {
+                                // Keep open centerline figures in the geometry path so
+                                // HandwritingEngine can flatten these same strokes for
+                                // both preview and G-code. No fill brush is supplied for
+                                // monoline shapes, so marking them fillable changes no ink.
+                                path.BeginFigure(q, true, !shape.Monoline);
+                            }
                             else path.LineTo(q,true,true);
                         }
                     }
