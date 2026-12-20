@@ -13,8 +13,8 @@ using Microsoft.Win32;
 namespace GrblPilot;
 
 /// <summary>
-/// Одно окно: подключение, калибровка и письмо. Текст слева, предпросмотр справа,
-/// «Загрузить Word», «Писать», «Стоп» — в верхней строке после статуса.
+/// Одно окно: подключение, калибровка и письмо. Текст и выбор почерка слева,
+/// предпросмотр справа; «Загрузить Word», «Писать», «Стоп» — в верхней строке.
 /// </summary>
 public partial class MainWindow : Window
 {
@@ -35,6 +35,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        HandwritingStyleCombo.ItemsSource = HandwritingEngine.AvailableStyles;
+        HandwritingStyleCombo.SelectedValue = HandwritingEngine.DefaultStyleId;
         RefreshPorts();
         LoadProfiles();
 
@@ -62,6 +64,8 @@ public partial class MainWindow : Window
     }
 
     private CalibrationProfile? Selected => (ProfileCombo.SelectedItem as ProfileItem)?.Profile;
+    private string SelectedHandwritingStyleId =>
+        HandwritingStyleCombo.SelectedValue as string ?? HandwritingEngine.DefaultStyleId;
 
     // ---------- порт ----------
 
@@ -176,6 +180,11 @@ public partial class MainWindow : Window
         UpdatePreview();
     }
 
+    private void OnHandwritingStyleChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        UpdatePreview();
+    }
+
     private void OnCalibrateClick(object sender, RoutedEventArgs e)
     {
         if (!_client.IsConnected)
@@ -225,7 +234,8 @@ public partial class MainWindow : Window
             var step = profile.LineStepMm > 0 ? profile.LineStepMm : 8;
             var text = PlainText.Text;
             var wordDocument = _importedWordDocument?.Text == text ? _importedWordDocument : null;
-            var pageSetKey = BuildPageSetKey(profile, text, step, wordDocument);
+            var handwritingStyleId = SelectedHandwritingStyleId;
+            var pageSetKey = BuildPageSetKey(profile, text, step, wordDocument, handwritingStyleId);
             if (!string.Equals(pageSetKey, _pageSetKey, StringComparison.Ordinal))
             {
                 _pageSetKey = pageSetKey;
@@ -239,7 +249,8 @@ public partial class MainWindow : Window
                 for (int pageNumber = 0; pageNumber < maxPreviewPages
                     && !string.IsNullOrWhiteSpace(remaining); pageNumber++)
                 {
-                    HandwritingEngine.Result page = _engine.Build(profile, remaining, step, remainingDocument);
+                    HandwritingEngine.Result page = _engine.Build(profile, remaining, step,
+                        remainingDocument, handwritingStyleId);
                     _pageResults.Add(page);
                     if (page.Error is not null)
                     {
@@ -282,7 +293,7 @@ public partial class MainWindow : Window
     }
 
     private static string BuildPageSetKey(CalibrationProfile profile, string text, double lineStepMm,
-        ImportedWordDocument? wordDocument)
+        ImportedWordDocument? wordDocument, string handwritingStyleId)
     {
         static string Number(double? value) =>
             value?.ToString("R", CultureInfo.InvariantCulture) ?? string.Empty;
@@ -290,7 +301,8 @@ public partial class MainWindow : Window
         var corners = string.Join(";", profile.Corners.Select(c =>
             Number(c.X) + "," + Number(c.Y)));
         return string.Join("\\n", profile.Id, text, Number(profile.WidthMm),
-            Number(profile.HeightMm), Number(lineStepMm), corners, wordDocument?.FormatKey ?? string.Empty);
+            Number(profile.HeightMm), Number(lineStepMm), corners,
+            wordDocument?.FormatKey ?? string.Empty, handwritingStyleId);
     }
 
     private void ShowPreviewPage()
@@ -318,6 +330,7 @@ public partial class MainWindow : Window
         PreviewPageCountText.Text = hasPages ? $"{_previewPageIndex + 1} / {_pageResults.Count}" : "0 / 0";
 
         bool hasUnwrittenNextPage = _nextPageToWrite > 0 && _nextPageToWrite < _pageResults.Count;
+        HandwritingStyleCombo.IsEnabled = _writing is null && !hasUnwrittenNextPage;
         NextSheetButton.Visibility = hasUnwrittenNextPage ? Visibility.Visible : Visibility.Collapsed;
         NextSheetButton.IsEnabled = hasUnwrittenNextPage && _writing is null;
         WriteButton.IsEnabled = _writing is null && _nextPageToWrite == 0 && hasPages;

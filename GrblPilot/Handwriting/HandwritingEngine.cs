@@ -7,15 +7,21 @@ using GrblPilot.Writing;
 namespace GrblPilot.Handwriting;
 
 /// <summary>
-/// Обёртка над движком «Рукописи» (TextRenderer + Scribbler-шрифт, MIT © aizenbit).
-/// Движок накладывает текст на страницу так, как в исходной программе — с её
-/// переносами, дефисами, соединением букв и вариантностью; здесь только:
-///   • размер страницы берётся из калибровки (никаких полей),
-///   • шаг строк задаётся профилем,
-///   • из готовых страниц вытаскиваются штрихи и переводятся в G-code.
+/// Общий координатор генераторов Scribbler и Different-handwriting.
+/// Оба генератора возвращают DrawingGroup, который здесь единообразно преобразуется
+/// в миллиметровые штрихи, подгоняется к откалиброванному листу и затем служит
+/// одновременно источником предпросмотра и геометрии для G-code.
 /// </summary>
 public sealed class HandwritingEngine
 {
+    /// <summary>Идентификатор старого почерка; он остаётся вариантом по умолчанию.</summary>
+    public const string DefaultStyleId = "scribbler";
+
+    /// <summary>Все доступные почерки, включая исходный Scribbler.</summary>
+    public static IReadOnlyList<HandwritingStyleOption> AvailableStyles { get; } =
+        Array.AsReadOnly(new[] { new HandwritingStyleOption(DefaultStyleId, "Scribbler (по умолчанию)") }
+            .Concat(DifferentHandwritingRenderer.Styles).ToArray());
+
     /// <summary>Движок «Рукописи» считает сантиметры; калибровка — в миллиметрах.</summary>
     private const double MmPerUnit = 10.0;
 
@@ -45,17 +51,18 @@ public sealed class HandwritingEngine
     }
 
     /// <summary>
-    /// Текст → штрихи и предпросмотр. Раскладка — ровно движком «Рукописи», но
-    /// всегда на один лист: станок пишет лист, останавливается, а недописанный
-    /// остаток возвращается вызывающей стороне (RemainingText) для следующего листа.
+    /// Текст → штрихи и предпросмотр выбранного стиля. За один вызов строится
+    /// один физический лист; непоместившийся остаток возвращается вызывающей
+    /// стороне для постраничной печати.
     /// </summary>
     public Result Build(CalibrationProfile profile, string text, double lineStepMm,
-        ImportedWordDocument? wordDocument = null)
-        => BuildSheet(profile, text, lineStepMm, TopInsetMm, wordDocument);
+        ImportedWordDocument? wordDocument = null, string styleId = DefaultStyleId)
+        => BuildSheet(profile, text, lineStepMm, TopInsetMm, wordDocument, styleId);
 
     /// <summary>Один лист с заданным отступом сверху, мм.</summary>
     public Result BuildSheet(CalibrationProfile profile, string text, double lineStepMm,
-        double topInsetMm, ImportedWordDocument? wordDocument = null)
+        double topInsetMm, ImportedWordDocument? wordDocument = null,
+        string styleId = DefaultStyleId)
     {
         if (text.Trim().Length == 0) return new Result();
 
@@ -77,63 +84,81 @@ public sealed class HandwritingEngine
         if (wordDocument is not null && !string.Equals(wordDocument.Text, text, StringComparison.Ordinal))
             return new Result { Error = "Разметка Word не соответствует текущему тексту." };
 
-        // Шрифт — ровно как в «Рукописи»: 5 мм на строку, ничего не увеличиваем.
-        // Он изначально меньше шага строк, поэтому буквы не наезжают друг на друга
-        // и не выходят за лист.
-        var fontSizeMm = TextRenderer.DefaultFontSizeMm;
-        TextRenderer.FontSizeMm = fontSizeMm;
-        var firstLineBottomMm = topInsetMm + fontSizeMm;
-        var lastAllowedGlyphBottomMm = heightMm - ContentInsetMm;
-        if (firstLineBottomMm > lastAllowedGlyphBottomMm)
-            return new Result { Error = "Лист слишком короткий для безопасного поля текста." };
-        TextRenderer.PenWidthMm = PenWidthMm;
-        // Случайный сдвиг строки вправо убран: именно он выносил строки за край.
-        TextRenderer.LeftMarginRandomMm = 0.0;
-
-        // Последняя строка должна полностью остаться на безопасной стороне рамки.
-        var lines = Math.Max(1,
-            (int)Math.Floor((lastAllowedGlyphBottomMm - firstLineBottomMm)
-                / Math.Max(1, lineStepMm)) + 1);
-
-        // Письмо отступает от всех сторон рамки на 3 мм: рамка внутри листа ещё
-        // на 2 мм, поэтому контуры букв не касаются и не пересекают чернила рамки.
-        // FirstLineHeight — низ глифа первой строки от верхнего края листа.
-        var sheet = new Sheet
+        DrawingGroup drawing;
+        string normalized;
+        int consumed;
+        if (string.Equals(styleId, DefaultStyleId, StringComparison.Ordinal))
         {
-            Width = widthMm / 10.0,
-            Height = heightMm / 10.0,
-            LeftMargin = ContentInsetMm / 10.0,
-            RightMargin = ContentInsetMm / 10.0,
-            FirstLineHeight = firstLineBottomMm / MmPerUnit,
-            DistBetweenLines = lineStepMm / MmPerUnit,
-            LineCount = lines
-        };
+            // Существующий Scribbler остаётся точным вариантом по умолчанию.
+            var fontSizeMm = TextRenderer.DefaultFontSizeMm;
+            TextRenderer.FontSizeMm = fontSizeMm;
+            var firstLineBottomMm = topInsetMm + fontSizeMm;
+            var lastAllowedGlyphBottomMm = heightMm - ContentInsetMm;
+            if (firstLineBottomMm > lastAllowedGlyphBottomMm)
+                return new Result { Error = "Лист слишком короткий для безопасного поля текста." };
+            TextRenderer.PenWidthMm = PenWidthMm;
+            TextRenderer.LeftMarginRandomMm = 0.0;
 
-        var renderer = wordDocument is null
-            ? new TextRenderer(text, new List<Sheet> { sheet }, false)
-            : new TextRenderer(text, new List<Sheet> { sheet }, false,
-                wordDocument.AlignmentPerCharacter, wordDocument.PageBreakBefore);
-        var pages = renderer.PageDrawings;
-        if (pages.Count == 0)
-            return new Result { Error = "Не удалось разложить текст." };
+            var lines = Math.Max(1,
+                (int)Math.Floor((lastAllowedGlyphBottomMm - firstLineBottomMm)
+                    / Math.Max(1, lineStepMm)) + 1);
+            var sheet = new Sheet
+            {
+                Width = widthMm / 10.0,
+                Height = heightMm / 10.0,
+                LeftMargin = ContentInsetMm / 10.0,
+                RightMargin = ContentInsetMm / 10.0,
+                FirstLineHeight = firstLineBottomMm / MmPerUnit,
+                DistBetweenLines = lineStepMm / MmPerUnit,
+                LineCount = lines
+            };
 
-        // Печатается ровно один лист: страницы друг на друга не накладываются.
-        var drawing = pages[0];
+            var renderer = wordDocument is null
+                ? new TextRenderer(text, new List<Sheet> { sheet }, false)
+                : new TextRenderer(text, new List<Sheet> { sheet }, false,
+                    wordDocument.AlignmentPerCharacter, wordDocument.PageBreakBefore);
+            var pages = renderer.PageDrawings;
+            if (pages.Count == 0)
+                return new Result { Error = "Не удалось разложить текст." };
+
+            drawing = pages[0];
+            consumed = renderer.PageConsumedLengths.Count > 0
+                ? renderer.PageConsumedLengths[0]
+                : 0;
+            normalized = renderer.NormalizedText;
+        }
+        else
+        {
+            if (!AvailableStyles.Any(style => style.Id == styleId))
+                return new Result { Error = "Выбранный почерк не найден." };
+
+            DifferentHandwritingRenderer.Page page;
+            try
+            {
+                page = DifferentHandwritingRenderer.Build(styleId, text, widthMm, heightMm,
+                    lineStepMm, topInsetMm, ContentInsetMm, wordDocument);
+            }
+            catch (Exception ex)
+            {
+                return new Result { Error = "Не удалось загрузить выбранный почерк: " + ex.Message };
+            }
+            if (page.Error is not null)
+                return new Result { Error = page.Error };
+
+            drawing = page.Drawing;
+            consumed = page.ConsumedLength;
+            normalized = page.NormalizedText;
+        }
+
+        // Оба движка приводятся к одной геометрии: штрихи в мм, preview и G-code
+        // получают один и тот же результат StrokeFitter без отдельной отрисовки.
         var (strokes, fitError) = StrokeFitter.FitToSheet(
             ExtractStrokes(new[] { drawing }), widthMm, heightMm, profile.Corners,
             ContentInsetMm, GCodeWriter.MinimumWritingBoundaryDistanceMm);
         if (fitError is not null)
             return new Result { Error = fitError };
 
-        // Preview and machine code use the same complete, fitted strokes. No glyph
-        // geometry is clipped away at the page/frame edge.
         var preview = RenderStrokes(strokes, widthMm, heightMm, 620, 900);
-
-        // Остаток текста — с того символа, который не поместился на этот лист.
-        var consumed = renderer.PageConsumedLengths.Count > 0
-            ? renderer.PageConsumedLengths[0]
-            : 0;
-        var normalized = renderer.NormalizedText;
         int remainingStart = Math.Clamp(consumed, 0, normalized.Length);
         var rawRemaining = normalized.Substring(remainingStart);
         int skippedLeadingWhitespace = rawRemaining.Length - rawRemaining.TrimStart().Length;
@@ -257,8 +282,8 @@ public sealed class HandwritingEngine
 
         foreach (var figure in flattened.Figures)
         {
-            PenStroke? stroke = null;
-            stroke ??= Start(Pt(figure.StartPoint), strokes);
+            Point startPoint = Pt(figure.StartPoint);
+            var stroke = Start(startPoint, strokes);
             foreach (var segment in figure.Segments)
             {
                 switch (segment)
@@ -283,6 +308,13 @@ public sealed class HandwritingEngine
                         break;
                 }
             }
+
+            // WPF closes these paths while painting filled fallback-font glyphs.
+            // The plotter must receive that closing edge too, otherwise its outline
+            // geometry differs from the preview and leaves punctuation incomplete.
+            if (figure.IsClosed && stroke.Points.Count > 1
+                && Distance(stroke.Points[^1].X, stroke.Points[^1].Y, startPoint.X, startPoint.Y) > 1e-9)
+                stroke.Points.Add(startPoint);
         }
 
         // Пиксели растра движка → миллиметры от левого верхнего угла листа.

@@ -282,6 +282,9 @@ namespace GrblPilot.Handwriting
             return end == normalized.Length ? normalized : normalized.Substring(0, end);
         }
 
+        /// <summary>Нормализация ввода для всех вариантов почерка одинакова.</summary>
+        internal static string NormalizeForWriting(string source) => NormalizeAndTrimText(source);
+
         private static string ReflowSingleLineBreaks(string value)
         {
             var result = new StringBuilder(value.Length);
