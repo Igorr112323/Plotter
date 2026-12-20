@@ -3,11 +3,13 @@ name: GrblPilot — сборка Windows exe
 on:
   push:
     branches:
+      - arena/fcd87ff5-plotter
       - arena/2099bd9d-plotter
     paths:
       - 'GrblPilot/**'
       - 'GrblPilot.Core/**'
       - 'GrblPilotTests/**'
+      - 'GrblPilotHandwritingTests/**'
       - '.github/workflows/grblpilot.yml'
   workflow_dispatch:
 
@@ -30,6 +32,19 @@ jobs:
       - name: Тесты ядра (без станка)
         shell: pwsh
         run: dotnet run --project GrblPilotTests/GrblPilotTests.csproj -c Release
+
+      - name: Проверить предпросмотр и G-code всех почерков
+        shell: pwsh
+        run: |
+          $output = & dotnet run --project GrblPilotHandwritingTests/GrblPilotHandwritingTests.csproj -c Release -r win-x64 2>&1
+          $exitCode = $LASTEXITCODE
+          $output | ForEach-Object { Write-Host $_ }
+          if ($exitCode -ne 0) {
+            $details = ($output | Select-Object -Last 8) -join ' | '
+            $details = $details -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+            Write-Output "::error title=Проверка почерков::$details"
+            exit $exitCode
+          }
 
       - name: Собрать self-contained exe
         shell: pwsh
@@ -80,7 +95,7 @@ jobs:
             gh release create "$tag" dist/GrblPilot.exe \
               --repo "$GH_REPO" \
               --title "GrblPilot — обновлённое управление ${GITHUB_SHA:0:7}" \
-              --notes "Windows x64, self-contained. Управление GRBL переписано по схеме WordPlotter 6.2. Исходный коммит: $GITHUB_SHA. Интерфейс и расположение кнопок не менялись." \
+              --notes "Windows x64, self-contained. Добавлен выбор 16 рукописных стилей; предпросмотр и G-code строятся по одним штрихам. Scribbler остаётся стилем по умолчанию. Исходный коммит: $GITHUB_SHA." \
               --target "$GITHUB_SHA"
           fi
           echo "Загрузка: https://github.com/$GH_REPO/releases/download/$tag/GrblPilot.exe"
