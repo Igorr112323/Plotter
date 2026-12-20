@@ -1,4 +1,6 @@
+using System.Reflection;
 using System.Windows;
+using System.Windows.Media;
 using GrblPilot.Handwriting;
 using GrblPilot.Profiles;
 using GrblPilot.Writing;
@@ -33,8 +35,11 @@ internal static class Program
             int pointCount = result.Strokes.Sum(stroke => stroke.Points.Count);
             int drawableStrokeCount = result.Strokes.Count(stroke => stroke.Points.Count >= 2);
             if (result.Strokes.Count == 0 || drawableStrokeCount == 0)
+            {
+                string drawingDetails = DescribeDifferentHandwritingDrawing(style.Id, sample);
                 return Fail($"{style.Name}: получено {result.Strokes.Count} штрихов / {pointCount} точек, "
-                    + "но нет ни одного рисуемого штриха.");
+                    + "но нет ни одного рисуемого штриха. " + drawingDetails);
+            }
             if (result.Preview is null || result.RenderPreview(320, 440) is null)
                 return Fail(style.Name + ": предпросмотр не сформирован.");
 
@@ -58,6 +63,58 @@ internal static class Program
         application.Shutdown();
         Console.WriteLine("Все стили сформировали предпросмотр и G-code.");
         return 0;
+    }
+
+    private static string DescribeDifferentHandwritingDrawing(string styleId, string text)
+    {
+        try
+        {
+            Type rendererType = typeof(HandwritingEngine).Assembly.GetType(
+                "GrblPilot.Handwriting.DifferentHandwritingRenderer", throwOnError: true)!;
+            MethodInfo build = rendererType.GetMethod("Build",
+                BindingFlags.Static | BindingFlags.NonPublic)!;
+            object page = build.Invoke(null, new object?[]
+            {
+                styleId, text, 210.0, 297.0, 8.0,
+                HandwritingEngine.TopInsetMm, HandwritingEngine.ContentInsetMm, null
+            })!;
+            Type pageType = page.GetType();
+            BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            string? error = (string?)pageType.GetProperty("Error", flags)?.GetValue(page);
+            string? normalizedText = (string?)pageType.GetProperty("NormalizedText", flags)?.GetValue(page);
+            int consumedLength = (int)(pageType.GetProperty("ConsumedLength", flags)?.GetValue(page) ?? 0);
+            var drawing = (DrawingGroup?)pageType.GetProperty("Drawing", flags)?.GetValue(page);
+            if (drawing is null)
+                return $"renderer drawing missing; error={error ?? "none"}; textLength={normalizedText?.Length ?? -1}; consumed={consumedLength}.";
+
+            int groups = 0, geometryDrawings = 0, figures = 0, segments = 0;
+            Rect bounds = Rect.Empty;
+            void Visit(Drawing current)
+            {
+                if (current is DrawingGroup group)
+                {
+                    groups++;
+                    foreach (Drawing child in group.Children) Visit(child);
+                }
+                else if (current is GeometryDrawing geometryDrawing)
+                {
+                    geometryDrawings++;
+                    bounds.Union(geometryDrawing.Bounds);
+                    PathGeometry path = geometryDrawing.Geometry.GetFlattenedPathGeometry();
+                    figures += path.Figures.Count;
+                    segments += path.Figures.Sum(figure => figure.Segments.Count);
+                }
+            }
+
+            Visit(drawing);
+            return $"renderer: error={error ?? "none"}; textLength={normalizedText?.Length ?? -1}; "
+                + $"consumed={consumedLength}; groups={groups}; drawings={geometryDrawings}; "
+                + $"figures={figures}; segments={segments}; bounds={bounds}.";
+        }
+        catch (Exception exception)
+        {
+            return "renderer diagnostics failed: " + (exception.InnerException ?? exception).Message;
+        }
     }
 
     private static string Signature(IReadOnlyList<PenStroke> strokes)
